@@ -20,6 +20,7 @@ stays on the standard example; the hard one lives only on the page, where the
 reader can scrub through a long trace.
 """
 import argparse
+import collections
 import contextlib
 import importlib.util
 import json
@@ -57,7 +58,7 @@ def to_json(v):
             key = '|'.join(map(str, k)) if isinstance(k, tuple) else str(k)
             out[key] = to_json(x)
         return out
-    if isinstance(v, (list, tuple, set)):
+    if isinstance(v, (list, tuple, set, range, collections.deque, type({}.keys()), type({}.values()))):
         return [to_json(x) for x in v]
     if isinstance(v, (str, int, float, bool)) or v is None:
         return v

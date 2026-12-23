@@ -348,8 +348,9 @@ let cellFit = 1;                                // shrinks grid and table cells:
 R.GridView = (v, host, slot) => {
   const rows = v.cells.length, cols = v.cells[0].length;
   const avail = Math.max(200, host.clientWidth - (v.indices ? 24 : 0));
-  const gap = 8;
-  const size = Math.max(20, Math.min((v.cell || 76) * cellFit, Math.floor((avail - gap * (cols - 1)) / cols)));
+  const dense = (v.cell || 76) < 20;                               // tiny cells are a picture, not boxes to read
+  const gap = dense ? 2 : 8;
+  const size = Math.max(dense ? 6 : 20, Math.min((v.cell || 76) * cellFit, Math.floor((avail - gap * (cols - 1)) / cols)));
   const wrap = h("div", "gridv");
   wrap.style.gridTemplateColumns = v.indices ? "auto auto" : "auto";
   if (v.indices) {
@@ -372,6 +373,7 @@ R.GridView = (v, host, slot) => {
   for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
     const d = get(r, c), e = h("div", "cell");
     e.style.fontSize = Math.max(12, Math.round(size * 0.34)) + "px";
+    if (dense) Object.assign(e.style, { borderRadius: "2px", borderWidth: "1px" });
     if (d.water) e.classList.add("water"); else paint(e, d.style);
     if (!d.water && d.label !== undefined && d.label !== "") e.appendChild(h("span", "", d.label));
     if (d.sub && size >= 56) e.appendChild(h("span", "sub", d.sub));
@@ -412,19 +414,21 @@ R.ArrayView = (v, host, slot) => {
   const track_ = h("div", "track"); wrap.appendChild(track_);
   host.appendChild(wrap);
   const avail = Math.max(160, track_.clientWidth || host.clientWidth - 60);
-  const gap = 6;
-  const size = Math.max(30, Math.min(v.cell || 58, Math.floor((avail - gap * (n - 1)) / n)));
+  let gap = 6, room = Math.floor((avail - gap * (n - 1)) / n);
+  if (room < 30) { gap = 3; room = Math.floor((avail - gap * (n - 1)) / n); }   // long array on a narrow screen
+  const size = Math.max(16, Math.min(v.cell || 58, room));
   const idxRow = h("div", "row"); idxRow.style.gap = gap + "px";
   const row = h("div", "row"); row.style.gap = gap + "px";
   v.values.forEach((val, i) => {
-    if (v.indices !== false) { const ix = h("div", "idx", i); ix.style.width = size + "px"; idxRow.appendChild(ix); }
+    if (v.indices !== false) { const ix = h("div", "idx", i); ix.style.width = size + "px"; ix.style.flex = "none"; idxRow.appendChild(ix); }
     const e = h("div", "cell");
-    Object.assign(e.style, { width: size + "px", height: size + "px", fontSize: Math.max(12, Math.round(size * 0.32)) + "px" });
+    Object.assign(e.style, { flex: "none", width: size + "px", height: size + "px", fontSize: Math.max(12, Math.round(size * 0.32)) + "px" });
+    if (size < 30) e.style.borderRadius = "5px";
     const st = (v.styles || {})[i];
     paint(e, st);
     if (val !== null && val !== undefined) e.appendChild(h("span", "", val));
     const sub = (v.subs || {})[i];
-    if (sub) e.appendChild(h("span", "sub", sub));
+    if (sub && size >= 30) e.appendChild(h("span", "sub", sub));
     const sig = (st || "") + ":" + val;
     if (forward && changed(slot, `a${i}`, sig)) anim(e, { scale: [1, 0.86, 1.05, 1] }, { duration: 0.38 });
     else changed(slot, `a${i}`, sig);
@@ -705,14 +709,14 @@ function tableLike(v, host, slot) {
   const wrap = h("div", "tablev");
   if (v.title) wrap.appendChild(h("p", "viewtitle", v.title));
   host.appendChild(wrap);
-  const gap = v.gap || 4;
-  const labels = v.rl ? Math.max(40, Math.ceil(Math.max(...v.rl.map((t) => String(t ?? "").length)) * 7.4) + gap) : 0;
+  const labels = v.rl ? Math.max(40, Math.ceil(Math.max(...[...v.rl].map((t) => String(t ?? "").length)) * 7.4) + (v.gap || 4)) : 0;
   const avail = Math.max(180, host.clientWidth - labels);
+  const gap = Math.max(2, Math.min(v.gap || 4, Math.floor((avail - 20 * cols) / Math.max(1, cols - 1))));
   const size = Math.max(20, Math.min((v.max_cell || 54) * cellFit, Math.floor((avail - gap * (cols - 1)) / cols)));
   const tbl = h("div", "tbl");
   tbl.style.gridTemplateColumns = (v.rl ? "auto " : "") + `repeat(${cols}, ${size}px)`;
   tbl.style.gap = gap + "px";
-  if (v.cl) { if (v.rl) tbl.appendChild(h("span")); v.cl.forEach((t) => tbl.appendChild(h("span", "hd", t))); }
+  if (v.cl) { if (v.rl) tbl.appendChild(h("span")); [...v.cl].forEach((t) => tbl.appendChild(h("span", "hd", t))); }
   const cellEl = {};
   for (let r = 0; r < rows; r++) {
     if (v.rl) tbl.appendChild(h("span", "hd", v.rl[r]));
@@ -955,7 +959,7 @@ function fitPictures() {
     if (tall > worst) { worst = tall; worstAt = i; }
   });
   root.style.setProperty("--unit", unit.toFixed(2));
-  while (worst && cellFit > 0.65) {                                 // grids and tables aren't drawings: shrink their cells
+  while (worst && cellFit > 0.45) {                                 // grids and tables aren't drawings: shrink their cells
     render(worstAt, false);
     if (main.getBoundingClientRect().height <= room) break;
     cellFit -= 0.1;

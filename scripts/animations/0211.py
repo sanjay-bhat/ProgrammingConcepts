@@ -203,7 +203,10 @@ def layout(nodes):
             xs[p] = (xs[p + nodes[p][0]] + xs[p + nodes[p][-1]]) / 2
     walk('', 0)
     span = max(1, len(leaves) - 1)
-    return {p: (0.08 + 0.84 * xs[p] / span, depth[p] / max(3, *depth.values())) for p in nodes}
+    # A word of four or more letters leans inwards, so its nodes don't touch each other.
+    lean = 0.18 if max(depth.values()) > 3 else 0
+    return {p: (0.5 + (0.84 * xs[p] / span - 0.42) * (1 - lean * max(0, depth[p] - 1)),
+                depth[p] / max(3, *depth.values())) for p in nodes}
 
 
 def build(OPS, notes=None):

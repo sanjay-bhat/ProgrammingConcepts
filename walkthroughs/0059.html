@@ -711,8 +711,10 @@ function tableLike(v, host, slot) {
   host.appendChild(wrap);
   const labels = v.rl ? Math.max(40, Math.ceil(Math.max(...[...v.rl].map((t) => String(t ?? "").length)) * 7.4) + (v.gap || 4)) : 0;
   const avail = Math.max(180, host.clientWidth - labels);
-  const gap = Math.max(2, Math.min(v.gap || 4, Math.floor((avail - 20 * cols) / Math.max(1, cols - 1))));
-  const size = Math.max(20, Math.min((v.max_cell || 54) * cellFit, Math.floor((avail - gap * (cols - 1)) / cols)));
+  const longest = Math.max(1, ...v.values.flat().map((x) => String(x ?? "").length));
+  const least = longest === 1 ? 16 : 20, legible = longest * 7 + 8;      // legible: never shorten a cell below its own text
+  const gap = Math.max(2, Math.min(v.gap || 4, Math.floor((avail - least * cols) / Math.max(1, cols - 1))));
+  const size = Math.max(least, Math.min(Math.max((v.max_cell || 54) * cellFit, legible), Math.floor((avail - gap * (cols - 1)) / cols)));
   const tbl = h("div", "tbl");
   tbl.style.gridTemplateColumns = (v.rl ? "auto " : "") + `repeat(${cols}, ${size}px)`;
   tbl.style.gap = gap + "px";
@@ -722,7 +724,7 @@ function tableLike(v, host, slot) {
     if (v.rl) tbl.appendChild(h("span", "hd", v.rl[r]));
     for (let c = 0; c < cols; c++) {
       const e = h("div", "cell"); const st = (v.styles || {})[`${r}|${c}`];
-      Object.assign(e.style, { width: size + "px", height: size + "px", fontSize: (v.font || Math.max(11, Math.round(size * 0.32))) + "px", borderRadius: "8px" });
+      Object.assign(e.style, { width: size + "px", height: size + "px", fontSize: Math.min(v.font || Math.max(11, Math.round(size * 0.32)), Math.max(11, size * 0.7)) + "px", borderRadius: size < 24 ? "5px" : "8px" });
       paint(e, st);
       const val = v.values[r][c];
       if (val !== null && val !== undefined) e.textContent = val;
@@ -776,6 +778,18 @@ R.IntervalView = (v, host) => {
   d.appendChild(area); host.appendChild(d);
 };
 
+// The width a row's children need when they hold only short strips and labels, or 0 if that's more than 150px.
+function slimWidth(kids) {
+  let w = 0;
+  const visit = (v) => {
+    if (v.type === "ArrayView") w = Math.max(w, v.values.length * ((v.cell || 46) + 6) + (v.title ? v.title.length * 9 + 12 : 0));
+    else if (v.type === "TextView") w = Math.max(w, ...(v.lines || []).map((t) => (typeof t === "string" ? t.length * 8.5 : 999)));
+    else { const inner = Object.values(v).flat().filter(isSpec); if (inner.length) inner.forEach(visit); else w = 999; }
+  };
+  kids.forEach(visit);
+  return w <= 150 ? Math.ceil(w) : 0;
+}
+
 // Anything else (a script's own Row / Panel / Narrow): render its child views.
 function renderAny(v, host, slot) {
   if (R[v.type]) return R[v.type](v, host, slot);
@@ -789,10 +803,12 @@ function renderAny(v, host, slot) {
   if (typeof v.title === "string" && kids.length === 1) { box = panel(v.title, v.note); host.appendChild(box); }
   if (!kids.length) { if (v.empty) box.appendChild(h("p", "empty", v.empty)); return; }
   const trees = kids.length > 1 && kids.every((k) => k.type === "TreeView");
+  const slim = !trees && kids.length === 2 && slimWidth(kids);        // two short strips share a line, even on a phone
   const row = h("div", trees ? "rowv trees" : "rowv"); box.appendChild(row);
   kids.forEach((kid, i) => {
     const cell = h("div");
     if (Array.isArray(v.titles) && v.titles[i]) cell.appendChild(h("p", "viewtitle", v.titles[i]));
+    if (slim) cell.style.flex = `1 1 ${slim}px`;
     if (trees) { const n = (kid.level || []).filter((x) => x !== null).length; cell.style.flex = `${Math.max(2, n)} 1 ${Math.max(88, n * 22)}px`; }
     row.appendChild(cell);
     if (trees) return;                          // drawn below, once every cell has its real width

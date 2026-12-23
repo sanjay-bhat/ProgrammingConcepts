@@ -10,6 +10,8 @@ import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 from anim_lib import *  # noqa: E402,F403
 
+MAIN_TAB = 'Main example'          # the input isn't one of LeetCode's examples, or adds to one
+
 NUMS1, NUMS2 = [1, 15, 25, 27], [4, 8, 9, 26]     # merged: 1 4 8 9 | 15 25 26 27
 
 # Hard examples (interactive page only). Notes are keyed by event number and

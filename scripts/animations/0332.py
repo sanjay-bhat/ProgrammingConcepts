@@ -10,6 +10,8 @@ from collections import Counter, defaultdict
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 from anim_lib import *  # noqa: E402,F403
 
+MAIN_TAB = 'Main example'          # the input isn't one of LeetCode's examples, or adds to one
+
 # The smallest input where "always fly to the smallest airport" gets stuck early.
 TICKETS = [["JFK", "KUL"], ["JFK", "NRT"], ["NRT", "JFK"]]
 POS = {'JFK': (0.15, 0.5), 'KUL': (0.95, 0.5), 'NRT': (0.55, 0.0)}

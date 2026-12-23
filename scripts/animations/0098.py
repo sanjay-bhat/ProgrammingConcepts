@@ -10,6 +10,8 @@ import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 from anim_lib import *  # noqa: E402,F403
 
+MAIN_TAB = 'Main example'          # the input isn't one of LeetCode's examples, or adds to one
+
 LEVEL = [10, 5, 15, None, None, 6, 20]
 
 # Hard examples (interactive page only). Notes are keyed by (kind, node index)

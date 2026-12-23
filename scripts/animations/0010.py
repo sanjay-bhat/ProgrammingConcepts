@@ -13,6 +13,8 @@ import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 from anim_lib import *  # noqa: E402,F403
 
+MAIN_TAB = 'Main example'          # the input isn't one of LeetCode's examples, or adds to one
+
 S, P = "aab", "c*a*b"        # LeetCode's classic chained-star example: true
 
 # Hard examples (interactive page only), each breaking a plausible first attempt.

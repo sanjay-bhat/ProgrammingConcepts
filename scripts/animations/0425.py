@@ -179,9 +179,9 @@ def build(words, subtitle, notes=None):
             m = len(e['found'])
             cap, sub, hold = f"Every start has been tried. There {'is 1 word square' if m == 1 else f'are {m} word squares'}.", note or "Most starts ended after a row or two. That's what makes it fast.", END
         used = set(square) if k != 'done' else set()
-        main = [ChipsView([(w, 'gold' if w in used else 'plain') for w in words]),
+        main = [ChipsView([(w, 'gold' if w in used else 'plain') for w in words], 'The words'),
                 DPTableView(cells, styles=cs, rings=rings, max_cell=42, gap=5, col_labels=[str(c) for c in range(n)], row_labels=[str(r) for r in range(n)]),
-                TextView([], title='Squares found'), ChipsView([(' '.join(s), 'good') for s in e['found']])]
+                ChipsView([(' '.join(s), 'good') for s in e['found']], 'Squares found')]
         sc.frame(main, cap, sub, hold, side=MapView(side, 'Open rows', headers=('row: begins with', 'words that fit'),
                                                     empty='(no open row)'), legend=legend)
     return sc

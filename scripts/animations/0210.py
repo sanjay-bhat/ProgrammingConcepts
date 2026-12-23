@@ -21,7 +21,7 @@ POS = {0: (0.0, 0.5), 1: (0.5, 0.05), 2: (0.5, 0.95), 3: (1.0, 0.5)}
 #    without checking its length passes all three LeetCode samples and gives [0,4,5] here.
 #    Answer: [].
 HARD1 = (6, [[1, 0], [2, 1], [3, 2], [1, 3], [4, 0], [5, 4]],
-         {0: (0.0, 0.5), 1: (0.35, 0.05), 2: (0.68, 0.05), 3: (0.52, 0.55), 4: (0.5, 0.98), 5: (1.0, 0.98)})
+         {0: (0.0, 0.5), 1: (0.35, 0.05), 2: (0.68, 0.05), 3: (0.52, 0.5), 4: (0.25, 0.98), 5: (0.75, 0.98)})
 HARD1_NOTES = {
     'start': "Courses 1, 2 and 3 go round in a circle. Courses 4 and 5 are nowhere near it.",
     'seed': "Course 1 needs two things: course 0, which is free, and course 3, which comes after it.",

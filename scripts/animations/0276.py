@@ -143,7 +143,7 @@ def fences(kind, k):
         st = {x: COLORS[c][1] for x, c in enumerate(cs)}
         if bad:
             vals[2], st[2] = 'no', 'bad'
-        return ArrayView(vals, styles=st, cell=28, indices=False)
+        return ArrayView(vals, styles=st, cell=22, indices=False)
     left, right = [TextView(['last two match'], size=14)], [TextView(['last two differ'], size=14)]
     if kind == 'same':
         left.append(strip((0, 0, 0), bad=True))
@@ -181,7 +181,7 @@ def build(n, k, subtitle, notes=None):
             st[(0, c)] = st[(1, c)] = 'window'
             st[(2, c)] = 'good'
         main = [DPTableView([r[:] for r in table], row_labels=['match', 'differ', 'total'], col_labels=[f'post {x + 1}' for x in range(n)],
-                            styles=st, links=links, max_cell=50, gap=24)]
+                            styles=st, links=links, max_cell=50, gap=16)]
         if kind in ('same', 'diff'):
             main.append(fences(kind, k))
         if kind == 'start':

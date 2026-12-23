@@ -233,7 +233,7 @@ def build(words, subtitle, notes=None):
         first = k == 'rule' and not ruled
         ruled = ruled or k == 'rule'
         chips = [(w, 'active' if i is not None and x in (i, i + 1) else 'plain' if i is None or x > i else 'muted') for x, w in enumerate(words)]
-        left = [ChipsView(chips, 'The words, in order', size=15)]
+        left = [ChipsView(chips, 'The words, in order', size=15)] if i is not None or k == 'start' else []    # not needed once the rules are known
         if i is not None:
             for w in (words[i], words[i + 1]):
                 st = {}
@@ -243,7 +243,7 @@ def build(words, subtitle, notes=None):
                         st[x] = 'muted' if x < min(len(words[i]), len(words[i + 1])) else ('bad' if k == 'prefix' else 'good')
                     else:
                         st[x] = 'muted' if x < pos else 'plain' if x > pos else ('plain' if k == 'same' else 'active')
-                left.append(ArrayView(list(w), styles=st, cell=44, indices=False))
+                left.append(ArrayView(list(w), styles=st, cell=36, indices=False))
         elif k != 'start':
             left.append(QueueView([(c, 'window') for c in e['queue']], 'Queue'))
             left.append(ArrayView([e['result'][x] if x < len(e['result']) else None for x in range(len(e['waits']))],

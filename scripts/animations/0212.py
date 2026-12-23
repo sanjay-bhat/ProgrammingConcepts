@@ -189,7 +189,7 @@ def trie_nodes(words):
             xs[p] = (xs[kids[p][0]] + xs[kids[p][-1]]) / 2
     walk('')
     deepest = max(map(len, kids))
-    pos = {p: (xs[p] / (len(leaves) - 1) if len(leaves) > 1 else 0.5, len(p) / deepest) for p in kids}
+    pos = {p: (xs[p] / (len(leaves) - 1) if len(leaves) > 1 else len(p) / deepest, len(p) / deepest) for p in kids}
     return kids, pos
 
 

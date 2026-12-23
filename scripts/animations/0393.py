@@ -173,7 +173,7 @@ def build(data, subtitle, notes=None):
             bits = lambda v: list(format(v, '08b'))
             keep = [c for c in range(8) if mask >> (7 - c) & 1]
             if k == 'byte':
-                main.append(DPTableView([bits(b)], row_labels=['b'], max_cell=46, gap=5, title=f'{b} in bits'))
+                main.append(DPTableView([bits(b)], row_labels=['b'], max_cell=46, gap=5))
             else:
                 want = bits(int((pat or '11110').ljust(8, '0'), 2))
                 cs = {(0, c): 'active' for c in keep}

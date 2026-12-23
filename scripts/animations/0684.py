@@ -75,9 +75,11 @@ def trace(edges):
         if rank[px] < rank[py]:
             px, py = py, px
         parent[py] = px
+        after = list(rank)                      # the ranks once the next two lines have run
+        after[px] += rank[px] == rank[py]
+        rec('union', parent, after, edge=(x, y), child=py, root=px)
         if rank[px] == rank[py]:
             rank[px] += 1
-        rec('union', parent, rank, edge=(x, y), child=py, root=px)
         return True
 
     for u, v in edges:

@@ -149,7 +149,8 @@ def _words(e, level):
 def build(level, notes=None):
     said = set()
     sc = Scene('#543 Diameter: record left + right, return the taller arm',
-               'Under each node: h = height it returns, path = left + right recorded there.')
+               'Under each node: h = height it returns, path = left + right recorded there.' if notes is None else
+               'Under each node: the height it returns / the path (left + right) recorded there.')
     legend = [(ACTIVE, 'current call'), (style('window')[1], 'waiting on the stack'),
               (style('good')[1], 'answered'), (style('gold')[1], 'best path so far bends here')]
     kids = TreeView.structure(level)
@@ -170,7 +171,7 @@ def build(level, notes=None):
         if e['kind'] == 'done':
             path = longest(level, e)
             edges = {(a, b) if parent.get(b) == a else (b, a): 'good' for a, b in zip(path, path[1:])}
-        labels = {i: f'h {h}, path {p}' for i, (h, p) in e['done'].items()}
+        labels = {i: f'h {h}, path {p}' if notes is None else f'{h} / {p}' for i, (h, p) in e['done'].items()}
         stack = [(f'depth({level[i]})' + ('' if a is None else f'  returns {a}'),
                   'good' if a is not None else None) for i, a, _ in e['calls']]
         if e['kind'] == 'null':

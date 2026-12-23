@@ -347,12 +347,21 @@ let forward = false;
 const R = {};
 let cellFit = 1;                                // shrinks grid and table cells: see fitPictures()
 
+// The text size for a row or grid of boxes: `want`, or less when the longest word wouldn't fit inside its box.
+function fitFont(want, size, texts) {
+  const longest = Math.max(1, ...texts.map((x) => Math.max(...String(x ?? "").split(/\s+/).map((w) => w.length))));
+  return Math.max(7, Math.min(want, Math.floor((size - (size < 16 ? 2 : 5)) / (longest * 0.6) * 2) / 2)) + "px";
+}
 R.GridView = (v, host, slot) => {
   const rows = v.cells.length, cols = v.cells[0].length;
   const avail = Math.max(200, host.clientWidth - (v.indices ? 24 : 0));
   const dense = (v.cell || 76) < 20;                               // tiny cells are a picture, not boxes to read
-  const gap = dense ? 2 : 8;
-  const size = Math.max(dense ? 6 : 20, Math.min((v.cell || 76) * cellFit, Math.floor((avail - gap * (cols - 1)) / cols)));
+  const labels = v.cells.flat().map((d) => (d && !d.water ? d.label : ""));
+  let gap = dense ? 2 : 8;
+  const measure = () => Math.max(dense ? 6 : 20, Math.min((v.cell || 76) * cellFit, Math.floor((avail - gap * (cols - 1)) / cols)));
+  let size = measure();
+  if (!dense && parseFloat(fitFont(12, size, labels)) < 12) { gap = 4; size = measure(); }      // long labels: bigger boxes, less air
+  const font = fitFont(Math.max(12, Math.round(size * 0.34)), size, labels);
   const wrap = h("div", "gridv");
   wrap.style.gridTemplateColumns = v.indices ? "auto auto" : "auto";
   if (v.indices) {
@@ -374,7 +383,7 @@ R.GridView = (v, host, slot) => {
   const get = (r, c) => v.cells[r][c] || {};
   for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
     const d = get(r, c), e = h("div", "cell");
-    e.style.fontSize = Math.max(12, Math.round(size * 0.34)) + "px";
+    e.style.fontSize = font;
     if (dense) Object.assign(e.style, { borderRadius: "2px", borderWidth: "1px" });
     if (d.water) e.classList.add("water"); else paint(e, d.style);
     if (!d.water && d.label !== undefined && d.label !== "") e.appendChild(h("span", "", d.label));
@@ -426,12 +435,14 @@ R.ArrayView = (v, host, slot) => {
     return size * n + gap * (n - 1) <= avail && (size >= 26 || size === v.cell);
   };
   if (!measure() && v.title) { wrap.classList.add("over"); measure(); }           // a long label goes above its row
+  const font = fitFont(Math.max(12, Math.round(size * 0.32)), size, v.values);
   const idxRow = h("div", "row"); idxRow.style.gap = gap + "px";
   const row = h("div", "row"); row.style.gap = gap + "px";
   v.values.forEach((val, i) => {
     if (v.indices !== false) { const ix = h("div", "idx", i); ix.style.width = size + "px"; ix.style.flex = "none"; idxRow.appendChild(ix); }
     const e = h("div", "cell");
-    Object.assign(e.style, { flex: "none", width: size + "px", height: size + "px", fontSize: size < 16 ? "10px" : Math.max(12, Math.round(size * 0.32)) + "px" });
+    Object.assign(e.style, { flex: "none", width: size + "px", height: size + "px", fontSize: font });
+    if (size < 16) e.style.borderWidth = "1px";
     if (size < 30) e.style.borderRadius = "5px";
     const st = (v.styles || {})[i];
     paint(e, st);

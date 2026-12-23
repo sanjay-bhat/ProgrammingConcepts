@@ -113,6 +113,8 @@ h1 { font: 750 clamp(24px, 3.4vw, 34px)/1.05 var(--display); margin: 0; letter-s
 /* array */
 .arrayv { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 10px; align-items: start; }
 .arrayv .title { font: 700 14px var(--mono); color: var(--muted); padding-top: 22px; }
+.arrayv.over { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.arrayv.over .title { padding-top: 0; }
 .arrayv .track { position: relative; min-width: 0; overflow-x: auto; padding-bottom: 2px; }
 .arrayv .row { display: flex; }
 .arrayv .cut { position: absolute; width: 4px; border-radius: 2px; background: var(--accent); }
@@ -345,12 +347,21 @@ let forward = false;
 const R = {};
 let cellFit = 1;                                // shrinks grid and table cells: see fitPictures()
 
+// The text size for a row or grid of boxes: `want`, or less when the longest word wouldn't fit inside its box.
+function fitFont(want, size, texts) {
+  const longest = Math.max(1, ...texts.map((x) => Math.max(...String(x ?? "").split(/\s+/).map((w) => w.length))));
+  return Math.max(7, Math.min(want, Math.floor((size - (size < 16 ? 2 : 5)) / (longest * 0.6) * 2) / 2)) + "px";
+}
 R.GridView = (v, host, slot) => {
   const rows = v.cells.length, cols = v.cells[0].length;
   const avail = Math.max(200, host.clientWidth - (v.indices ? 24 : 0));
   const dense = (v.cell || 76) < 20;                               // tiny cells are a picture, not boxes to read
-  const gap = dense ? 2 : 8;
-  const size = Math.max(dense ? 6 : 20, Math.min((v.cell || 76) * cellFit, Math.floor((avail - gap * (cols - 1)) / cols)));
+  const labels = v.cells.flat().map((d) => (d && !d.water ? d.label : ""));
+  let gap = dense ? 2 : 8;
+  const measure = () => Math.max(dense ? 6 : 20, Math.min((v.cell || 76) * cellFit, Math.floor((avail - gap * (cols - 1)) / cols)));
+  let size = measure();
+  if (!dense && parseFloat(fitFont(12, size, labels)) < 12) { gap = 4; size = measure(); }      // long labels: bigger boxes, less air
+  const font = fitFont(Math.max(12, Math.round(size * 0.34)), size, labels);
   const wrap = h("div", "gridv");
   wrap.style.gridTemplateColumns = v.indices ? "auto auto" : "auto";
   if (v.indices) {
@@ -372,7 +383,7 @@ R.GridView = (v, host, slot) => {
   const get = (r, c) => v.cells[r][c] || {};
   for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
     const d = get(r, c), e = h("div", "cell");
-    e.style.fontSize = Math.max(12, Math.round(size * 0.34)) + "px";
+    e.style.fontSize = font;
     if (dense) Object.assign(e.style, { borderRadius: "2px", borderWidth: "1px" });
     if (d.water) e.classList.add("water"); else paint(e, d.style);
     if (!d.water && d.label !== undefined && d.label !== "") e.appendChild(h("span", "", d.label));
@@ -413,22 +424,31 @@ R.ArrayView = (v, host, slot) => {
   wrap.appendChild(h("div", "title", v.title || ""));
   const track_ = h("div", "track"); wrap.appendChild(track_);
   host.appendChild(wrap);
-  const avail = Math.max(160, track_.clientWidth || host.clientWidth - 60);
-  let gap = 6, room = Math.floor((avail - gap * (n - 1)) / n);
-  if (room < 30) { gap = 3; room = Math.floor((avail - gap * (n - 1)) / n); }   // long array on a narrow screen
-  const size = Math.max(16, Math.min(v.cell || 58, room));
+  let gap, size;
+  const measure = () => {
+    const avail = track_.clientWidth || host.clientWidth - 60;
+    gap = 6;
+    let room = Math.floor((avail - gap * (n - 1)) / n);
+    if (room < 30) { gap = 3; room = Math.floor((avail - gap * (n - 1)) / n); }   // long array on a narrow screen
+    if (room < 16) { gap = 2; room = Math.floor((avail - gap * (n - 1)) / n); }
+    size = Math.max(13, Math.min(v.cell || 58, room));
+    return size * n + gap * (n - 1) <= avail && (size >= 26 || size === v.cell);
+  };
+  if (!measure() && v.title) { wrap.classList.add("over"); measure(); }           // a long label goes above its row
+  const font = fitFont(Math.max(12, Math.round(size * 0.32)), size, v.values);
   const idxRow = h("div", "row"); idxRow.style.gap = gap + "px";
   const row = h("div", "row"); row.style.gap = gap + "px";
   v.values.forEach((val, i) => {
     if (v.indices !== false) { const ix = h("div", "idx", i); ix.style.width = size + "px"; ix.style.flex = "none"; idxRow.appendChild(ix); }
     const e = h("div", "cell");
-    Object.assign(e.style, { flex: "none", width: size + "px", height: size + "px", fontSize: Math.max(12, Math.round(size * 0.32)) + "px" });
+    Object.assign(e.style, { flex: "none", width: size + "px", height: size + "px", fontSize: font });
+    if (size < 16) e.style.borderWidth = "1px";
     if (size < 30) e.style.borderRadius = "5px";
     const st = (v.styles || {})[i];
     paint(e, st);
     if (val !== null && val !== undefined) e.appendChild(h("span", "", val));
     const sub = (v.subs || {})[i];
-    if (sub && size >= 30) e.appendChild(h("span", "sub", sub));
+    if (sub && size >= Math.max(38, String(sub).length * 6)) e.appendChild(h("span", "sub", sub));
     const sig = (st || "") + ":" + val;
     if (forward && changed(slot, `a${i}`, sig)) anim(e, { scale: [1, 0.86, 1.05, 1] }, { duration: 0.38 });
     else changed(slot, `a${i}`, sig);
@@ -459,6 +479,11 @@ R.ArrayView = (v, host, slot) => {
   }
   track_.style.height = y + deepest * 24 + 6 + "px";
   track_.style.minHeight = top + size + 8 + "px";
+  if (track_.scrollWidth > track_.clientWidth + 4) {                // still too long: keep the current box in view
+    const styled = Object.keys(v.styles || {}).filter((k) => v.styles[k] === "active").map(Number);
+    const at = Object.values(v.pointers || {}).concat(styled, v.window ? [v.window[1]] : []).find((i) => i !== null && i >= 0 && i < n);
+    if (at !== undefined) track_.scrollLeft = x(at) + size / 2 - track_.clientWidth / 2;
+  }
 };
 
 function panel(title, note) {
@@ -715,6 +740,7 @@ function tableLike(v, host, slot) {
   const least = longest === 1 ? 16 : 20, legible = longest * 7 + 8;      // legible: never shorten a cell below its own text
   const gap = Math.max(2, Math.min(v.gap || 4, Math.floor((avail - least * cols) / Math.max(1, cols - 1))));
   const size = Math.max(least, Math.min(Math.max((v.max_cell || 54) * cellFit, legible), Math.floor((avail - gap * (cols - 1)) / cols)));
+  const font = fitFont(Math.min(v.font || Math.max(11, Math.round(size * 0.32)), Math.max(11, size * 0.7)), size, v.values.flat());
   const tbl = h("div", "tbl");
   tbl.style.gridTemplateColumns = (v.rl ? "auto " : "") + `repeat(${cols}, ${size}px)`;
   tbl.style.gap = gap + "px";
@@ -724,7 +750,7 @@ function tableLike(v, host, slot) {
     if (v.rl) tbl.appendChild(h("span", "hd", v.rl[r]));
     for (let c = 0; c < cols; c++) {
       const e = h("div", "cell"); const st = (v.styles || {})[`${r}|${c}`];
-      Object.assign(e.style, { width: size + "px", height: size + "px", fontSize: Math.min(v.font || Math.max(11, Math.round(size * 0.32)), Math.max(11, size * 0.7)) + "px", borderRadius: size < 24 ? "5px" : "8px" });
+      Object.assign(e.style, { width: size + "px", height: size + "px", fontSize: font, borderRadius: size < 24 ? "5px" : "8px" });
       paint(e, st);
       const val = v.values[r][c];
       if (val !== null && val !== undefined) e.textContent = val;
@@ -811,10 +837,8 @@ function renderAny(v, host, slot) {
     if (slim) cell.style.flex = `1 1 ${slim}px`;
     if (trees) { const n = (kid.level || []).filter((x) => x !== null).length; cell.style.flex = `${Math.max(2, n)} 1 ${Math.max(88, n * 22)}px`; }
     row.appendChild(cell);
-    if (trees) return;                          // drawn below, once every cell has its real width
-    renderAny(kid, cell, `${slot}.${i}`);
-  });
-  if (trees) [...row.children].forEach((cell, i) => renderAny(kids[i], cell, `${slot}.${i}`));
+  });                                           // drawn below, once every cell has its real width
+  [...row.children].forEach((cell, i) => renderAny(kids[i], cell, `${slot}.${i}`));
 }
 
 // ------------------------------------------------------------ code panel

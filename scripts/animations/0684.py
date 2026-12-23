@@ -12,6 +12,36 @@ from anim_lib import *  # noqa: E402,F403
 EDGES = [[1, 2], [3, 4], [2, 3], [1, 4]]     # scenario 5: both ends of [2,3] are seen, in different groups
 POS = {1: (0.1, 0.1), 2: (0.9, 0.1), 3: (0.9, 0.9), 4: (0.1, 0.9)}
 
+# Hard examples (interactive page only). Notes are keyed by (kind, edge) or 'start' / 'done'
+# and replace that frame's second caption line, or both lines if it's a pair (held as a
+# KEY moment).
+# 1) The loop 1-2-3 has a tail 3-4-5-6, and the edge joining them comes last. Returning the
+#    last edge whose two ends both have another edge passes both LeetCode samples and gives
+#    [3,4] here, which would cut the tail off. Answer: [1,3].
+HARD1 = ([[5, 6], [4, 5], [1, 2], [2, 3], [1, 3], [3, 4]],
+         {1: (0.1, 0.0), 2: (0.9, 0.0), 3: (0.5, 0.35), 4: (0.5, 0.65), 5: (0.15, 0.95), 6: (0.85, 0.95)})
+HARD1_NOTES = {
+    'start': "The loop is only part of this graph. A tail of three more nodes hangs off it.",
+    ('union', (4, 5)): "The 5 and 6 group is the start of the tail. Nothing links it to the loop yet.",
+    ('find', (1, 3)): "1 and 3 were already connected through 2, so this edge closes the loop.",
+    'done': ("Answer: [1,3]. The last edge in the input, [3,4], isn't on the loop at all.",
+             "Picking the last edge whose ends both have other edges would have removed [3,4] and cut the tail off."),
+}
+# 2) Two groups of four join up, so the last two nodes sit two and three steps below the
+#    root. Comparing their direct parents passes both LeetCode samples and finds no extra
+#    edge here. Answer: [4,8].
+HARD2 = ([[1, 2], [3, 4], [1, 3], [5, 6], [7, 8], [5, 7], [1, 5], [4, 8]],
+         {1: (0.28, 0.25), 2: (0.08, 0.0), 3: (0.0, 0.6), 4: (0.28, 0.95), 5: (0.72, 0.25), 6: (0.92, 0.0),
+          7: (1.0, 0.6), 8: (0.72, 0.95)})
+HARD2_NOTES = {
+    'start': "Two groups of four will form separately, and then join. Watch how deep the pointers get.",
+    ('union', (1, 3)): "4 still points at 3, not at 1. That's fine, as long as we always walk to the root.",
+    ('union', (1, 5)): "One pointer moved and all four nodes came with it. 8 is now three steps from the root.",
+    ('find', (4, 8)): "Their direct parents were 3 and 7, which look unrelated. Only the walk to the root shows they were connected.",
+    'done': ("Answer: [4,8]. It closes the loop 4-3-1-5-7-8.",
+             "Comparing direct parents would have found no extra edge at all."),
+}
+
 
 def trace(edges):
     events, seen = [], set()
@@ -45,9 +75,11 @@ def trace(edges):
         if rank[px] < rank[py]:
             px, py = py, px
         parent[py] = px
+        after = list(rank)                      # the ranks once the next two lines have run
+        after[px] += rank[px] == rank[py]
+        rec('union', parent, after, edge=(x, y), child=py, root=px)
         if rank[px] == rank[py]:
             rank[px] += 1
-        rec('union', parent, rank, edge=(x, y), child=py, root=px)
         return True
 
     for u, v in edges:
@@ -85,7 +117,23 @@ def chain(path):
     return ' → '.join(map(str, path))
 
 
-def words(e):
+def words(e, groups, notes=None):
+    k = e['kind']
+    cap, sub, hold = _words(e)
+    if notes is None:
+        return cap, sub, hold
+    if k == 'union':
+        cap = f"Join the ROOTS: parent[{e['child']}] = {e['root']}. That leaves {groups} group{'s' if groups > 1 else ''}."
+    if k in ('union', 'find') and not (k == 'find' and e['px'] == e['py']):
+        sub, hold = "", STEP
+    note = notes.get(k if k in ('start', 'done') else (k, e['edge']))
+    if note:
+        cap, sub = note if isinstance(note, tuple) else (cap, note)
+        hold = END if k == 'done' else KEY
+    return cap, sub, hold
+
+
+def _words(e):
     k = e['kind']
     if k == 'start':
         return ("Every node starts as its own group: parent[x] = x, so each one is a root.",
@@ -114,12 +162,11 @@ def words(e):
             "Every other loop edge had to be added first for the loop to close.", END)
 
 
-def main():
-    args = cli()
+def build(EDGES, POS, notes=None):
     events = trace(EDGES)
     n = len(EDGES)
     sc = Scene('#684 Redundant Connection: union-find',
-               'edges = [[1,2],[3,4],[2,3],[1,4]]. Right: the input graph. Left: the parent pointers.')
+               f'edges = {str(EDGES).replace(" ", "")}. Right: the input graph. Left: the parent pointers.')
     legend = [(ACTIVE, 'edge being checked'), (style('good')[1], 'edge added'), (CURSOR, 'root')]
     for e in events:
         k, parent = e['kind'], e['parent']
@@ -140,7 +187,7 @@ def main():
         fpos = {}
         for d, vs in levels.items():
             for i, v in enumerate(vs):
-                fpos[('f', v)] = ((i + 0.5) / len(vs), d / 2)
+                fpos[('f', v)] = ((i + 0.5) / len(vs), d / max(2, maxd))
         fedges = [(('f', v), ('f', parent[v])) for v in range(1, n + 1) if parent[v] != v]
         fstyles = {('f', v): colour[v] for v in range(1, n + 1)}
         frings = [(('f', r), CURSOR) for r in roots]
@@ -173,10 +220,52 @@ def main():
         if cur:
             estyles[cur] = 'bad' if k == 'done' else 'active'
         graph = GraphView(POS, [tuple(ed) for ed in EDGES], styles=colour, edge_styles=estyles)
-        cap, sub, hold = words(e)
+        cap, sub, hold = words(e, len(roots), notes)
         sc.frame([forest, arr, rk], cap, sub, hold,
                  side=Panel('Input graph', graph, 'colour = group (same root)'),
                  counters={'groups': len(roots)}, legend=legend)
+    return sc
+
+
+def busy_ends(edges):
+    """First attempt: the last edge whose two ends both have another edge."""
+    ends = [v for e in edges for v in e]
+    return [e for e in edges if ends.count(e[0]) > 1 and ends.count(e[1]) > 1][-1]
+
+
+def direct_parents(edges):
+    """First attempt: join the roots correctly, but compare parent[u] with parent[v]."""
+    parent = list(range(len(edges) + 1))
+    for u, v in edges:
+        if parent[u] == parent[v]:
+            return [u, v]
+        parent[root(parent, v)] = root(parent, u)
+    return []
+
+
+def prove():
+    """The first attempts pass LeetCode's samples and get the hard examples wrong."""
+    answer = lambda edges: trace(edges)[-1]['answer']
+    for edges, ans in (([[1, 2], [1, 3], [2, 3]], [2, 3]), ([[1, 2], [2, 3], [3, 4], [1, 4], [1, 5]], [1, 4])):
+        assert answer(edges) == busy_ends(edges) == direct_parents(edges) == ans
+    assert answer(HARD1[0]) == [1, 3] and busy_ends(HARD1[0]) == [3, 4]
+    assert answer(HARD2[0]) == [4, 8] and direct_parents(HARD2[0]) == []
+
+
+def hard():
+    """Harder inputs for the interactive page (scripts/motion_build.py)."""
+    prove()
+    return [(build(*HARD1, HARD1_NOTES),
+             "A tail hangs off the loop, and the edge that attaches it comes last. Picking the last edge whose ends "
+             "both have other edges passes both LeetCode samples, but here it says [3,4]. The answer is [1,3]."),
+            (build(*HARD2, HARD2_NOTES),
+             "Two groups of four join up, so the pointers run three deep. Compare direct parents instead of roots and "
+             "both LeetCode samples pass, but here no extra edge is found. The answer is [4,8].")]
+
+
+def main():
+    args = cli()
+    sc = build(EDGES, POS)
     finish(sc, 684, "Watch edge [2,3]: both nodes were seen before, but their roots differ, so the edge is kept; "
                     "only [1,4] finds the same root at both ends and closes the loop.",
            embed=not args.no_embed, preview_dir=args.preview, preview=args.frames)

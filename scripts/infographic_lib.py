@@ -650,3 +650,19 @@ def is_clipped(png_bytes, band=20, tol=6):
     from PIL import Image
     im = Image.open(io.BytesIO(png_bytes)).convert('RGB')
     return _last_content_row(im, tol) >= im.size[1] - band
+
+
+def is_cut_right(png_bytes, share=0.05, tol=12):
+    """True if content runs into the right edge: the page was wider than the window.
+
+    A finished image has plain page background all the way down its right edge.
+    The background is read from the image itself, so older dark designs pass.
+    """
+    import io
+    from PIL import Image
+    im = Image.open(io.BytesIO(png_bytes)).convert('RGB')
+    w, h = im.size
+    bg = im.getpixel((2, 2))
+    edge = im.crop((w - 3, 0, w, h)).resize((1, h)).load()
+    rows = range(0, h, 4)
+    return sum(max(abs(a - b) for a, b in zip(edge[0, y], bg)) > tol for y in rows) > share * len(rows)

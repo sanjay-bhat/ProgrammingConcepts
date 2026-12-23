@@ -23,6 +23,9 @@ Checks, and why each exists:
                      Verified against all 81 hits: every one ends inside an
                      unclosed white card (71 cut through content, 10 cut only
                      the card's bottom padding), so no false positives.
+  cut_right_infographic  Content runs into the image's right edge: the page was
+                     wider than the render window. Went unnoticed until an agent
+                     saw it by eye on #92 and #99; about 40 more had it.
   fail_box_check     Contains a red failure box AND predates the card() fix
                      (no render_png stamp), so the box carries a green "✔".
                      Stamped images draw ✘ on red and pass: a correct "false"
@@ -34,6 +37,10 @@ Checks, and why each exists:
                      Space Factor, Almost-Impossible). A relabelled slot
                      usually means the Time/Space worst case was never written.
   no_interview       Missing '## Talking It Through in an Interview'.
+  not_callable       A C#, Python or Rust cell LeetCode can't run as pasted: no
+                     class / impl around the function, or Python that doesn't
+                     parse (#179's was commented out with //). SQL problems are
+                     left out.
   few_code_cells     Fewer than 4 code cells (C#, Python, Go, Rust).
   no_animation       No '## Watch It Run' cell with a non-empty walkthrough.gif.
   animation_too_big  The GIF is over anim_lib.MAX_KB. At 550+ notebooks the
@@ -47,6 +54,7 @@ Checks, and why each exists:
                      actually..."). ~10 notebooks shipped with these.
 """
 import argparse
+import ast
 import glob
 import os
 import re
@@ -75,28 +83,46 @@ SLOT_LABELS = [re.compile(r'(?:\d+[.)]\s*)?' + label, re.I) for label in
                ('Common Case', 'Slightly Complex', 'Edge Case: Time',
                 'Edge Case: Space', 'Almost')]
 
-CHECKS = ['empty_infographic', 'no_infographic', 'clipped_infographic', 'fail_box_check', 'no_examples', 'wrong_scenarios',
-          'scenario_labels', 'no_interview', 'few_code_cells', 'no_animation',
+CHECKS = ['empty_infographic', 'no_infographic', 'clipped_infographic', 'cut_right_infographic', 'fail_box_check', 'no_examples', 'wrong_scenarios',
+          'scenario_labels', 'no_interview', 'not_callable', 'few_code_cells', 'no_animation',
           'animation_too_big', 'no_motion_page', 'no_hard_example', 'aside']
 
 
 def has_fail_box(png, min_px=400, tol=4):
     """True if the image contains a red failure-result box."""
     import io
-    from PIL import Image
+    from PIL import Image, ImageChops
     im = Image.open(io.BytesIO(png)).convert('RGB')
     w, h = im.size
-    px = im.load()
-    hits = 0
-    for y in range(0, h, 3):
-        for x in range(0, w, 3):
-            r, g, b = px[x, y]
-            if (abs(r - FAIL_BG[0]) <= tol and abs(g - FAIL_BG[1]) <= tol
-                    and abs(b - FAIL_BG[2]) <= tol):
-                hits += 1
-                if hits >= min_px:
-                    return True
-    return False
+    im = im.resize((max(1, w // 3), max(1, h // 3)), Image.NEAREST)     # every third pixel is plenty
+    r, g, b = ImageChops.difference(im, Image.new('RGB', im.size, FAIL_BG)).split()
+    furthest = ImageChops.lighter(ImageChops.lighter(r, g), b)
+    return sum(furthest.histogram()[:tol + 1]) >= min_px
+
+
+SQL = {175, 176, 177, 178, 180, 181, 182, 183, 184, 185, 192, 193, 194, 195, 196, 197,
+       262, 1076, 1294}
+RUST_DEMO = {141}       # raw-pointer demonstration; the cell says so
+
+
+def not_callable(num, cells):
+    """True if a C#, Python or Rust cell couldn't be pasted into LeetCode."""
+    if num in SQL or len(cells) < 4:
+        return False
+    try:
+        tree = ast.parse(cells[1])
+    except SyntaxError:
+        return True
+    return (not re.search(r'\bclass\s+\w+', cells[0])
+            or not any(isinstance(x, ast.ClassDef) for x in tree.body)
+            or (num not in RUST_DEMO and not re.search(r'\bimpl\b', cells[3])))
+
+
+def is_blank(png):
+    """True for a placeholder image, such as #175's single pixel."""
+    import io
+    from PIL import Image
+    return min(Image.open(io.BytesIO(png)).size) < 100
 
 
 def inspect(path):
@@ -110,12 +136,14 @@ def inspect(path):
         bad.add('no_infographic')
     else:
         png = nbcells.get_infographic(nb)
-        if png is None:
+        if png is None or is_blank(png):
             # cell and key exist, payload does not
             bad.add('empty_infographic')
         else:
             if infographic_lib.is_clipped(png):
                 bad.add('clipped_infographic')
+            if infographic_lib.is_cut_right(png):
+                bad.add('cut_right_infographic')
             if has_fail_box(png) and not infographic_lib.has_render_mark(png):
                 bad.add('fail_box_check')
 
@@ -137,6 +165,8 @@ def inspect(path):
 
     root = os.path.dirname(os.path.dirname(os.path.abspath(path)))
     num = int(os.path.basename(path)[:4])
+    if not_callable(num, [src for _, src in nbcells.code_cells(nb)]):
+        bad.add('not_callable')
     anim_i = nbcells.find_animation(nb)
     if (not os.path.exists(os.path.join(root, 'walkthroughs', f'{num:04d}.html'))
             or anim_i is None or 'Step through it yourself' not in nbcells.text(cells[anim_i])):

@@ -14,6 +14,23 @@ from collections import deque  # noqa: E402
 INF = 2 ** 31 - 1
 ROOMS = [[INF, -1, 0, INF], [INF, INF, INF, -1], [INF, -1, INF, -1], [0, -1, INF, INF]]   # LeetCode example 1
 
+# The hard example (interactive page only): the room at (3,0) can only be reached by going
+# down, then left, then down again, and (0,4) can't be reached at all. Two sweeps over the
+# grid (one from the top left, one from the bottom right) pass both LeetCode samples and
+# leave (3,0) at infinity here. Notes are keyed by the square taken off the queue or
+# 'seed' / 'done' and replace that frame's second caption line, or both lines if it's a
+# pair (held as a KEY moment).
+HARD = [[0, INF, INF, -1, INF], [-1, -1, INF, -1, -1], [INF, INF, INF, INF, INF], [INF, -1, -1, -1, 0]]
+HARD_NOTES = {
+    'seed': "The room at (3,0) sits at the end of a winding corridor. Keep an eye on when its number arrives.",
+    (0, 2): "This wave has come from the top left. The other one is on its way from the bottom right.",
+    (2, 3): "The second gate's wave wins this room. Finishing the first gate's wave alone would have written 4 here, not 3.",
+    (1, 2): "The two waves meet here. (2,2) already holds 3, which is better than the 4 this wave could offer.",
+    (2, 0): "This wave went up, left, then down. Two sweeps do the down moves before the left ones, so they miss that last turn.",
+    'done': ("Queue empty. (3,0) got its 6, and (0,4) stays at infinity because walls close it in.",
+             "Two sweeps over the grid would have left (3,0) at infinity as well."),
+}
+
 
 def trace(rooms):
     m, n = len(rooms), len(rooms[0])
@@ -50,7 +67,22 @@ def trace(rooms):
     return events
 
 
-def words(e, first):
+def words(e, first, notes=None):
+    cap, sub, hold = _words(e, first)
+    if notes is None:
+        return cap, sub, hold
+    k = e['kind']
+    if first.get('pop') == id(e):
+        to = next(p for p, o in e['looked'] if o == 'fill')
+        cap = f"Take gate {e['cell']} off the queue: {to} gets distance 1."
+    note = notes.get(e['cell'] if k == 'pop' else k)
+    if note:
+        cap, sub = note if isinstance(note, tuple) else (cap, note)
+        hold = END if k == 'done' else KEY
+    return cap, sub, hold
+
+
+def _words(e, first):
     k = e['kind']
     if k == 'seed':
         gates = [(i, j) for i, row in enumerate(e['rooms']) for j, v in enumerate(row) if v == 0]
@@ -97,9 +129,8 @@ def cells(e):
     return out
 
 
-def main():
-    args = cli()
-    events = trace([r[:] for r in ROOMS])
+def build(rooms, notes=None):
+    events = trace([r[:] for r in rooms])
     first = {}
     for e in events:
         if e['kind'] == 'pop':
@@ -107,7 +138,7 @@ def main():
                 first['pop'] = id(e)
             elif 'second' not in first:
                 first['second'] = id(e)
-            if 'done' not in first and any(o == 'done' for _, o in e['looked']):
+            if notes is None and 'done' not in first and any(o == 'done' for _, o in e['looked']):
                 first['done'] = id(e)
     sc = Scene('#286 Walls and Gates: one BFS from every gate at once',
                'Slashed = wall. ∞ = empty room not reached yet. Colour = which gate\'s wave got there first.')
@@ -123,10 +154,52 @@ def main():
                     rings.append((p, REJECT, 3))
                     marks[p] = '×'
         q = [(f'({r},{c}) d={e["rooms"][r][c]}', f'region{e["src"][r][c]}') for r, c in e['queue']]
-        cap, sub, hold = words(e, first)
+        cap, sub, hold = words(e, first, notes)
         sc.frame([GridView(cells(e), outlines=rings, marks=marks, bridges=False, cell=72)], cap, sub, hold,
                  side=StackView(list(reversed(q)), 'Queue', note='front on top', empty='(empty)'),
                  counters={'in queue': len(e['queue'])}, legend=legend)
+    return sc
+
+
+def two_sweeps(rooms):
+    """First attempt: sweep from the top left using up and left, then back using down and right."""
+    g = [r[:] for r in rooms]
+    m, n = len(g), len(g[0])
+
+    def better(i, j, near):
+        if g[i][j] > 0:
+            g[i][j] = min([g[i][j]] + [g[a][b] + 1 for a, b in near
+                                       if 0 <= a < m and 0 <= b < n and 0 <= g[a][b] < INF])
+    for i in range(m):
+        for j in range(n):
+            better(i, j, ((i - 1, j), (i, j - 1)))
+    for i in reversed(range(m)):
+        for j in reversed(range(n)):
+            better(i, j, ((i + 1, j), (i, j + 1)))
+    return g
+
+
+def prove():
+    """Two sweeps pass LeetCode's samples and get the hard example wrong."""
+    answer = lambda rooms: trace([r[:] for r in rooms])[-1]['rooms']
+    for rooms in (ROOMS, [[-1]]):
+        assert answer(rooms) == two_sweeps(rooms)
+    right, wrong = answer(HARD), two_sweeps(HARD)
+    assert right == [[0, 1, 2, -1, INF], [-1, -1, 3, -1, -1], [5, 4, 3, 2, 1], [6, -1, -1, -1, 0]]
+    assert wrong[3][0] == INF
+
+
+def hard():
+    """Harder input for the interactive page (scripts/motion_build.py)."""
+    prove()
+    return build(HARD, HARD_NOTES), (
+        "The room at (3,0) is at the end of a winding corridor. Sweep the grid once from each corner, carrying "
+        "distances along, and both LeetCode samples pass, but here that room stays at infinity. Its answer is 6.")
+
+
+def main():
+    args = cli()
+    sc = build(ROOMS)
     finish(sc, 286, "Watch both gates start in the queue together: the room at (2,0) is reached from the "
                     "bottom-left gate in one step, before the far gate's wave could ever get there.",
            embed=not args.no_embed, preview_dir=args.preview, preview=args.frames)

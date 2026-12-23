@@ -12,6 +12,34 @@ from anim_lib import *  # noqa: E402,F403
 
 HEIGHTS = [[1, 2, 2, 3, 5], [3, 2, 3, 4, 4], [2, 4, 5, 3, 1], [6, 7, 1, 4, 5], [5, 1, 1, 2, 4]]   # LeetCode ex. 1
 
+# Hard examples (interactive page only). Notes are keyed by (square, ocean) for the first
+# time a flood reaches it, or 'start' / 'done', and replace that frame's second caption
+# line, or both lines if it's a pair (held as a KEY moment).
+# 1) The only way from (2,3) down to the Pacific goes up, left, left, down and left. Two
+#    sweeps over the grid (safe if the square above or to the left is, and the same from the
+#    other corner) pass both LeetCode samples and miss 4 of the 12 squares here.
+HARD1 = [[9, 9, 9, 9], [9, 5, 6, 7], [1, 4, 9, 8], [9, 3, 2, 1]]
+HARD1_NOTES = {
+    'start': ("Flood uphill from each ocean. Pacific = top and left edges, Atlantic = bottom and right.",
+              "There's a winding staircase here: 1, 4, 5, 6, 7, 8. Water can run all the way down it."),
+    ((1, 1), 'P'): "The flood turns upwards here. A single sweep from the top left has already gone past this square.",
+    ((2, 3), 'P'): "Five steps up the staircase from the left edge. The flood follows every turn on the way.",
+    'done': "Two sweeps over the grid would have missed the four squares from (1,1) round to (2,3).",
+}
+# 2) Four 3s side by side, with one way out on each side. Walking downhill from every square
+#    and remembering each result passes both samples, but on flat ground a square's result
+#    gets saved while its neighbour's is only half worked out. It loses 4 of 14 squares.
+#    Flooding only to strictly higher squares loses all four 3s.
+HARD2 = [[9, 9, 9, 9], [9, 3, 3, 1], [1, 3, 3, 9], [9, 9, 9, 9]]
+HARD2_NOTES = {
+    'start': ("Four 3s form a flat patch. Water leaves it through the 1 on the left and the 1 on the right.",
+              "Water can cross flat ground in either direction, so all four should reach both oceans."),
+    ((1, 1), 'A'): "It's 3 next to 3. Equal heights count, so the flood walks across the flat patch. Asking for strictly higher would stop it here.",
+    ((2, 1), 'P'): "Now the other ocean enters the same flat patch, from the 1 on the left. This square turns green.",
+    ((1, 1), 'P'): "All four 3s are green now. It didn't matter which square each flood came in by.",
+    'done': "Walking downhill from each square and saving the results as you go would have lost four of these.",
+}
+
 
 def trace(heights):
     events, calls = [], []
@@ -51,7 +79,17 @@ def trace(heights):
 NAME = {'P': 'Pacific', 'A': 'Atlantic'}
 
 
-def words(e, first):
+def words(e, first, HEIGHTS, notes=None):
+    k = e['kind']
+    cap, sub, hold = _words(e, first, HEIGHTS)
+    note = (notes or {}).get((e['cell'], e['ocean']) if k == 'visit' and e['new'] else k)
+    if note:
+        cap, sub = note if isinstance(note, tuple) else (cap, note)
+        hold = END if k == 'done' else KEY
+    return cap, sub, hold
+
+
+def _words(e, first, HEIGHTS):
     k = e['kind']
     if k == 'start':
         return ("Don't follow water down from every square. Flood UPHILL from each ocean instead.",
@@ -79,7 +117,7 @@ def words(e, first):
             "Each flood adds a square at most once, so the work grows with the number of squares.", END)
 
 
-def cells(e):
+def cells(e, HEIGHTS):
     out = []
     for i, row in enumerate(HEIGHTS):
         out.append([])
@@ -91,8 +129,7 @@ def cells(e):
     return out
 
 
-def main():
-    args = cli()
+def build(HEIGHTS, notes=None):
     events = trace([r[:] for r in HEIGHTS])
     first = {}
     shown = []
@@ -119,11 +156,87 @@ def main():
             rings.append((e['nb'], REJECT, 4))
             marks[e['nb']] = '×'
         stack = [(f'dfs({r},{c}) {NAME[o]}', 'region1' if o == 'P' else 'region3') for r, c, o in e['calls']]
-        cap, sub, hold = words(e, first)
-        sc.frame([GridView(cells(e), outlines=rings, marks=marks, bridges=False, cell=64)], cap, sub, hold,
+        cap, sub, hold = words(e, first, HEIGHTS, notes)
+        sc.frame([GridView(cells(e, HEIGHTS), outlines=rings, marks=marks, bridges=False, cell=64)], cap, sub, hold,
                  side=StackView(stack, 'Call stack', base='pacificAtlantic', empty='(between floods)'),
                  counters={'Pacific': len(e['P']), 'Atlantic': len(e['A']), 'both': len(e['P'] & e['A'])},
                  legend=legend)
+    return sc
+
+
+def two_sweeps(h):
+    """First attempt: sweep from the top left for the Pacific and from the bottom right for the Atlantic."""
+    m, n = len(h), len(h[0])
+    P, A = set(), set()
+    for rows, cols, d, ocean in ((range(m), range(n), -1, P), (range(m)[::-1], range(n)[::-1], 1, A)):
+        for r in rows:
+            for c in cols:
+                near = ((r + d, c), (r, c + d))
+                if any(not (0 <= x < m and 0 <= y < n) or ((x, y) in ocean and h[x][y] <= h[r][c]) for x, y in near):
+                    ocean.add((r, c))
+    return sorted(map(list, P & A))
+
+
+def downhill_memo(h):
+    """First attempt: walk downhill from every square, saving each square's result."""
+    m, n, memo = len(h), len(h[0]), {}
+
+    def dfs(r, c):
+        if (r, c) not in memo:
+            memo[r, c] = (False, False)                    # stops two equal squares calling each other forever
+            p, a = r == 0 or c == 0, r == m - 1 or c == n - 1
+            for x, y in ((r, c + 1), (r, c - 1), (r + 1, c), (r - 1, c)):
+                if 0 <= x < m and 0 <= y < n and h[x][y] <= h[r][c]:
+                    p2, a2 = dfs(x, y)
+                    p, a = p or p2, a or a2
+            memo[r, c] = (p, a)
+        return memo[r, c]
+    return [[r, c] for r in range(m) for c in range(n) if all(dfs(r, c))]
+
+
+def strictly_higher(h):
+    """First attempt: the notebook's flood, but climbing only to strictly higher squares."""
+    m, n, P, A = len(h), len(h[0]), set(), set()
+
+    def dfs(r, c, seen):
+        seen.add((r, c))
+        for x, y in ((r, c + 1), (r, c - 1), (r + 1, c), (r - 1, c)):
+            if 0 <= x < m and 0 <= y < n and (x, y) not in seen and h[x][y] > h[r][c]:
+                dfs(x, y, seen)
+    for r in range(m):
+        for c in range(n):
+            if r == 0 or c == 0:
+                dfs(r, c, P)
+            if r == m - 1 or c == n - 1:
+                dfs(r, c, A)
+    return P & A
+
+
+def prove():
+    """The first attempts pass LeetCode's samples and get the hard examples wrong."""
+    answer = lambda h: trace(h)[-1]['result']
+    for h in (HEIGHTS, [[1]]):
+        assert answer(h) == two_sweeps(h) == downhill_memo(h)
+    assert len(answer(HARD1)) == 12
+    assert [c for c in answer(HARD1) if c not in two_sweeps(HARD1)] == [[1, 1], [1, 2], [1, 3], [2, 3]]
+    assert len(answer(HARD2)) == 14 and len(downhill_memo(HARD2)) == 10
+    assert not strictly_higher(HARD2) & {(1, 1), (1, 2), (2, 1), (2, 2)}
+
+
+def hard():
+    """Harder inputs for the interactive page (scripts/motion_build.py)."""
+    prove()
+    return [(build(HARD1, HARD1_NOTES),
+             "The way down to the Pacific turns several times. Sweep the grid once from each corner and both LeetCode "
+             "samples pass, but here you miss 4 of the 12 squares. A flood follows every turn."),
+            (build(HARD2, HARD2_NOTES),
+             "Four equal heights form a flat patch. Walk downhill from every square, saving results as you go, and "
+             "both LeetCode samples pass, but here you miss 4 of the 14 squares.")]
+
+
+def main():
+    args = cli()
+    sc = build(HEIGHTS)
     finish(sc, 417, "Watch the floods climb inward from the edges: a square goes green only when both the "
                     "Pacific and the Atlantic flood have reached it, which means its water can run down to both.",
            embed=not args.no_embed, preview_dir=args.preview, preview=args.frames)

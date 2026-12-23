@@ -13,6 +13,35 @@ from anim_lib import *  # noqa: E402,F403
 BOARD = [["o", "a", "a", "n"], ["e", "t", "a", "e"], ["i", "h", "k", "r"], ["i", "f", "l", "v"]]
 WORDS = ["oath", "pea", "eat", "rain"]   # LeetCode example 1
 
+# Hard examples (interactive page only). Notes are keyed by (kind, starting square, letters
+# walked) or 'begin' / 'done' and replace that frame's second caption line, or both lines
+# if it's a pair (held as a KEY moment).
+# 1) oat is the start of both oath and oats. Returning as soon as a word is found passes
+#    both LeetCode samples and answers ["oat"] here. Answer: all three words.
+HARD1 = ([["o", "a", "n"], ["e", "t", "s"], ["i", "h", "k"]], ["oat", "oath", "oats"])
+HARD1_NOTES = {
+    'begin': ("All three words share one path in the trie, and oat ends in the middle of it.",
+              "A word can end at a node that still has children."),
+    ('found', (0, 0), 'oat'): "oat is finished, but the trie goes on below it. Returning now would lose oath and oats.",
+    ('found', (0, 0), 'oath'): "This word was only reachable because the walk carried on after finding oat.",
+    ('restore', (0, 0), 'oath'): "Back on the t, which still has a neighbour to try. The other word goes through there.",
+    ('found', (0, 0), 'oats'): "One walk, three words. The three share everything up to the t.",
+    'done': "Returning as soon as a word was found would have given only oat.",
+}
+# 2) Two letters on four squares. ababa needs five squares, so it can't be traced, but a
+#    walk that doesn't mark its squares steps back onto the first a and finds it. aba can be
+#    traced many ways, so reading the word without removing it lists it 4 times. Both slips
+#    pass LeetCode's samples. Answer: ["aba"].
+HARD2 = ([["a", "b"], ["b", "a"]], ["aba", "ababa"])
+HARD2_NOTES = {
+    'begin': ("ababa has five letters and the board has four squares.",
+              "It can't be traced without using a square twice, so the marks have to stop it."),
+    ('found', (0, 0), 'aba'): "Three more walks on this board spell aba. The word is popped now, so none of them can add it again.",
+    ('reject', (0, 0), 'abab'): "The next letter needed is an a, and there's one right here. It's the square this path started on, so it shows #.",
+    ('enter', (1, 1), 'aba'): "This spells aba again. The trie node no longer holds the word, so nothing is recorded.",
+    'done': "Without the marks, ababa would be here too. Without the pop, aba would be listed 4 times.",
+}
+
 
 class Row(View):
     """Two views side by side (board on the left, trie on the right)."""
@@ -83,7 +112,32 @@ def trace(board_in, words):
     return events
 
 
-def words(e):
+def words(e, seen, notes=None):
+    k = e['kind']
+    if notes is None:
+        return _words(e)
+    pre = e['calls'][-1] if e['calls'] else ''
+    if k == 'restore':
+        c = e['cell']
+        pre += e['c']
+        cap, sub, hold = f"Back out of ({c[0]},{c[1]}): restore '{e['c']}' for other paths.", "", QUICK * 1.6
+    elif k == 'enter' and len(pre) > 1:
+        c = e['cell']
+        cap, sub, hold = f"Step to ({c[0]},{c[1]}): \"{pre}\" is on a path in the trie. Mark the square and keep going.", "", STEP
+    else:
+        cap, sub, hold = _words(e)
+    key = k if e['start'] is None else (k, e['start'], pre)
+    if key in notes and key not in seen:                   # each note shows once
+        if k == 'reject' and e['c'] != '#':
+            return cap, sub, hold
+        seen.add(key)
+        note = notes[key]
+        cap, sub = note if isinstance(note, tuple) else (cap, note)
+        hold = END if k == 'done' else KEY
+    return cap, sub, hold
+
+
+def _words(e):
     k = e['kind']
     c = e.get('cell')
     if k == 'begin':
@@ -134,14 +188,15 @@ def trie_nodes(words):
                 walk(c)
             xs[p] = (xs[kids[p][0]] + xs[kids[p][-1]]) / 2
     walk('')
-    pos = {p: (xs[p] / (len(leaves) - 1), len(p) / 4) for p in kids}
+    deepest = max(map(len, kids))
+    pos = {p: (xs[p] / (len(leaves) - 1) if len(leaves) > 1 else len(p) / deepest, len(p) / deepest) for p in kids}
     return kids, pos
 
 
-def main():
-    args = cli()
+def build(BOARD, WORDS, subtitle, notes=None):
+    seen = set()
     sc = Scene('#212 Word Search II: walk the board and the trie together',
-               'Board left, trie of all four words right. Orange: the current path. # = square in use.',
+               subtitle,
                side_width=270)
     legend = [(ACTIVE, 'current square'), (style('window')[1], 'on the path'), (style('good')[1], 'word found'),
               (REJECT, 'rejected')]
@@ -174,10 +229,68 @@ def main():
         text = {p: (p[-1] if p else 'root') for p in kids}
         trie = GraphView(pos, edges, styles=tstyles, edge_styles=estyles, rings=rings, text=text, height=300)
         stack = [f'dfs{a} "{w}"' for a, w in zip(e['path'], e['calls'])]
-        cap, sub, hold = words(e)
+        cap, sub, hold = words(e, seen, notes)
         sc.frame(Row(grid, trie), cap, sub, hold,
                  side=StackView(stack, 'Call stack', base='findWords', empty='(between starts)'),
                  counters={'found': ', '.join(e['result']) or 'none'}, legend=legend)
+    return sc
+
+
+def attempt(board, word_list, stop_at_word=False, mark=True, pop=True):
+    """The notebook's search with one common slip switched on."""
+    board, root, out = [r[:] for r in board], {}, []
+    for w in word_list:
+        node = root
+        for c in w:
+            node = node.setdefault(c, {})
+        node['$'] = w
+
+    def dfs(i, j, node):
+        if not (0 <= i < len(board) and 0 <= j < len(board[0])) or board[i][j] not in node:
+            return
+        c = board[i][j]
+        node = node[c]
+        if '$' in node:
+            out.append(node.pop('$') if pop else node['$'])
+            if stop_at_word:
+                return
+        if mark:
+            board[i][j] = '#'
+        for di, dj in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            dfs(i + di, j + dj, node)
+        board[i][j] = c
+    for i in range(len(board)):
+        for j in range(len(board[0])):
+            dfs(i, j, root)
+    return out
+
+
+def prove():
+    """The slips pass LeetCode's samples and get the hard examples wrong."""
+    answer = lambda board, word_list: trace(board, word_list)[-1]['ans']
+    for board, word_list in ((BOARD, WORDS), ([["a", "b"], ["c", "d"]], ["abcb"])):
+        for slip in (dict(stop_at_word=True), dict(mark=False), dict(pop=False)):
+            assert attempt(board, word_list, **slip) == answer(board, word_list)
+    assert sorted(answer(*HARD1)) == ["oat", "oath", "oats"] and attempt(*HARD1, stop_at_word=True) == ["oat"]
+    assert answer(*HARD2) == ["aba"] and sorted(attempt(*HARD2, mark=False)) == ["aba", "ababa"]
+    assert attempt(*HARD2, pop=False) == ["aba"] * 4
+
+
+def hard():
+    """Harder inputs for the interactive page (scripts/motion_build.py)."""
+    prove()
+    side = 'Board left, trie of all the words right. Orange: the current path. # = square in use.'
+    return [(build(*HARD1, side, HARD1_NOTES),
+             "oat is also the start of oath and oats. Return as soon as a word is found and both LeetCode samples "
+             "pass, but here you get only oat. The answer has all three words."),
+            (build(*HARD2, side, HARD2_NOTES),
+             "ababa needs five squares and the board has four. Forget to mark squares and it's found anyway, by "
+             "stepping back onto the first a. Forget to pop found words and aba is listed 4 times. The answer is just aba.")]
+
+
+def main():
+    args = cli()
+    sc = build(BOARD, WORDS, 'Board left, trie of all four words right. Orange: the current path. # = square in use.')
     finish(sc, 212, "Watch the oath walk back out of (1,1) and restore its 't': a moment later the eat walk "
                     "comes through the same square and needs it.",
            embed=not args.no_embed, preview_dir=args.preview, preview=args.frames)

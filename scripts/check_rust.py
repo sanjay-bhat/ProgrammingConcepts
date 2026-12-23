@@ -4,7 +4,7 @@
     python3.14 scripts/check_rust.py           # all rewritten notebooks, ~15 s
     python3.14 scripts/check_rust.py 102 103   # just these
 
-LeetCode supplies TreeNode, ListNode and Node, so stand-ins are added when the
+LeetCode supplies TreeNode, ListNode, Node and ArrayReader, so stand-ins are added when the
 cell doesn't define its own. Each cell is checked under editions 2021 and 2024,
 because some borrows only compile under one of them: #102, #103 and #107
 shipped broken under 2021, and #141 under both, until this existed.
@@ -36,12 +36,16 @@ impl ListNode { fn new(val: i32) -> Self { ListNode { next: None, val } } }
 impl Node { pub fn new(val: i32) -> Self {
     Node { val, left: None, right: None, next: None, neighbors: vec![], children: vec![] } } }
 '''.replace('L,', LINK % 'Node' + ',').replace('<L>', '<' + LINK % 'Node' + '>'),
+    # #702
+    'ArrayReader': '''pub struct ArrayReader { pub secret: Vec<i32> }
+impl ArrayReader { pub fn get(&self, index: i32) -> i32 { self.secret.get(index as usize).copied().unwrap_or(i32::MAX) } }
+''',
 }
 
 
 def program(src):
     """The cell plus whatever LeetCode's own template would have supplied."""
-    code = re.sub(r'//.*', '', src)
+    code = re.sub(r'/\*.*?\*/|//[^\n]*', '', src, flags=re.S)
     uses = ''.join(f'use std::{mod}::{name};\n' for mod, name in (('rc', 'Rc'), ('cell', 'RefCell'))
                    if not re.search(r'use std::[^;]*\b' + name + r'\b', code))
     stubs = ''.join(s for name, s in STUBS.items() if not re.search(rf'struct {name}\b', code))

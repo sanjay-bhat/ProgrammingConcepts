@@ -35,7 +35,7 @@ HARD1_NOTES = {
 #    part of it. Asking whether any course is free, or looking for a loop from course 0
 #    only, passes both of LeetCode's samples and says true. Answer: false.
 HARD2 = (6, [[1, 0], [2, 1], [4, 3], [5, 4], [3, 5], [2, 5]],
-         {0: (0.0, 0.05), 1: (0.3, 0.05), 2: (0.6, 0.05), 3: (0.25, 0.95), 4: (0.95, 0.95), 5: (0.6, 0.55)})
+         {0: (0.0, 0.05), 1: (0.35, 0.05), 2: (1.0, 0.3), 3: (0.2, 0.95), 4: (0.95, 0.95), 5: (0.55, 0.5)})
 HARD2_NOTES = {
     'start': "The loop is off to one side this time. No arrow leads into it from course 0.",
     'seed': "One course is free, so the answer looks like yes. A free course doesn't say anything about the others.",

@@ -740,6 +740,7 @@ function tableLike(v, host, slot) {
   const least = longest === 1 ? 16 : 20, legible = longest * 7 + 8;      // legible: never shorten a cell below its own text
   const gap = Math.max(2, Math.min(v.gap || 4, Math.floor((avail - least * cols) / Math.max(1, cols - 1))));
   const size = Math.max(least, Math.min(Math.max((v.max_cell || 54) * cellFit, legible), Math.floor((avail - gap * (cols - 1)) / cols)));
+  const font = fitFont(Math.min(v.font || Math.max(11, Math.round(size * 0.32)), Math.max(11, size * 0.7)), size, v.values.flat());
   const tbl = h("div", "tbl");
   tbl.style.gridTemplateColumns = (v.rl ? "auto " : "") + `repeat(${cols}, ${size}px)`;
   tbl.style.gap = gap + "px";
@@ -749,7 +750,7 @@ function tableLike(v, host, slot) {
     if (v.rl) tbl.appendChild(h("span", "hd", v.rl[r]));
     for (let c = 0; c < cols; c++) {
       const e = h("div", "cell"); const st = (v.styles || {})[`${r}|${c}`];
-      Object.assign(e.style, { width: size + "px", height: size + "px", fontSize: Math.min(v.font || Math.max(11, Math.round(size * 0.32)), Math.max(11, size * 0.7)) + "px", borderRadius: size < 24 ? "5px" : "8px" });
+      Object.assign(e.style, { width: size + "px", height: size + "px", fontSize: font, borderRadius: size < 24 ? "5px" : "8px" });
       paint(e, st);
       const val = v.values[r][c];
       if (val !== null && val !== undefined) e.textContent = val;

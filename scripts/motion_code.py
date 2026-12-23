@@ -13,6 +13,7 @@ lines being copied verbatim, which CLAUDE.md asks for anyway.
 """
 import ast
 import difflib
+import functools
 import io
 import re
 import sys
@@ -60,6 +61,7 @@ class LineTracker:
         self.code = [t for _, t in self.shown]
         self.line_of = {}            # script line -> index into self.code
         self.traced = []             # (first, last) line ranges worth tracing
+        self.recording = []          # names of the script's functions that record steps
         self._align(script_src)
         self.state, self.tags, self.keep = {}, {}, []
 
@@ -83,6 +85,7 @@ class LineTracker:
                     self.line_of[i] = want.index(h)
             self._fill_gaps(nums, lines)
             self.traced.append((fn.lineno, fn.end_lineno))
+            self.recording.append(fn.name)
 
     def _fill_gaps(self, nums, lines):
         """Match lines the script had to rewrite.
@@ -117,6 +120,21 @@ class LineTracker:
                 indent(line) == indent(end) and not re.match(r'\s*(if|return)\b', self.code[line])):
             return end
         return line
+
+    def watch(self, mod):
+        """Re-arm the tracer whenever `mod` starts recording a run.
+
+        Python drops a tracer that hits the recursion limit, and a hard example
+        may run a wrong version that recurses for ever to prove it fails.
+        """
+        def armed(fn):
+            @functools.wraps(fn)
+            def call(*args, **kw):
+                sys.settrace(self._call)
+                return fn(*args, **kw)
+            return call
+        for name in self.recording:
+            setattr(mod, name, armed(getattr(mod, name)))
 
     # -------------------------------------------------------------- tracing
     def __enter__(self):

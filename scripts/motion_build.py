@@ -120,6 +120,8 @@ def capture(num):
     """([scenario, ...], [solution line, ...])"""
     mod = load_script(num)
     tracker = make_tracker(num)
+    if tracker:
+        tracker.watch(mod)
     with Capture(tracker) as cap, tracker or contextlib.nullcontext():
         mod.finish = anim_lib.finish          # scripts bind finish at import ('from anim_lib import *')
         argv, sys.argv = sys.argv, [f'{num:04d}.py', '--no-embed']

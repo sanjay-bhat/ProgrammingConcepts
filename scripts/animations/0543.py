@@ -11,13 +11,28 @@ from anim_lib import *  # noqa: E402,F403
 
 LEVEL = [1, 2, 3, 4, 5]          # LeetCode example 1
 
+# The hard example (interactive page only): the longest path bends two levels below the
+# root. Adding the root's two heights gives 5, and so does checking the root and its
+# children only. Both pass LeetCode's samples. Answer: 6. Notes are keyed by (kind, node
+# value) or 'start' / 'done' and replace that frame's second caption line (held as a KEY
+# moment).
+HARD = [1, 2, None, 3, 9, 4, 5, None, None, 6, None, None, 7, 8, None, None, 10]
+HARD_NOTES = {
+    'start': "The longest path here bends well below the root, so the root's own two heights won't show it.",
+    ('return', 4): "One long arm and nothing on the other side. Going straight up is the best this node can do.",
+    ('return', 3): "Two arms of 3 meet here. That's the longest path in the tree, and it's two levels below the root.",
+    ('return', 2): "It got 4 from node 3, not 6. The bent path was recorded, but only one arm can be extended upwards.",
+    ('return', 1): "The root's own path is 5, one short. Because 6 was recorded earlier, it isn't lost.",
+    'done': "Checking only the root would have said 5. So would checking the root and its children.",
+}
+
 
 class TreeNode:
     def __init__(self, val, idx):
         self.val, self.idx, self.left, self.right = val, idx, None, None
 
 
-def build(level):
+def make(level):
     kids = TreeView.structure(level)
     nodes = {i: TreeNode(level[i], i) for i in kids}
     for i, (l, r) in kids.items():
@@ -61,12 +76,51 @@ def trace(level):
         return diameter
 
     rec('start')
-    answer = diameter_of_binary_tree(build(level))
+    answer = diameter_of_binary_tree(make(level))
     rec('done', ans=answer)
     return events
 
 
-def words(e, level):
+def longest(level, e):
+    """The nodes of the best path, end to end: from the bend, follow the taller child each way."""
+    kids, height = TreeView.structure(level), {i: h for i, (h, _) in e['done'].items()}
+
+    def arm(i):
+        out = []
+        while i is not None:
+            out.append(i)
+            i = max((c for c in kids[i] if c is not None), key=lambda c: height[c], default=None)
+        return out
+    left, right = kids[e['best_at']]
+    return arm(left)[::-1] + [e['best_at']] + arm(right)
+
+
+def words(e, level, seen, notes=None):
+    k = e['kind']
+    if notes is None:
+        return _words(e, level)
+    v = level[e['node']] if 'node' in e else None
+    if k == 'return' and (e['l'] or e['r']):
+        l, r = e['l'], e['r']
+        cap = f"Node {v}: heights {l} and {r}. Path bending here: {l} + {r} = {l + r}. It returns height {e['ans']}."
+        sub, hold = "", STEP
+    elif k == 'done':
+        path = longest(level, e)
+        cap = f"Done. Diameter = {e['ans']} edges: {' - '.join(str(level[i]) for i in path)}."
+        sub, hold = "", END
+    else:
+        cap, sub, hold = _words(e, level)
+        hold = min(hold, STEP)
+    if sub in seen:                                        # explained once is enough
+        sub = ""
+    seen.add(sub)
+    note = notes.get(k if v is None else (k, v))
+    if note:
+        sub, hold = note, (END if k == 'done' else KEY)
+    return cap, sub, hold
+
+
+def _words(e, level):
     k = e['kind']
     v = lambda i: level[i]
     if k == 'start':
@@ -92,15 +146,15 @@ def words(e, level):
             "Every node was a possible bend point, and each was checked once: O(n).", END)
 
 
-def main():
-    args = cli()
+def build(level, notes=None):
+    said = set()
     sc = Scene('#543 Diameter: record left + right, return the taller arm',
                'Under each node: h = height it returns, path = left + right recorded there.')
     legend = [(ACTIVE, 'current call'), (style('window')[1], 'waiting on the stack'),
               (style('good')[1], 'answered'), (style('gold')[1], 'best path so far bends here')]
-    kids = TreeView.structure(LEVEL)
+    kids = TreeView.structure(level)
     parent = {c: p for p, cs in kids.items() for c in cs if c is not None}
-    for e in trace(LEVEL):
+    for e in trace(level):
         waiting = [c[0] for c in e['calls']]
         styles = {i: 'good' for i in e['done']}
         styles.update({i: 'window' for i in waiting})
@@ -114,17 +168,50 @@ def main():
                 styles[cur] = 'active'
         edges = {(parent[i], i): 'active' for i in waiting if i in parent}
         if e['kind'] == 'done':
-            edges = {(1, 3): 'good', (0, 1): 'good', (0, 2): 'good'}
+            path = longest(level, e)
+            edges = {(a, b) if parent.get(b) == a else (b, a): 'good' for a, b in zip(path, path[1:])}
         labels = {i: f'h {h}, path {p}' for i, (h, p) in e['done'].items()}
-        stack = [(f'depth({LEVEL[i]})' + ('' if a is None else f'  returns {a}'),
+        stack = [(f'depth({level[i]})' + ('' if a is None else f'  returns {a}'),
                   'good' if a is not None else None) for i, a, _ in e['calls']]
         if e['kind'] == 'null':
             stack.append(('depth(empty)  returns 0', 'muted'))
-        cap, sub, hold = words(e, LEVEL)
-        sc.frame(TreeView(LEVEL, styles=styles, labels=labels, edges=edges, rings=rings),
+        cap, sub, hold = words(e, level, said, notes)
+        sc.frame(TreeView(level, styles=styles, labels=labels, edges=edges, rings=rings),
                  cap, sub, hold,
                  side=StackView(stack, 'Call stack', base='diameter_of_binary_tree', empty='(empty)'),
                  counters={'diameter': e['best']}, legend=legend)
+    return sc
+
+
+def height(node):
+    return 1 + max(height(node.left), height(node.right)) if node else 0
+
+
+def through(node):
+    """First attempt: the path through one node, from its two heights."""
+    return height(node.left) + height(node.right) if node else 0
+
+
+def prove():
+    """The first attempts pass LeetCode's samples and get the hard example wrong."""
+    answer = lambda lv: trace(lv)[-1]['ans']
+    near_root = lambda root: max(map(through, (root, root.left, root.right)))
+    for lv, ans in ((LEVEL, 3), ([1, 2], 1)):
+        assert answer(lv) == through(make(lv)) == near_root(make(lv)) == ans
+    assert answer(HARD) == 6 and through(make(HARD)) == near_root(make(HARD)) == 5
+
+
+def hard():
+    """Harder input for the interactive page (scripts/motion_build.py)."""
+    prove()
+    return build(HARD, HARD_NOTES), (
+        "The longest path bends two levels below the root. Adding the root's two heights passes both LeetCode "
+        "samples and says 5 here, and checking the root's children as well still says 5. The answer is 6.")
+
+
+def main():
+    args = cli()
+    sc = build(LEVEL)
     finish(sc, 543, "Watch node 2: it records a path of 1 + 1 = 2 but hands its parent only 2, "
                     "the height of its taller arm. Those two numbers are the whole problem.",
            embed=not args.no_embed, preview_dir=args.preview, preview=args.frames)

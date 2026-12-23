@@ -89,14 +89,14 @@ def trace(wordsDict, word1, word2):
             hit = True
             idx2 = i
             rec('save', slot=2)
+        if not hit:
+            rec('skip')
 
         if idx1 >= 0 and idx2 >= 0:
             was = min_dist                                     # display only
             min_dist = min(min_dist, abs(idx1 - idx2))
             if hit:
                 rec('gap', better=min_dist < was)
-        if not hit:
-            rec('skip')
 
     rec('done')
     assert min_dist == every_pair(wordsDict, word1, word2)

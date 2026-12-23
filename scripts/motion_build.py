@@ -133,7 +133,8 @@ def capture(num):
             sys.argv = argv
         if not cap.scenes:
             raise SystemExit(f'#{num}: the script never called finish()')
-        scenarios = [dict(name='LeetCode example', scene=cap.scenes[0][0], blurb=cap.scenes[0][1])]
+        # A script whose main input isn't one of LeetCode's examples says so with MAIN_TAB = 'Main example'.
+        scenarios = [dict(name=getattr(mod, 'MAIN_TAB', 'LeetCode example'), scene=cap.scenes[0][0], blurb=cap.scenes[0][1])]
         if hasattr(mod, 'hard'):
             extra = mod.hard()
             extra = [extra] if isinstance(extra, tuple) else list(extra)

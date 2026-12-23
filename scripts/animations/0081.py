@@ -9,6 +9,8 @@ import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 from anim_lib import *  # noqa: E402,F403
 
+MAIN_TAB = 'Main example'          # the input isn't one of LeetCode's examples, or adds to one
+
 # Neither LeetCode sample ever hits a tie, so the GIF uses the smallest input that
 # does (the one #33's own notes point at): #33's rule returns false on it.
 NUMS, TARGET = [1, 0, 1, 1, 1], 0

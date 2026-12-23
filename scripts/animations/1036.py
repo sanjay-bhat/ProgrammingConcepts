@@ -11,6 +11,8 @@ from collections import deque
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 from anim_lib import *  # noqa: E402,F403
 
+MAIN_TAB = 'Main example'          # the input isn't one of LeetCode's examples, or adds to one
+
 FAR = [999999, 999999]
 WALL = [[0, 4], [1, 3], [2, 2], [3, 1], [4, 0]]                 # locks in 10 squares
 # blocked, source, target, and the window (first row, first column, rows, columns) for each search

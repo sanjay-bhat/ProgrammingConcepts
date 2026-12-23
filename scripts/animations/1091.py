@@ -9,6 +9,8 @@ import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 from anim_lib import *  # noqa: E402,F403
 
+MAIN_TAB = 'Main example'          # the input isn't one of LeetCode's examples, or adds to one
+
 STYLES['dark'] = ('#39424e', '#39424e', '#ffffff')              # a wall
 
 MAIN = ["00011", "01101", "01000", "00110", "10010"]

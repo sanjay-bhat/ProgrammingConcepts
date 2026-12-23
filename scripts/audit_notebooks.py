@@ -56,6 +56,7 @@ Checks, and why each exists:
 import argparse
 import ast
 import glob
+import multiprocessing
 import os
 import re
 import sys
@@ -188,24 +189,34 @@ def inspect(path):
     return bad
 
 
+def inspect_safely(path):
+    """(number, failed checks, error) so one unreadable notebook can't stop the run."""
+    num = int(os.path.basename(path)[:4])
+    try:
+        return num, inspect(path), None
+    except Exception as e:                          # noqa: BLE001
+        return num, set(), str(e)[:50]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--list', nargs='?', const='all', default=None,
                     help='print the failing notebook numbers (optionally for one check)')
     ap.add_argument('--root', default=os.path.join(
         os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'leetcode'))
+    ap.add_argument('--jobs', type=int, default=4, help='notebooks checked at once (default 4)')
     args = ap.parse_args()
 
     failures = {k: [] for k in CHECKS}
     total = 0
-    for path in sorted(glob.glob(os.path.join(args.root, '????.ipynb'))):
-        num = int(os.path.basename(path)[:4])
-        total += 1
-        try:
-            for k in inspect(path):
+    paths = sorted(glob.glob(os.path.join(args.root, '????.ipynb')))
+    with multiprocessing.Pool(args.jobs) as pool:
+        for num, bad, error in pool.imap(inspect_safely, paths, chunksize=8):
+            total += 1
+            for k in bad:
                 failures[k].append(num)
-        except Exception as e:                      # noqa: BLE001
-            failures.setdefault('unreadable', []).append((num, str(e)[:50]))
+            if error:
+                failures.setdefault('unreadable', []).append((num, error))
 
     print(f'notebooks scanned: {total}\n')
     width = max(len(k) for k in failures)

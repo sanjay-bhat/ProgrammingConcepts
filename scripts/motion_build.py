@@ -23,6 +23,7 @@ import argparse
 import contextlib
 import importlib.util
 import json
+import multiprocessing
 import os
 import re
 import sys
@@ -272,11 +273,19 @@ def main():
     if a.all:
         nums = sorted(int(f[:4]) for f in os.listdir(os.path.join(HERE, 'animations'))
                       if re.fullmatch(r'\d{4}\.py', f))
-    for n in nums:
-        build(n, a.out, a.link)
+    if len(nums) > 1:
+        with multiprocessing.Pool(min(4, len(nums))) as pool:       # four at once: a full rebuild is ~1/3 the time
+            pool.starmap(build, [(n, a.out, a.link) for n in nums], chunksize=2)
+    else:
+        for n in nums:
+            build(n, a.out, a.link)
     if nums:
         write_index(a.out)
 
 
 if __name__ == '__main__':
+    # Some scripts loop over sets, whose order changes from run to run. Fix it, so
+    # rebuilding a page that hasn't changed gives the same file.
+    if os.environ.get('PYTHONHASHSEED') != '0':
+        os.execve(sys.executable, [sys.executable] + sys.argv, {**os.environ, 'PYTHONHASHSEED': '0'})
     main()

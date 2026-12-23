@@ -466,6 +466,10 @@ The page explains more than the GIF does, with no extra work per problem:
 After changing a script or the player, check the highlights by eye against the
 captions on a few problems. A wrong line teaches worse than none.
 
+The player shrinks tall pictures so they stay above the pinned caption bar
+(`fitPictures`), but only down to a readable size. Keep a step's main view to
+about what the GIF frame holds; put anything secondary in the side panel.
+
 Nothing extra is drawn: `motion_build.py` runs `scripts/animations/NNNN.py`
 unchanged and records each frame's views as data, and
 `scripts/motion_player.html` renders them. A view type the player doesn't

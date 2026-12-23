@@ -26,13 +26,13 @@ HARD1_NOTES = {
     'done': "Leaves two levels apart are fine. Comparing the deepest leaf with the shallowest would have said false.",
 }
 # 2) The only bad node is a right child whose sibling is empty. Treat its -1 as a height
-#    and |0 - (-1)| is 1, which looks fine: the bad news vanishes. Checking only left_h for
+#    and the gap from 0 is 1, which looks fine: the bad news vanishes. Checking only left_h for
 #    -1 has the same hole, and both pass LeetCode's samples. Answer: false.
 HARD2 = [1, 2, 3, 4, None, None, 5, None, None, 6, None, None, 7]
 HARD2_NOTES = {
     'start': "Trouble is hiding deep on the right this time. Watch how the news travels back up.",
     ('return', 5): "Now that -1 has to reach the root. Its parent has an empty left side, which is where it can get lost.",
-    ('return', 3): "Skip this check and the gap is |0 - (-1)| = 1, which looks fine. Node 3 would report height 1.",
+    ('return', 3): "Skip this check and the gap between 0 and -1 is only 1, which looks fine. Node 3 would report height 1.",
     ('return', 1): "Had node 3 reported 1, the root would have seen heights 2 and 1 and said balanced.",
     'done': "Checking only the left side for -1 would have said true. Both sides need the check.",
 }
@@ -75,9 +75,15 @@ def trace(level):
                 calls.append([node.idx, None, 0])
                 rec('call', node=node.idx)
                 left_h  = check_height(node.left)
-                if left_h  == -1: ret(node, -1, 'left-bad'); return -1
+                try:
+                    if left_h  == -1: return -1
+                finally:                                   # recorder only
+                    if left_h == -1: ret(node, -1, 'left-bad')
                 right_h = check_height(node.right)
-                if right_h == -1: ret(node, -1, 'right-bad'); return -1
+                try:
+                    if right_h == -1: return -1
+                finally:                                   # recorder only
+                    if right_h == -1: ret(node, -1, 'right-bad')
                 if abs(left_h - right_h) > 1: ret(node, -1, 'gap', l=left_h, r=right_h); return -1
                 ret(node, 1 + max(left_h, right_h), 'ok', l=left_h, r=right_h)
                 return 1 + max(left_h, right_h)

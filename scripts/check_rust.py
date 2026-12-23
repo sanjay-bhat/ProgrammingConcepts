@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Compile the Rust cell of every rewritten notebook (type-check only).
 
-    python3.14 scripts/check_rust.py           # all rewritten notebooks, ~40 s
+    python3.14 scripts/check_rust.py           # all rewritten notebooks, ~15 s
     python3.14 scripts/check_rust.py 102 103   # just these
 
 LeetCode supplies TreeNode, ListNode and Node, so stand-ins are added when the
@@ -10,6 +10,7 @@ because some borrows only compile under one of them: #102, #103 and #107
 shipped broken under 2021, and #141 under both, until this existed.
 """
 import glob
+import multiprocessing
 import os
 import re
 import subprocess
@@ -49,32 +50,36 @@ def program(src):
     return f'#![allow(warnings)]\n{uses}{src}\n{stubs}fn main() {{}}\n'
 
 
+def check(path, skip_raw):
+    """(number, errors by edition), or None for one that isn't rewritten yet and wasn't asked for."""
+    num = int(os.path.basename(path)[:4])
+    nb = nbcells.load(path)
+    if skip_raw and nbcells.find_interview(nb) is None:
+        return None
+    errors = {}
+    with tempfile.TemporaryDirectory() as tmp:
+        rs = os.path.join(tmp, f'n{num}.rs')
+        with open(rs, 'w') as f:
+            f.write(program(nbcells.code_cells(nb)[3][1]))
+        for edition in ('2021', '2024'):
+            r = subprocess.run(['rustc', '--edition', edition, '--emit=metadata', '-o',
+                                os.path.join(tmp, 'out.rmeta'), rs], capture_output=True, text=True)
+            if r.returncode:
+                errors[edition] = re.findall(r'^error.*$', r.stderr, re.M)[:2]
+    return num, errors
+
+
 def main():
     only = {int(x) for x in sys.argv[1:]}
-    ok, failed = 0, []
-    with tempfile.TemporaryDirectory() as tmp:
-        for path in sorted(glob.glob(os.path.join(ROOT, 'leetcode', '????.ipynb'))):
-            num = int(os.path.basename(path)[:4])
-            if only and num not in only:
-                continue
-            nb = nbcells.load(path)
-            if not only and nbcells.find_interview(nb) is None:
-                continue
-            rs = os.path.join(tmp, f'n{num}.rs')
-            with open(rs, 'w') as f:
-                f.write(program(nbcells.code_cells(nb)[3][1]))
-            errors = {}
-            for edition in ('2021', '2024'):
-                r = subprocess.run(['rustc', '--edition', edition, '--emit=metadata', '-o',
-                                    os.path.join(tmp, 'out.rmeta'), rs], capture_output=True, text=True)
-                if r.returncode:
-                    errors[edition] = re.findall(r'^error.*$', r.stderr, re.M)[:2]
-            if errors:
-                failed.append(num)
-                print(f'#{num}: {errors}')
-            else:
-                ok += 1
-    print(f'{ok} compile under both editions; failing: {failed or "none"}')
+    paths = [p for p in sorted(glob.glob(os.path.join(ROOT, 'leetcode', '????.ipynb')))
+             if not only or int(os.path.basename(p)[:4]) in only]
+    with multiprocessing.Pool(min(4, len(paths) or 1)) as pool:
+        results = [r for r in pool.starmap(check, [(p, not only) for p in paths], chunksize=4) if r]
+    failed = [num for num, errors in results if errors]
+    for num, errors in results:
+        if errors:
+            print(f'#{num}: {errors}')
+    print(f'{len(results) - len(failed)} compile under both editions; failing: {failed or "none"}')
     return bool(failed)
 
 

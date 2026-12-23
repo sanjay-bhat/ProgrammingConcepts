@@ -37,10 +37,11 @@ Checks, and why each exists:
                      Space Factor, Almost-Impossible). A relabelled slot
                      usually means the Time/Space worst case was never written.
   no_interview       Missing '## Talking It Through in an Interview'.
-  not_callable       A C#, Python or Rust cell LeetCode can't run as pasted: no
-                     class / impl around the function, or Python that doesn't
-                     parse (#179's was commented out with //). SQL problems are
-                     left out.
+  not_callable       A cell LeetCode can't run as pasted: no class / impl around
+                     the function, Python that doesn't parse (#179's was commented
+                     out with //), or a second copy of something LeetCode supplies
+                     (Go package / main, Rust struct Solution, a node type). SQL
+                     problems are left out.
   few_code_cells     Fewer than 4 code cells (C#, Python, Go, Rust).
   no_animation       No '## Watch It Run' cell with a non-empty walkthrough.gif.
   animation_too_big  The GIF is over anim_lib.MAX_KB. At 550+ notebooks the
@@ -103,7 +104,8 @@ def has_fail_box(png, min_px=400, tol=4):
 
 SQL = {175, 176, 177, 178, 180, 181, 182, 183, 184, 185, 192, 193, 194, 195, 196, 197,
        262, 1076, 1294}
-RUST_DEMO = {141}       # raw-pointer demonstration; the cell says so
+NO_RUST = {138, 141, 142, 158}      # LeetCode doesn't offer Rust for these; the cell or its note says so
+NODE = r'(?:TreeNode|ListNode|Node)\b'
 
 
 def not_callable(num, cells):
@@ -116,7 +118,17 @@ def not_callable(num, cells):
         return True
     return (not re.search(r'\bclass\s+\w+', cells[0])
             or not any(isinstance(x, ast.ClassDef) for x in tree.body)
-            or (num not in RUST_DEMO and not re.search(r'\bimpl\b', cells[3])))
+            or (num not in NO_RUST and not re.search(r'\bimpl\b', cells[3]))
+            or clashes(num, cells))
+
+
+def clashes(num, cells):
+    """True if a cell defines something LeetCode's own template already does."""
+    cs, _, go, rust = [re.sub(r'//.*', '', c) for c in cells[:4]]
+    return bool(re.search(r'^\s*public class ' + NODE, cs, re.M)
+                or re.search(r'^(package |func main\(|type ' + NODE + ')', go, re.M)
+                or (num not in NO_RUST
+                    and re.search(r'^((pub )?struct (Solution\s*;|' + NODE + r')|(pub )?fn )', rust, re.M)))
 
 
 def is_blank(png):

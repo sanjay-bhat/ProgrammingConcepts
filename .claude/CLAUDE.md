@@ -143,6 +143,9 @@ Keep descriptions concise — an entry-level developer should understand them wi
 ## Cells 1–8 — Solutions (C#, Python, Go, Rust)
 
 - Only implement the **optimal** approach (brute force is explained in prose, not coded).
+- Every cell must paste into LeetCode as is: `class Solution` / `impl Solution` around the
+  function, and LeetCode's own method name and node types. The audit's `not_callable` checks
+  the wrapper and that the Python parses; the name and types are on you.
 - All four languages use the **same comment structure** so the logic can be followed across languages.
 - Comments explain the *why*, not the *what* — e.g., "Calculate the complement needed to hit the target" not "subtract nums[i] from target".
 - Use each language's idiomatic naming conventions (PascalCase for C#, snake_case for Python/Rust, camelCase for Go).

@@ -174,7 +174,7 @@ def build(board, notes=None):
         stack = [f'dfs({r},{c})' for r, c in e['calls']]
         cap, sub, hold = words(e, first, notes)
         phase = 'edge searches' if e['phase'] == 'border' else 'final sweep'
-        sc.frame([GridView(cells(e), outlines=rings, marks=marks, bridges=False, cell=76)], cap, sub, hold,
+        sc.frame([GridView(cells(e), outlines=rings, marks=marks, bridges=False, cell=76 if len(board) <= 4 else 56)], cap, sub, hold,
                  side=StackView(stack, 'Call stack', base=f'solve  ({phase})', empty='(no search running)'),
                  counters={'safe': sum(v == 'S' for r in e['board'] for v in r)}, legend=legend)
     return sc

@@ -126,6 +126,7 @@ def clashes(num, cells):
     """True if a cell defines something LeetCode's own template already does."""
     cs, _, go, rust = [re.sub(r'//.*', '', c) for c in cells[:4]]
     return bool(re.search(r'^\s*public class ' + NODE, cs, re.M)
+                or re.search(r'^class ' + NODE, cells[1], re.M)
                 or re.search(r'^(package |func main\(|type ' + NODE + ')', go, re.M)
                 or (num not in NO_RUST
                     and re.search(r'^((pub )?struct (Solution\s*;|' + NODE + r')|(pub )?fn )', rust, re.M)))

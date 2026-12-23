@@ -12,6 +12,31 @@ from anim_lib import *  # noqa: E402,F403
 
 A, B = "abcde", "ace"   # LeetCode example 1: answer 3 ("ace")
 
+# Hard examples (interactive page only). Notes are keyed by box (i, j) or 'base' / 'done'
+# and replace that frame's second caption line (held as a KEY moment).
+# 1) The words are anagrams. Counting shared letters says 5. Taking each letter of "stare"
+#    at its next position in "tears" grabs the s at the very end and says 1. Both pass all
+#    three LeetCode samples. Answer: 3 ("tar").
+HARD1 = ("stare", "tears")
+HARD1_NOTES = {
+    'base': "Both words use the same five letters, so counting shared letters would say 5. The order says otherwise.",
+    (1, 5): "The only s in \"tears\" is its last letter. A greedy match takes it here and has nothing left to use.",
+    (2, 1): "This box leaves the s out and starts again from t. The table keeps both choices open.",
+    (3, 3): "Now t and a are both used, in order. That already beats starting with s.",
+    (4, 4): "t, a, r makes 3. The greedy match is still stuck on 1.",
+    'done': "Counting shared letters would have said 5, and greedy matching would have said 1.",
+}
+# 2) "noon" has two o's and "no" has one. "Above + 1" on a match uses that one o twice and
+#    says 3, longer than "no" itself. It passes all three LeetCode samples. Answer: 2.
+HARD2 = ("noon", "no")
+HARD2_NOTES = {
+    'base': "\"noon\" has two n's and two o's, but \"no\" has only one of each. Each letter can be used only once.",
+    (2, 2): "The o in \"no\" is used now, on top of the n.",
+    (3, 2): "The second o in \"noon\" meets the same o in \"no\". \"Above + 1\" would count that o twice and say 3.",
+    (4, 1): "The same trap again: there's only one n in \"no\", so this box is 1, not 2.",
+    'done': "\"Above + 1\" would have returned 3, which is longer than \"no\" itself.",
+}
+
 
 def trace(text1, text2):
     events = []
@@ -33,14 +58,16 @@ def trace(text1, text2):
                     else:
                         dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])
                         rec('skip', dp=[r[:] for r in dp], i=i, j=j)
-            rec('done', dp=[r[:] for r in dp], ans=dp[m][n], i=m, j=n)
-            return dp[m][n]
+            try:
+                return dp[m][n]
+            finally:                                       # recorder only
+                rec('done', dp=[r[:] for r in dp], ans=dp[m][n], i=m, j=n)
 
     Solution().longestCommonSubsequence(text1, text2)
     return events
 
 
-def traceback(dp):
+def traceback(dp, A, B):
     """Walk back from the corner to find which match boxes built the answer."""
     i, j, cells = len(A), len(B), []
     while i and j:
@@ -53,8 +80,7 @@ def traceback(dp):
     return cells
 
 
-def main():
-    args = cli()
+def build(A, B, notes=None):
     m, n = len(A), len(B)
     sc = Scene('#1143 LCS: match = diagonal + 1, otherwise the better neighbour',
                f'dp[i][j] = longest common subsequence of the first i letters of "{A}" and the first j of "{B}".')
@@ -111,19 +137,72 @@ def main():
                 sub = ''
                 hold = QUICK * 1.6
         else:
-            matches = set(traceback(dp))
+            cells = traceback(dp, A, B)
+            matches, word = set(cells), ''.join(A[r - 1] for r, _ in cells[::-1])
             for c in matches:
                 styles[c] = 'good'
             rings = [((m, n), style('good')[1])] + [(c, style('good')[1]) for c in matches if c != (m, n)]
-            rows = [('answer', str(e['ans']), 'good'), ('letters', '"ace"', 'good')]
-            cap = f"Returns dp[{m}][{n}] = {e['ans']}. The ringed matches spell \"ace\"."
+            rows = [('answer', str(e['ans']), 'good'), ('letters', f'"{word}"', 'good')]
+            cap = f"Returns dp[{m}][{n}] = {e['ans']}. The ringed matches spell \"{word}\"."
             sub = f"{m} × {n} boxes, each filled once from three neighbours: O(m × n) time."
             hold = END
+        note = (notes or {}).get(k if k in ('base', 'done') else (i, j))
+        if note:
+            sub, hold = note, (END if k == 'done' else KEY)
         table = DPTableView(vals, row_labels=['""'] + [f'{c}' for c in A],
                             col_labels=['""'] + [f'{c}' for c in B],
                             styles=styles, rings=rings, links=links, max_cell=52, gap=12)
         sc.frame([table], cap, sub, hold, side=MapView(rows, 'This box', headers=('', ''), empty=''),
                  legend=legend)
+    return sc
+
+
+def shared_letters(a, b):
+    """First attempt: count the letters both strings have, ignoring order."""
+    return sum(min(a.count(c), b.count(c)) for c in set(a))
+
+
+def greedy(a, b):
+    """First attempt: take each letter of a at its next position in b."""
+    count = at = 0
+    for c in a:
+        if (found := b.find(c, at)) >= 0:
+            count, at = count + 1, found + 1
+    return count
+
+
+def above_plus_one(a, b):
+    """First attempt: on a match, add 1 to the box above instead of the box up-left."""
+    dp = [[0] * (len(b) + 1) for _ in range(len(a) + 1)]
+    for i in range(1, len(a) + 1):
+        for j in range(1, len(b) + 1):
+            dp[i][j] = dp[i - 1][j] + 1 if a[i - 1] == b[j - 1] else max(dp[i - 1][j], dp[i][j - 1])
+    return dp[-1][-1]
+
+
+def prove():
+    """The first attempts pass LeetCode's samples and get the hard examples wrong."""
+    answer = lambda a, b: trace(a, b)[-1]['ans']
+    for a, b, ans in ((A, B, 3), ("abc", "abc", 3), ("abc", "def", 0)):
+        assert answer(a, b) == shared_letters(a, b) == greedy(a, b) == above_plus_one(a, b) == ans
+    assert answer(*HARD1) == 3 and shared_letters(*HARD1) == 5 and greedy(*HARD1) == 1
+    assert answer(*HARD2) == 2 and above_plus_one(*HARD2) == 3
+
+
+def hard():
+    """Harder inputs for the interactive page (scripts/motion_build.py)."""
+    prove()
+    return [(build(*HARD1, HARD1_NOTES),
+             "The two words are anagrams, so counting shared letters says 5. Matching greedily from the first letter "
+             "takes the s at the very end and says 1. Both pass all three LeetCode samples. The answer is 3."),
+            (build(*HARD2, HARD2_NOTES),
+             "One word repeats its letters and the other doesn't. Adding 1 to the box above on a match passes all "
+             "three LeetCode samples, but here it uses the same o twice and says 3. The answer is 2.")]
+
+
+def main():
+    args = cli()
+    sc = build(A, B)
     finish(sc, 1143, "Watch the 'e' box in the corner: the letters match, so it takes the up-left box "
                      "plus one, never the box above.",
            embed=not args.no_embed, preview_dir=args.preview, preview=args.frames)

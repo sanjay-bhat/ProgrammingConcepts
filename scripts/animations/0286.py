@@ -26,7 +26,7 @@ HARD_NOTES = {
     (0, 2): "This wave has come from the top left. The other one is on its way from the bottom right.",
     (2, 3): "The second gate's wave wins this room. Finishing the first gate's wave alone would have written 4 here, not 3.",
     (1, 2): "The two waves meet here. (2,2) already holds 3, which is better than the 4 this wave could offer.",
-    (2, 0): "Down, left, then down again. One sweep each way over the grid can't follow that many turns. A queue doesn't care.",
+    (2, 0): "This wave went up, left, then down. Two sweeps do the down moves before the left ones, so they miss that last turn.",
     'done': ("Queue empty. (3,0) got its 6, and (0,4) stays at infinity because walls close it in.",
              "Two sweeps over the grid would have left (3,0) at infinity as well."),
 }

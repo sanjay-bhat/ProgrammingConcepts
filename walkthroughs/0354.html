@@ -527,7 +527,7 @@ R.MapView = (v, host, slot) => {
 };
 
 R.ChipsView = (v, host, slot) => {
-  const p = panel(v.title || "Collected");
+  const p = panel(v.title);
   p.classList.add("chipsv");
   const box = h("div", "items");
   v.items.forEach((it, k) => {

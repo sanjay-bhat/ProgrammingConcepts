@@ -32,9 +32,9 @@ pub struct ListNode { pub val: i32, pub next: Option<Box<ListNode>> }
 impl ListNode { fn new(val: i32) -> Self { ListNode { next: None, val } } }
 ''',
     # #116 and #117 use left/right/next, #133 uses neighbors
-    'Node': '''pub struct Node { pub val: i32, pub left: L, pub right: L, pub next: L, pub neighbors: Vec<L> }
+    'Node': '''pub struct Node { pub val: i32, pub left: L, pub right: L, pub next: L, pub neighbors: Vec<L>, pub children: Vec<L> }
 impl Node { pub fn new(val: i32) -> Self {
-    Node { val, left: None, right: None, next: None, neighbors: vec![] } } }
+    Node { val, left: None, right: None, next: None, neighbors: vec![], children: vec![] } } }
 '''.replace('L,', LINK % 'Node' + ',').replace('<L>', '<' + LINK % 'Node' + '>'),
 }
 

@@ -23,6 +23,9 @@ Checks, and why each exists:
                      Verified against all 81 hits: every one ends inside an
                      unclosed white card (71 cut through content, 10 cut only
                      the card's bottom padding), so no false positives.
+  cut_right_infographic  Content runs into the image's right edge: the page was
+                     wider than the render window. Went unnoticed until an agent
+                     saw it by eye on #92 and #99; about 40 more had it.
   fail_box_check     Contains a red failure box AND predates the card() fix
                      (no render_png stamp), so the box carries a green "✔".
                      Stamped images draw ✘ on red and pass: a correct "false"
@@ -75,7 +78,7 @@ SLOT_LABELS = [re.compile(r'(?:\d+[.)]\s*)?' + label, re.I) for label in
                ('Common Case', 'Slightly Complex', 'Edge Case: Time',
                 'Edge Case: Space', 'Almost')]
 
-CHECKS = ['empty_infographic', 'no_infographic', 'clipped_infographic', 'fail_box_check', 'no_examples', 'wrong_scenarios',
+CHECKS = ['empty_infographic', 'no_infographic', 'clipped_infographic', 'cut_right_infographic', 'fail_box_check', 'no_examples', 'wrong_scenarios',
           'scenario_labels', 'no_interview', 'few_code_cells', 'no_animation',
           'animation_too_big', 'no_motion_page', 'no_hard_example', 'aside']
 
@@ -83,20 +86,13 @@ CHECKS = ['empty_infographic', 'no_infographic', 'clipped_infographic', 'fail_bo
 def has_fail_box(png, min_px=400, tol=4):
     """True if the image contains a red failure-result box."""
     import io
-    from PIL import Image
+    from PIL import Image, ImageChops
     im = Image.open(io.BytesIO(png)).convert('RGB')
     w, h = im.size
-    px = im.load()
-    hits = 0
-    for y in range(0, h, 3):
-        for x in range(0, w, 3):
-            r, g, b = px[x, y]
-            if (abs(r - FAIL_BG[0]) <= tol and abs(g - FAIL_BG[1]) <= tol
-                    and abs(b - FAIL_BG[2]) <= tol):
-                hits += 1
-                if hits >= min_px:
-                    return True
-    return False
+    im = im.resize((max(1, w // 3), max(1, h // 3)), Image.NEAREST)     # every third pixel is plenty
+    r, g, b = ImageChops.difference(im, Image.new('RGB', im.size, FAIL_BG)).split()
+    furthest = ImageChops.lighter(ImageChops.lighter(r, g), b)
+    return sum(furthest.histogram()[:tol + 1]) >= min_px
 
 
 def inspect(path):
@@ -116,6 +112,8 @@ def inspect(path):
         else:
             if infographic_lib.is_clipped(png):
                 bad.add('clipped_infographic')
+            if infographic_lib.is_cut_right(png):
+                bad.add('cut_right_infographic')
             if has_fail_box(png) and not infographic_lib.has_render_mark(png):
                 bad.add('fail_box_check')
 

@@ -19,6 +19,7 @@
   --water: #e1eaf0; --water-edge: #c6d2dc; --slash: #9db5d3;
   --accent: #df5a12; --reject: #c92a2a; --cursor: #13212b;
   --say: #fff7e3; --say-edge: #e0c27a; --edge: #9aa6b2;
+  --kw: #8a3ffc; --str: #1f7a4d; --num: #b4500b; --fn: #1d5fa8; --hot: #ffe2cc;
   --display: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
   --body: "IBM Plex Sans", "Helvetica Neue", system-ui, sans-serif;
   --mono: "JetBrains Mono", "SF Mono", Menlo, monospace;
@@ -30,6 +31,7 @@
     --water: #192c37; --water-edge: #2a4352; --slash: #3e6788;
     --accent: #ff7b34; --reject: #ff6b6b; --cursor: #e5edf2;
     --say: #2a2416; --say-edge: #8a7340; --edge: #5d7282;
+    --kw: #c4a3ff; --str: #86dba9; --num: #ffb27a; --fn: #8ec5ff; --hot: #55331c;
     --plain-f:#172a35;--plain-b:#3b5566;--plain-t:#dbe6ec;--active-f:#7e3e1c;--active-b:#ee8249;--active-t:#fff6ef;--good-f:#216042;--good-b:#63b682;--good-t:#edfaf1;--bad-f:#6e262c;--bad-b:#d65f5f;--bad-t:#fef0f0;--muted-f:#13232d;--muted-b:#2a4352;--muted-t:#7d93a2;--window-f:#215066;--window-b:#639eb6;--window-t:#eff5fc;--land-f:#62563c;--land-b:#c4a777;--land-t:#f7edd8;--gold-f:#58582e;--gold-b:#b6aa63;--gold-t:#f8f4e3;--region0-f:#216042;--region0-b:#63b682;--region0-t:#e3f8e3;--region1-f:#215066;--region1-b:#639eb6;--region1-t:#e3f0f8;--region2-f:#582956;--region2-b:#b6639e;--region2-t:#f8e3f0;--region3-f:#58582e;--region3-b:#b6aa63;--region3-t:#f8f4e3;--region4-f:#482966;--region4-b:#9e63b6;--region4-t:#f0e3f8;--region5-f:#21605e;--region5-b:#63b6aa;--region5-t:#e3f8f5;--region6-f:#583e2e;--region6-b:#b68363;--region6-t:#f8e9e3;--region7-f:#36602e;--region7-b:#83b663;--region7-t:#e9f8e3;--region8-f:#58292e;--region8-b:#b66363;--region8-t:#f8e3e3;--region9-f:#213e66;--region9-b:#6383b6;--region9-t:#e3e9f8;
     color-scheme: dark;
   }
@@ -39,6 +41,7 @@
   --water: #192c37; --water-edge: #2a4352; --slash: #3e6788;
   --accent: #ff7b34; --reject: #ff6b6b; --cursor: #e5edf2;
   --say: #2a2416; --say-edge: #8a7340; --edge: #5d7282;
+    --kw: #c4a3ff; --str: #86dba9; --num: #ffb27a; --fn: #8ec5ff; --hot: #55331c;
   --plain-f:#172a35;--plain-b:#3b5566;--plain-t:#dbe6ec;--active-f:#7e3e1c;--active-b:#ee8249;--active-t:#fff6ef;--good-f:#216042;--good-b:#63b682;--good-t:#edfaf1;--bad-f:#6e262c;--bad-b:#d65f5f;--bad-t:#fef0f0;--muted-f:#13232d;--muted-b:#2a4352;--muted-t:#7d93a2;--window-f:#215066;--window-b:#639eb6;--window-t:#eff5fc;--land-f:#62563c;--land-b:#c4a777;--land-t:#f7edd8;--gold-f:#58582e;--gold-b:#b6aa63;--gold-t:#f8f4e3;--region0-f:#216042;--region0-b:#63b682;--region0-t:#e3f8e3;--region1-f:#215066;--region1-b:#639eb6;--region1-t:#e3f0f8;--region2-f:#582956;--region2-b:#b6639e;--region2-t:#f8e3f0;--region3-f:#58582e;--region3-b:#b6aa63;--region3-t:#f8f4e3;--region4-f:#482966;--region4-b:#9e63b6;--region4-t:#f0e3f8;--region5-f:#21605e;--region5-b:#63b6aa;--region5-t:#e3f8f5;--region6-f:#583e2e;--region6-b:#b68363;--region6-t:#f8e9e3;--region7-f:#36602e;--region7-b:#83b663;--region7-t:#e9f8e3;--region8-f:#58292e;--region8-b:#b66363;--region8-t:#f8e3e3;--region9-f:#213e66;--region9-b:#6383b6;--region9-t:#e3e9f8;
   color-scheme: dark;
 }
@@ -48,15 +51,15 @@ body {
   margin: 0; background: var(--paper); color: var(--ink); font: 400 15px/1.55 var(--body);
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
-  padding-block: 26px 40px;
+  padding-block: 18px 24px;
 }
 [hidden] { display: none !important; }
-.wrap { max-width: 1040px; margin: 0 auto; display: grid; gap: 18px; }
+.wrap { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 
 header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; }
 .kicker { font: 600 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
-h1 { font: 750 clamp(26px, 4.6vw, 40px)/1.05 var(--display); margin: 0; letter-spacing: -.01em; text-wrap: balance; }
-.lede { margin: 8px 0 0; color: var(--muted); max-width: 64ch; }
+h1 { font: 750 clamp(24px, 3.4vw, 34px)/1.05 var(--display); margin: 0; letter-spacing: -.01em; text-wrap: balance; }
+.lede { margin: 6px 0 0; color: var(--muted); max-width: 96ch; }
 .counters { display: flex; flex-wrap: wrap; gap: 8px; }
 .pill { display: flex; align-items: baseline; gap: 8px; padding: 8px 16px; border: 2px solid var(--good-b); border-radius: 999px; background: var(--good-f); color: var(--good-t); }
 .pill span { font: 600 13px var(--body); }
@@ -64,14 +67,24 @@ h1 { font: 750 clamp(26px, 4.6vw, 40px)/1.05 var(--display); margin: 0; letter-s
 
 .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
 .tabs button[aria-selected="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-.blurb { margin: 0; color: var(--muted); font-size: 14px; max-width: 80ch; }
+.pick { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+.blurb { flex: 1 1 340px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.45; }
 
 .stage {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: 20px; align-items: start;
   background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: clamp(14px, 3vw, 24px);
 }
+.stage.coded { grid-template-columns: minmax(0, 1fr) minmax(0, 400px); }
+@media (min-width: 1180px) {
+  /* picture | hidden state | code, so all three stay above the pinned controls */
+  .stage.coded.sided { grid-template-columns: minmax(0, 1fr) minmax(0, 250px) minmax(0, 410px); }
+  .stage.sided .side { display: contents; }
+  .stage.sided .code { order: 3; }
+}
 .stage.solo { grid-template-columns: minmax(0, 1fr); }
-@media (max-width: 780px) { .stage { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 860px) { .stage, .stage.coded { grid-template-columns: minmax(0, 1fr); } .side .code { order: 3; } }
+.side { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.side > * { min-width: 0; }
 .main { display: grid; gap: 22px; min-width: 0; }
 .side { min-width: 0; }
 .viewtitle { font: 700 14px var(--display); margin: 0 0 8px; color: var(--muted); }
@@ -123,6 +136,17 @@ h1 { font: 750 clamp(26px, 4.6vw, 40px)/1.05 var(--display); margin: 0; letter-s
 .mapv .rows { display: grid; gap: 6px; }
 .textv .ln { font: 500 15px var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
 
+/* the notebook's Python, with the running line highlighted */
+.code { padding: 12px 0 10px; }
+.code h2 { padding: 0 14px 8px; }
+.src { position: relative; overflow: auto; max-height: max(230px, calc(100vh - 500px)); font: 500 12.5px/1.6 var(--mono); font-variant-ligatures: none; }
+.src .body { position: relative; padding: 2px 0; }
+.src .cl { position: relative; z-index: 1; display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 10px; padding-right: 10px; }
+.src .cl::before { content: attr(data-n); text-align: right; color: var(--muted); opacity: .6; }
+.src .cl span.t { white-space: pre-wrap; overflow-wrap: anywhere; padding-left: calc(var(--in) * 1ch + 4ch); text-indent: -4ch; }
+.src .bar { position: absolute; left: 0; right: 0; top: 0; z-index: 0; background: var(--hot); border-left: 4px solid var(--accent); }
+.kw { color: var(--kw); } .st { color: var(--str); } .nu { color: var(--num); } .fn { color: var(--fn); }
+
 /* svg views */
 .svgv svg { display: block; width: 100%; height: auto; overflow: visible; }
 .svgv text { font-family: var(--mono); }
@@ -148,13 +172,17 @@ h1 { font: 750 clamp(26px, 4.6vw, 40px)/1.05 var(--display); margin: 0; letter-s
 .legend li { display: flex; align-items: center; gap: 7px; }
 .swatch { width: 16px; height: 16px; border-radius: 5px; }
 
-.say { background: var(--say); border: 1.5px solid var(--say-edge); border-radius: 14px; padding: 14px 18px; min-height: 84px; }
+.say { background: var(--say); border: 1.5px solid var(--say-edge); border-radius: 14px; padding: 12px 18px; min-height: 92px; }
 .say p { margin: 0; max-width: 78ch; }
 .say .l1 { font: 600 17px/1.4 var(--body); }
 .say .l2 { color: var(--muted); margin-top: 4px; }
 .say .key { font: 700 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
 
-.transport { display: grid; gap: 12px; }
+.dock { position: sticky; bottom: 0; z-index: 20; display: grid; gap: 12px; padding: 12px 0 max(12px, env(safe-area-inset-bottom, 0px)); background: linear-gradient(transparent, var(--paper) 14px); }
+@media (max-height: 640px) { .dock { position: static; } }
+.transport { display: grid; gap: 10px; }
+.say.asking { border-style: dashed; border-color: var(--accent); }
+button.toggle[aria-pressed="true"] { background: var(--good-f); border-color: var(--good-b); color: var(--good-t); }
 .buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 button { font: 600 14px var(--body); color: var(--ink); background: var(--surface); border: 1.5px solid var(--line); border-radius: 10px; padding: 8px 14px; cursor: pointer; min-height: 40px; }
 button:hover { border-color: var(--muted); }
@@ -169,6 +197,16 @@ button.primary { background: var(--ink); color: var(--paper); border-color: var(
 .scrub input { width: 100%; accent-color: var(--accent); margin: 0; }
 .ticks { position: absolute; left: 0; right: 0; top: 0; height: 12px; }
 .ticks button { position: absolute; transform: translateX(-50%) rotate(45deg); width: 11px; height: 11px; min-height: 0; padding: 0; border-radius: 2px; background: var(--accent); border: 0; }
+@media (max-width: 620px) {
+  .dock { gap: 8px; padding-top: 10px; }
+  .say { padding: 9px 13px; min-height: 0; }
+  .say .l1 { font-size: 15px; } .say .l2 { font-size: 13.5px; line-height: 1.4; }
+  .buttons { gap: 6px; }
+  .buttons > button { padding: 6px 11px; min-height: 38px; font-size: 13px; }
+  button.primary { min-width: 78px; }
+  #btnRestart, .buttons .lbl, .speed { display: none; }
+  .where { font-size: 11.5px; margin-left: auto; }
+}
 footer { font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 18px; }
 footer a { color: inherit; }
 kbd { font: 500 12px var(--mono); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 0 5px; background: var(--surface); color: var(--ink); }
@@ -185,8 +223,10 @@ kbd { font: 500 12px var(--mono); border: 1px solid var(--line); border-bottom-w
     <div class="counters" id="counters" aria-live="polite"></div>
   </header>
 
-  <div class="tabs" id="tabs" role="tablist" aria-label="Example"></div>
-  <p class="blurb" id="blurb"></p>
+  <div class="pick">
+    <div class="tabs" id="tabs" role="tablist" aria-label="Example"></div>
+    <p class="blurb" id="blurb"></p>
+  </div>
 
   <section class="stage" id="stage" aria-label="Walkthrough">
     <div class="main" id="main"></div>
@@ -194,6 +234,7 @@ kbd { font: 500 12px var(--mono); border: 1px solid var(--line); border-bottom-w
   </section>
   <ul class="legend" id="legend"></ul>
 
+  <div class="dock">
   <div class="say" id="say" aria-live="polite">
     <p class="key" id="sayKey" hidden>Key moment</p>
     <p class="l1" id="say1"></p>
@@ -206,6 +247,8 @@ kbd { font: 500 12px var(--mono); border: 1px solid var(--line); border-bottom-w
       <button id="btnBack" type="button" aria-label="Previous step">◀ Back</button>
       <button id="btnPlay" class="primary" type="button">▶ Play</button>
       <button id="btnNext" type="button" aria-label="Next step">Next ▶</button>
+      <button id="btnNarrate" class="toggle" type="button" aria-pressed="false" title="Read the explanation aloud while it plays" aria-label="Narrate">🔊<span class="lbl"> Narrate</span></button>
+      <button id="btnQuiz" class="toggle" type="button" aria-pressed="false" title="Stop before each key moment and guess what happens next" aria-label="Quiz me">🤔<span class="lbl"> Quiz me</span></button>
       <span class="where" id="where"></span>
       <div class="speed" role="group" aria-label="Playback speed">
         <button type="button" data-speed="0.5" aria-pressed="false">0.5×</button>
@@ -219,17 +262,19 @@ kbd { font: 500 12px var(--mono); border: 1px solid var(--line); border-bottom-w
       <input id="scrub" type="range" min="0" step="1" value="0" aria-label="Step">
     </div>
   </div>
+  </div>
 
   <footer>
     <span>Each step comes from running the notebook's Python solution: the same trace as the GIF in its "Watch It Run" cell. Orange diamonds mark the key moments.</span>
-    <span><kbd>Space</kbd> play or pause · <kbd>←</kbd> <kbd>→</kbd> step</span>
+    <span><kbd>Space</kbd> play or pause · <kbd>←</kbd> <kbd>→</kbd> step · <kbd>N</kbd> narrate · <kbd>Q</kbd> quiz</span>
+    <span><a id="lnkNb">Read the notebook</a> · <a href="./">All walkthroughs</a> · <a href="../">Problem list</a></span>
   </footer>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
 <script>
 "use strict";
-const DATA = {"num":102,"title":"#102 Level Order: one queue, one row per round","subtitle":"Each colour is a finished row. Blue outline = waiting in the queue.","scenarios":[{"name":"LeetCode example","blurb":"Watch round 2 start: the queue holds 9 and 20, so exactly two come out, and 15 and 7 join behind them for round 3 instead of sneaking into row 1.","subtitle":"Each colour is a finished row. Blue outline = waiting in the queue.","frames":[{"main":[{"type":"QueueView","items":[],"title":"Queue","empty":"(empty)"},{"type":"TextView","lines":["answer so far: []"],"title":null,"size":16},{"type":"TreeView","level":[3,9,20,null,null,15,7],"styles":{},"labels":{},"edges":{},"rings":[]}],"side":null,"caption":"Put the root in the queue. Join at the back, leave from the front.","sub":"Each round of the loop will produce one row of the answer.","hold":1.3,"counters":{"round":"-"},"legend":[["#e8590c","just taken out"],["#2f7e9e","in the queue"]]},{"main":[{"type":"QueueView","items":[["3","window"]],"title":"Queue","empty":"(empty)"},{"type":"TextView","lines":["answer so far: []",["current row:   []","active"]],"title":null,"size":16},{"type":"TreeView","level":[3,9,20,null,null,15,7],"styles":{"0":"window"},"labels":{},"edges":{},"rings":[]}],"side":null,"caption":"Round 1: the queue holds 1 node (3). That's this whole row.","sub":"Take out exactly 1. Children added from now on wait for the next round.","hold":1.3,"counters":{"round":1},"legend":[["#e8590c","just taken out"],["#2f7e9e","in the queue"]]},{"main":[{"type":"QueueView","items":[["9","window"],["20","window"]],"title":"Queue","empty":"(empty)"},{"type":"TextView","lines":["answer so far: []",["current row:   [3]","active"]],"title":null,"size":16},{"type":"TreeView","level":[3,9,20,null,null,15,7],"styles":{"0":"region0","1":"window","2":"window"},"labels":{},"edges":{},"rings":[[0,"#e8590c"]]}],"side":null,"caption":"Take out 3 and add it to the current row. 9 and 20 join the back of the queue.","sub":"","hold":1.3,"counters":{"round":1},"legend":[["#e8590c","just taken out"],["#2f7e9e","in the queue"]]},{"main":[{"type":"QueueView","items":[["9","window"],["20","window"]],"title":"Queue","empty":"(empty)"},{"type":"TextView","lines":["answer so far: [[3]]"],"title":null,"size":16},{"type":"TreeView","level":[3,9,20,null,null,15,7],"styles":{"0":"region0","1":"window","2":"window"},"labels":{},"edges":{},"rings":[]}],"side":null,"caption":"Took out 1, as counted. Save row 0: [3].","sub":"","hold":1.3,"counters":{"round":1},"legend":[["#e8590c","just taken out"],["#2f7e9e","in the queue"]]},{"main":[{"type":"QueueView","items":[["9","window"],["20","window"]],"title":"Queue","empty":"(empty)"},{"type":"TextView","lines":["answer so far: [[3]]",["current row:   []","active"]],"title":null,"size":16},{"type":"TreeView","level":[3,9,20,null,null,15,7],"styles":{"0":"region0","1":"window","2":"window"},"labels":{},"edges":{},"rings":[]}],"side":null,"caption":"Round 2: the queue holds 2 nodes (9, 20). That's this whole row.","sub":"Take out exactly 2. Children added from now on wait for the next round.","hold":2.6,"counters":{"round":2},"legend":[["#e8590c","just taken out"],["#2f7e9e","in the queue"]]},{"main":[{"type":"QueueView","items":[["20","window"]],"title":"Queue","empty":"(empty)"},{"type":"TextView","lines":["answer so far: [[3]]",["current row:   [9]","active"]],"title":null,"size":16},{"type":"TreeView","level":[3,9,20,null,null,15,7],"styles":{"0":"region0","1":"region2","2":"window"},"labels":{},"edges":{},"rings":[[1,"#e8590c"]]}],"side":null,"caption":"Take out 9 and add it to the current row. It has no children.","sub":"","hold":1.3,"counters":{"round":2},"legend":[["#e8590c","just taken out"],["#2f7e9e","in the queue"]]},{"main":[{"type":"QueueView","items":[["15","window"],["7","window"]],"title":"Queue","empty":"(empty)"},{"type":"TextView","lines":["answer so far: [[3]]",["current row:   [9, 20]","active"]],"title":null,"size":16},{"type":"TreeView","level":[3,9,20,null,null,15,7],"styles":{"0":"region0","1":"region2","2":"region2","5":"window","6":"window"},"labels":{},"edges":{},"rings":[[2,"#e8590c"]]}],"side":null,"caption":"Take out 20 and add it to the current row. 15 and 7 join the back of the queue.","sub":"They're behind everything from this row, so they can't sneak into it.","hold":2.6,"counters":{"round":2},"legend":[["#e8590c","just taken out"],["#2f7e9e","in the queue"]]},{"main":[{"type":"QueueView","items":[["15","window"],["7","window"]],"title":"Queue","empty":"(empty)"},{"type":"TextView","lines":["answer so far: [[3], [9, 20]]"],"title":null,"size":16},{"type":"TreeView","level":[3,9,20,null,null,15,7],"styles":{"0":"region0","1":"region2","2":"region2","5":"window","6":"window"},"labels":{},"edges":{},"rings":[]}],"side":null,"caption":"Took out 2, as counted. Save row 1: [9, 20].","sub":"","hold":1.3,"counters":{"round":2},"legend":[["#e8590c","just taken out"],["#2f7e9e","in the queue"]]},{"main":[{"type":"QueueView","items":[["15","window"],["7","window"]],"title":"Queue","empty":"(empty)"},{"type":"TextView","lines":["answer so far: [[3], [9, 20]]",["current row:   []","active"]],"title":null,"size":16},{"type":"TreeView","level":[3,9,20,null,null,15,7],"styles":{"0":"region0","1":"region2","2":"region2","5":"window","6":"window"},"labels":{},"edges":{},"rings":[]}],"side":null,"caption":"Round 3: the queue holds 2 nodes (15, 7). That's this whole row.","sub":"Take out exactly 2. Children added from now on wait for the next round.","hold":1.3,"counters":{"round":3},"legend":[["#e8590c","just taken out"],["#2f7e9e","in the queue"]]},{"main":[{"type":"QueueView","items":[["7","window"]],"title":"Queue","empty":"(empty)"},{"type":"TextView","lines":["answer so far: [[3], [9, 20]]",["current row:   [15]","active"]],"title":null,"size":16},{"type":"TreeView","level":[3,9,20,null,null,15,7],"styles":{"0":"region0","1":"region2","2":"region2","5":"region3","6":"window"},"labels":{},"edges":{},"rings":[[5,"#e8590c"]]}],"side":null,"caption":"Take out 15 and add it to the current row. It has no children.","sub":"","hold":1.3,"counters":{"round":3},"legend":[["#e8590c","just taken out"],["#2f7e9e","in the queue"]]},{"main":[{"type":"QueueView","items":[],"title":"Queue","empty":"(empty)"},{"type":"TextView","lines":["answer so far: [[3], [9, 20]]",["current row:   [15, 7]","active"]],"title":null,"size":16},{"type":"TreeView","level":[3,9,20,null,null,15,7],"styles":{"0":"region0","1":"region2","2":"region2","5":"region3","6":"region3"},"labels":{},"edges":{},"rings":[[6,"#e8590c"]]}],"side":null,"caption":"Take out 7 and add it to the current row. It has no children.","sub":"","hold":1.3,"counters":{"round":3},"legend":[["#e8590c","just taken out"],["#2f7e9e","in the queue"]]},{"main":[{"type":"QueueView","items":[],"title":"Queue","empty":"(empty)"},{"type":"TextView","lines":["answer so far: [[3], [9, 20], [15, 7]]"],"title":null,"size":16},{"type":"TreeView","level":[3,9,20,null,null,15,7],"styles":{"0":"region0","1":"region2","2":"region2","5":"region3","6":"region3"},"labels":{},"edges":{},"rings":[]}],"side":null,"caption":"Took out 2, as counted. Save row 2: [15, 7].","sub":"","hold":1.3,"counters":{"round":3},"legend":[["#e8590c","just taken out"],["#2f7e9e","in the queue"]]},{"main":[{"type":"QueueView","items":[],"title":"Queue","empty":"(empty)"},{"type":"TextView","lines":["answer so far: [[3], [9, 20], [15, 7]]"],"title":null,"size":16},{"type":"TreeView","level":[3,9,20,null,null,15,7],"styles":{"0":"region0","1":"region2","2":"region2","5":"region3","6":"region3"},"labels":{},"edges":{},"rings":[]}],"side":null,"caption":"The queue is empty. Answer: [[3], [9, 20], [15, 7]].","sub":"Every node went in once and came out once: O(n).","hold":4.0,"counters":{"round":3},"legend":[["#e8590c","just taken out"],["#2f7e9e","in the queue"]]}]}],"colors":{"#1f2430":"var(--cursor)","#e8590c":"var(--active-b)","#c92a2a":"var(--bad-b)","#c5ccd6":"var(--plain-b)","#2f9e58":"var(--region0-b)","#dde1e7":"var(--muted-b)","#2f7e9e":"var(--region1-b)","#b08a4a":"var(--land-b)","#9e8e2f":"var(--region3-b)","#9e2f7e":"var(--region2-b)","#7e2f9e":"var(--region4-b)","#2f9e8e":"var(--region5-b)","#9e5a2f":"var(--region6-b)","#5a9e2f":"var(--region7-b)","#9e2f2f":"var(--region8-b)","#2f5a9e":"var(--region9-b)"}};
+const DATA = {"num":102,"title":"#102 Level Order: one queue, one row per round","subtitle":"Each colour is a finished row. Blue outline = waiting in the queue.","code":["from collections import deque","class Solution:","    def levelOrder(self, root) -> list[list[int]]:","        if not root:","            return []","        result, queue = [], deque([root])","        while queue:","            level = []","            for _ in range(len(queue)):","                node = queue.popleft()","                level.append(node.val)","                if node.left:  queue.append(node.left)","                if node.right: queue.append(node.right)","            result.append(level)","        return result"],"scenarios":[{"name":"LeetCode example","blurb":"Watch round 2 start: the queue holds 9 and 20, so exactly two come out, and 15 and 7 join behind them for round 3 instead of sneaking into row 1.","subtitle":"Each colour is a finished row. Blue outline = waiting in the queue.","frames":[{"main":[{"type":"QueueView","items":[],"title":"Queue","empty":"(empty)"},{"type":"TextView","lines":["answer so far: []"],"title":null,"size":16},{"type":"TreeView","level":[3,9,20,null,null,15,7],"styles":{},"labels":{},"edges":{},"rings":[]}],"side":null,"caption":"Put the root in the queue. Join at the back, leave from the front.","sub":"Each round of the loop will produce one row of the answer.","hold":1.3,"counters":{"round":"-"},"legend":[["#e8590c","just taken out"],["#2f7e9e","in the queue"]],"line":null},{"main":[{"type":"QueueView","items":[["3","window"]],"title":"Queue","empty":"(empty)"},{"type":"TextView","lines":["answer so far: []",["current row:   []","active"]],"title":null,"size":16},{"type":"TreeView","level":[3,9,20,null,null,15,7],"styles":{"0":"window"},"labels":{},"edges":{},"rings":[]}],"side":null,"caption":"Round 1: the queue holds 1 node (3). That's this whole row.","sub":"Take out exactly 1. Children added from now on wait for the next round.","hold":1.3,"counters":{"round":1},"legend":[["#e8590c","just taken out"],["#2f7e9e","in the queue"]],"line":7},{"main":[{"type":"QueueView","items":[["9","window"],["20","window"]],"title":"Queue","empty":"(empty)"},{"type":"TextView","lines":["answer so far: []",["current row:   [3]","active"]],"title":null,"size":16},{"type":"TreeView","level":[3,9,20,null,null,15,7],"styles":{"0":"region0","1":"window","2":"window"},"labels":{},"edges":{},"rings":[[0,"#e8590c"]]}],"side":null,"caption":"Take out 3 and add it to the current row. 9 and 20 join the back of the queue.","sub":"","hold":1.3,"counters":{"round":1},"legend":[["#e8590c","just taken out"],["#2f7e9e","in the queue"]],"line":12},{"main":[{"type":"QueueView","items":[["9","window"],["20","window"]],"title":"Queue","empty":"(empty)"},{"type":"TextView","lines":["answer so far: [[3]]"],"title":null,"size":16},{"type":"TreeView","level":[3,9,20,null,null,15,7],"styles":{"0":"region0","1":"window","2":"window"},"labels":{},"edges":{},"rings":[]}],"side":null,"caption":"Took out 1, as counted. Save row 0: [3].","sub":"","hold":1.3,"counters":{"round":1},"legend":[["#e8590c","just taken out"],["#2f7e9e","in the queue"]],"line":13},{"main":[{"type":"QueueView","items":[["9","window"],["20","window"]],"title":"Queue","empty":"(empty)"},{"type":"TextView","lines":["answer so far: [[3]]",["current row:   []","active"]],"title":null,"size":16},{"type":"TreeView","level":[3,9,20,null,null,15,7],"styles":{"0":"region0","1":"window","2":"window"},"labels":{},"edges":{},"rings":[]}],"side":null,"caption":"Round 2: the queue holds 2 nodes (9, 20). That's this whole row.","sub":"Take out exactly 2. Children added from now on wait for the next round.","hold":2.6,"counters":{"round":2},"legend":[["#e8590c","just taken out"],["#2f7e9e","in the queue"]],"line":7},{"main":[{"type":"QueueView","items":[["20","window"]],"title":"Queue","empty":"(empty)"},{"type":"TextView","lines":["answer so far: [[3]]",["current row:   [9]","active"]],"title":null,"size":16},{"type":"TreeView","level":[3,9,20,null,null,15,7],"styles":{"0":"region0","1":"region2","2":"window"},"labels":{},"edges":{},"rings":[[1,"#e8590c"]]}],"side":null,"caption":"Take out 9 and add it to the current row. It has no children.","sub":"","hold":1.3,"counters":{"round":2},"legend":[["#e8590c","just taken out"],["#2f7e9e","in the queue"]],"line":12},{"main":[{"type":"QueueView","items":[["15","window"],["7","window"]],"title":"Queue","empty":"(empty)"},{"type":"TextView","lines":["answer so far: [[3]]",["current row:   [9, 20]","active"]],"title":null,"size":16},{"type":"TreeView","level":[3,9,20,null,null,15,7],"styles":{"0":"region0","1":"region2","2":"region2","5":"window","6":"window"},"labels":{},"edges":{},"rings":[[2,"#e8590c"]]}],"side":null,"caption":"Take out 20 and add it to the current row. 15 and 7 join the back of the queue.","sub":"They're behind everything from this row, so they can't sneak into it.","hold":2.6,"counters":{"round":2},"legend":[["#e8590c","just taken out"],["#2f7e9e","in the queue"]],"line":12},{"main":[{"type":"QueueView","items":[["15","window"],["7","window"]],"title":"Queue","empty":"(empty)"},{"type":"TextView","lines":["answer so far: [[3], [9, 20]]"],"title":null,"size":16},{"type":"TreeView","level":[3,9,20,null,null,15,7],"styles":{"0":"region0","1":"region2","2":"region2","5":"window","6":"window"},"labels":{},"edges":{},"rings":[]}],"side":null,"caption":"Took out 2, as counted. Save row 1: [9, 20].","sub":"","hold":1.3,"counters":{"round":2},"legend":[["#e8590c","just taken out"],["#2f7e9e","in the queue"]],"line":13},{"main":[{"type":"QueueView","items":[["15","window"],["7","window"]],"title":"Queue","empty":"(empty)"},{"type":"TextView","lines":["answer so far: [[3], [9, 20]]",["current row:   []","active"]],"title":null,"size":16},{"type":"TreeView","level":[3,9,20,null,null,15,7],"styles":{"0":"region0","1":"region2","2":"region2","5":"window","6":"window"},"labels":{},"edges":{},"rings":[]}],"side":null,"caption":"Round 3: the queue holds 2 nodes (15, 7). That's this whole row.","sub":"Take out exactly 2. Children added from now on wait for the next round.","hold":1.3,"counters":{"round":3},"legend":[["#e8590c","just taken out"],["#2f7e9e","in the queue"]],"line":7},{"main":[{"type":"QueueView","items":[["7","window"]],"title":"Queue","empty":"(empty)"},{"type":"TextView","lines":["answer so far: [[3], [9, 20]]",["current row:   [15]","active"]],"title":null,"size":16},{"type":"TreeView","level":[3,9,20,null,null,15,7],"styles":{"0":"region0","1":"region2","2":"region2","5":"region3","6":"window"},"labels":{},"edges":{},"rings":[[5,"#e8590c"]]}],"side":null,"caption":"Take out 15 and add it to the current row. It has no children.","sub":"","hold":1.3,"counters":{"round":3},"legend":[["#e8590c","just taken out"],["#2f7e9e","in the queue"]],"line":12},{"main":[{"type":"QueueView","items":[],"title":"Queue","empty":"(empty)"},{"type":"TextView","lines":["answer so far: [[3], [9, 20]]",["current row:   [15, 7]","active"]],"title":null,"size":16},{"type":"TreeView","level":[3,9,20,null,null,15,7],"styles":{"0":"region0","1":"region2","2":"region2","5":"region3","6":"region3"},"labels":{},"edges":{},"rings":[[6,"#e8590c"]]}],"side":null,"caption":"Take out 7 and add it to the current row. It has no children.","sub":"","hold":1.3,"counters":{"round":3},"legend":[["#e8590c","just taken out"],["#2f7e9e","in the queue"]],"line":12},{"main":[{"type":"QueueView","items":[],"title":"Queue","empty":"(empty)"},{"type":"TextView","lines":["answer so far: [[3], [9, 20], [15, 7]]"],"title":null,"size":16},{"type":"TreeView","level":[3,9,20,null,null,15,7],"styles":{"0":"region0","1":"region2","2":"region2","5":"region3","6":"region3"},"labels":{},"edges":{},"rings":[]}],"side":null,"caption":"Took out 2, as counted. Save row 2: [15, 7].","sub":"","hold":1.3,"counters":{"round":3},"legend":[["#e8590c","just taken out"],["#2f7e9e","in the queue"]],"line":13},{"main":[{"type":"QueueView","items":[],"title":"Queue","empty":"(empty)"},{"type":"TextView","lines":["answer so far: [[3], [9, 20], [15, 7]]"],"title":null,"size":16},{"type":"TreeView","level":[3,9,20,null,null,15,7],"styles":{"0":"region0","1":"region2","2":"region2","5":"region3","6":"region3"},"labels":{},"edges":{},"rings":[]}],"side":null,"caption":"The queue is empty. Answer: [[3], [9, 20], [15, 7]].","sub":"Every node went in once and came out once: O(n).","hold":4.0,"counters":{"round":3},"legend":[["#e8590c","just taken out"],["#2f7e9e","in the queue"]],"line":14}]}],"colors":{"#1f2430":"var(--cursor)","#e8590c":"var(--active-b)","#c92a2a":"var(--bad-b)","#c5ccd6":"var(--plain-b)","#2f9e58":"var(--region0-b)","#dde1e7":"var(--muted-b)","#2f7e9e":"var(--region1-b)","#b08a4a":"var(--land-b)","#9e8e2f":"var(--region3-b)","#9e2f7e":"var(--region2-b)","#7e2f9e":"var(--region4-b)","#2f9e8e":"var(--region5-b)","#9e5a2f":"var(--region6-b)","#5a9e2f":"var(--region7-b)","#9e2f2f":"var(--region8-b)","#2f5a9e":"var(--region9-b)"}};
 const KEY_HOLD = 2.5;
 const M = window.Motion;
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -737,6 +782,80 @@ function renderAny(v, host, slot) {
   });
 }
 
+// ------------------------------------------------------------ code panel
+const KW = /^(def|class|return|if|elif|else|for|while|in|not|and|or|is|None|True|False|break|continue|pass|import|from|as|lambda|nonlocal|global|self|with|try|except|raise|yield|del)$/;
+function colour(line) {
+  const out = document.createDocumentFragment();
+  const re = /("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|(\d[\w.]*)|([A-Za-z_]\w*)|([^\w"']+|["'])/g;
+  let m;
+  while ((m = re.exec(line))) {
+    const t = m[0];
+    const cls = m[1] ? "st" : m[2] ? "nu" : m[3] ? (KW.test(t) ? "kw" : line[re.lastIndex] === "(" ? "fn" : "") : "";
+    out.appendChild(cls ? h("span", cls, t) : document.createTextNode(t));
+  }
+  return out;
+}
+const CODE = DATA.code || [];
+let codeEl = null, codeBar = null, codeRows = [];
+if (CODE.length) {
+  codeEl = panel("The code", "Python, comments left out");
+  codeEl.classList.add("code");
+  const src = h("div", "src"), body = h("div", "body");
+  src.tabIndex = 0; src.setAttribute("aria-label", "The notebook's Python solution");
+  codeBar = h("div", "bar"); codeBar.hidden = true;
+  body.appendChild(codeBar);
+  CODE.forEach((t, i) => { const r = h("div", "cl"); r.dataset.n = i + 1;
+    const c = h("span", "t"); c.style.setProperty("--in", t.length - t.trimStart().length); c.appendChild(colour(t.trimStart())); r.appendChild(c); body.appendChild(r); codeRows.push(r); });
+  src.appendChild(body); codeEl.appendChild(src);
+}
+function showLine(k, smooth) {
+  if (!codeEl) return;
+  const row = codeRows[k];
+  codeRows.forEach((r) => r.removeAttribute("aria-current"));
+  if (!row) { codeBar.hidden = true; return; }
+  row.setAttribute("aria-current", "true");
+  const from = codeBar.hidden ? null : codeBar.offsetTop, to = row.offsetTop;
+  codeBar.hidden = false;
+  codeBar.style.top = to + "px"; codeBar.style.height = row.offsetHeight + "px";
+  if (smooth && from !== null && from !== to) anim(codeBar, { y: [from - to, 0] }, { duration: 0.22 });
+  const src = codeEl.querySelector(".src");
+  if (to < src.scrollTop + 24 || to + row.offsetHeight > src.scrollTop + src.clientHeight - 24)
+    src.scrollTo({ top: Math.max(0, to - src.clientHeight / 2), behavior: smooth && !reduced ? "smooth" : "auto" });
+}
+
+// ------------------------------------------------------------ narration
+// The browser's own speech: free, no network, nothing to record. Steps held
+// under a second are bookkeeping; they pass silently so it keeps moving.
+const synth = window.speechSynthesis;
+const SPEAK_HOLD = 1;
+let narrate = false, speech = 0;
+function speakable(t) {
+  return t
+    .replace(/O\(([^()]*(?:\([^()]*\))?[^()]*)\)/g, " O of $1 ")
+    .replace(/(\w)\[([^[\]]+)\]\[([^[\]]+)\]/g, "$1 $2, $3")
+    .replace(/(\w)\[([^[\]]+)\]/g, "$1 at $2")
+    .replace(/(\d)\s*\.\.\s*(\d)/g, "$1 to $2")
+    .replace(/(\w)\(([^()]*)\)/g, "$1 $2")
+    .replace(/["“”`]/g, "").replace(/(^|[\s(=:])['‘]/g, "$1").replace(/['’](?=[\s,.)=:;?!]|$)/g, "")
+    .replace(/\/\//g, " divided by ").replace(/!=|≠/g, " is not ").replace(/<=|≤/g, " is at most ").replace(/>=|≥/g, " is at least ")
+    .replace(/->|→/g, ", then ").replace(/\+=/g, " goes up by ").replace(/-=/g, " goes down by ").replace(/==?/g, " equals ")
+    .replace(/</g, " is less than ").replace(/>/g, " is more than ").replace(/×/g, " times ").replace(/\+/g, " plus ")
+    .replace(/%/g, " mod ").replace(/²/g, " squared").replace(/∞/g, " infinity ").replace(/−/g, " minus ")
+    .replace(/[_[\]{}|#*]/g, " ").replace(/\s+([,.:;?!])/g, "$1").replace(/\s+/g, " ").trim();
+}
+function hush() { speech++; if (synth) synth.cancel(); }
+function speak(text, done) {
+  hush();
+  const mine = speech, u = new SpeechSynthesisUtterance(speakable(text));
+  u.lang = "en-US"; u.rate = { 0.5: 0.8, 1: 1, 2: 1.4, 4: 1.8 }[speed] || 1;
+  let guard = 0;
+  const end = () => { if (mine !== speech) return; clearTimeout(guard); speech++; if (done) done(); };
+  u.onend = end; u.onerror = end;
+  guard = setTimeout(end, 3000 + (text.split(/\s+/).length * 600) / u.rate);   // some browsers never report the end
+  synth.speak(u);
+}
+const words = (f) => f.caption + " " + (f.sub || "");
+
 // ------------------------------------------------------------ player
 let sc = 0, idx = 0, prev = -1, playing = false, speed = 1, timer = null;
 const frames = () => DATA.scenarios[sc].frames;
@@ -746,11 +865,19 @@ function render(i, smooth) {
   forward = smooth && i === prev + 1;
   smoothNext = !!smooth;
   curKeys = new Map();
+  // A step with nothing to picture shows its side panel in the picture's place.
+  let mains = f.main.filter((v) => v.type !== "TextView" || v.title || (v.lines || []).some((l) => item(l).text.trim()));
+  let sideView = f.side;
+  if (!mains.length && sideView) { mains = [sideView]; sideView = null; }
   const main = $("main"), side = $("side");
   main.replaceChildren(); side.replaceChildren();
-  $("stage").classList.toggle("solo", !f.side);
-  f.main.forEach((v, k) => { const host = h("div"); main.appendChild(host); renderAny(v, host, `m${k}`); });
-  if (f.side) renderAny(f.side, side, "side");
+  $("stage").classList.toggle("solo", !sideView && !codeEl);
+  $("stage").classList.toggle("coded", !!codeEl);
+  $("stage").classList.toggle("sided", !!codeEl && !!sideView);
+  if (codeEl) side.appendChild(codeEl);
+  mains.forEach((v, k) => { const host = h("div"); main.appendChild(host); renderAny(v, host, `m${k}`); });
+  if (sideView) { const host = h("div"); side.appendChild(host); renderAny(sideView, host, "side"); }
+  showLine(f.line, smooth);
   prevKeys = curKeys;
   requestAnimationFrame(() => flipAll($("stage")));
 
@@ -768,6 +895,8 @@ function render(i, smooth) {
   const lg = $("legend"); lg.replaceChildren();
   (f.legend || []).forEach(([c, t]) => { const li = h("li"); const sw = h("span", "swatch"); sw.style.boxShadow = `inset 0 0 0 3px ${col(c)}`; li.appendChild(sw); li.appendChild(document.createTextNode(t)); lg.appendChild(li); });
 
+  $("say").classList.remove("asking");
+  $("sayKey").textContent = "Key moment";
   $("sayKey").hidden = f.hold < KEY_HOLD;
   $("say1").textContent = f.caption;
   $("say2").textContent = f.sub || "";
@@ -778,30 +907,66 @@ function render(i, smooth) {
   $("where").textContent = `Step ${i + 1} of ${frames().length}`;
   $("btnBack").disabled = i === 0;
   $("btnNext").disabled = i === frames().length - 1;
-  if (!playing) $("btnPlay").textContent = i === frames().length - 1 ? "↻ Replay" : "▶ Play";
+  if (!playing) $("btnPlay").textContent = i === last() ? "↻ Replay" : "▶ Play";
   prev = i;
 }
 
-function go(i, smooth = true) {
-  idx = Math.max(0, Math.min(frames().length - 1, i));
+const last = () => frames().length - 1;
+let quiz = false, asking = false, askedAt = -9;
+
+function go(i, smooth = true) {               // jump: scrubber, Back, diamonds
+  asking = false; hush(); clearTimeout(timer);
+  $("btnNext").textContent = "Next ▶";
+  idx = Math.max(0, Math.min(last(), i));
   render(idx, smooth);
-  if (playing) schedule();
+  if (playing) schedule(); else if (narrate && smooth) speak(words(frames()[idx]));
+}
+function advance() {                          // one step on: Next, or the player
+  if (idx >= last()) return;
+  const next = frames()[idx + 1], ending = idx + 1 === last();
+  if (quiz && !asking && next.hold >= KEY_HOLD && (ending || idx - askedAt > 1)) { ask(ending); return; }
+  go(idx + 1);
+}
+function ask(ending) {
+  asking = true; askedAt = idx; clearTimeout(timer);
+  $("say").classList.add("asking");
+  $("sayKey").textContent = "Your turn"; $("sayKey").hidden = false;
+  $("say1").textContent = ending ? "Last step. What's the final answer?" : "A key moment is next. What do you think happens?";
+  $("say2").textContent = "Decide first, then press Show me.";
+  $("btnNext").textContent = "Show me ▶";
+  if (narrate) speak($("say1").textContent);
 }
 function schedule() {
   clearTimeout(timer);
-  if (idx >= frames().length - 1) { setPlaying(false); return; }
-  timer = setTimeout(() => { idx += 1; render(idx, true); schedule(); }, (frames()[idx].hold * 1000) / speed);
+  const f = frames()[idx], end = idx >= last();
+  const on = () => (end ? setPlaying(false) : advance());
+  if (narrate && f.hold >= SPEAK_HOLD) speak(words(f), () => { timer = setTimeout(on, 260 / speed); });
+  else if (end) setPlaying(false);
+  else timer = setTimeout(on, (f.hold * 1000) / speed);
 }
 function setPlaying(on) {
   playing = on;
-  if (on && idx >= frames().length - 1) { idx = 0; prev = -1; lastRects = new Map(); prevKeys = new Map(); render(0, false); }
-  $("btnPlay").textContent = on ? "❚❚ Pause" : idx >= frames().length - 1 ? "↻ Replay" : "▶ Play";
-  if (on) schedule(); else clearTimeout(timer);
+  if (on && idx >= last()) { idx = 0; prev = -1; askedAt = -9; lastRects = new Map(); prevKeys = new Map(); render(0, false); }
+  $("btnPlay").textContent = on ? "❚❚ Pause" : idx >= last() ? "↻ Replay" : "▶ Play";
+  if (!on) { clearTimeout(timer); hush(); }
+  else if (asking) go(idx + 1);
+  else schedule();
 }
+function setNarrate(on) {
+  if (!synth) return;
+  narrate = on; $("btnNarrate").setAttribute("aria-pressed", String(on)); remember("wt_narrate", on);
+  if (!on) { hush(); if (playing) schedule(); }
+  else if (playing) schedule(); else if (idx || prev >= 0) speak(words(frames()[idx]));
+}
+function setQuiz(on) {
+  quiz = on; $("btnQuiz").setAttribute("aria-pressed", String(on)); remember("wt_quiz", on);
+  if (!on && asking) go(idx, false);
+}
+function remember(k, on) { try { localStorage.setItem(k, on ? "on" : "off"); } catch (e) { /* private window */ } }
 
 function selectScenario(k) {
   setPlaying(false);
-  sc = k; idx = 0; prev = -1; lastRects = new Map(); prevKeys = new Map();
+  sc = k; idx = 0; prev = -1; asking = false; askedAt = -9; lastRects = new Map(); prevKeys = new Map();
   document.querySelectorAll("#tabs button").forEach((b, j) => b.setAttribute("aria-selected", String(j === k)));
   $("blurb").textContent = DATA.scenarios[k].blurb;
   $("subtitle").textContent = DATA.scenarios[k].subtitle || DATA.subtitle;
@@ -831,7 +996,12 @@ DATA.scenarios.forEach((scn, k) => {
 if (DATA.scenarios.length < 2) $("tabs").hidden = true;
 
 $("btnPlay").onclick = () => setPlaying(!playing);
-$("btnNext").onclick = () => go(idx + 1);
+$("btnNext").onclick = advance;
+$("btnNarrate").onclick = () => setNarrate(!narrate);
+$("btnQuiz").onclick = () => setQuiz(!quiz);
+if (!synth) $("btnNarrate").hidden = true;
+try { if (localStorage.getItem("wt_quiz") === "on") setQuiz(true); } catch (e) { /* private window */ }
+$("lnkNb").href = `https://github.com/sanjay-bhat/ProgrammingConcepts/blob/main/leetcode/${String(DATA.num).padStart(4, "0")}.ipynb`;
 $("btnBack").onclick = () => go(idx - 1);
 $("btnRestart").onclick = () => { setPlaying(false); prev = -1; go(0, false); };
 $("scrub").oninput = (e) => go(+e.target.value, false);
@@ -842,11 +1012,15 @@ document.querySelectorAll(".speed button").forEach((b) => b.onclick = () => {
 });
 document.addEventListener("keydown", (ev) => {
   if (ev.target.closest && ev.target.closest("input, textarea, button")) { if (ev.key === " ") return; }
-  if (ev.key === " ") { ev.preventDefault(); setPlaying(!playing); }
-  else if (ev.key === "ArrowRight") { ev.preventDefault(); go(idx + 1); }
+  if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
+  if (ev.key === " ") { ev.preventDefault(); if (asking) advance(); else setPlaying(!playing); }
+  else if (ev.key === "ArrowRight") { ev.preventDefault(); advance(); }
+  else if (ev.key === "n" || ev.key === "N") setNarrate(!narrate);
+  else if (ev.key === "q" || ev.key === "Q") setQuiz(!quiz);
   else if (ev.key === "ArrowLeft") { ev.preventDefault(); go(idx - 1); }
 });
 let rz = null;
+window.addEventListener("pagehide", hush);
 window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => render(idx, false), 120); });
 selectScenario(0);
 if (document.fonts) document.fonts.ready.then(() => render(idx, false));

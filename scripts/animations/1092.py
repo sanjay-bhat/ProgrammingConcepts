@@ -32,6 +32,20 @@ NOTES_GREEDY = {
 }
 
 
+class Words(View):
+    """Both words, one below the other, in the side panel."""
+
+    def __init__(self, kids):
+        self.kids = kids
+
+    def draw(self, p, box):
+        y = box[1]
+        for v in self.kids:
+            v.draw(p, (box[0], y, box[2], box[3]))
+            y += v.used + 26
+        self.used = y - box[1]
+
+
 def by_steps(a, b):
     """The slow, certain length: write letters, and count how many it takes until both words are used up."""
     at, n = {(0, 0)}, 0
@@ -157,7 +171,7 @@ def words(e, str1, str2, notes, seen):
 
 
 def build(str1, str2, subtitle, notes=None):
-    sc = Scene('#1092 Shortest Common Supersequence', subtitle, side_width=390)
+    sc = Scene('#1092 Shortest Common Supersequence', subtitle, side_width=300)
     m, n = len(str1), len(str2)
     seen, path = set(), []
     for e in trace(str1, str2):
@@ -187,21 +201,22 @@ def build(str1, str2, subtitle, notes=None):
                     b[c-1] = 'good' if k == 'both' else 'active'
             elif k == 'filled':
                 styles[(m, n)] = 'active'
-        views = [ArrayView(list(str1), a, title='str1', indices=False, cell=50), ArrayView(list(str2), b, title='str2', indices=False, cell=50)]
+        both = Words([ArrayView(list(str1), a, title='str1', indices=False, cell=44), ArrayView(list(str2), b, title='str2', indices=False, cell=44)])
+        row, st = ['?'], {0: 'muted'}
         if full:
             size, out = m + n - dp[-1][-1], e['out']
             row = [None] * (size - len(out)) + list(out)
             st = {i: 'good' if v else 'plain' for i, v in enumerate(row)}
             if k not in ('filled', 'done'):
                 st[size - len(out)] = 'active'
-            views += [TextView([], title='The new word, written from its end'), ArrayView(row, st, indices=False, cell=50)]
         table = DPTableView(shown, row_labels=['-'] + list(str1), col_labels=['-'] + list(str2), styles=styles, rings=rings,
                             title='Shared letters (str1 down, str2 across)', max_cell=54, font=18)
+        views = [ArrayView(row, st, title='new word', indices=False, cell=46), table]
         cap, sub, hold = words(e, str1, str2, notes, seen)
         counters = {'length': len(e['out'])} if full else {'shared': dp[r][c]}
         lg = [(ACTIVE, 'looked at now'), (style('window')[1], 'neighbors, still in play'), (style('gold')[1], 'the way back')] if full else [
             (ACTIVE, 'compared now'), (style('window')[1], 'in play'), (style('good')[1], 'counted on from here')]
-        sc.frame(views, cap, sub, hold, side=table, counters=counters, legend=lg)
+        sc.frame(views, cap, sub, hold, side=both, counters=counters, legend=lg)
     return sc
 
 

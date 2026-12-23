@@ -333,8 +333,8 @@ def build(run, subtitle, notes=None):
         views = []
         for name, sem in zip(THREADS, SEMS):
             state = e['state'].get(name, 'ready')
-            text = {'running': 'running', 'ready': 'could run', 'waits': f'waits for {sem}', 'done': 'done'}[state]
-            views.append(ChipsView([(text, look[state]), f'printed {printed[name]} of {due[name]}'], f'Thread {name}', size=17))
+            text = {'running': 'running', 'ready': 'could run', 'waits': f'waits: {sem}', 'done': 'done'}[state]
+            views.append(ChipsView([(text, look[state]), f'printed {printed[name]}/{due[name]}'], f'Thread {name}', size=17))
         last = len(e['out']) - 1 if e['kind'] == 'print' else None
         views.append(ChipsView([(w, 'active' if j == last else 'good' if e['kind'] == 'end' else 'plain') for j, w in enumerate(e['out'])],
                                'Output', empty='(nothing yet)', size=18))

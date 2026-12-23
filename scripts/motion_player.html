@@ -706,7 +706,8 @@ function tableLike(v, host, slot) {
   if (v.title) wrap.appendChild(h("p", "viewtitle", v.title));
   host.appendChild(wrap);
   const gap = v.gap || 4;
-  const avail = Math.max(180, host.clientWidth - (v.rl ? 40 : 0));
+  const labels = v.rl ? Math.max(40, Math.ceil(Math.max(...v.rl.map((t) => String(t ?? "").length)) * 7.4) + gap) : 0;
+  const avail = Math.max(180, host.clientWidth - labels);
   const size = Math.max(20, Math.min((v.max_cell || 54) * cellFit, Math.floor((avail - gap * (cols - 1)) / cols)));
   const tbl = h("div", "tbl");
   tbl.style.gridTemplateColumns = (v.rl ? "auto " : "") + `repeat(${cols}, ${size}px)`;

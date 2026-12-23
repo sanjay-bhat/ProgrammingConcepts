@@ -144,8 +144,10 @@ Keep descriptions concise — an entry-level developer should understand them wi
 
 - Only implement the **optimal** approach (brute force is explained in prose, not coded).
 - Every cell must paste into LeetCode as is: `class Solution` / `impl Solution` around the
-  function, and LeetCode's own method name and node types. The audit's `not_callable` checks
-  the wrapper and that the Python parses; the name and types are on you.
+  function, and LeetCode's own method name and node types. Don't redefine what LeetCode
+  supplies (Go `package`/`main`, Rust `struct Solution;`, `ListNode`, `TreeNode`): keep a node
+  type as a comment, for readers running the cell on its own. The audit's `not_callable` checks
+  these and that the Python parses; the name and types are on you.
   `python3.14 scripts/check_rust.py N` compiles the Rust cell; run it on every notebook you touch.
 - All four languages use the **same comment structure** so the logic can be followed across languages.
 - Comments explain the *why*, not the *what* — e.g., "Calculate the complement needed to hit the target" not "subtract nums[i] from target".

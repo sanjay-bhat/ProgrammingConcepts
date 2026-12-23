@@ -13,11 +13,14 @@ you can play, pause, scrub and step through, animated with Motion.
 
 A script also defines `hard()`, returning `(scene, blurb)`, or a list of one
 or two of them, for harder inputs than LeetCode's sample. Each appears as
-its own tab on the page. The GIF
+its own tab on the page. The page
+also shows the notebook's Python with the running line highlighted, worked out
+automatically by motion_code.py. The GIF
 stays on the standard example; the hard one lives only on the page, where the
 reader can scrub through a long trace.
 """
 import argparse
+import contextlib
 import importlib.util
 import json
 import os
@@ -28,9 +31,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import anim_lib  # noqa: E402
+import nbcells  # noqa: E402
+from motion_code import LineTracker  # noqa: E402
 
 PAGES_URL = 'https://sanjay-bhat.github.io/ProgrammingConcepts/walkthroughs/{num:04d}.html'
 LINK_MARK = 'Step through it yourself'
+# Below this share of steps with a known line, the walkthrough isn't really playing the
+# notebook's code (#62 draws a table; its solution is a formula), so the code is left out.
+MIN_CODE_SHARE = 0.4
 
 
 # ------------------------------------------------------------------ capture
@@ -58,8 +66,9 @@ def to_json(v):
 class Capture:
     """Patches Scene.frame and anim_lib.finish while a script runs."""
 
-    def __init__(self):
+    def __init__(self, tracker=None):
         self.scenes = []          # [(scene, blurb)]
+        self.tracker = tracker
 
     def __enter__(self):
         self._frame, self._finish = anim_lib.Scene.frame, anim_lib.finish
@@ -68,12 +77,14 @@ class Capture:
         def frame(scene, main, caption, sub='', hold=anim_lib.STEP, side=None,
                   counters=None, legend=None):
             mains = main if isinstance(main, (list, tuple)) else [main]
+            line = cap.tracker.line_for(sys._getframe(1)) if cap.tracker else None
             scene.__dict__.setdefault('specs', []).append({
                 'main': [to_json(m) for m in mains],
                 'side': to_json(side) if side is not None else None,
                 'caption': caption, 'sub': sub or '', 'hold': round(float(hold), 2),
                 'counters': to_json(counters or {}),
                 'legend': [[c, t] for c, t in (legend or [])],
+                'line': line,
             })
 
         def finish(scene, num, blurb, **_):
@@ -94,9 +105,22 @@ def load_script(num):
     return mod
 
 
+def make_tracker(num):
+    """Follows which line of the notebook's Python each step shows, or None."""
+    nb = os.path.join(ROOT, 'leetcode', f'{num:04d}.ipynb')
+    script = os.path.join(HERE, 'animations', f'{num:04d}.py')
+    cells = nbcells.code_cells(nbcells.load(nb))
+    if len(cells) < 2:
+        return None
+    with open(script) as f:
+        return LineTracker(script, f.read(), cells[1][1])
+
+
 def capture(num):
+    """([scenario, ...], [solution line, ...])"""
     mod = load_script(num)
-    with Capture() as cap:
+    tracker = make_tracker(num)
+    with Capture(tracker) as cap, tracker or contextlib.nullcontext():
         mod.finish = anim_lib.finish          # scripts bind finish at import ('from anim_lib import *')
         argv, sys.argv = sys.argv, [f'{num:04d}.py', '--no-embed']
         try:
@@ -112,7 +136,13 @@ def capture(num):
             for k, (sc, blurb) in enumerate(extra, 1):
                 name = 'Hard example' if len(extra) == 1 else f'Hard example {k}'
                 scenarios.append(dict(name=name, scene=sc, blurb=blurb))
-    return scenarios
+    if tracker:
+        for s in scenarios:
+            last = s['scene'].specs[-1]
+            last['line'] = tracker.closing_line(last['line'])
+    steps = [f['line'] for s in scenarios for f in s['scene'].specs]
+    shown = sum(k is not None for k in steps) >= MIN_CODE_SHARE * len(steps)
+    return scenarios, (tracker.code if tracker and shown else [])
 
 
 # ------------------------------------------------------------------ theme
@@ -147,13 +177,14 @@ def style_tokens():
 
 
 # ------------------------------------------------------------------ page
-def page_html(num, scenarios):
+def page_html(num, scenarios, code=()):
     tpl = open(os.path.join(HERE, 'motion_player.html')).read()
     first = scenarios[0]['scene']
     data = {
         'num': num,
         'title': first.title,
         'subtitle': first.subtitle,
+        'code': list(code),
         'scenarios': [dict(name=s['name'], blurb=s['blurb'], subtitle=s['scene'].subtitle,
                            frames=s['scene'].specs) for s in scenarios],
         'colors': {anim_lib.CURSOR: 'var(--cursor)', anim_lib.ACTIVE: 'var(--accent)',
@@ -170,7 +201,6 @@ def page_html(num, scenarios):
 
 def link_notebook(num):
     """Add (once) a link to the page under the GIF in the 'Watch It Run' cell."""
-    import nbcells
     path = os.path.join(ROOT, 'leetcode', f'{num:04d}.ipynb')
     nb = nbcells.load(path)
     i = nbcells.find_animation(nb)
@@ -218,8 +248,8 @@ a:hover,a:focus-visible{{border-color:var(--accent);outline:none}} b{{color:var(
 
 
 def build(num, out_dir, link):
-    scenarios = capture(num)
-    html = page_html(num, scenarios)
+    scenarios, code = capture(num)
+    html = page_html(num, scenarios, code)
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, f'{num:04d}.html')
     with open(path, 'w') as f:

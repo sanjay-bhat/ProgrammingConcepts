@@ -443,6 +443,25 @@ jump to the key moments, with Motion animating the changes between steps.
 
     python3 scripts/motion_build.py N --link    # build the page + link it from the notebook
 
+The page explains more than the GIF does, with no extra work per problem:
+
+- **The code, with the running line highlighted.** `scripts/motion_code.py`
+  follows the script's instrumented solution as it runs, matches each line to
+  the notebook's Python, and ties it to the step. This rests on three habits:
+  copy the **algorithm lines verbatim** into the trace function and put
+  bookkeeping on lines of its own; record steps by calling a nested
+  **`rec(...)`** right after the line they describe, appending one dict; and
+  draw each frame from the current dict (`for e in trace(...)`). A step with no
+  match gets no highlight, and if fewer than 40% match, the code is left out.
+- **Narrate** reads the captions aloud with the browser's own voice and moves on
+  when it finishes. Write captions that sound right spoken: whole sentences,
+  and symbols only where they carry the point.
+- **Quiz me** stops before every `KEY` step and asks what happens next, so a
+  `KEY` hold should mark something the reader could predict.
+
+After changing a script or the player, check the highlights by eye against the
+captions on a few problems. A wrong line teaches worse than none.
+
 Nothing extra is drawn: `motion_build.py` runs `scripts/animations/NNNN.py`
 unchanged and records each frame's views as data, and
 `scripts/motion_player.html` renders them. A view type the player doesn't

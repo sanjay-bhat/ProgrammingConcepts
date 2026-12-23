@@ -113,6 +113,8 @@ h1 { font: 750 clamp(24px, 3.4vw, 34px)/1.05 var(--display); margin: 0; letter-s
 /* array */
 .arrayv { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 10px; align-items: start; }
 .arrayv .title { font: 700 14px var(--mono); color: var(--muted); padding-top: 22px; }
+.arrayv.over { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.arrayv.over .title { padding-top: 0; }
 .arrayv .track { position: relative; min-width: 0; overflow-x: auto; padding-bottom: 2px; }
 .arrayv .row { display: flex; }
 .arrayv .cut { position: absolute; width: 4px; border-radius: 2px; background: var(--accent); }
@@ -413,22 +415,29 @@ R.ArrayView = (v, host, slot) => {
   wrap.appendChild(h("div", "title", v.title || ""));
   const track_ = h("div", "track"); wrap.appendChild(track_);
   host.appendChild(wrap);
-  const avail = Math.max(160, track_.clientWidth || host.clientWidth - 60);
-  let gap = 6, room = Math.floor((avail - gap * (n - 1)) / n);
-  if (room < 30) { gap = 3; room = Math.floor((avail - gap * (n - 1)) / n); }   // long array on a narrow screen
-  const size = Math.max(16, Math.min(v.cell || 58, room));
+  let gap, size;
+  const measure = () => {
+    const avail = track_.clientWidth || host.clientWidth - 60;
+    gap = 6;
+    let room = Math.floor((avail - gap * (n - 1)) / n);
+    if (room < 30) { gap = 3; room = Math.floor((avail - gap * (n - 1)) / n); }   // long array on a narrow screen
+    if (room < 16) { gap = 2; room = Math.floor((avail - gap * (n - 1)) / n); }
+    size = Math.max(13, Math.min(v.cell || 58, room));
+    return size * n + gap * (n - 1) <= avail && (size >= 26 || size === v.cell);
+  };
+  if (!measure() && v.title) { wrap.classList.add("over"); measure(); }           // a long label goes above its row
   const idxRow = h("div", "row"); idxRow.style.gap = gap + "px";
   const row = h("div", "row"); row.style.gap = gap + "px";
   v.values.forEach((val, i) => {
     if (v.indices !== false) { const ix = h("div", "idx", i); ix.style.width = size + "px"; ix.style.flex = "none"; idxRow.appendChild(ix); }
     const e = h("div", "cell");
-    Object.assign(e.style, { flex: "none", width: size + "px", height: size + "px", fontSize: Math.max(12, Math.round(size * 0.32)) + "px" });
+    Object.assign(e.style, { flex: "none", width: size + "px", height: size + "px", fontSize: size < 16 ? "10px" : Math.max(12, Math.round(size * 0.32)) + "px" });
     if (size < 30) e.style.borderRadius = "5px";
     const st = (v.styles || {})[i];
     paint(e, st);
     if (val !== null && val !== undefined) e.appendChild(h("span", "", val));
     const sub = (v.subs || {})[i];
-    if (sub && size >= 30) e.appendChild(h("span", "sub", sub));
+    if (sub && size >= Math.max(38, String(sub).length * 6)) e.appendChild(h("span", "sub", sub));
     const sig = (st || "") + ":" + val;
     if (forward && changed(slot, `a${i}`, sig)) anim(e, { scale: [1, 0.86, 1.05, 1] }, { duration: 0.38 });
     else changed(slot, `a${i}`, sig);
@@ -459,6 +468,11 @@ R.ArrayView = (v, host, slot) => {
   }
   track_.style.height = y + deepest * 24 + 6 + "px";
   track_.style.minHeight = top + size + 8 + "px";
+  if (track_.scrollWidth > track_.clientWidth + 4) {                // still too long: keep the current box in view
+    const styled = Object.keys(v.styles || {}).filter((k) => v.styles[k] === "active").map(Number);
+    const at = Object.values(v.pointers || {}).concat(styled, v.window ? [v.window[1]] : []).find((i) => i !== null && i >= 0 && i < n);
+    if (at !== undefined) track_.scrollLeft = x(at) + size / 2 - track_.clientWidth / 2;
+  }
 };
 
 function panel(title, note) {
@@ -811,10 +825,8 @@ function renderAny(v, host, slot) {
     if (slim) cell.style.flex = `1 1 ${slim}px`;
     if (trees) { const n = (kid.level || []).filter((x) => x !== null).length; cell.style.flex = `${Math.max(2, n)} 1 ${Math.max(88, n * 22)}px`; }
     row.appendChild(cell);
-    if (trees) return;                          // drawn below, once every cell has its real width
-    renderAny(kid, cell, `${slot}.${i}`);
-  });
-  if (trees) [...row.children].forEach((cell, i) => renderAny(kids[i], cell, `${slot}.${i}`));
+  });                                           // drawn below, once every cell has its real width
+  [...row.children].forEach((cell, i) => renderAny(kids[i], cell, `${slot}.${i}`));
 }
 
 // ------------------------------------------------------------ code panel

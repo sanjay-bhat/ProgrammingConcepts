@@ -110,7 +110,7 @@ def build(nums, notes=None):
         ptrs = {'lo': lo, 'hi': hi} if e['kind'] != 'done' else {'min': lo}
         if e['kind'] == 'compare':
             ptrs = {'lo': lo, 'mid': mid, 'hi': hi}
-        view = ArrayView(nums, styles, pointers=ptrs, window=(lo, hi), title='nums', cell=62)
+        view = ArrayView(nums, styles, pointers=ptrs, window=(lo, hi), title='nums', cell=62 if len(nums) <= 7 else 38)
         rows = [(f'nums[{m}] vs nums[{h}]', f'{nums[m]} {">" if r else "≤"} {nums[h]}  ' +
                  ('go right' if r else 'keep mid'), 'gold' if r else 'window')
                 for m, h, r in e['log']]

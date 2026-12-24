@@ -308,32 +308,32 @@ def words(e, note):
 
 PLACES = {}
 for _i in range(5):                                              # clockwise: P0, fork 1, P1, fork 2, ...
-    for _k, _at in ((('p', _i), 2 * _i), (('f', (_i + 1) % 5), 2 * _i + 1)):
+    for _k, _at in ((f'p{_i}', 2 * _i), (f'f{(_i + 1) % 5}', 2 * _i + 1)):
         _a = 2 * math.pi * _at / 10 - math.pi / 2
         PLACES[_k] = (0.5 + 0.44 * math.cos(_a), 0.5 + 0.5 * math.sin(_a))
-EDGES = [(('p', p), ('f', f)) for p in range(5) for f in (p, (p + 1) % 5)]
-TEXT = {('p', p): f'P{p}' for p in range(5)} | {('f', f): str(f) for f in range(5)}
+EDGES = [(f'p{p}', f'f{f}') for p in range(5) for f in (p, (p + 1) % 5)]
+TEXT = {f'p{p}': f'P{p}' for p in range(5)} | {f'f{f}': str(f) for f in range(5)}
 LEGEND = [(style('gold')[1], 'fork, and who has it'), (style('bad')[1], 'waits for this fork'), (style('good')[1], 'eats')]
 LOOKS = {'eats': 'good', 'waits': 'bad', 'done': 'muted', 'has': 'active', 'saw': 'window'}
 
 
 def draw(sc, e, caption, sub, hold, extra=None):
     """One frame: the table with its forks, and what everybody is doing."""
-    nodes = {('f', f): 'gold' for f in range(5)}
+    nodes = {f'f{f}': 'gold' for f in range(5)}
     edges, rows = {}, []
     for p in range(5):
         s = e['state'][p]
         look = LOOKS.get(s.split()[0].rstrip(':'), None)
-        nodes['p', p] = look or 'plain'
+        nodes[f'p{p}'] = look or 'plain'
         if s.startswith('waits'):
-            edges[('p', p), ('f', int(s.split()[-1]))] = 'bad'
+            edges[f'p{p}', f'f{s.split()[-1]}'] = 'bad'
         text = s.replace('waits:', 'waits: fork').replace('has ', 'has fork ') if ' and ' not in s else s.replace('has', 'has forks')
         rows.append((f'P{p}', text, *([look] if look else [])))
     for f, o in enumerate(e['owners']):
         if o is not None:
-            edges[('p', o), ('f', f)] = 'gold'
+            edges[f'p{o}', f'f{f}'] = 'gold'
     for p, f in extra or []:                                     # a fork in two hands
-        edges[('p', p), ('f', f)] = nodes['f', f] = 'bad'
+        edges[f'p{p}', f'f{f}'] = nodes[f'f{f}'] = 'bad'
     sc.frame([GraphView(PLACES, EDGES, styles=nodes, edge_styles=edges, text=TEXT, height=372)], caption, sub, hold,
              side=MapView(rows, 'Philosophers', headers=('who', 'does what')), legend=LEGEND)
 

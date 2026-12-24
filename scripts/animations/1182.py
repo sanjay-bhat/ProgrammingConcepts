@@ -131,7 +131,7 @@ def words(e, colors, queries, slow):
     if way == 'left':
         return f"Index {i}. The last {c} we passed was at index {last}, {steps(d)} {side}.", '', 1.2
     if e['old'] == INF:
-        return f"Index {i}. The next {c} is at index {last}, {steps(d)} {side}. From the left, there was none at all.", "Now this index has an answer, too.", STEP
+        return f"Index {i}. The next {c} is at index {last}, {steps(d)} {side}. From the left, there was none at all.", "Now this index has an answer, too.", KEY if d == 1 else STEP
     if d < e['old']:
         return f"Index {i}. The next {c} is {steps(d)} {side}. That beats {e['old']}, so we keep {d}.", '', STEP
     return f"Index {i}. The next {c} is {steps(d)} {side}. We already have {e['old']}, so it stays.", '', STEP

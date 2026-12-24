@@ -139,7 +139,7 @@ def build(run, subtitle, notes=None):
     notes = notes or {}
     start, end, pay = run
     sc = Scene('#1235 Job Scheduling: leave it, or take it', subtitle, side_width=250)
-    legend = [(ACTIVE, 'this job'), (style('window')[1], 'over when it starts'), (style('good')[1], 'taken in the end')]
+    legend = [(ACTIVE, 'this job'), (style('window')[1], 'over when it starts'), (style('gold')[1], 'the entry we use'), (style('good')[1], 'taken in the end')]
     seen = set()
     events, jobs = trace(start, end, pay)
     n = len(jobs)
@@ -155,18 +155,15 @@ def build(run, subtitle, notes=None):
         main = [IntervalView(bars, lo=min(start), hi=max(end), marker=jobs[i][1] if i is not None else None)]
         if k != 'start':
             cells = {(0, x): 'muted' for x in range(written + 1, n + 1)}
-            links = []
             if k in ('look', 'take', 'leave'):
-                cells[0, over] = 'window'
+                cells[0, i if k == 'leave' else over] = 'gold'
             if k in ('take', 'leave'):
                 cells[0, i + 1] = 'active'
-                src = over if k == 'take' else i
-                links = [dict(src=(0, src), dst=(0, i + 1), lift=-40, label=f'+ {jobs[i][2]}' if k == 'take' else 'copy')]
             if k == 'done':
                 cells[0, n] = 'good'
             main += [TextView([], title='dp: the best with the first ... jobs'),
-                     DPTableView([[dp[x] if x <= written else '' for x in range(n + 1)]], col_labels=[str(x) for x in range(n + 1)], styles=cells, links=links,
-                                 max_cell=56, font=17, gap=30)]
+                     DPTableView([[dp[x] if x <= written else '' for x in range(n + 1)]], col_labels=[str(x) for x in range(n + 1)], styles=cells,
+                                 max_cell=64, font=18, gap=16)]
         rows = []
         if i is not None:
             rows.append(('leave it', f'{dp[i]}', 'good' if k == 'leave' else 'plain'))
@@ -195,7 +192,7 @@ def hard():
 def main():
     args = cli()
     sc = build(MAIN, 'startTime = [1, 2, 3, 3], endTime = [3, 4, 5, 6], profit = [50, 10, 40, 70]')
-    finish(sc, 1235, "Watch the arrow under the table: either the last value is copied, or the job adds its profit to an older one.",
+    finish(sc, 1235, "Watch the yellow entry in the table: either it's the last one, and gets copied, or the job adds its profit to an older one.",
            embed=not args.no_embed, preview_dir=args.preview, preview=args.frames)
 
 

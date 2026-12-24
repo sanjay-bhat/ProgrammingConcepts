@@ -4,8 +4,8 @@
     python3.14 scripts/check_rust.py           # all rewritten notebooks, ~15 s
     python3.14 scripts/check_rust.py 102 103   # just these
 
-LeetCode supplies TreeNode, ListNode, Node and ArrayReader, so stand-ins are added when the
-cell doesn't define its own. Each cell is checked under editions 2021 and 2024,
+LeetCode supplies TreeNode, ListNode, Node, ArrayReader and MountainArray, so stand-ins are
+added when the cell doesn't define its own. Each cell is checked under editions 2021 and 2024,
 because some borrows only compile under one of them: #102, #103 and #107
 shipped broken under 2021, and #141 under both, until this existed.
 """
@@ -39,6 +39,10 @@ impl Node { pub fn new(val: i32) -> Self {
     # #702
     'ArrayReader': '''pub struct ArrayReader { pub secret: Vec<i32> }
 impl ArrayReader { pub fn get(&self, index: i32) -> i32 { self.secret.get(index as usize).copied().unwrap_or(i32::MAX) } }
+''',
+    # #1095
+    'MountainArray': '''pub struct MountainArray { pub values: Vec<i32> }
+impl MountainArray { pub fn get(&self, index: i32) -> i32 { self.values[index as usize] } pub fn length(&self) -> i32 { self.values.len() as i32 } }
 ''',
 }
 

@@ -12,6 +12,8 @@ import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 from anim_lib import *  # noqa: E402,F403
 
+MAIN_TAB = 'Main example'          # the input isn't one of LeetCode's examples, or adds to one
+
 OPS = [('addWord', 'bad'), ('addWord', 'dad'), ('addWord', 'mad'),
        ('search', 'pad'), ('search', 'bad'), ('search', '.ad'), ('search', 'b..'),   # LeetCode example 1
        ('addWord', 'pit'), ('search', '.it')]                                        # shows a dead end

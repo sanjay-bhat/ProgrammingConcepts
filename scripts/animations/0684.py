@@ -9,6 +9,8 @@ import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 from anim_lib import *  # noqa: E402,F403
 
+MAIN_TAB = 'Main example'          # the input isn't one of LeetCode's examples, or adds to one
+
 EDGES = [[1, 2], [3, 4], [2, 3], [1, 4]]     # scenario 5: both ends of [2,3] are seen, in different groups
 POS = {1: (0.1, 0.1), 2: (0.9, 0.1), 3: (0.9, 0.9), 4: (0.1, 0.9)}
 

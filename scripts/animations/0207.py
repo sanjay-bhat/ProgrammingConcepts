@@ -10,6 +10,8 @@ from collections import deque, defaultdict
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 from anim_lib import *  # noqa: E402,F403
 
+MAIN_TAB = 'Main example'          # the input isn't one of LeetCode's examples, or adds to one
+
 # A diamond (0 -> 1, 2 -> 3) whose last course is also part of the loop 3 -> 4 -> 5 -> 3.
 N_COURSES = 6
 PREREQS = [[1, 0], [2, 0], [3, 1], [3, 2], [4, 3], [5, 4], [3, 5]]

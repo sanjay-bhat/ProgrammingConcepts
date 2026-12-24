@@ -11,6 +11,8 @@ import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 from anim_lib import *  # noqa: E402,F403
 
+MAIN_TAB = 'Main example'          # the input isn't one of LeetCode's examples, or adds to one
+
 NUMS = [2, 3, -2, 4, -1]   # LeetCode example 1 plus a trailing -1
 
 # Hard examples (interactive page only). Notes are keyed by (kind, position) or 'init' /

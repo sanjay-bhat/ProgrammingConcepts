@@ -11,6 +11,8 @@ import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 from anim_lib import *  # noqa: E402,F403
 
+MAIN_TAB = 'Main example'          # the input isn't one of LeetCode's examples, or adds to one
+
 NUMS = [1, 1, 1, 3, 3, 2, 2, 2]                        # answer [1, 2]
 SAMPLES = [([3, 2, 3], [3]), ([1], [1]), ([1, 2], [1, 2])]
 

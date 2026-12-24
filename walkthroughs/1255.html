@@ -361,6 +361,9 @@ R.GridView = (v, host, slot) => {
   const measure = () => Math.max(dense ? 6 : 20, Math.min((v.cell || 76) * cellFit, Math.floor((avail - gap * (cols - 1)) / cols)));
   let size = measure();
   if (!dense && parseFloat(fitFont(12, size, labels)) < 12) { gap = 4; size = measure(); }      // long labels: bigger boxes, less air
+  if (size * cols + gap * (cols - 1) > avail) {                    // a wide grid on a phone: smaller boxes, so that none is cut off
+    gap = dense ? 1 : 3; size = Math.max(dense ? 4 : 13, Math.min(size, Math.floor((avail - gap * (cols - 1)) / cols)));
+  }
   const font = fitFont(Math.max(12, Math.round(size * 0.34)), size, labels);
   const wrap = h("div", "gridv");
   wrap.style.gridTemplateColumns = v.indices ? "auto auto" : "auto";
@@ -729,6 +732,36 @@ R.ListView = (v, host, slot) => {
   }
 };
 
+// How much room the arched arrows above and below a table need, over all steps of the example, so that nothing jumps.
+const archRoom = new Map();
+function roomFor(rows) {
+  const key = `${sc}|${rows}`;
+  if (!archRoom.has(key)) {
+    const need = { up: 0, down: 0 };
+    const walk = (o) => {
+      if (!o || typeof o !== "object") return;
+      if (o.values && o.links && o.values.length === rows) for (const l of o.links) {
+        if (!l.lift || l.src[0] !== l.dst[0]) continue;
+        const side = l.lift > 0 ? (l.src[0] === 0 && "up") : (l.src[0] === rows - 1 && "down");
+        if (side) need[side] = Math.max(need[side], Math.abs(l.lift) * 0.6 + (l.label ? 22 : 6));
+      }
+      for (const k in o) walk(o[k]);
+    };
+    walk(frames());
+    archRoom.set(key, need);
+  }
+  return archRoom.get(key);
+}
+// Column names have to fit their column. If they don't, a word that all of them share ("house 0", "house 1") moves to the corner.
+function headings(names, width) {
+  let list = names.map((x) => String(x ?? "")), corner = "", font = fitFont(12, width, list);
+  const named = list.filter((x) => x.trim()), first = named.length > 1 ? named[0].split(" ")[0] : "";
+  if (parseFloat(font) < 10 && first && named.every((x) => x.startsWith(first + " "))) {
+    corner = first; list = list.map((x) => x.slice(first.length + 1)); font = fitFont(12, width, list);
+  }
+  return { list, corner, font };
+}
+
 function tableLike(v, host, slot) {
   const rows = v.values.length, cols = v.values[0].length;
   const wrap = h("div", "tablev");
@@ -744,7 +777,17 @@ function tableLike(v, host, slot) {
   const tbl = h("div", "tbl");
   tbl.style.gridTemplateColumns = (v.rl ? "auto " : "") + `repeat(${cols}, ${size}px)`;
   tbl.style.gap = gap + "px";
-  if (v.cl) { if (v.rl) tbl.appendChild(h("span")); [...v.cl].forEach((t) => tbl.appendChild(h("span", "hd", t))); }
+  const room = roomFor(rows), arch = Math.round(size * 0.6 + 8);        // an arch is never much higher than a cell
+  const up = room.up && Math.min(room.up, arch + 22), down = room.down && Math.min(room.down, arch + 22);
+  wrap.style.paddingBottom = Math.max(down, 6) + "px";
+  if (!down) wrap.style.marginBottom = "-6px";                         // a ring's edge may use the gap below the table
+  if (up && !v.cl) wrap.style.paddingTop = up + "px";
+  if (v.cl) {
+    const top = headings([...v.cl], size + gap);
+    const head = (text) => { const e = h("span", "hd", text); e.style.fontSize = top.font; if (up) e.style.paddingBottom = up + "px"; tbl.appendChild(e); return e; };
+    if (v.rl) head(top.corner).style.fontSize = "12px";
+    top.list.forEach(head);
+  }
   const cellEl = {};
   for (let r = 0; r < rows; r++) {
     if (v.rl) tbl.appendChild(h("span", "hd", v.rl[r]));
@@ -773,6 +816,13 @@ function tableLike(v, host, slot) {
     const centre = (rc) => { const e = cellEl[`${rc[0]}|${rc[1]}`]; if (!e) return null; const r = e.getBoundingClientRect(); return [r.left - box.left + r.width / 2, r.top - box.top + r.height / 2, r.width]; };
     arrows.forEach((a) => {
       const p = centre(a.src), q = centre(a.dst); if (!p || !q) return;
+      if (a.lift && a.src[0] === a.dst[0]) {                          // same row: from edge to edge, so the numbers stay readable
+        const side = a.lift > 0 ? -1 : 1, way = Math.sign(q[0] - p[0]), high = Math.min(Math.abs(a.lift) * 0.6, arch);
+        const y = p[1] + side * (p[2] / 2 + 1), xa = p[0] + way * p[2] * 0.12, xb = q[0] - way * p[2] * 0.12;
+        svg.appendChild(s("path", { d: `M${xa},${y} Q${(xa + xb) / 2},${y + side * 2 * high} ${xb},${y}`, fill: "none", stroke: a.color, "stroke-width": 3, "marker-end": `url(#ta-${slot})`, "stroke-dasharray": a.cross ? "4 4" : "" }));
+        if (a.label) svg.appendChild(s("text", { x: (xa + xb) / 2, y: y + side * high + (side > 0 ? 15 : -6), "text-anchor": "middle", fill: a.color, "font-weight": 700, "font-size": 12 }, a.label));
+        return;
+      }
       const dx = q[0] - p[0], dy = q[1] - p[1], L = Math.hypot(dx, dy) || 1, sh = p[2] * 0.3;
       const x1 = p[0] + dx / L * sh, y1 = p[1] + dy / L * sh, x2 = q[0] - dx / L * sh, y2 = q[1] - dy / L * sh;
       const d = a.lift ? `M${x1},${y1} Q${(x1 + x2) / 2},${(y1 + y2) / 2 - a.lift * 1.2} ${x2},${y2}` : `M${x1},${y1} L${x2},${y2}`;

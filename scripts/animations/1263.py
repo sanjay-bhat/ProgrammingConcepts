@@ -99,6 +99,12 @@ def first_attempt(grid, box_only=False, through_box=False):
     return -1
 
 
+def blocked(grid, r, c):
+    """The directions in which a push needs a cell that is a wall or outside the grid."""
+    free = lambda a, b: 0 <= a < len(grid) and 0 <= b < len(grid[0]) and grid[a][b] != '#'
+    return [NAMES[a, b] for a, b in DIRS if not (free(r + a, c + b) and free(r - a, c - b))]
+
+
 def trace(grid):
     events = []
     st = dict(todo=[])
@@ -134,21 +140,18 @@ def trace(grid):
             dist[br][bc][pr][pc] = 0
             dq = deque([(br, bc, pr, pc)])
             st.update(todo=dq, dist=dist)                       # display only
+            goal = (tr, tc)                                     # display only
             rec('start', box=(br, bc), me=(pr, pc), pushes=0)
             while dq:
                 bR, bC, pR, pC = dq.popleft()
                 pushes = dist[bR][bC][pR][pC]
                 now = dict(box=(bR, bC), me=(pR, pC), pushes=pushes)    # display only
-                walls = []                                      # display only
-                for a, b in dirs:                               # display only
-                    if not all(0 <= x < m and 0 <= y < n and grid[x][y] != '#' for x, y in ((bR+a, bC+b), (bR-a, bC-b))):
-                        walls.append(NAMES[a, b])
-                if (bR, bC) != (tr, tc):                        # display only
-                    rec('take', walls=walls, **now)
-                if bR == tr and bC == tc:
-                    try:                                        # so the step is tied to the return line
-                        return pushes
-                    finally:
+                if now['box'] != goal:                          # display only
+                    rec('take', walls=blocked(grid, *now['box']), **now)
+                try:                                            # so the last step is tied to the return line
+                    if bR == tr and bC == tc: return pushes
+                finally:
+                    if now['box'] == goal:                      # display only
                         rec('done', **now)
                 for dr, dc in dirs:
                     nbR, nbC = bR+dr, bC+dc

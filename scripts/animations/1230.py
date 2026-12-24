@@ -131,22 +131,21 @@ def build(run, subtitle, notes=None):
         key = (c, e['j']) if 'j' in e else k
         cap, sub, hold = words(e, target, (notes or {}).get(key, ''))
         coins = {i: 'muted' if i < c - 1 or k == 'done' else 'active' if i == c - 1 else 'plain' for i in range(len(prob))}
-        looks, links, line = {}, [], ' '
+        looks, line = {}, ' '
         if 'j' in e:
             j, p = e['j'], e['p']
             looks = {(0, x): 'good' for x in range(j + 1, target + 1)}
             looks[0, j] = 'active'
             if j:
                 looks[0, j - 1] = 'window'
-                links = [dict(src=(0, j - 1), dst=(0, j), lift=-46, label=f'heads: × {num(p)}')]
                 line = f'dp[{j}] = {num(e["old"][0])} × {num(p)} + {num(e["old"][1])} × {num(1 - p)} = {num(e["dp"][j])}'
             else:
                 line = f'dp[0] = {num(e["old"][1])} × {num(1 - p)} = {num(e["dp"][0])}'
         if k == 'done':
             looks = {(0, target): 'good'}
         views = [ArrayView([num(p) for p in prob], coins, title='coins', cell=58), TextView([' '], size=8),
-                 DPTableView([[num(x) for x in e['dp']]], col_labels=[heads(j) for j in range(target + 1)], styles=looks, links=links,
-                             max_cell=88, font=19, gap=34),
+                 DPTableView([[num(x) for x in e['dp']]], col_labels=[heads(j) for j in range(target + 1)], styles=looks,
+                             max_cell=88, font=19, gap=26),
                  TextView([line], size=18)]
         rows = [(heads(j), num(x)) for j, x in enumerate(before)]
         sc.frame(views, cap, sub, hold, side=MapView(rows, 'Before this coin', headers=('exactly', 'chance')), legend=legend)

@@ -141,7 +141,7 @@ def build(calls, subtitle, notes=None):
     seen, gone = set(), {}
     for e in trace(calls):
         k = e['kind']
-        chips = [(f"{name}({','.join(map(str, args))})", 'active' if i == e['call'] and k != 'done' else 'muted' if i < e['call'] or k == 'done' else 'plain') for i, (name, *args) in enumerate(calls)]
+        chips = [(f"{name.replace('addScore', 'add')}({','.join(map(str, args))})", 'active' if i == e['call'] and k != 'done' else 'muted' if i < e['call'] or k == 'done' else 'plain') for i, (name, *args) in enumerate(calls)]
         rows = [(f'player {p}', s, *(['active'] if k == 'add' and p == e['player'] else [])) for p, s in e['scores'].items()]
         pairs = list(e['scores'].items())
         looks, title = {}, 'All scores, in no order'

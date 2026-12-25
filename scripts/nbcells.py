@@ -110,10 +110,14 @@ def set_examples(nb, markdown):
 
 
 def set_infographic(nb, png_bytes):
-    """Embed a PNG into the infographic cell as a base64 attachment."""
+    """Embed a PNG into the infographic cell as a base64 attachment. Adds the cell, after the examples, if there is none."""
     i = find_infographic(nb)
     if i is None:
-        raise LookupError('no infographic cell found')
+        i = find_examples(nb)
+        if i is None:
+            raise LookupError('no examples cell to put the infographic after')
+        i += 1
+        nb['cells'].insert(i, {'cell_type': 'markdown', 'metadata': {}, 'source': []})
     cell = nb['cells'][i]
     cell['attachments'] = {IMAGE_ATTACHMENT:
                            {'image/png': base64.b64encode(png_bytes).decode('ascii')}}

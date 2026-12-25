@@ -136,7 +136,7 @@
 | 1184 | [📓 Distance Between Bus Stops](1184.ipynb) | <span title="Sum the clockwise arc from source to destination and return the minimum of that and the total-minus-clockwise distance.">Array, Math</span>| O(n) Time, O(1) Space| Easy|
 | 1222 | [📓 Queens That Can Attack the King](1222.ipynb) | <span title="Store queens in a HashSet, then walk outward in all 8 directions from the king, stopping at the first queen found.">Array, Matrix</span>| O(1) Time, O(1) Space| Medium|
 | 1013 | [📓 Partition Array Into Three Parts With Equal Sum](1013.ipynb) | <span title="Compute total sum divided by 3, then scan left-to-right counting how many times the running sum hits each target multiple.">Array, Prefix Sum</span>| Time: O(n), Space: O(1)| Medium|
-| 1375 | [📓 Bulb Switcher III](1375.ipynb) | <span title="Count turned-on bulbs and track the rightmost position; a moment is all-blue when the max position equals the count.">Array, Prefix Sum</span>| O(n) Time, O(n) Space| Medium|
+| 1375 | [📓 Number of Times Binary String Is Prefix-Aligned](1375.ipynb) | Running Maximum | O(n) Time, O(1) Space | Medium |
 | 1424 | [📓 Diagonal Traverse II](1424.ipynb) | <span title="Group elements by diagonal key (row + col) into buckets, then emit each bucket in reverse-row order.">Array, Priority Queue</span>| O(n log n) Time, O(n) Space| Medium|
 |622 | [Design Circular Queue](https://leetcode.com/problems/design-circular-queue/) | Array, Queue | Time: O(1), Space: O(k)| Medium|
 | 1454 | [📓 Active Students](1454.ipynb) | <span title="Seed an active set from the first session and intersect with each subsequent session to retain only universal attendees.">Array, Set</span> | O(n) Time, O(n) Space| Easy|
@@ -295,7 +295,7 @@
 |668 | [📓 Kth Smallest Number in Multiplication Table](0668.ipynb) | <span title="Halve the search space each step by comparing the midpoint to a monotone predicate.">Binary Search</span> | Time: O(n log m), Space: O(1)| Hard|
 |774 | [📓 Minimize Max Distance to Gas Station](0774.ipynb) | <span title="Halve the search space each step by comparing the midpoint to a monotone predicate.">Binary Search</span> | Time: O(n log m), Space: O(1)| Hard|
 |793 | [📓 Preimage Size of Factorial Zeroes Function](0793.ipynb) | <span title="Halve the search space each step by comparing the midpoint to a monotone predicate.">Binary Search</span> | Time: O(log n), Space: O(1)| Hard|
-| 1419 | [📓 Minimum Number of Frogs Croaking](1419.ipynb) | <span title="Halve the search space each step by comparing the midpoint to a monotone predicate.">Binary Search</span> | O(n log n) Time, O(1) Space| Hard|
+| 1419 | [📓 Minimum Number of Frogs Croaking](1419.ipynb) | <span title="Halve the search space each step by comparing the midpoint to a monotone predicate.">Binary Search</span> | O(n log n) Time, O(1) Space| Medium |
 | 852 | [📓 Peak Index in a Mountain Array](0852.ipynb) | <span title="Halve the search space each step by comparing the midpoint to a monotone predicate.">Binary Search</span> | Time: $O(\log n)$, Space: $O(1)$ | Medium |
 | 1233 | [📓 Remove Sub-Folders from the Filesystem](1233.ipynb) | <span title="Sort the array then binary search; or sort + two-pointer sweep after the search.">Binary Search, Array</span> | O(n log n) Time, O(n) Space| Medium|
 | 1300 | [📓 Sum of Mutated Array Closest to Target](1300.ipynb) | <span title="Sort the array then binary search; or sort + two-pointer sweep after the search.">Binary Search, Array</span> | O(n log n) Time, O(1) Space| Medium|
@@ -349,7 +349,7 @@
 | 461 | [📓 Hamming Distance](0461.ipynb) | <span title="XOR two numbers to isolate differing bits, then count set bits (popcount) for Hamming distance.">XOR + Popcount</span> | Time: O(1), Space: O(1) | Easy |
 | 476 | [📓 Number Complement](0476.ipynb) | <span title="Build a mask of all 1s up to the highest set bit, then XOR with it to flip those bits.">Bit Mask Flip</span> | Time: O(log n), Space: O(1) | Easy |
 | 762 | [📓 Prime Number of Set Bits in Binary Representation](0762.ipynb) | <span title="Count set bits (popcount); check if the count is prime using a precomputed bitmask of primes ≤ 20.">Bit Manipulation + Prime Mask</span> | Time: O(n), Space: O(1) | Easy |
-| 1404 | [📓 Number of Steps to Reduce a Number in Binary Representation to One](1404.ipynb) | <span title="Scan bits right-to-left with a carry variable; odd bits cost 2 steps, even bits cost 1.">Linear Scan with Carry</span> | O(log n) Time, O(1) Space| Easy|
+| 1404 | [📓 Number of Steps to Reduce a Number in Binary Representation to One](1404.ipynb) | <span title="Scan bits right-to-left with a carry variable; odd bits cost 2 steps, even bits cost 1.">Linear Scan with Carry</span> | O(log n) Time, O(1) Space| Medium |
 | 89 | [📓 Gray Code](0089.ipynb) | <span title="Generate each Gray code as i XOR (i >> 1) for all i in [0, 2^n) — O(1) per element.">Binary-Reflected XOR Formula</span> | Time: O(2^n), Space: O(2^n)| Medium|
 |137 | [📓 Single Number II](0137.ipynb) | <span title="For each bit position, sum counts across all numbers; mod 3 isolates the unique number's bits.">Bit-Count Mod 3</span> | Time: O(n), Space: O(1)| Medium|
 |201 | [📓 Bitwise AND of Numbers Range](0201.ipynb) | <span title="Right-shift both endpoints until equal; the common prefix, shifted back, is the answer.">Common Prefix (Right Shift)</span> | Time: O(1), Space: O(1)| Medium|
@@ -358,7 +358,7 @@
 |393 | [📓 UTF-8 Validation](0393.ipynb) | <span title="Use bitmasks (0x80, 0xC0, 0xE0, 0xF0, 0xF8) to classify each byte; track expected continuations.">Bit-Masking In-Place</span> | Time: O(n), Space: O(1)| Medium|
 |477 | [📓 Total Hamming Distance](0477.ipynb) | <span title="For each bit, count 1-bits (k); contribution is k*(n-k) since 1s pair with 0s across all numbers.">Per-Bit Population Count</span> | Time: O(n), Space: O(1)| Medium|
 | 1238 | [📓 Circular Permutation in Binary Representation](1238.ipynb) | <span title="XOR each Gray code i^(i>>1) with the start offset to rebase the circular permutation.">Gray Code with Start XOR</span> | O(n) Time, O(1) Space| Medium|
-| 1442 | [📓 Count Triplets That Can Form Two Arrays of Equal XOR](1442.ipynb) | <span title="Use prefix XOR; when prefix[i]==prefix[k+1] the subarray XOR is zero, giving k-i valid triplets.">Prefix XOR</span> | O(n^2) Time, O(n) Space| Hard|
+| 1442 | [📓 Count Triplets That Can Form Two Arrays of Equal XOR](1442.ipynb) | <span title="Use prefix XOR; when prefix[i]==prefix[k+1] the subarray XOR is zero, giving k-i valid triplets.">Prefix XOR</span> | O(n^2) Time, O(n) Space| Medium |
 | 1274 | [📓 Prime Number of Set Bits in Binary Representation](1274.ipynb) | <span title="Precompute a prime bitmask for counts 0-20; use popcount + single bit-shift lookup per number.">Bit Manipulation</span> | Time: O((R-L)*log R), Space: O(1)| Easy|
 | 1453 | [📓 Maximum Number of Darts Inside of a Circular Dartboard](1453.ipynb) | <span title="For each pair of darts, compute two circle centers of radius r; count darts inside each candidate center.">Geometry</span> | Time: O(n^2*n), Space: O(n)| Hard|
 
@@ -541,7 +541,7 @@
 |837 | [New 21 Game](https://leetcode.com/problems/new-21-game/) | Dynamic Programming| Time: O(n), Space: O(n)| Medium|
 |926 | [Flip String to Monotone Increasing](https://leetcode.com/problems/flip-string-to-monotone-increasing/) | Dynamic Programming| Time: O(n), Space: O(1)| Medium|
 |935 | [Knight Dialer](https://leetcode.com/problems/knight-dialer/) | Dynamic Programming| Time: O(n), Space: O(1)| Medium|
-| 1416 | [📓 Restore The Array](1416.ipynb) | <span title="dp[i] = sum of dp[j] for all j where s[j..i-1] forms a valid number <= k with no leading zeros.">Prefix-Sum DP</span>| O(n) Time, O(n) Space| Medium|
+| 1416 | [📓 Restore The Array](1416.ipynb) | <span title="dp[i] = sum of dp[j] for all j where s[j..i-1] forms a valid number <= k with no leading zeros.">Prefix-Sum DP</span>| O(n) Time, O(n) Space| Hard |
 | 10 | [📓 Regular Expression Matching](0010.ipynb) | <span title="Break the problem into overlapping subproblems; cache results to avoid recomputation.">Dynamic Programming</span> | Time: O(m * n), Space: O(m * n)| Hard|
 | 44 | [📓 Wildcard Matching](0044.ipynb) | <span title="Roll the DP match table to a single row; propagate '*' horizontally and '?'/letter diagonally.">1D DP</span>| Time: O(m * n), Space: O(m * n)| Hard|
 | 72 | [📓 Edit Distance](0072.ipynb) | <span title="Roll the edit-distance table to one row; track the diagonal predecessor in a temp variable.">1D DP</span>| Time: O(m * n), Space: O(m * n)| Hard|
@@ -615,7 +615,7 @@
 |264 | [Ugly Number II](https://leetcode.com/problems/ugly-number-ii/) | Dynamic Programming, Min-Heap| Time: O(n log n), Space: O(n)| Medium|
 |548 | [Split Array with Equal Sum](https://leetcode.com/problems/split-array-with-equal-sum/) | Dynamic Programming, Prefix Sum| Time: O(n^2), Space: O(n)| Hard|
 | 1230 | [📓 Toss Strange Coins](1230.ipynb) | <span title="1D DP: dp[j] = probability of exactly j heads; update right-to-left for each coin to avoid overwrite.">1D Probability DP</span>| O(n) Time, O(1) Space| Hard|
-| 1425 | [📓 Constrained Subset Sum](1425.ipynb) | <span title="Monotonic decreasing deque tracks the max dp value in the k-window; each index pushed and popped at most once.">Monotonic Deque DP</span>| O(n log n) Time, O(n) Space| Hard|
+| 1425 | [📓 Constrained Subsequence Sum](1425.ipynb) | <span title="Monotonic decreasing deque tracks the max dp value in the k-window; each index pushed and popped at most once.">Monotonic Deque DP</span>| O(n log n) Time, O(n) Space| Hard|
 | 1259 | [📓 Handshakes That Don't Cross](1259.ipynb) | <span title="Non-crossing handshakes among 2n people equal the nth Catalan number; fill via C[n]=sum C[k]*C[n-1-k]">Catalan DP</span> | O(n) Time, O(n) Space| Hard|
 | 1298 | [📓 Maximum Candies You Can Get from Boxes](1298.ipynb) | <span title="BFS with key and box sets; opening a box may unlock others already in hand, each processed at most once.">BFS with Keys</span>| O(n) Time, O(n) Space| Hard|
 | 85 | [📓 Maximal Rectangle](0085.ipynb) | <span title="Treat each row as a histogram and use a monotonic stack to find the largest rectangle in O(n) per row.">Histogram Stack</span>| Time: O(m * n), Space: O(n)| Hard|
@@ -663,7 +663,7 @@
 | :--- | :--- | :--- | :--- | :--- |
 | 1034 | [📓 Coloring A Border](1034.ipynb) | <span title="BFS the connected component from the source cell; mark cells whose neighbour is out-of-bounds or a different colour.">BFS Connected-Component</span>| Time: O(E), Space: O(V)| Medium|
 | 1045 | [Customer Orders Availability System](https://leetcode.com/problems/customer-orders-availability-system/) | Graph, Adjacency List| Time: O(n^2), Space: O(n)| Medium|
-| 1477 | [📓 Find Two Non-overlapping Sub-arrays Each With Target Sum](1477.ipynb) | <span title="Sliding window finds all target-sum subarrays; a prefix-min array stores the shortest left-side window for O(1) pairing.">Sliding Window + Prefix Min</span> | O(n) Time, O(n) Space| Easy|
+| 1477 | [📓 Find Two Non-overlapping Sub-arrays Each With Target Sum](1477.ipynb) | <span title="Sliding window finds all target-sum subarrays; a prefix-min array stores the shortest left-side window for O(1) pairing.">Sliding Window + Prefix Min</span> | O(n) Time, O(n) Space| Medium |
 |310 | [Minimum Height Trees](https://leetcode.com/problems/minimum-height-trees/) | Graph, BFS | Time: O(n), Space: O(n)| Medium|
 | 1036 | [📓 Escape a Large Maze](1036.ipynb) | <span title="BFS from source and target each capped at b^2 visits; exceeding the cap proves the start cannot be enclosed by b blocked cells.">Bounded BFS</span> | Time: O(n), Space: O(n)| Medium|
 | 1065 | [📓 Index Pairs of a String](1065.ipynb) | <span title="Build a trie from all words, then walk the trie from each start index in text to collect all matching index pairs in O(n*L).">Trie</span> | Time: O(n^2), Space: O(n)| Medium|
@@ -705,7 +705,7 @@
 |269 | [Alien Dictionary](https://leetcode.com/problems/alien-dictionary/) | Graph, Topological Sort| Time: O(V + E), Space: O(V + E)| Hard|
 | 1136 | [📓 Parallel Courses](1136.ipynb) | <span title="Kahn's BFS processes courses level-by-level where each level equals one semester; a leftover course signals a cycle.">Topological Sort (Kahn's BFS)</span> | Time: O(n), Space: O(n)| Hard|
 | 1203 | [📓 Sort Items by Groups Respecting Dependencies](1203.ipynb) | <span title="Two independent Kahn's sorts — one for group ordering, one for item ordering — then emit items group by group.">Two-Level Topological Sort</span> | O(n + m) Time, O(n + m) Space| Hard|
-| 1462 | [📓 Course Schedule IV](1462.ipynb) | <span title="Floyd-Warshall transitive closure preprocesses the DAG in O(n^3); each prerequisite query is then answered in O(1).">Floyd-Warshall Reachability</span> | O(n^2) Time, O(n) Space| Hard|
+| 1462 | [📓 Course Schedule IV](1462.ipynb) | <span title="Floyd-Warshall transitive closure preprocesses the DAG in O(n^3); each prerequisite query is then answered in O(1).">Floyd-Warshall Reachability</span> | O(n^2) Time, O(n) Space| Medium |
 | 1494 | [Parallel Courses II](https://leetcode.com/problems/parallel-courses-ii/) | Graph, Topological Sort| O(n^2) Time, O(n) Space| Hard|
 | 1257 | [Smallest Common Region](https://leetcode.com/problems/smallest-common-region/) | Graph, Tree| O(n) Time, O(n) Space| Medium|
 |277 | [Find the Celebrity](https://leetcode.com/problems/find-the-celebrity/) | Graph, Two Pointers| Time: O(n), Space: O(1)| Medium|

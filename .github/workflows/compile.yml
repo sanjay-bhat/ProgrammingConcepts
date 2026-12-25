@@ -3,7 +3,7 @@ name: Compile solutions
 on:
   pull_request:
   push:
-    branches: [main, repo-review-fixes]
+    branches: [main]
     paths:
       - leetcode/**
       - scripts/check_compile.py

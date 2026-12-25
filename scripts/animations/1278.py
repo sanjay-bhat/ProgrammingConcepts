@@ -156,7 +156,7 @@ def build(case, subtitle, notes=None):
             sc.frame([letters(row), costs(looks)], cap, sub, KEY if whole else 2.4 if first else 1.1, side=side_note)
         elif kind == 'base':
             sc.frame([letters({}), results({(0, 0): 'good'})], "Now the cuts. No letters in no parts costs nothing. That's the only thing we know at the start.",
-                     "A dash means that it isn't possible, or that we haven't looked yet.", 2.5, side=costs({}, 46))
+                     "A dash means that it isn't possible, or that we haven't looked yet.", 2.3, side=costs({}, 46))
         elif kind == 'try':
             i, j, m = e['i'], e['j'], e['m']
             value = e['dp'][m][j - 1] + e['cost'][m][i - 1]
@@ -176,7 +176,7 @@ def build(case, subtitle, notes=None):
             if j == 1:
                 cap = f"{'The first letter' if i == 1 else f'First {i} letters'} in 1 part: \"{s[:i]}\" costs {last}."
                 if i == 1:
-                    sub, hold = "With only one part, there's nothing to cut. We can look the cost up in the table.", 2.5
+                    sub, hold = "With only one part, there's nothing to cut. We can look the cost up in the table.", 2.3
             elif final:
                 cap = f"All letters in {plural(j, 'part')}, last part \"{s[m:i]}\": {front} + {last} = {front + last}."
                 if best[i, j] == m:
@@ -187,7 +187,7 @@ def build(case, subtitle, notes=None):
             else:
                 cap = f"First {plural(i, 'letter')} in {j} parts: the best last part is \"{s[m:i]}\", with {front} + {last} = {front + last}."
                 if i == j == 2:
-                    sub, hold = "Blue is everything before the last cut. Its best result is one row further up.", 2.5
+                    sub, hold = "Blue is everything before the last cut. Its best result is one row further up.", 2.3
             looks = {(j, i): 'good', (j - 1, m): 'window'}
             sc.frame([letters(row, cuts=[a for a, _ in before[1:]] + ([m] if m else [])), results(looks)], cap, sub, hold, side=costs({(m, i - 1): 'good'}, 46))
         else:

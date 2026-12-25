@@ -28,6 +28,7 @@ import multiprocessing
 import os
 import re
 import sys
+from html import escape
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -198,7 +199,8 @@ def page_html(num, scenarios, code=()):
     }
     light, dark = style_tokens()
     title = re.sub(r'^#\d+\s*', '', first.title).split(':')[0].strip()
-    html = (tpl.replace('__PAGE_TITLE__', f'#{num} {title} Walkthrough')
+    desc = f'Step through LeetCode #{num}, {title}: watch the solution run one step at a time, with the code beside it and a harder example.'
+    html = (tpl.replace('__PAGE_TITLE__', escape(f'#{num} {title} Walkthrough')).replace('__PAGE_DESC__', escape(desc))
                .replace('__STYLE_LIGHT__', light).replace('__STYLE_DARK__', dark)
                .replace('__DATA__', json.dumps(data, separators=(',', ':'), ensure_ascii=False)))
     return html
@@ -235,6 +237,7 @@ def write_index(out_dir):
     page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>LeetCode Walkthroughs</title>
+<meta name="description" content="{len(rows)} LeetCode problems you can play, pause and step through, each with a harder example.">
 <style>
 :root{{--bg:#edf2f5;--card:#fff;--ink:#13212b;--muted:#566875;--line:#cfd9e1;--accent:#df5a12}}
 @media (prefers-color-scheme:dark){{:root{{--bg:#0d1820;--card:#13232d;--ink:#e5edf2;--muted:#93a5b2;--line:#263d4b;--accent:#ff7b34;color-scheme:dark}}}}

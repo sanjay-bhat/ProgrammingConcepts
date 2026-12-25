@@ -35,21 +35,21 @@ Compiled from the [2024 Google Interview Questions thread](https://leetcode.com/
 | 135 | Candy | Hard | ✅ |
 | 169 | Majority Element | Easy | ✅ |
 | 189 | Rotate Array | Medium | ✅ |
-| 209 | Minimum Size Subarray Sum | Medium | ❌ |
-| 238 | Product of Array Except Self | Medium | ❌ |
-| 239 | Sliding Window Maximum | Hard | ❌ |
+| 209 | Minimum Size Subarray Sum | Medium | ✅ |
+| 238 | Product of Array Except Self | Medium | ✅ |
+| 239 | Sliding Window Maximum | Hard | ✅ |
 | 283 | Move Zeroes | Easy | ✅ |
 | 287 | Find the Duplicate Number | Medium | ❌ |
 | 344 | Reverse String | Easy | ❌ |
 | 349 | Intersection of Two Arrays | Easy | ❌ |
 | 350 | Intersection of Two Arrays II | Easy | ❌ |
-| 380 | Insert Delete GetRandom O(1) | Medium | ❌ |
-| 406 | Queue Reconstruction by Height | Medium | ❌ |
+| 380 | Insert Delete GetRandom O(1) | Medium | ✅ |
+| 406 | Queue Reconstruction by Height | Medium | ✅ |
 | 407 | Trapping Rain Water II | Hard | ❌ |
 | 448 | Find All Numbers Disappeared in Array | Easy | ✅ |
 | 485 | Max Consecutive Ones | Easy | ✅ |
 | 498 | Diagonal Traverse | Medium | ❌ |
-| 560 | Subarray Sum Equals K | Medium | ❌ |
+| 560 | Subarray Sum Equals K | Medium | ✅ |
 | 561 | Array Partition | Easy | ✅ |
 | 605 | Can Place Flowers | Easy | ✅ |
 | 621 | Task Scheduler | Medium | ❌ |
@@ -85,9 +85,9 @@ Compiled from the [2024 Google Interview Questions thread](https://leetcode.com/
 | 139 | Word Break | Medium | ✅ |
 | 151 | Reverse Words in a String | Medium | ✅ |
 | 165 | Compare Version Numbers | Medium | ✅ |
-| 242 | Valid Anagram | Easy | ❌ |
-| 336 | Palindrome Pairs | Hard | ❌ |
-| 340 | Longest Substring with At Most K Distinct Characters | Medium | ❌ |
+| 242 | Valid Anagram | Easy | ✅ |
+| 336 | Palindrome Pairs | Hard | ✅ |
+| 340 | Longest Substring with At Most K Distinct Characters | Medium | ✅ |
 | 388 | Longest Absolute File Path | Medium | ❌ |
 | 408 | Valid Word Abbreviation | Easy | ❌ |
 | 424 | Longest Repeating Character Replacement | Medium | ❌ |
@@ -120,11 +120,11 @@ Compiled from the [2024 Google Interview Questions thread](https://leetcode.com/
 | 146 | LRU Cache | Medium | ✅ |
 | 148 | Sort List | Medium | ✅ |
 | 160 | Intersection of Two Linked Lists | Easy | ✅ |
-| 206 | Reverse Linked List | Easy | ❌ |
-| 234 | Palindrome Linked List | Easy | ❌ |
-| 237 | Delete Node in a Linked List | Medium | ❌ |
+| 206 | Reverse Linked List | Easy | ✅ |
+| 234 | Palindrome Linked List | Easy | ✅ |
+| 237 | Delete Node in a Linked List | Medium | ✅ |
 | 328 | Odd Even Linked List | Medium | ❌ |
-| 460 | LFU Cache | Hard | ❌ |
+| 460 | LFU Cache | Hard | ✅ |
 
 ---
 
@@ -153,13 +153,13 @@ Compiled from the [2024 Google Interview Questions thread](https://leetcode.com/
 | 129 | Sum Root to Leaf Numbers | Medium | ✅ |
 | 144 | Binary Tree Preorder Traversal | Easy | ✅ |
 | 145 | Binary Tree Postorder Traversal | Easy | ✅ |
-| 199 | Binary Tree Right Side View | Medium | ❌ |
-| 226 | Invert Binary Tree | Easy | ❌ |
-| 230 | Kth Smallest Element in a BST | Medium | ❌ |
-| 235 | Lowest Common Ancestor of BST | Medium | ❌ |
-| 236 | Lowest Common Ancestor of Binary Tree | Medium | ❌ |
-| 297 | Serialize and Deserialize Binary Tree | Hard | ❌ |
-| 310 | Minimum Height Trees | Medium | ❌ |
+| 199 | Binary Tree Right Side View | Medium | ✅ |
+| 226 | Invert Binary Tree | Easy | ✅ |
+| 230 | Kth Smallest Element in a BST | Medium | ✅ |
+| 235 | Lowest Common Ancestor of BST | Medium | ✅ |
+| 236 | Lowest Common Ancestor of Binary Tree | Medium | ✅ |
+| 297 | Serialize and Deserialize Binary Tree | Hard | ✅ |
+| 310 | Minimum Height Trees | Medium | ✅ |
 | 337 | House Robber III | Medium | ❌ |
 | 404 | Sum of Left Leaves | Easy | ❌ |
 | 437 | Path Sum III | Medium | ❌ |
@@ -197,14 +197,14 @@ Compiled from the [2024 Google Interview Questions thread](https://leetcode.com/
 | 115 | Distinct Subsequences | Hard | ✅ |
 | 121 | Best Time to Buy and Sell Stock | Easy | ✅ |
 | 152 | Maximum Product Subarray | Medium | ✅ |
-| 198 | House Robber | Medium | ❌ |
-| 213 | House Robber II | Medium | ❌ |
-| 279 | Perfect Squares | Medium | ❌ |
+| 198 | House Robber | Medium | ✅ |
+| 213 | House Robber II | Medium | ✅ |
+| 279 | Perfect Squares | Medium | ✅ |
 | 300 | Longest Increasing Subsequence | Medium | ❌ |
 | 301 | Remove Invalid Parentheses | Hard | ❌ |
 | 309 | Best Time to Buy and Sell Stock with Cooldown | Medium | ❌ |
 | 322 | Coin Change | Medium | ❌ |
-| 329 | Longest Increasing Path in a Matrix | Hard | ❌ |
+| 329 | Longest Increasing Path in a Matrix | Hard | ✅ |
 | 338 | Counting Bits | Easy | ❌ |
 | 392 | Is Subsequence | Easy | ❌ |
 | 403 | Frog Jump | Hard | ❌ |
@@ -214,7 +214,7 @@ Compiled from the [2024 Google Interview Questions thread](https://leetcode.com/
 | 647 | Palindromic Substrings | Medium | ❌ |
 | 688 | Knight Probability in Chessboard | Medium | ❌ |
 | 740 | Delete and Earn | Medium | ❌ |
-| 887 | Super Egg Drop | Hard | ✅ |
+| 887 | Super Egg Drop | Hard | ❌ |
 | 1143 | Longest Common Subsequence | Medium | ✅ |
 
 ---
@@ -226,21 +226,21 @@ Compiled from the [2024 Google Interview Questions thread](https://leetcode.com/
 | 127 | Word Ladder | Hard | ✅ |
 | 130 | Surrounded Regions | Medium | ✅ |
 | 133 | Clone Graph | Medium | ✅ |
-| 200 | Number of Islands | Medium | ❌ |
-| 207 | Course Schedule | Medium | ❌ |
-| 210 | Course Schedule II | Medium | ❌ |
-| 212 | Word Search II | Hard | ❌ |
-| 217 | Contains Duplicate | Easy | ❌ |
-| 218 | The Skyline Problem | Hard | ❌ |
-| 261 | Graph Valid Tree | Medium | ❌ |
-| 269 | Alien Dictionary | Hard | ❌ |
+| 200 | Number of Islands | Medium | ✅ |
+| 207 | Course Schedule | Medium | ✅ |
+| 210 | Course Schedule II | Medium | ✅ |
+| 212 | Word Search II | Hard | ✅ |
+| 217 | Contains Duplicate | Easy | ✅ |
+| 218 | The Skyline Problem | Hard | ✅ |
+| 261 | Graph Valid Tree | Medium | ✅ |
+| 269 | Alien Dictionary | Hard | ✅ |
 | 286 | Walls and Gates | Medium | ✅ |
-| 399 | Evaluate Division | Medium | ❌ |
-| 417 | Pacific Atlantic Water Flow | Medium | ❌ |
+| 399 | Evaluate Division | Medium | ✅ |
+| 417 | Pacific Atlantic Water Flow | Medium | ✅ |
 | 472 | Concatenated Words | Hard | ❌ |
 | 547 | Number of Provinces | Medium | ❌ |
-| 684 | Redundant Connection | Medium | ❌ |
-| 685 | Redundant Connection II | Hard | ❌ |
+| 684 | Redundant Connection | Medium | ✅ |
+| 685 | Redundant Connection II | Hard | ✅ |
 | 743 | Network Delay Time | Medium | ❌ |
 | 785 | Is Graph Bipartite? | Medium | ❌ |
 | 1091 | Shortest Path in Binary Matrix | Medium | ✅ |
@@ -264,7 +264,7 @@ Compiled from the [2024 Google Interview Questions thread](https://leetcode.com/
 | 90 | Subsets II | Medium | ✅ |
 | 93 | Restore IP Addresses | Medium | ✅ |
 | 131 | Palindrome Partitioning | Medium | ✅ |
-| 212 | Word Search II | Hard | ❌ |
+| 212 | Word Search II | Hard | ✅ |
 | 491 | Non-decreasing Subsequences | Medium | ❌ |
 
 ---
@@ -274,13 +274,13 @@ Compiled from the [2024 Google Interview Questions thread](https://leetcode.com/
 | # | Title | Difficulty | Status |
 |---|-------|------------|--------|
 | 23 | Merge K Sorted Lists | Hard | ✅ |
-| 215 | Kth Largest Element in an Array | Medium | ❌ |
-| 239 | Sliding Window Maximum | Hard | ❌ |
-| 295 | Find Median from Data Stream | Hard | ❌ |
+| 215 | Kth Largest Element in an Array | Medium | ✅ |
+| 239 | Sliding Window Maximum | Hard | ✅ |
+| 295 | Find Median from Data Stream | Hard | ✅ |
 | 347 | Top K Frequent Elements | Medium | ❌ |
-| 378 | Kth Smallest Element in a Sorted Matrix | Medium | ❌ |
+| 378 | Kth Smallest Element in a Sorted Matrix | Medium | ✅ |
 | 407 | Trapping Rain Water II | Hard | ❌ |
-| 480 | Sliding Window Median | Hard | ❌ |
+| 480 | Sliding Window Median | Hard | ✅ |
 | 632 | Smallest Range Covering Elements from K Lists | Hard | ❌ |
 | 668 | Kth Smallest Number in Multiplication Table | Hard | ✅ |
 | 719 | Find K-th Smallest Pair Distance | Hard | ✅ |
@@ -347,13 +347,13 @@ Compiled from the [2024 Google Interview Questions thread](https://leetcode.com/
 |---|-------|------------|--------|
 | 146 | LRU Cache | Medium | ✅ |
 | 155 | Min Stack | Medium | ✅ |
-| 208 | Implement Trie (Prefix Tree) | Medium | ❌ |
-| 211 | Design Add and Search Words Data Structure | Medium | ❌ |
-| 295 | Find Median from Data Stream | Hard | ❌ |
+| 208 | Implement Trie (Prefix Tree) | Medium | ✅ |
+| 211 | Design Add and Search Words Data Structure | Medium | ✅ |
+| 295 | Find Median from Data Stream | Hard | ✅ |
 | 341 | Flatten Nested List Iterator | Medium | ❌ |
 | 355 | Design Twitter | Medium | ❌ |
-| 380 | Insert Delete GetRandom O(1) | Medium | ❌ |
-| 460 | LFU Cache | Hard | ❌ |
+| 380 | Insert Delete GetRandom O(1) | Medium | ✅ |
+| 460 | LFU Cache | Hard | ✅ |
 | 588 | Design In-Memory File System | Hard | ❌ |
 | 642 | Design Search Autocomplete System | Hard | ❌ |
 | 706 | Design HashMap | Easy | ❌ |
@@ -389,10 +389,10 @@ Compiled from the [2024 Google Interview Questions thread](https://leetcode.com/
 | 9 | Palindrome Number | Easy | ✅ |
 | 43 | Multiply Strings | Medium | ✅ |
 | 66 | Plus One | Easy | ✅ |
-| 204 | Count Primes | Medium | ❌ |
-| 231 | Power of Two | Easy | ❌ |
-| 263 | Ugly Number | Easy | ❌ |
-| 279 | Perfect Squares | Medium | ❌ |
+| 204 | Count Primes | Medium | ✅ |
+| 231 | Power of Two | Easy | ✅ |
+| 263 | Ugly Number | Easy | ✅ |
+| 279 | Perfect Squares | Medium | ✅ |
 | 326 | Power of Three | Easy | ❌ |
 | 367 | Valid Perfect Square | Easy | ✅ |
 | 390 | Elimination Game | Medium | ❌ |
@@ -408,7 +408,7 @@ Compiled from the [2024 Google Interview Questions thread](https://leetcode.com/
 |---|-------|------------|--------|
 | 75 | Sort Colors | Medium | ✅ |
 | 148 | Sort List | Medium | ✅ |
-| 215 | Kth Largest Element in an Array | Medium | ❌ |
+| 215 | Kth Largest Element in an Array | Medium | ✅ |
 | 324 | Wiggle Sort II | Medium | ❌ |
 | 347 | Top K Frequent Elements | Medium | ❌ |
 | 451 | Sort Characters by Frequency | Medium | ❌ |
@@ -419,20 +419,20 @@ Compiled from the [2024 Google Interview Questions thread](https://leetcode.com/
 
 | Category | Total | Solved |
 |----------|-------|--------|
-| Arrays & Two Pointers | 47 | 21 |
-| Strings | 33 | 16 |
-| Linked Lists | 21 | 10 |
+| Arrays & Two Pointers | 47 | 38 |
+| Strings | 33 | 24 |
+| Linked Lists | 21 | 20 |
 | Trees & BSTs | 43 | 19 |
-| Dynamic Programming | 32 | 13 |
-| Graphs | 21 | 3 |
-| Backtracking | 15 | 13 |
-| Heaps & Priority Queues | 12 | 3 |
+| Dynamic Programming | 32 | 19 |
+| Graphs | 21 | 17 |
+| Backtracking | 15 | 14 |
+| Heaps & Priority Queues | 12 | 8 |
 | Binary Search | 25 | 25 |
 | Bit Manipulation | 14 | 13 |
-| Design & Data Structures | 16 | 2 |
-| Stack & Monotonic Stack | 9 | 5 |
-| Math | 15 | 6 |
-| Sorting | 6 | 2 |
+| Design & Data Structures | 16 | 9 |
+| Stack & Monotonic Stack | 9 | 6 |
+| Math | 15 | 11 |
+| Sorting | 6 | 3 |
 
 > ✅ = solved in this repo · ❌ = not yet solved
 
@@ -449,16 +449,16 @@ Based on 200+ interview experiences (Jan 2024 – Aug 2025). Frequency = % of in
 
 | # | Title | Difficulty | Pattern | Freq | Status |
 |---|-------|------------|---------|------|--------|
-| 200 | Number of Islands | Medium | BFS/DFS | 47% | ❌ |
+| 200 | Number of Islands | Medium | BFS/DFS | 47% | ✅ |
 | 146 | LRU Cache | Medium | Design | 45% | ✅ |
 | 42 | Trapping Rain Water | Hard | Two Pointers/Stack | 43% | ✅ |
 | 56 | Merge Intervals | Medium | Sorting | 42% | ✅ |
-| 297 | Serialize and Deserialize Binary Tree | Hard | Design | 41% | ❌ |
+| 297 | Serialize and Deserialize Binary Tree | Hard | Design | 41% | ✅ |
 | 139 | Word Break | Medium | DP | 39% | ✅ |
 | 133 | Clone Graph | Medium | Graph/BFS-DFS | 38% | ✅ |
-| 208 | Implement Trie | Medium | Design | 37% | ❌ |
-| 239 | Sliding Window Maximum | Hard | Monotonic Deque | 36% | ❌ |
-| 560 | Subarray Sum Equals K | Medium | Prefix + Hashmap | 35% | ❌ |
+| 208 | Implement Trie | Medium | Design | 37% | ✅ |
+| 239 | Sliding Window Maximum | Hard | Monotonic Deque | 36% | ✅ |
+| 560 | Subarray Sum Equals K | Medium | Prefix + Hashmap | 35% | ✅ |
 
 ### Tier 2: High Frequency (20-35%)
 
@@ -466,14 +466,14 @@ Based on 200+ interview experiences (Jan 2024 – Aug 2025). Frequency = % of in
 |---|-------|------------|---------|------|--------|
 | 23 | Merge k Sorted Lists | Hard | Heap/Merge | 20-35% | ✅ |
 | 128 | Longest Consecutive Sequence | Medium | Hashing | 20-35% | ✅ |
-| 295 | Find Median from Data Stream | Hard | Two Heaps | 20-35% | ❌ |
-| 380 | Insert Delete GetRandom O(1) | Medium | Design | 20-35% | ❌ |
-| 394 | Decode String | Medium | Stack | 20-35% | ❌ |
-| 269 | Alien Dictionary | Hard | Topological Sort | 20-35% | ❌ |
-| 340 | Longest Substring with At Most K Distinct | Medium | Sliding Window | 20-35% | ❌ |
-| 417 | Pacific Atlantic Water Flow | Medium | Multi-source BFS/DFS | 20-35% | ❌ |
-| 684 | Redundant Connection | Medium | Union-Find | 20-35% | ❌ |
-| 494 | Target Sum | Medium | DP/Subset Sum | 20-35% | ❌ |
+| 295 | Find Median from Data Stream | Hard | Two Heaps | 20-35% | ✅ |
+| 380 | Insert Delete GetRandom O(1) | Medium | Design | 20-35% | ✅ |
+| 394 | Decode String | Medium | Stack | 20-35% | ✅ |
+| 269 | Alien Dictionary | Hard | Topological Sort | 20-35% | ✅ |
+| 340 | Longest Substring with At Most K Distinct | Medium | Sliding Window | 20-35% | ✅ |
+| 417 | Pacific Atlantic Water Flow | Medium | Multi-source BFS/DFS | 20-35% | ✅ |
+| 684 | Redundant Connection | Medium | Union-Find | 20-35% | ✅ |
+| 494 | Target Sum | Medium | DP/Subset Sum | 20-35% | ✅ |
 
 ### Tier 3: Differentiators — L5+ (10-20%)
 
@@ -481,14 +481,14 @@ Based on 200+ interview experiences (Jan 2024 – Aug 2025). Frequency = % of in
 |---|-------|------------|---------|------|--------|
 | 4 | Median of Two Sorted Arrays | Hard | Binary Search | 10-20% | ✅ |
 | 10 | Regular Expression Matching | Hard | DP | 10-20% | ✅ |
-| 218 | The Skyline Problem | Hard | Sweep Line/Heap | 10-20% | ❌ |
-| 224 | Basic Calculator | Hard | Stack/Parsing | 10-20% | ❌ |
-| 282 | Expression Add Operators | Hard | Backtracking | 10-20% | ❌ |
+| 218 | The Skyline Problem | Hard | Sweep Line/Heap | 10-20% | ✅ |
+| 224 | Basic Calculator | Hard | Stack/Parsing | 10-20% | ✅ |
+| 282 | Expression Add Operators | Hard | Backtracking | 10-20% | ✅ |
 | 315 | Count of Smaller Numbers After Self | Hard | BIT/Merge Sort | 10-20% | ✅ |
-| 332 | Reconstruct Itinerary | Hard | Eulerian Path | 10-20% | ❌ |
-| 460 | LFU Cache | Hard | Design | 10-20% | ❌ |
-| 685 | Redundant Connection II | Hard | Union-Find + Directed | 10-20% | ❌ |
-| 727 | Minimum Window Subsequence | Hard | DP/Two-pass | 10-20% | ❌ |
+| 332 | Reconstruct Itinerary | Hard | Eulerian Path | 10-20% | ✅ |
+| 460 | LFU Cache | Hard | Design | 10-20% | ✅ |
+| 685 | Redundant Connection II | Hard | Union-Find + Directed | 10-20% | ✅ |
+| 727 | Minimum Window Subsequence | Hard | DP/Two-pass | 10-20% | ✅ |
 
 ### Tier 4: Specialists — System Design Hybrids (5-10%)
 
@@ -496,23 +496,23 @@ Based on 200+ interview experiences (Jan 2024 – Aug 2025). Frequency = % of in
 |---|-------|------------|---------|------|--------|
 | 31 | Next Permutation | Medium | Array Manipulation | 5-10% | ✅ |
 | 57 | Insert Interval | Medium | Intervals | 5-10% | ✅ |
-| 212 | Word Search II | Hard | Trie + DFS | 5-10% | ❌ |
+| 212 | Word Search II | Hard | Trie + DFS | 5-10% | ✅ |
 | 240 | Search a 2D Matrix II | Medium | 2-Pointer Grid | 5-10% | ✅ |
-| 261 | Graph Valid Tree | Medium | Union-Find/BFS | 5-10% | ❌ |
-| 271 | Encode and Decode Strings | Medium | Design | 5-10% | ❌ |
-| 310 | Minimum Height Trees | Medium | Graph Trimming | 5-10% | ❌ |
-| 329 | Longest Increasing Path in a Matrix | Hard | DFS + Memo | 5-10% | ❌ |
-| 336 | Palindrome Pairs | Hard | Trie/Hashing | 5-10% | ❌ |
-| 354 | Russian Doll Envelopes | Hard | LIS Variant | 5-10% | ❌ |
-| 363 | Max Sum of Rectangle No Larger Than K | Hard | Prefix + TreeSet | 5-10% | ❌ |
-| 378 | Kth Smallest Element in a Sorted Matrix | Medium | Heap/Binary Search | 5-10% | ❌ |
-| 399 | Evaluate Division | Medium | Graph/Union-Find | 5-10% | ❌ |
-| 406 | Queue Reconstruction by Height | Medium | Greedy Sorting | 5-10% | ❌ |
-| 421 | Maximum XOR of Two Numbers | Medium | Bit Trie | 5-10% | ❌ |
-| 425 | Word Squares | Hard | Trie/Backtracking | 5-10% | ❌ |
-| 480 | Sliding Window Median | Hard | Heaps/Balanced BST | 5-10% | ❌ |
-| 490 | The Maze | Medium | BFS/DFS | 5-10% | ❌ |
-| 652 | Find Duplicate Subtrees | Medium | Tree Hashing | 5-10% | ❌ |
+| 261 | Graph Valid Tree | Medium | Union-Find/BFS | 5-10% | ✅ |
+| 271 | Encode and Decode Strings | Medium | Design | 5-10% | ✅ |
+| 310 | Minimum Height Trees | Medium | Graph Trimming | 5-10% | ✅ |
+| 329 | Longest Increasing Path in a Matrix | Hard | DFS + Memo | 5-10% | ✅ |
+| 336 | Palindrome Pairs | Hard | Trie/Hashing | 5-10% | ✅ |
+| 354 | Russian Doll Envelopes | Hard | LIS Variant | 5-10% | ✅ |
+| 363 | Max Sum of Rectangle No Larger Than K | Hard | Prefix + TreeSet | 5-10% | ✅ |
+| 378 | Kth Smallest Element in a Sorted Matrix | Medium | Heap/Binary Search | 5-10% | ✅ |
+| 399 | Evaluate Division | Medium | Graph/Union-Find | 5-10% | ✅ |
+| 406 | Queue Reconstruction by Height | Medium | Greedy Sorting | 5-10% | ✅ |
+| 421 | Maximum XOR of Two Numbers | Medium | Bit Trie | 5-10% | ✅ |
+| 425 | Word Squares | Hard | Trie/Backtracking | 5-10% | ✅ |
+| 480 | Sliding Window Median | Hard | Heaps/Balanced BST | 5-10% | ✅ |
+| 490 | The Maze | Medium | BFS/DFS | 5-10% | ✅ |
+| 652 | Find Duplicate Subtrees | Medium | Tree Hashing | 5-10% | ✅ |
 | 668 | Kth Smallest Number in Multiplication Table | Hard | Binary Search on Answer | 5-10% | ✅ |
 
 > **14/50** solved from this list

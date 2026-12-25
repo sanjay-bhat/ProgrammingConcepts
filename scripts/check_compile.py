@@ -25,7 +25,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # SQL and shell problems. LeetCode takes no C# or Go for them, so these cells are small programs of
 # their own: the C# is a script (.NET Interactive runs it) and the Go has its own package line.
-PROGRAMS = {175, 176, 177, 178, 180, 181, 182, 183, 184, 185, 192, 193, 194, 195, 196, 197, 262, 1076, 1294}
+SCRIPTS = {175, 176, 177, 178, 180, 181, 182, 183, 184, 185, 192, 193, 194, 195, 196, 197, 262}
+PROGRAMS = SCRIPTS | {1076, 1294}   # Go only: their C# is an ordinary class
 
 CS_USINGS = ['System', 'System.Collections', 'System.Collections.Concurrent', 'System.Collections.Generic', 'System.IO',
              'System.Linq', 'System.Numerics', 'System.Text', 'System.Text.RegularExpressions', 'System.Threading',
@@ -69,7 +70,7 @@ def csharp_file(num, src):
     code = bare(src)
     stubs = [s for name, s in CS_STUBS.items()
              if re.search(rf'\b{name}\b', code) and not re.search(rf'\b(class|struct|record)\s+{name}\b', code)]
-    if num in PROGRAMS and not re.search(r'\bclass Solution\b', code):
+    if num in SCRIPTS:
         return None
     return f'namespace P{num:04d} {{\n#line 1 "{num:04d}.cs"\n{src}\n' + '\n'.join(stubs) + '\n}\n'
 
@@ -153,7 +154,7 @@ def main():
         failed = build(cells)
         for num, errors in sorted(failed.items()):
             print(f'#{num} {language}: ' + ' | '.join(errors[:4]))
-        skipped = len([n for n in cells if n in PROGRAMS]) if language == 'csharp' else 0
+        skipped = len([n for n in cells if n in SCRIPTS]) if language == 'csharp' else 0
         print(f'{language}: {len(cells) - len(failed)} of {len(cells)} fine' + (f' ({skipped} SQL and shell scripts not compiled)' if skipped else ''))
         bad += len(failed)
     return bool(bad)

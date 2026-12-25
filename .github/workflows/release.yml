@@ -21,39 +21,41 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
 
       - name: Resolve tag
         id: tag
+        env:
+          INPUT_TAG: ${{ github.event.inputs.tag }}   # through the environment, so it's never run as shell code
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            echo "name=${{ github.event.inputs.tag }}" >> $GITHUB_OUTPUT
-          else
-            echo "name=${GITHUB_REF#refs/tags/}" >> $GITHUB_OUTPUT
+          TAG="${INPUT_TAG:-${GITHUB_REF#refs/tags/}}"
+          if ! [[ "$TAG" =~ ^v[0-9A-Za-z._-]+$ ]]; then
+            echo "::error::Not a release tag: $TAG"
+            exit 1
           fi
+          echo "name=$TAG" >> "$GITHUB_OUTPUT"
 
       - name: Collect stats
         id: stats
         run: |
-          NOTEBOOKS=$(find leetcode -name "*.ipynb" | wc -l | tr -d ' ')
           SOLVED=$(python3 -c "
-          import re
-          with open('tracker.html') as f: src = f.read()
-          nums = set(int(m) for m in re.findall(r'\"n\":(\d+),.*?\"s\":true', src))
-          print(len(nums))
-          " 2>/dev/null || echo "?")
-          echo "notebooks=$NOTEBOOKS" >> $GITHUB_OUTPUT
-          echo "solved=$SOLVED"       >> $GITHUB_OUTPUT
+          import sys
+          sys.path.insert(0, 'scripts')
+          import build_lists
+          print(sum(r['solved'] for r in build_lists.problems()))
+          ")
+          [ "$SOLVED" -gt 0 ]
+          echo "solved=$SOLVED" >> "$GITHUB_OUTPUT"
 
       - name: Package release asset
-        run: |
-          TAG=${{ steps.tag.outputs.name }}
-          cp tracker.html "LeetCode-Tracker-${TAG}.html"
+        env:
+          TAG: ${{ steps.tag.outputs.name }}
+        run: cp tracker.html "LeetCode-Tracker-${TAG}.html"
 
       - name: Publish release
-        uses: softprops/action-gh-release@v3
+        uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5 # v3
         with:
           tag_name: ${{ steps.tag.outputs.name }}
           name: "LeetCode Solutions ${{ steps.tag.outputs.name }}"
@@ -63,7 +65,7 @@ jobs:
           body: |
             ## 📓 LeetCode Solutions ${{ steps.tag.outputs.name }}
 
-            **${{ steps.stats.outputs.notebooks }} notebooks** · **${{ steps.stats.outputs.solved }} solved** across C#, Python, Go, and Rust.
+            **${{ steps.stats.outputs.solved }} problems solved** across C#, Python, Go, and Rust.
 
             ### Features in this release
             - Inline notebook viewer (click any 📓 to read the solution in the page)

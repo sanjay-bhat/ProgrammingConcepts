@@ -5,58 +5,41 @@
 
 Compares each code cell with the same notebook at <base-ref> after removing
 comments (// and /* */ in C#/Go/Rust; # comments and docstrings in Python)
-and all whitespace. Only Python runs on this machine, so this is the guard
+and the whitespace that has no meaning: strings, character literals and
+Python's indentation still count. Only Python runs on this machine, so this is the guard
 that commenting C#, Go and Rust didn't change them. A deliberate bug fix
 fails it, correctly: say so in the commit message.
 """
-import io
+import ast
 import json
 import re
 import subprocess
 import sys
-import tokenize
 
 
 def strip_python(src):
-    out = []
     try:
-        for tok in tokenize.generate_tokens(io.StringIO(src).readline):
-            if tok.type == tokenize.COMMENT:
-                continue
-            if tok.type == tokenize.STRING and tok.string.lstrip('rbuRBU').startswith(('"""', "'''")):
-                continue                                   # docstrings count as comments
-            out.append(tok.string)
-    except (tokenize.TokenError, IndentationError):
+        tree = ast.parse(src)
+    except SyntaxError:
         return src
-    return ''.join(out)
+    for node in ast.walk(tree):                             # docstrings count as comments
+        body = getattr(node, 'body', None)
+        if isinstance(body, list):
+            node.body = [x for x in body if not (isinstance(x, ast.Expr) and isinstance(x.value, ast.Constant)
+                                                 and isinstance(x.value.value, str))]
+    return ast.dump(tree)
+
+
+# A string, a character (not a Rust lifetime such as 'a), a comment, or whitespace
+TOKEN = re.compile(r'''"(?:\\.|[^"\\])*"|`[^`]*`|'(?:\\[^\n]+?|[^'\\\n])'|(//[^\n]*|/\*.*?\*/)|(\s+)''', re.S)
 
 
 def strip_clike(src):
-    src = re.sub(r"'(?:\\.|[^'\\\n])'", "'c'", src)      # char literals like '"'
-    out, i, n = [], 0, len(src)
-    while i < n:
-        ch = src[i]
-        if ch in '"`':                                     # string / Go raw string
-            j = i + 1
-            while j < n and src[j] != ch:
-                j += 2 if src[j] == '\\' and ch == '"' else 1
-            out.append(src[i:j + 1])
-            i = j + 1
-        elif src.startswith('//', i):
-            while i < n and src[i] != '\n':
-                i += 1
-        elif src.startswith('/*', i):
-            j = src.find('*/', i + 2)
-            i = n if j < 0 else j + 2
-        else:
-            out.append(ch)
-            i += 1
-    return ''.join(out)
+    return TOKEN.sub(lambda m: '' if m[1] or m[2] else m[0], src)
 
 
 def norm(src, idx):
-    s = strip_python(src) if idx == 1 else strip_clike(src)
-    return re.sub(r'\s+', '', s)
+    return strip_python(src) if idx == 1 else strip_clike(src)
 
 
 def cells(nb):

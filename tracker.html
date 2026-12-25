@@ -2667,6 +2667,30 @@ function getCellSrc(cell) {
   return Array.isArray(s) ? s.join('') : String(s);
 }
 
+// Finds every part by its heading. The newbie and interview sections are optional,
+// so a part's position differs from notebook to notebook.
+function readNotebook(cells) {
+  const out = { overview: getCellSrc(cells[0]), csharp: '', python: '', go: '', rust: '', examples: '', infographic: null };
+  const langs = { 'C#': 'csharp', 'Python': 'python', 'Go': 'go', 'Rust': 'rust' };
+  let lang = null;
+  for (const cell of cells) {
+    const src = getCellSrc(cell);
+    if (cell.cell_type === 'code') {
+      if (lang) out[lang] = src;
+      lang = null;
+      continue;
+    }
+    const heading = src.match(/^###\s+(C#|Python|Go|Rust)\s*$/m);
+    lang = heading ? langs[heading[1]] : null;
+    if (/^##\s+(Example Scenarios|Examples)/m.test(src)) out.examples = src;
+    for (const [fname, att] of Object.entries(cell.attachments || {})) {
+      const type = att['image/png'] ? 'png' : att['image/jpeg'] ? 'jpeg' : null;
+      if (type && !out.infographic) out.infographic = { fname, data: att[`image/${type}`], type };
+    }
+  }
+  return out;
+}
+
 function renderMd(md) {
   const html = typeof marked !== 'undefined'
     ? marked.parse(md || '')
@@ -2724,24 +2748,7 @@ async function openNotebook(p) {
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const nb = await res.json();
     const cells = nb.cells || (nb.worksheets?.[0]?.cells) || [];
-    nbData = {
-      overview:     getCellSrc(cells[0]),
-      csharp:       getCellSrc(cells[2]),
-      python:       getCellSrc(cells[4]),
-      go:           getCellSrc(cells[6]),
-      rust:         getCellSrc(cells[8]),
-      examples:     getCellSrc(cells[9]),
-      infographic:  (() => {
-        const c = cells[10];
-        if (!c) return null;
-        const atts = c.attachments || {};
-        for (const fname of Object.keys(atts)) {
-          const mime = atts[fname]['image/png'] || atts[fname]['image/jpeg'];
-          if (mime) return { fname, data: mime, type: atts[fname]['image/png'] ? 'png' : 'jpeg' };
-        }
-        return null;
-      })()
-    };
+    nbData = readNotebook(cells);
     showNbTab('csharp');
   } catch {
     body.innerHTML = `<div class="nb-error">
@@ -2928,8 +2935,7 @@ document.getElementById('sel-pdf').addEventListener('click', async () => {
     const prob = P.find(x => x.n === n);
     if (r.status === 'rejected') return `<div class="print-nb"><h1>#${n} — Load failed</h1></div>`;
     const { cells } = r.value;
-    const cs = getCellSrc(cells[2]), py = getCellSrc(cells[4]);
-    const go = getCellSrc(cells[6]), rs = getCellSrc(cells[8]);
+    const { csharp: cs, python: py, go, rust: rs } = readNotebook(cells);
     const diff = prob ? prob.d.charAt(0).toUpperCase()+prob.d.slice(1) : '';
     return `<div class="print-nb">
       <h1>#${n}: ${prob?.t||''}</h1>

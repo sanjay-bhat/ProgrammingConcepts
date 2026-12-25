@@ -23,6 +23,10 @@ import nbcells  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
+# SQL and shell problems. LeetCode takes no C# or Go for them, so these cells are small programs of
+# their own: the C# is a script (.NET Interactive runs it) and the Go has its own package line.
+PROGRAMS = {175, 176, 177, 178, 180, 181, 182, 183, 184, 185, 192, 193, 194, 195, 196, 197, 262, 1076, 1294}
+
 CS_USINGS = ['System', 'System.Collections', 'System.Collections.Concurrent', 'System.Collections.Generic', 'System.IO',
              'System.Linq', 'System.Numerics', 'System.Text', 'System.Text.RegularExpressions', 'System.Threading',
              'System.Threading.Tasks']
@@ -37,6 +41,8 @@ CS_STUBS = {
     'GuessGame': 'public class GuessGame { public int guess(int num) => 0; }',
     'ArrayReader': 'public class ArrayReader { public int Get(int index) => 0; }',
     'MountainArray': 'public class MountainArray { public int Get(int index) => 0; public int Length() => 0; }',
+    'Reader4': 'public class Reader4 { public int Read4(char[] buf4) => 0; }',
+    'Relation': 'public class Relation { public bool Knows(int a, int b) => true; }',
     'HtmlParser': 'public class HtmlParser { public List<string> GetUrls(string url) => null; }',
 }
 GO_PACKAGES = {'sort': 'sort', 'math': 'math', 'fmt': 'fmt', 'strings': 'strings', 'strconv': 'strconv', 'bits': 'math/bits',
@@ -63,6 +69,8 @@ def csharp_file(num, src):
     code = bare(src)
     stubs = [s for name, s in CS_STUBS.items()
              if re.search(rf'\b{name}\b', code) and not re.search(rf'\b(class|struct|record)\s+{name}\b', code)]
+    if num in PROGRAMS and not re.search(r'\bclass Solution\b', code):
+        return None
     return f'namespace P{num:04d} {{\n#line 1 "{num:04d}.cs"\n{src}\n' + '\n'.join(stubs) + '\n}\n'
 
 
@@ -88,8 +96,11 @@ def compile_csharp(cells):
         with open(os.path.join(tmp, 'Usings.cs'), 'w') as f:
             f.writelines(f'global using {u};\n' for u in CS_USINGS)
         for num, src in cells.items():
+            text = csharp_file(num, src)
+            if text is None:
+                continue
             with open(os.path.join(tmp, f'{num:04d}.cs'), 'w') as f:
-                f.write(csharp_file(num, src))
+                f.write(text)
         while True:
             r = subprocess.run(['dotnet', 'build', '--nologo', '-v', 'q', '-clp:NoSummary'], cwd=tmp, capture_output=True, text=True)
             found = {}
@@ -111,7 +122,8 @@ def compile_go(cells):
             f.write('module notebooks\n\ngo 1.21\n')
         for num, src in cells.items():
             if re.search(r'^\s*package\s', bare(src), re.M):
-                failed[num] = ['has a package line, which LeetCode rejects']
+                if num not in PROGRAMS:
+                    failed[num] = ['has a package line, which LeetCode rejects']
                 src = re.sub(r'^\s*package\s.*$', '', src, count=1, flags=re.M)
             os.mkdir(os.path.join(tmp, f'p{num:04d}'))
             with open(os.path.join(tmp, f'p{num:04d}', 'cell.go'), 'w') as f:
@@ -141,7 +153,8 @@ def main():
         failed = build(cells)
         for num, errors in sorted(failed.items()):
             print(f'#{num} {language}: ' + ' | '.join(errors[:4]))
-        print(f'{language}: {len(cells) - len(failed)} of {len(cells)} compile')
+        skipped = len([n for n in cells if n in PROGRAMS]) if language == 'csharp' else 0
+        print(f'{language}: {len(cells) - len(failed)} of {len(cells)} fine' + (f' ({skipped} SQL and shell scripts not compiled)' if skipped else ''))
         bad += len(failed)
     return bool(bad)
 

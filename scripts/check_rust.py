@@ -83,6 +83,8 @@ def check(path):
         rs = os.path.join(tmp, f'n{num}.rs')
         with open(rs, 'w') as f:
             f.write(program(nbcells.code_cells(nb)[3][1]))
+        if re.search(r'^\s*(pub )?struct Solution\s*;', nbcells.code_cells(nb)[3][1], re.M):
+            errors['LeetCode'] = ['defines Solution, which LeetCode already defines']
         for edition in ('2021', '2024'):
             r = subprocess.run(['rustc', '--edition', edition, '--emit=metadata', '-o',
                                 os.path.join(tmp, 'out.rmeta'), rs], capture_output=True, text=True)

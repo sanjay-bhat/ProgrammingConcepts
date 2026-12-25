@@ -66,6 +66,21 @@ def bare(src):
     return re.sub(r'/\*.*?\*/|//[^\n]*|"(?:\\.|[^"\\\n])*"', ' ', src, flags=re.S)
 
 
+# What LeetCode defines itself: a second definition compiles here, but not there
+GIVEN = {'csharp': re.compile(r'^public class (TreeNode|ListNode|Node)\b', re.M),
+         'go': re.compile(r'^(?:type (TreeNode|ListNode|Node) |func (main)\(\))', re.M)}
+
+
+def repeats(language, cells):
+    """{number: [message]} for cells that define something LeetCode's template already has."""
+    out = {}
+    for num, src in cells.items():
+        names = [next(filter(None, m.groups())) for m in GIVEN[language].finditer(bare(src))]
+        if names and num not in PROGRAMS:
+            out[num] = [f'defines {", ".join(names)}, which LeetCode already defines']
+    return out
+
+
 def csharp_file(num, src):
     code = bare(src)
     stubs = [s for name, s in CS_STUBS.items()
@@ -151,7 +166,7 @@ def main():
             num = int(os.path.basename(path)[:4])
             if not only or num in only:
                 cells[num] = nbcells.code_cells(nbcells.load(path))[index][1]
-        failed = build(cells)
+        failed = {**build(cells), **repeats(language, cells)}
         for num, errors in sorted(failed.items()):
             print(f'#{num} {language}: ' + ' | '.join(errors[:4]))
         skipped = len([n for n in cells if n in SCRIPTS]) if language == 'csharp' else 0

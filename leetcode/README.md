@@ -136,7 +136,7 @@
 | 1184 | [📓 Distance Between Bus Stops](1184.ipynb) | <span title="Sum the clockwise arc from source to destination and return the minimum of that and the total-minus-clockwise distance.">Array, Math</span>| O(n) Time, O(1) Space| Easy|
 | 1222 | [📓 Queens That Can Attack the King](1222.ipynb) | <span title="Store queens in a HashSet, then walk outward in all 8 directions from the king, stopping at the first queen found.">Array, Matrix</span>| O(1) Time, O(1) Space| Medium|
 | 1013 | [📓 Partition Array Into Three Parts With Equal Sum](1013.ipynb) | <span title="Compute total sum divided by 3, then scan left-to-right counting how many times the running sum hits each target multiple.">Array, Prefix Sum</span>| Time: O(n), Space: O(1)| Medium|
-| 1375 | [📓 Bulb Switcher III](1375.ipynb) | <span title="Count turned-on bulbs and track the rightmost position; a moment is all-blue when the max position equals the count.">Array, Prefix Sum</span>| O(n) Time, O(n) Space| Medium|
+| 1375 | [📓 Number of Times Binary String Is Prefix-Aligned](1375.ipynb) | Running Maximum | O(n) Time, O(1) Space | Medium |
 | 1424 | [📓 Diagonal Traverse II](1424.ipynb) | <span title="Group elements by diagonal key (row + col) into buckets, then emit each bucket in reverse-row order.">Array, Priority Queue</span>| O(n log n) Time, O(n) Space| Medium|
 |622 | [Design Circular Queue](https://leetcode.com/problems/design-circular-queue/) | Array, Queue | Time: O(1), Space: O(k)| Medium|
 | 1454 | [📓 Active Students](1454.ipynb) | <span title="Seed an active set from the first session and intersect with each subsequent session to retain only universal attendees.">Array, Set</span> | O(n) Time, O(n) Space| Easy|

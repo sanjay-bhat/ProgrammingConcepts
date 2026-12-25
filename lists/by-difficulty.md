@@ -1141,7 +1141,7 @@
 |1367 | [Linked List in Binary Tree](https://leetcode.com/problems/linked-list-in-binary-tree/)| Tree, Linked List  | O(n) Time, O(n) Space  | Medium  |
 |1371 | [📓 Find the Longest Substring Containing Vowels in Even Counts](../leetcode/1371.ipynb)| <span title="Track vowel parity as a 5-bit XOR state; when state recurs, the gap has all even vowel counts.">Bitmask Prefix XOR + HashMap</span> | O(n) Time, O(1) Space  | Medium  |
 |1372 | [Longest ZigZag Path in a Binary Tree](https://leetcode.com/problems/longest-zigzag-path-in-a-binary-tree/) | Tree, DFS | O(n) Time, O(n) Space  | Medium  |
-|1375 | [📓 Bulb Switcher III](../leetcode/1375.ipynb) | <span title="Count turned-on bulbs and track the rightmost position; a moment is all-blue when the max position equals the count.">Array, Prefix Sum</span>  | O(n) Time, O(n) Space  | Medium  |
+| 1375 | [📓 Number of Times Binary String Is Prefix-Aligned](../leetcode/1375.ipynb) | Running Maximum | O(n) Time, O(1) Space | Medium |
 |1376 | [Time Needed to Inform All Employees](https://leetcode.com/problems/time-needed-to-inform-all-employees/) | Tree, BFS, DFS| O(n) Time, O(n) Space  | Medium  |
 |1379 | [Find a Corresponding Node of a Binary Tree in a Clone of That Tree](https://leetcode.com/problems/find-a-corresponding-node-of-a-binary-tree-in-a-clone-of-that-tree/)| Tree, DFS | O(n) Time, O(n) Space  | Medium  |
 |1380 | [Lucky Numbers in a Matrix](https://leetcode.com/problems/lucky-numbers-in-a-matrix/) | Matrix, HashSet | O(n * m) Time, O(n) Space| Medium  |

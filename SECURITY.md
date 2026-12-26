@@ -10,7 +10,8 @@
 ## Scope
 
 This repository contains:
-- **`tracker.html`** — a static single-page app served via GitHub Pages
+- **`tracker.html`** — the home page, a static app served via GitHub Pages
+- **`problem.html`**, `assets/problem.js` and **`walkthroughs/`** — the explained problems and their interactive pages
 - **Jupyter notebooks** (`.ipynb`) — solution notebooks, C#/Python/Go/Rust
 - **GitHub Actions workflows** — CI, deployment, and release automation
 
@@ -34,11 +35,18 @@ You will receive a response within **7 days**. If the issue is confirmed, a fix 
 | Measure | Implementation |
 |---------|----------------|
 | Content Security Policy | `<meta http-equiv="Content-Security-Policy">` restricts script/style/connect sources |
-| Subresource Integrity | All 6 CDN scripts carry `integrity=` SHA-384 hashes |
+| No external scripts | Everything it runs is in the page itself |
 | Referrer Policy | `strict-origin-when-cross-origin` — no full URL leaked to external sites |
 | XSS hardening | All user-controlled strings (playlist names) are HTML-escaped before DOM insertion |
 | Upgrade insecure requests | `upgrade-insecure-requests` in CSP |
 | External link safety | `rel="noopener"` on all `target="_blank"` links |
+
+### problem.html (one problem, explained)
+| Measure | Implementation |
+|---------|----------------|
+| Content Security Policy | Scripts only from the site itself and cdnjs; no inline script runs |
+| Subresource Integrity | Every CDN script and stylesheet carries an `integrity=` SHA-384 hash (Google Fonts can't) |
+| XSS hardening | Notebook text is turned into HTML by `marked` and cleaned by DOMPurify before it reaches the page |
 
 ### walkthroughs/ (interactive pages)
 The same Content Security Policy approach as the home page. Their one external script, Motion, carries an `integrity=` hash.
@@ -49,7 +57,7 @@ The same Content Security Policy approach as the home page. Their one external s
 | Principle of least privilege | Each workflow declares only the permissions it needs |
 | Secret scanning | Gitleaks runs on every PR, on every push to `main` and once a week |
 | Dependency updates | Dependabot monitors GitHub Actions weekly |
-| SRI validation in CI | `scripts/check_site.py` confirms that all CDN scripts, on the home page and the walkthroughs, have `integrity=` attributes that match the files |
+| SRI validation in CI | `scripts/check_site.py` confirms that all CDN scripts, on the problem page and the walkthroughs, have `integrity=` attributes that match the files |
 | Pinned actions | Every action is pinned to a commit, not to a tag that can move |
 | No secrets in code | All sensitive values use `${{ secrets.* }}` references |
 
@@ -57,4 +65,4 @@ The same Content Security Policy approach as the home page. Their one external s
 
 - `'unsafe-inline'` is required in the script-src CSP directive because the tracker embeds ~2000 lines of JS inline. Moving to an external file (enabling a strict CSP hash or nonce) is a future improvement.
 - There is no clickjacking protection: browsers accept `frame-ancestors` only as an HTTP header, and GitHub Pages can't send one. The site has no accounts and nothing to steal a click for.
-- The notebook viewer fetches content from `raw.githubusercontent.com` over HTTPS. Fetched content is rendered via `marked.js` (markdown → HTML); rendered output is set as `innerHTML` without sanitizing it. The source is this repository's own `main` branch, so changing it takes a merged pull request. This is an accepted risk for a personal tool.
+- The problem page and the PDF export fetch notebooks from `raw.githubusercontent.com` over HTTPS, from this repository's own `main` branch. The problem page cleans the text; the PDF export escapes it.

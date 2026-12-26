@@ -272,7 +272,7 @@ kbd { font: 500 12px var(--mono); border: 1px solid var(--line); border-bottom-w
   <footer>
     <span>Each step comes from running the notebook's Python solution: the same trace as the GIF in its "Watch It Run" cell. Orange diamonds mark the key moments.</span>
     <span><kbd>Space</kbd> play or pause · <kbd>←</kbd> <kbd>→</kbd> step · <kbd>N</kbd> narrate · <kbd>Q</kbd> quiz</span>
-    <span><a id="lnkNb">Read the notebook</a> · <a href="./">All walkthroughs</a> · <a href="../">Problem list</a></span>
+    <span><a id="lnkNb">Read the explanation and the code</a> · <a href="./">All walkthroughs</a> · <a href="../">Problem list</a></span>
   </footer>
 </div>
 
@@ -1168,7 +1168,7 @@ try {
   if (localStorage.getItem("wt_quiz") === "on") setQuiz(true);
   if (localStorage.getItem("wt_narrate") === "on") setNarrate(true);
 } catch (e) { /* private window */ }
-$("lnkNb").href = `https://github.com/sanjay-bhat/ProgrammingConcepts/blob/main/leetcode/${String(DATA.num).padStart(4, "0")}.ipynb`;
+$("lnkNb").href = `../problem.html?n=${DATA.num}`;
 $("btnBack").onclick = () => go(idx - 1);
 $("btnRestart").onclick = () => { setPlaying(false); prev = -1; go(0, false); };
 $("scrub").oninput = (e) => go(+e.target.value, false);

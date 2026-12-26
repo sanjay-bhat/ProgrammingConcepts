@@ -3,9 +3,9 @@
     python3 scripts/check_site.py            # everything
     python3 scripts/check_site.py --offline  # without downloading the CDN scripts
 
-The home page (tracker.html) and every walkthrough:
+The home page (tracker.html), problem.html and every walkthrough:
   - have a Content-Security-Policy and a viewport, and external links carry rel="noopener"
-  - load scripts from elsewhere only with an integrity hash, and the hash matches the real file
+  - load scripts and stylesheets from elsewhere only with an integrity hash, and the hash matches the real file
 Every walkthrough is in the index and has a notebook that links to it, and the other way round.
 Every relative link in the Markdown files leads to a file.
 """
@@ -36,10 +36,14 @@ def check_page(path, hashes):
         yield 'no Content-Security-Policy'
     if 'name="viewport"' not in src:
         yield 'no viewport, so phones show it tiny'
-    for tag in re.findall(r'<script\b[^>]*\bsrc=[^>]*>', src):
-        url = re.search(r'src="([^"]+)"', tag)[1]
+    # Google Fonts sends each browser its own stylesheet, so that one can't have a hash
+    sheets = [t for t in re.findall(r'<link\b[^>]*rel="stylesheet"[^>]*>', src) if 'fonts.googleapis.com' not in t]
+    for tag in re.findall(r'<script\b[^>]*\bsrc=[^>]*>', src) + sheets:
+        url = re.search(r'(?:src|href)="([^"]+)"', tag)[1]
         mark = re.search(r'integrity="(sha384-[^"]+)"', tag)
         if not url.startswith('https://'):
+            if not os.path.exists(os.path.join(ROOT, os.path.dirname(path), url)):
+                yield f'{url} does not exist'
             continue
         if not mark or 'crossorigin' not in tag:
             yield f'{url} is loaded without integrity and crossorigin'
@@ -95,13 +99,13 @@ def main():
     offline = ap.parse_args().offline
 
     faults, hashes = [], {}
-    pages = ['tracker.html'] + sorted(os.path.relpath(p, ROOT) for p in glob.glob(os.path.join(ROOT, 'walkthroughs', '[0-9]*.html')))
+    pages = ['tracker.html', 'problem.html'] + sorted(os.path.relpath(p, ROOT) for p in glob.glob(os.path.join(ROOT, 'walkthroughs', '[0-9]*.html')))
     for path in pages:
         faults += [(path, f) for f in check_page(path, hashes)]
     if not hashes:
-        faults.append(('tracker.html', 'no external scripts found: this check no longer recognises them'))
+        faults.append(('external scripts', 'none found: this check no longer recognises them'))
     if not offline:
-        faults += [('tracker.html', f) for f in check_hashes(hashes)]
+        faults += [('external scripts', f) for f in check_hashes(hashes)]
     faults += [('walkthroughs/index.html', f) for f in check_walkthroughs()]
     docs = [p for d in ('', 'leetcode', 'lists', 'interview-prep/*', '.claude', '.github')
             for p in glob.glob(os.path.join(ROOT, d, '*.md'))]

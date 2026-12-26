@@ -26,7 +26,7 @@ jobs:
       - name: Pages, walkthroughs and links
         run: python3 scripts/check_site.py --offline
 
-      - name: The home page's script parses
+      - name: The site's own scripts parse
         run: |
           python3 -c "
           import re
@@ -36,3 +36,8 @@ jobs:
           open('/tmp/tracker.js', 'w').write('\n;\n'.join(scripts))
           "
           node --check /tmp/tracker.js
+          node --check assets/problem.js
+
+      # problem.html finds each part of a notebook by its heading
+      - name: The problem page can show every notebook
+        run: node scripts/check_reader.mjs

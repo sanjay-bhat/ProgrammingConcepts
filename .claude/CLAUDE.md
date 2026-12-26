@@ -73,7 +73,13 @@ exist, their level and their complexity. The lists are generated from it: **neve
 python3 scripts/build_lists.py            # after editing tracker.html or scripts/approaches.json
 python3 scripts/check_rust.py 200         # the Rust cell compiles (C# and Go are compiled on GitHub)
 python3 scripts/check_site.py --offline   # pages, walkthrough index, links
+node scripts/check_reader.mjs             # problem.html finds every part of the notebook
 ```
+
+`problem.html?n=200` shows a notebook on the site. It finds the parts by their headings and turns the
+newbie section into hints: the question is always visible, each `###` after it is one hint. So keep
+the headings `### What the question is actually asking` and `### The one idea you need: ...`, and
+don't put the idea into the question's part. Its script is `assets/problem.js`; `problems.json` is generated.
 
 GitHub runs these for every notebook on each pull request, plus `scripts/check_compile.py` for C# and Go.
 

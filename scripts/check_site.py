@@ -3,7 +3,7 @@
     python3 scripts/check_site.py            # everything
     python3 scripts/check_site.py --offline  # without downloading the CDN scripts
 
-The home page (tracker.html), problem.html and every walkthrough:
+The home page (tracker.html), problem.html, plan.html and every walkthrough:
   - have a Content-Security-Policy and a viewport, and external links carry rel="noopener"
   - load scripts and stylesheets from elsewhere only with an integrity hash, and the hash matches the real file
 Every walkthrough is in the index and has a notebook that links to it, and the other way round.
@@ -99,7 +99,7 @@ def main():
     offline = ap.parse_args().offline
 
     faults, hashes = [], {}
-    pages = ['tracker.html', 'problem.html'] + sorted(os.path.relpath(p, ROOT) for p in glob.glob(os.path.join(ROOT, 'walkthroughs', '[0-9]*.html')))
+    pages = ['tracker.html', 'problem.html', 'plan.html'] + sorted(os.path.relpath(p, ROOT) for p in glob.glob(os.path.join(ROOT, 'walkthroughs', '[0-9]*.html')))
     for path in pages:
         faults += [(path, f) for f in check_page(path, hashes)]
     if not hashes:

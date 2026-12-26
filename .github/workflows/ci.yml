@@ -37,6 +37,7 @@ jobs:
           "
           node --check /tmp/tracker.js
           node --check assets/problem.js
+          node --check assets/plan.js
 
       # problem.html finds each part of a notebook by its heading
       - name: The problem page can show every notebook

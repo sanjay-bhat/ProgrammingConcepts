@@ -410,6 +410,7 @@ td.act-col { padding: 4px 6px; white-space: nowrap; text-align: right; }
   padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 500;
   cursor: pointer; white-space: nowrap; transition: background .1s;
 }
+a.pl-open-btn { display: inline-flex; align-items: center; text-decoration: none; line-height: normal; }
 .pl-open-btn:hover { background: var(--surface-hi); }
 
 .pl-drawer {
@@ -557,6 +558,7 @@ td.act-col { padding: 4px 6px; white-space: nowrap; text-align: right; }
     <button class="pill" data-sort="difficulty">Difficulty</button>
     <button class="pill" data-sort="random" title="Click again to reshuffle">🎲 Random</button>
   </div>
+  <a class="pl-open-btn" id="plans" href="plan.html">🗓 Study plans</a>
   <button class="pl-open-btn" id="pl-open">📋 Playlists</button>
   <button class="pl-open-btn" id="petal-toggle" aria-pressed="true" title="Falling petals on or off">🌸</button>
   <div id="company-selector" style="position:relative;display:inline-block">
@@ -2236,6 +2238,7 @@ function groupsFor(mode) {
 const content = document.getElementById('content');
 // The release also ships this page as a single file, which has no pages next to it
 const SITE = location.protocol === 'file:' ? 'https://sanjay-bhat.github.io/ProgrammingConcepts/' : '';
+document.getElementById('plans').href = `${SITE}plan.html`;
 let selReady = false;   // set once select mode is wired up (further down)
 
 const searchText = s => s.toLowerCase().replace(/\s+/g, ' ');

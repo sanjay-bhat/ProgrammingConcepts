@@ -7,7 +7,10 @@ on:
       - tracker.html
       - problem.html
       - problems.json
+      - plan.html
+      - plans.json
       - assets/problem.js
+      - assets/plan.js
       - walkthroughs/**
       - .github/workflows/deploy.yml
 
@@ -40,10 +43,10 @@ jobs:
           cp tracker.html _site/index.html
           cp tracker.html _site/tracker.html
 
-          # The page of one problem
-          cp problem.html problems.json _site/
+          # The page of one problem, and the study plans
+          cp problem.html problems.json plan.html plans.json _site/
           mkdir -p _site/assets
-          cp assets/problem.js _site/assets/
+          cp assets/problem.js assets/plan.js _site/assets/
 
           # Interactive walkthrough pages (scripts/motion_build.py)
           cp -R walkthroughs _site/walkthroughs

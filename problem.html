@@ -100,7 +100,9 @@ td .math { white-space: nowrap; }
   [role="tab"] { padding-inline: 9px; }
   pre { font-size: 13px; }
 }
-@media print { [role="tablist"], .hint, .quiet, .go, .back, .langs { display: none !important; } }
+.step { appearance: none; border: 0; padding: 12px 18px; border-radius: 10px; background: var(--ink); color: var(--paper); font: 600 16px/1.35 var(--body); text-align: left; cursor: pointer; }
+.step:hover { text-decoration: underline; }
+@media print { #plan, [role="tablist"], .hint, .quiet, .go, .back, .langs { display: none !important; } }
 </style>
 </head>
 <body>
@@ -127,6 +129,7 @@ td .math { white-space: nowrap; }
     <section role="tabpanel" id="code" aria-labelledby="tab-code" hidden></section>
     <section role="tabpanel" id="examples" aria-labelledby="tab-examples" hidden></section>
     <p id="status" role="status" class="note">Loading the explanation…</p>
+    <nav class="done" id="plan" aria-label="Study plan" hidden></nav>
     <noscript>This page needs JavaScript. The notebooks are also on GitHub.</noscript>
   </main>
 </div>

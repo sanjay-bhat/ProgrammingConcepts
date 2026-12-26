@@ -1,0 +1,18 @@
+{
+  "4": [
+    {"t": "Arrays, hash maps and windows", "why": "Most interviews start here. Learn to remember what you have already seen instead of looking twice, and to move two markers through a list instead of trying every pair.", "p": [1, 242, 49, 347, 238, 128, 121, 125, 167, 11, 15, 3, 424, 560, 76]},
+    {"t": "Stacks, binary search and linked lists", "why": "A stack keeps what is still waiting for an answer. Binary search throws away half of what is left, also when you search for an answer and not for a number in a list.", "p": [20, 155, 739, 704, 153, 33, 875, 206, 21, 141, 143, 19, 146, 84, 23]},
+    {"t": "Trees, heaps and graphs", "why": "Nearly every question here is a walk: visit each place once, and decide what to carry along. A heap hands you the smallest or largest item whenever you need it.", "p": [226, 104, 102, 98, 230, 236, 973, 200, 994, 133, 207, 323, 743, 295, 297]},
+    {"t": "Choices, tables and greedy", "why": "Try every choice, then notice that you solve the same small question again and again, and write its answer down. Sometimes one simple rule is enough and no table is needed.", "p": [208, 78, 39, 79, 55, 56, 57, 435, 621, 198, 322, 139, 300, 416, 1143]}
+  ],
+  "8": [
+    {"t": "Arrays and hash maps", "why": "Remember what you have already seen, so you never look for it twice.", "p": [1, 242, 49, 347, 238, 128, 36, 560, 271, 380, 54, 48, 73, 31, 41]},
+    {"t": "Two pointers and sliding windows", "why": "Move two markers through a list instead of trying every pair.", "p": [121, 125, 167, 11, 15, 16, 75, 3, 424, 567, 209, 340, 42, 76, 239]},
+    {"t": "Stacks and binary search", "why": "A stack keeps what is still waiting for an answer. Binary search throws away half of what is left.", "p": [20, 155, 150, 394, 739, 853, 704, 74, 34, 153, 33, 875, 981, 84, 4]},
+    {"t": "Linked lists and heaps", "why": "Change arrows without losing the rest of the list, and always have the smallest or largest item at hand.", "p": [206, 21, 141, 143, 19, 138, 2, 287, 148, 146, 973, 215, 355, 23, 295]},
+    {"t": "Trees", "why": "Solve the question for the two smaller trees below, and decide what to pass up or carry down.", "p": [226, 104, 543, 100, 110, 102, 199, 98, 230, 236, 105, 1448, 208, 124, 297]},
+    {"t": "Graphs", "why": "Visit each place once: in rounds, as deep as you can, or always the cheapest place next.", "p": [200, 695, 994, 133, 417, 130, 207, 210, 261, 323, 684, 743, 787, 1584, 127]},
+    {"t": "Trying every choice, and greedy", "why": "Take a choice, go on, take it back. Then learn to spot when one simple rule makes the search unnecessary.", "p": [78, 39, 46, 90, 17, 131, 79, 55, 45, 134, 56, 57, 435, 763, 51]},
+    {"t": "Dynamic programming", "why": "Solve each small question once, write the answer down, and build the big answer from those.", "p": [198, 213, 322, 518, 139, 416, 300, 152, 5, 62, 1143, 309, 494, 72, 312]}
+  ]
+}

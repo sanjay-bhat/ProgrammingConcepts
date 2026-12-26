@@ -66,6 +66,10 @@ def faults(rows):
     files = {int(f[:4]) for f in os.listdir(os.path.join(ROOT, 'leetcode')) if re.fullmatch(r'\d{4}\.ipynb', f)}
     out += [f'#{n} is marked solved but has no notebook' for n in sorted(solved - files)]
     out += [f'#{n} has a notebook but is not marked solved in tracker.html' for n in sorted(files - solved)]
+    for weeks, plan in json.loads(read('plans.json')).items():
+        chosen = [n for week in plan for n in week['p']]
+        out += [f'plans.json: #{n} is in the {weeks}-week plan twice' for n in sorted(set(chosen)) if chosen.count(n) > 1]
+        out += [f'plans.json: #{n} is in the {weeks}-week plan but not solved' for n in chosen if n not in solved]
     for r in rows:
         if r['n'] not in files:
             continue

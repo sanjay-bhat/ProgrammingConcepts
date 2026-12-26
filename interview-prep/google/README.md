@@ -39,7 +39,7 @@ Compiled from the [2024 Google Interview Questions thread](https://leetcode.com/
 | 238 | Product of Array Except Self | Medium | ✅ |
 | 239 | Sliding Window Maximum | Hard | ✅ |
 | 283 | Move Zeroes | Easy | ✅ |
-| 287 | Find the Duplicate Number | Medium | ❌ |
+| 287 | Find the Duplicate Number | Medium | ✅ |
 | 344 | Reverse String | Easy | ❌ |
 | 349 | Intersection of Two Arrays | Easy | ❌ |
 | 350 | Intersection of Two Arrays II | Easy | ❌ |
@@ -52,10 +52,10 @@ Compiled from the [2024 Google Interview Questions thread](https://leetcode.com/
 | 560 | Subarray Sum Equals K | Medium | ✅ |
 | 561 | Array Partition | Easy | ✅ |
 | 605 | Can Place Flowers | Easy | ✅ |
-| 621 | Task Scheduler | Medium | ❌ |
+| 621 | Task Scheduler | Medium | ✅ |
 | 632 | Smallest Range Covering Elements from K Lists | Hard | ❌ |
 | 643 | Maximum Average Subarray I | Easy | ✅ |
-| 763 | Partition Labels | Medium | ❌ |
+| 763 | Partition Labels | Medium | ✅ |
 | 896 | Monotonic Array | Easy | ✅ |
 
 ---
@@ -90,11 +90,11 @@ Compiled from the [2024 Google Interview Questions thread](https://leetcode.com/
 | 340 | Longest Substring with At Most K Distinct Characters | Medium | ✅ |
 | 388 | Longest Absolute File Path | Medium | ❌ |
 | 408 | Valid Word Abbreviation | Easy | ❌ |
-| 424 | Longest Repeating Character Replacement | Medium | ❌ |
+| 424 | Longest Repeating Character Replacement | Medium | ✅ |
 | 438 | Find All Anagrams in a String | Medium | ❌ |
 | 451 | Sort Characters by Frequency | Medium | ❌ |
-| 567 | Permutation in String | Medium | ❌ |
-| 647 | Palindromic Substrings | Medium | ❌ |
+| 567 | Permutation in String | Medium | ✅ |
+| 647 | Palindromic Substrings | Medium | ✅ |
 | 639 | Decode Ways II | Hard | ❌ |
 | 796 | Rotate String | Easy | ❌ |
 
@@ -200,18 +200,18 @@ Compiled from the [2024 Google Interview Questions thread](https://leetcode.com/
 | 198 | House Robber | Medium | ✅ |
 | 213 | House Robber II | Medium | ✅ |
 | 279 | Perfect Squares | Medium | ✅ |
-| 300 | Longest Increasing Subsequence | Medium | ❌ |
+| 300 | Longest Increasing Subsequence | Medium | ✅ |
 | 301 | Remove Invalid Parentheses | Hard | ❌ |
-| 309 | Best Time to Buy and Sell Stock with Cooldown | Medium | ❌ |
-| 322 | Coin Change | Medium | ❌ |
+| 309 | Best Time to Buy and Sell Stock with Cooldown | Medium | ✅ |
+| 322 | Coin Change | Medium | ✅ |
 | 329 | Longest Increasing Path in a Matrix | Hard | ✅ |
 | 338 | Counting Bits | Easy | ❌ |
 | 392 | Is Subsequence | Easy | ❌ |
 | 403 | Frog Jump | Hard | ❌ |
 | 410 | Split Array Largest Sum | Hard | ✅ |
-| 416 | Partition Equal Subset Sum | Medium | ❌ |
+| 416 | Partition Equal Subset Sum | Medium | ✅ |
 | 516 | Longest Palindromic Subsequence | Medium | ❌ |
-| 647 | Palindromic Substrings | Medium | ❌ |
+| 647 | Palindromic Substrings | Medium | ✅ |
 | 688 | Knight Probability in Chessboard | Medium | ❌ |
 | 740 | Delete and Earn | Medium | ❌ |
 | 887 | Super Egg Drop | Hard | ❌ |
@@ -241,7 +241,7 @@ Compiled from the [2024 Google Interview Questions thread](https://leetcode.com/
 | 547 | Number of Provinces | Medium | ❌ |
 | 684 | Redundant Connection | Medium | ✅ |
 | 685 | Redundant Connection II | Hard | ✅ |
-| 743 | Network Delay Time | Medium | ❌ |
+| 743 | Network Delay Time | Medium | ✅ |
 | 785 | Is Graph Bipartite? | Medium | ❌ |
 | 1091 | Shortest Path in Binary Matrix | Medium | ✅ |
 
@@ -277,14 +277,14 @@ Compiled from the [2024 Google Interview Questions thread](https://leetcode.com/
 | 215 | Kth Largest Element in an Array | Medium | ✅ |
 | 239 | Sliding Window Maximum | Hard | ✅ |
 | 295 | Find Median from Data Stream | Hard | ✅ |
-| 347 | Top K Frequent Elements | Medium | ❌ |
+| 347 | Top K Frequent Elements | Medium | ✅ |
 | 378 | Kth Smallest Element in a Sorted Matrix | Medium | ✅ |
 | 407 | Trapping Rain Water II | Hard | ❌ |
 | 480 | Sliding Window Median | Hard | ✅ |
 | 632 | Smallest Range Covering Elements from K Lists | Hard | ❌ |
 | 668 | Kth Smallest Number in Multiplication Table | Hard | ✅ |
 | 719 | Find K-th Smallest Pair Distance | Hard | ✅ |
-| 973 | K Closest Points to Origin | Medium | ❌ |
+| 973 | K Closest Points to Origin | Medium | ✅ |
 
 ---
 
@@ -351,7 +351,7 @@ Compiled from the [2024 Google Interview Questions thread](https://leetcode.com/
 | 211 | Design Add and Search Words Data Structure | Medium | ✅ |
 | 295 | Find Median from Data Stream | Hard | ✅ |
 | 341 | Flatten Nested List Iterator | Medium | ❌ |
-| 355 | Design Twitter | Medium | ❌ |
+| 355 | Design Twitter | Medium | ✅ |
 | 380 | Insert Delete GetRandom O(1) | Medium | ✅ |
 | 460 | LFU Cache | Hard | ✅ |
 | 588 | Design In-Memory File System | Hard | ❌ |
@@ -376,7 +376,7 @@ Compiled from the [2024 Google Interview Questions thread](https://leetcode.com/
 | 155 | Min Stack | Medium | ✅ |
 | 496 | Next Greater Element I | Easy | ❌ |
 | 735 | Asteroid Collision | Medium | ❌ |
-| 739 | Daily Temperatures | Medium | ❌ |
+| 739 | Daily Temperatures | Medium | ✅ |
 
 ---
 
@@ -410,7 +410,7 @@ Compiled from the [2024 Google Interview Questions thread](https://leetcode.com/
 | 148 | Sort List | Medium | ✅ |
 | 215 | Kth Largest Element in an Array | Medium | ✅ |
 | 324 | Wiggle Sort II | Medium | ❌ |
-| 347 | Top K Frequent Elements | Medium | ❌ |
+| 347 | Top K Frequent Elements | Medium | ✅ |
 | 451 | Sort Characters by Frequency | Medium | ❌ |
 
 ---
@@ -419,20 +419,20 @@ Compiled from the [2024 Google Interview Questions thread](https://leetcode.com/
 
 | Category | Total | Solved |
 |----------|-------|--------|
-| Arrays & Two Pointers | 47 | 38 |
-| Strings | 33 | 24 |
+| Arrays & Two Pointers | 47 | 41 |
+| Strings | 33 | 27 |
 | Linked Lists | 21 | 20 |
 | Trees & BSTs | 43 | 19 |
-| Dynamic Programming | 32 | 19 |
-| Graphs | 21 | 17 |
+| Dynamic Programming | 32 | 24 |
+| Graphs | 21 | 18 |
 | Backtracking | 15 | 14 |
-| Heaps & Priority Queues | 12 | 8 |
+| Heaps & Priority Queues | 12 | 10 |
 | Binary Search | 25 | 25 |
 | Bit Manipulation | 14 | 13 |
-| Design & Data Structures | 16 | 9 |
-| Stack & Monotonic Stack | 9 | 6 |
+| Design & Data Structures | 16 | 10 |
+| Stack & Monotonic Stack | 9 | 7 |
 | Math | 15 | 11 |
-| Sorting | 6 | 3 |
+| Sorting | 6 | 4 |
 
 > ✅ = solved in this repo · ❌ = not yet solved
 

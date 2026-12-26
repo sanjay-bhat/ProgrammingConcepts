@@ -5,8 +5,9 @@
 
 The problems (number, title, solved, level, complexity, category) live in tracker.html, in `const P`.
 What an approach means (the tooltips) lives in scripts/approaches.json: {"number": [name, explanation]}.
-After adding a notebook, edit those two and run this. It writes README.md, leetcode/README.md, the
-four files in lists/ and the ticks and totals in interview-prep/google/README.md.
+After adding a notebook or a walkthrough, edit those two and run this. It writes README.md,
+leetcode/README.md, the four files in lists/, the ticks and totals in interview-prep/google/README.md,
+problems.json (what problem.html knows about each problem) and the list of walkthroughs in tracker.html.
 """
 import argparse
 import html
@@ -30,7 +31,10 @@ LEVEL = {'easy': ('Easy', '166534'), 'medium': ('Medium', 'a16207'), 'hard': ('H
 
 
 def read(path):
-    with open(os.path.join(ROOT, path), encoding='utf-8') as f:
+    path = os.path.join(ROOT, path)
+    if not os.path.exists(path):
+        return ''
+    with open(path, encoding='utf-8') as f:
         return f.read()
 
 
@@ -169,6 +173,25 @@ def google(rows):
     return '\n'.join(out)
 
 
+def walkthroughs():
+    return {int(f[:4]) for f in os.listdir(os.path.join(ROOT, 'walkthroughs')) if re.fullmatch(r'\d{4}\.html', f)}
+
+
+def tracker(walks):
+    line = f"const WALKS = new Set([{','.join(map(str, sorted(walks)))}]);"
+    text, count = re.subn(r'^const WALKS = new Set\(\[[\d,]*\]\);$', line, read('tracker.html'), flags=re.M)
+    if count != 1:
+        sys.exit('tracker.html: expected one line `const WALKS = new Set([...]);`')
+    return text
+
+
+def facts(rows, walks):
+    """problems.json: number, title, level, category, LeetCode address, and whether there is a walkthrough."""
+    lines = [json.dumps({'n': r['n'], 't': r['title'], 'd': r['level'], 'c': r['category'], 'u': address(r['title']),
+                         'w': r['n'] in walks}, ensure_ascii=False, separators=(',', ':')) for r in rows if r['solved']]
+    return '[\n' + ',\n'.join(lines) + '\n]\n'
+
+
 def build(rows):
     """{path: text} of every generated file."""
     notes = json.loads(read('scripts/approaches.json'))
@@ -179,6 +202,7 @@ def build(rows):
     by_time += [('More than one size, or another formula', [r for r in rows if r['time'] and r['time'] not in COMPLEXITY]),
                 ('Not worked out yet', [r for r in rows if not r['time']])]
     up = '../leetcode/'
+    walks = walkthroughs()
     return {
         'README.md': readme(rows, notes),
         'leetcode/README.md': '# Problems by category\n\n' + sections(by_category, '', notes),
@@ -187,6 +211,8 @@ def build(rows):
         'lists/by-difficulty.md': '# Problems by difficulty\n\n' + sections(by_level, up, notes),
         'lists/by-complexity.md': '# Problems by time complexity\n\n' + sections(by_time, up, notes),
         'interview-prep/google/README.md': google(rows),
+        'problems.json': facts(rows, walks),
+        'tracker.html': tracker(walks),
     }
 
 

@@ -103,8 +103,8 @@ def has_fail_box(png, min_px=400, tol=4):
 
 
 SQL = {175, 176, 177, 178, 180, 181, 182, 183, 184, 185, 192, 193, 194, 195, 196, 197,
-       262, 1076, 1294}
-NO_RUST = {138, 141, 142, 158}      # LeetCode doesn't offer Rust for these; the cell or its note says so
+       262, 1076, 1294, 1341}
+NO_RUST = {138, 141, 142, 158, 160}      # LeetCode doesn't offer Rust for these; the cell or its note says so
 NODE = r'(?:TreeNode|ListNode|Node)\b'
 
 
@@ -218,6 +218,7 @@ def main():
     ap.add_argument('--root', default=os.path.join(
         os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'leetcode'))
     ap.add_argument('--jobs', type=int, default=4, help='notebooks checked at once (default 4)')
+    ap.add_argument('--strict', action='store_true', help='exit with 1 if any notebook fails a check')
     args = ap.parse_args()
 
     failures = {k: [] for k in CHECKS}

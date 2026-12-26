@@ -2,9 +2,9 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "scratchpad-preview",
+      "name": "site",
       "runtimeExecutable": "python3",
-      "runtimeArgs": ["-m", "http.server", "8792", "--directory", "/private/tmp/claude-501/-Users-sanjaybhat-Desktop-Leetcode/23e285c6-6198-4dcc-835d-09a644da2fa0/scratchpad"],
+      "runtimeArgs": ["-m", "http.server", "8792", "--bind", "127.0.0.1"],
       "port": 8792
     }
   ]

@@ -1,0 +1,42 @@
+name: Compile solutions
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths:
+      - leetcode/**
+      - scripts/check_compile.py
+      - scripts/check_rust.py
+      - scripts/nbcells.py
+      - .github/workflows/compile.yml
+
+permissions:
+  contents: read
+
+# A newer push makes the run for the older one pointless
+concurrency:
+  group: compile-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  compile:
+    name: Compile ${{ matrix.language }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - language: C#
+            command: python3 scripts/check_compile.py csharp
+          - language: Go
+            command: python3 scripts/check_compile.py go
+          - language: Rust
+            command: python3 scripts/check_rust.py
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Compile every notebook's cell
+        run: ${{ matrix.command }}

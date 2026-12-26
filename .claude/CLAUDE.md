@@ -2,7 +2,7 @@
 
 ## Notebook Structure
 
-Each problem lives in `leetcode/NNNN.ipynb` (zero-padded to 4 digits), numbered to match the order in `markdown/All Problems List - Leetcode.md`.
+Each problem lives in `leetcode/NNNN.ipynb` (zero-padded to 4 digits), where NNNN is the problem's number on LeetCode. Exercises that aren't on LeetCode live in `leetcode/extras/` under a name.
 
 Kernel: `.NET (C#)` — all notebooks use the .NET Interactive C# kernel.
 
@@ -43,8 +43,8 @@ presence as a proxy for its content.**
 
 ### Never address cells by index ★
 
-The newbie section is optional, so a notebook is **12 or 13 cells** and the
-examples/infographic sit at different indices in each. Code that hardcodes
+The newbie, interview and animation sections are optional, so a notebook has **11 to 14
+cells** and the same part sits at different indices in each. Code that hardcodes
 "cell 9" and "cell 10" silently edits the wrong cell.
 
 Use `scripts/nbcells.py`, which finds cells by content:
@@ -62,6 +62,23 @@ nbcells.save(nb, 'leetcode/0200.ipynb')     # indent=1 + trailing newline
 
 nbcells.audit(nb)   # {'cells', 'examples_at', 'infographic_at', 'newbie_at', ...}
 ```
+
+### Before a pull request ★
+
+The home page's data (`const P` in `tracker.html`) is the one place that says which problems
+exist, their level and their complexity. The lists are generated from it: **never edit
+`README.md`'s table, `leetcode/README.md`, `lists/*.md` or the ticks in `interview-prep/` by hand.**
+
+```bash
+python3 scripts/build_lists.py            # after editing tracker.html or scripts/approaches.json
+python3 scripts/check_rust.py 200         # the Rust cell compiles (C# and Go are compiled on GitHub)
+python3 scripts/check_site.py --offline   # pages, walkthrough index, links
+```
+
+GitHub runs these for every notebook on each pull request, plus `scripts/check_compile.py` for C# and Go.
+
+Making images needs macOS (its fonts) and Chrome; set `CHROME` if it isn't in `/Applications`.
+Everything else runs anywhere with Python 3.
 
 ---
 

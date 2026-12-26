@@ -428,6 +428,7 @@ def intervals(items, lo=None, hi=None, width=860, ticks=None):
 
 # ---------------------------------------------------------------- graph (SVG)
 import math as _math
+import os
 
 def graph_svg(nodes, edges, pos=None, directed=True, node_colors=None,
               badges=None, width=440, height=320, radius=24):
@@ -579,7 +580,8 @@ def threads(lanes, steps, width=860, lane_gap=150, row_h=46, pad=40):
 
 
 # ---------------------------------------------------------------- render
-CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+# Elsewhere than on a Mac, set CHROME to the browser's path
+CHROME = os.environ.get("CHROME", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
 PAGE_BG = (238, 241, 245)   # #eef1f5, the body background
 
 

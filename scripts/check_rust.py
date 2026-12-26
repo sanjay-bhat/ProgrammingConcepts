@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Compile the Rust cell of every rewritten notebook (type-check only).
+"""Compile the Rust cell of every notebook (type-check only). C# and Go: check_compile.py.
 
-    python3.14 scripts/check_rust.py           # all rewritten notebooks, ~15 s
+    python3.14 scripts/check_rust.py           # all notebooks, ~20 s
     python3.14 scripts/check_rust.py 102 103   # just these
 
-LeetCode supplies TreeNode, ListNode, Node, ArrayReader and MountainArray, so stand-ins are
-added when the cell doesn't define its own. Each cell is checked under editions 2021 and 2024,
+LeetCode supplies TreeNode, ListNode, a few helper functions and the rand crate, so stand-ins
+are added when the cell doesn't define its own. Each cell is checked under editions 2021 and 2024,
 because some borrows only compile under one of them: #102, #103 and #107
 shipped broken under 2021, and #141 under both, until this existed.
 """
@@ -40,6 +40,20 @@ impl Node { pub fn new(val: i32) -> Self {
     'ArrayReader': '''pub struct ArrayReader { pub secret: Vec<i32> }
 impl ArrayReader { pub fn get(&self, index: i32) -> i32 { self.secret.get(index as usize).copied().unwrap_or(i32::MAX) } }
 ''',
+    # #157
+    'read4': 'fn read4(_buf4: &mut [char]) -> i32 { 0 }\n',
+    # #278
+    'isBadVersion': 'impl Solution { fn isBadVersion(&self, _version: i32) -> bool { true } }\n',
+    # #374
+    'guess': 'unsafe fn guess(_num: i32) -> i32 { 0 }\n',
+    # the rand crate, as far as #380, #519 and #528 use it
+    'rand': '''mod rand {
+    pub struct ThreadRng;
+    pub fn thread_rng() -> ThreadRng { ThreadRng }
+    pub trait Rng { fn gen_range<R: std::ops::RangeBounds<T>, T: Default>(&mut self, _range: R) -> T { T::default() } }
+    impl Rng for ThreadRng {}
+}
+''',
     # #1095
     'MountainArray': '''pub struct MountainArray { pub values: Vec<i32> }
 impl MountainArray { pub fn get(&self, index: i32) -> i32 { self.values[index as usize] } pub fn length(&self) -> i32 { self.values.len() as i32 } }
@@ -52,23 +66,25 @@ def program(src):
     code = re.sub(r'/\*.*?\*/|//[^\n]*', '', src, flags=re.S)
     uses = ''.join(f'use std::{mod}::{name};\n' for mod, name in (('rc', 'Rc'), ('cell', 'RefCell'))
                    if not re.search(r'use std::[^;]*\b' + name + r'\b', code))
-    stubs = ''.join(s for name, s in STUBS.items() if not re.search(rf'struct {name}\b', code))
+    stubs = ''.join(s for name, s in STUBS.items()
+                    if re.search(rf'\b{name}\b', code) and not re.search(rf'\b(struct|fn) {name}\b', code))
     if not re.search(r'struct Solution\b', code):
         stubs += 'struct Solution;\n'
-    return f'#![allow(warnings)]\n{uses}{src}\n{stubs}fn main() {{}}\n'
+    main_fn = '' if re.search(r'\bfn main\b', code) else 'fn main() {}\n'
+    return f'#![allow(warnings)]\n{uses}{src}\n{stubs}{main_fn}'
 
 
-def check(path, skip_raw):
-    """(number, errors by edition), or None for one that isn't rewritten yet and wasn't asked for."""
+def check(path):
+    """(number, errors by edition)"""
     num = int(os.path.basename(path)[:4])
     nb = nbcells.load(path)
-    if skip_raw and nbcells.find_interview(nb) is None:
-        return None
     errors = {}
     with tempfile.TemporaryDirectory() as tmp:
         rs = os.path.join(tmp, f'n{num}.rs')
         with open(rs, 'w') as f:
             f.write(program(nbcells.code_cells(nb)[3][1]))
+        if re.search(r'^\s*(pub )?struct Solution\s*;', nbcells.code_cells(nb)[3][1], re.M):
+            errors['LeetCode'] = ['defines Solution, which LeetCode already defines']
         for edition in ('2021', '2024'):
             r = subprocess.run(['rustc', '--edition', edition, '--emit=metadata', '-o',
                                 os.path.join(tmp, 'out.rmeta'), rs], capture_output=True, text=True)
@@ -82,7 +98,7 @@ def main():
     paths = [p for p in sorted(glob.glob(os.path.join(ROOT, 'leetcode', '????.ipynb')))
              if not only or int(os.path.basename(p)[:4]) in only]
     with multiprocessing.Pool(min(4, len(paths) or 1)) as pool:
-        results = [r for r in pool.starmap(check, [(p, not only) for p in paths], chunksize=4) if r]
+        results = pool.map(check, paths, chunksize=4)
     failed = [num for num, errors in results if errors]
     for num, errors in results:
         if errors:

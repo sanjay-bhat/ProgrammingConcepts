@@ -1,5 +1,6 @@
+import os
 import sys
-sys.path.insert(0, '/Users/sanjaybhat/Desktop/Projects/Leetcode/scripts')
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from infographic_lib import *
 
 cards = []
@@ -67,6 +68,6 @@ cards.append(card(
 html = page_shell("LeetCode #2: Add Two Numbers — Digit-by-Digit with Carry", cards,
                   legend="Linked-list digits stored in reverse &nbsp;•&nbsp; green = result nodes &nbsp;•&nbsp; carry flows left to right")
 
-with open('/private/tmp/claude-501/-Users-sanjaybhat-Desktop-Projects/6c42dc0e-9e99-4951-938c-0ccfae50a6e5/scratchpad/0002_infographic.html', 'w') as f:
+with open('0002_infographic.html', 'w') as f:
     f.write(html)
-print("written")
+print("wrote 0002_infographic.html in the current folder")

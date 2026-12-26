@@ -612,7 +612,7 @@ td.act-col { padding: 4px 6px; white-space: nowrap; text-align: right; }
 
 <script>
 // The problems with a page in walkthroughs/. Written by scripts/build_lists.py
-const WALKS = new Set([2,3,4,5,6,7,8,10,11,12,15,16,17,18,19,22,23,24,25,29,30,31,32,33,34,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,59,60,61,62,63,64,65,68,71,72,73,74,75,76,77,78,79,80,81,82,84,85,86,87,89,90,91,92,93,95,96,97,98,99,100,102,103,104,105,106,107,109,110,113,114,115,116,117,120,122,123,124,126,127,128,129,130,131,132,133,134,135,137,138,139,140,142,143,146,147,148,149,150,151,152,153,154,155,156,158,159,161,162,163,164,165,166,167,172,173,174,179,186,187,188,189,198,199,200,201,204,207,208,209,210,211,212,213,214,215,216,218,220,221,222,223,224,227,229,230,233,235,236,237,238,239,240,241,244,245,247,248,249,250,251,253,254,256,259,260,261,264,265,267,269,271,272,273,274,275,276,277,279,282,286,287,295,297,300,304,308,309,310,312,315,318,322,323,327,329,331,332,336,340,347,354,362,363,371,378,380,393,394,399,406,410,416,417,421,424,425,429,433,435,436,460,475,477,480,490,493,494,510,513,515,518,519,528,536,538,540,543,545,549,560,567,606,611,621,623,647,652,668,678,684,685,695,701,702,719,723,727,729,731,739,743,751,752,763,774,778,784,787,793,846,852,853,875,973,974,994,1000,1001,1011,1020,1024,1027,1029,1031,1032,1034,1035,1036,1039,1043,1048,1049,1053,1055,1060,1062,1066,1067,1074,1079,1080,1091,1092,1094,1095,1105,1109,1115,1116,1117,1125,1129,1130,1135,1136,1139,1140,1143,1144,1145,1146,1155,1161,1182,1183,1186,1191,1192,1195,1197,1199,1203,1210,1215,1216,1218,1219,1220,1222,1223,1226,1230,1231,1233,1235,1238,1240,1242,1244,1246,1254,1255,1256,1259,1262,1263,1269,1277,1278,1283,1284,1286,1289,1298,1300,1301,1306,1307,1311,1312,1314,1329,1330,1333,1334,1335,1340,1345,1349,1352,1368,1371,1375,1377,1386,1388,1391,1395,1397,1400,1401,1404,1406,1409,1411,1415,1416,1419,1420,1424,1425,1442,1449,1453,1458,1462,1463,1466,1473,1477,1478,1482,1493,1498,1817,2444]);
+const WALKS = new Set([2,3,4,5,6,7,8,10,11,12,15,16,17,18,19,22,23,24,25,29,30,31,32,33,34,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,59,60,61,62,63,64,65,68,71,72,73,74,75,76,77,78,79,80,81,82,84,85,86,87,89,90,91,92,93,95,96,97,98,99,100,102,103,104,105,106,107,109,110,113,114,115,116,117,120,122,123,124,126,127,128,129,130,131,132,133,134,135,137,138,139,140,142,143,146,147,148,149,150,151,152,153,154,155,156,158,159,161,162,163,164,165,166,167,172,173,174,179,186,187,188,189,198,199,200,201,204,207,208,209,210,211,212,213,214,215,216,218,220,221,222,223,224,227,229,230,233,235,236,237,238,239,240,241,244,245,247,248,249,250,251,253,254,256,259,260,261,264,265,267,269,271,272,273,274,275,276,277,279,282,286,287,295,297,300,304,308,309,310,312,315,318,322,323,327,329,331,332,336,340,347,354,355,362,363,371,378,380,393,394,399,406,410,416,417,421,424,425,429,433,435,436,460,475,477,480,490,493,494,510,513,515,518,519,528,536,538,540,543,545,549,560,567,606,611,621,623,647,652,668,678,684,685,695,701,702,719,723,727,729,731,739,743,751,752,763,774,778,784,787,793,846,852,853,875,973,974,981,994,1000,1001,1011,1020,1024,1027,1029,1031,1032,1034,1035,1036,1039,1043,1048,1049,1053,1055,1060,1062,1066,1067,1074,1079,1080,1091,1092,1094,1095,1105,1109,1115,1116,1117,1125,1129,1130,1135,1136,1139,1140,1143,1144,1145,1146,1155,1161,1182,1183,1186,1191,1192,1195,1197,1199,1203,1210,1215,1216,1218,1219,1220,1222,1223,1226,1230,1231,1233,1235,1238,1240,1242,1244,1246,1254,1255,1256,1259,1262,1263,1269,1277,1278,1283,1284,1286,1289,1298,1300,1301,1306,1307,1311,1312,1314,1329,1330,1333,1334,1335,1340,1345,1349,1352,1368,1371,1375,1377,1386,1388,1391,1395,1397,1400,1401,1404,1406,1409,1411,1415,1416,1419,1420,1424,1425,1442,1448,1449,1453,1458,1462,1463,1466,1473,1477,1478,1482,1493,1498,1584,1817,1851,1899,2013,2444]);
 
 const P = [
   {c:"2D Array",n:1074,t:"Number of Submatrices That Sum to Target",s:true,d:"hard",tc:"m²·n",sc:"n",ds:"2D Prefix Sum + Hash Map"},
@@ -1459,6 +1459,7 @@ const P = [
   {c:"Graph",n:737,t:"Sentence Similarity II",s:false,d:"medium",tc:"n",sc:"n",ds:"Graph, Union-Find"},
   {c:"Graph",n:1319,t:"Number of Operations to Make Network Connected",s:false,d:"medium",tc:"n",sc:"n",ds:"Graph, Union-Find"},
   {c:"Graph",n:1153,t:"String Transforms Into Another String",s:false,d:"hard",tc:"",sc:"",ds:"Graph, Hash Table, String"},
+  {c:"Graph",n:1584,t:"Min Cost to Connect All Points",s:true,d:"medium",tc:"n2",sc:"n",ds:"Graph, Minimum Spanning Tree"},
   {c:"Math",n:1093,t:"Statistics from a Large Sample",s:false,d:"medium",tc:"",sc:"",ds:"Array, Math, Probability and Statistics"},
   {c:"Math",n:296,t:"Best Meeting Point",s:false,d:"hard",tc:"n",sc:"1",ds:"Manhatten Distance"},
   {c:"Math",n:13,t:"Roman to Integer",s:true,d:"easy",tc:"n",sc:"1",ds:"Math"},
@@ -1624,12 +1625,12 @@ const P = [
   {c:"Hash Map",n:974,t:"Subarray Sums Divisible by K",s:true,d:"medium",tc:"n",sc:"k",ds:"Prefix Sum + Hash Map"},
   {c:"Hash Map",n:1124,t:"Longest Well-Performing Interval",s:false,d:"medium",tc:"n",sc:"n",ds:"Hash Map, Array"},
   {c:"Hash Map",n:381,t:"Insert Delete GetRandom O(1) - Duplicates allowed",s:false,d:"hard",tc:"1",sc:"n",ds:"Hash Map, Array"},
-  {c:"Hash Map",n:981,t:"Time Based Key-Value Store",s:false,d:"medium",tc:"1",sc:"n",ds:"Hash Map, BST"},
+  {c:"Hash Map",n:981,t:"Time Based Key-Value Store",s:true,d:"medium",tc:"log n",sc:"n",ds:"Hash Map, Binary Search"},
   {c:"Hash Map",n:460,t:"LFU Cache",s:true,d:"hard",tc:"1",sc:"n",ds:"Hash Map, Double Linked List"},
   {c:"Hash Map",n:146,t:"LRU Cache",s:true,d:"medium",tc:"1",sc:"capacity",ds:"Hash Map, Doubly Linked List"},
   {c:"Hash Map",n:451,t:"Sort Characters By Frequency",s:false,d:"medium",tc:"nlogn",sc:"n",ds:"Hash Map, Heap"},
   {c:"Hash Map",n:692,t:"Top K Frequent Words",s:false,d:"medium",tc:"nlogn",sc:"n",ds:"Hash Map, Heap"},
-  {c:"Hash Map",n:355,t:"Design Twitter",s:false,d:"medium",tc:"1",sc:"n",ds:"Hash Map, Linked List"},
+  {c:"Hash Map",n:355,t:"Design Twitter",s:true,d:"medium",tc:"f log f",sc:"n",ds:"Hash Map, Heap"},
   {c:"Hash Map",n:914,t:"X of a Kind in a Deck of Cards",s:false,d:"easy",tc:"n",sc:"n",ds:"Hash Map, Math"},
   {c:"Hash Map",n:822,t:"Card Flipping Game",s:false,d:"medium",tc:"n",sc:"n",ds:"Hash Map, Set"},
   {c:"Hash Map",n:30,t:"Substring with Concatenation of All Words",s:true,d:"hard",tc:"n·k + m·k",sc:"m·k",ds:"Hash Map, Sliding Window"},
@@ -1694,6 +1695,7 @@ const P = [
   {c:"Heap",n:786,t:"K-th Smallest Prime Fraction",s:false,d:"medium",tc:"nlogn",sc:"n",ds:"Heap, Binary Search"},
   {c:"Heap",n:23,t:"Merge k Sorted Lists",s:true,d:"hard",tc:"n log k",sc:"k",ds:"Heap, Divide and Conquer"},
   {c:"Hash Map",n:347,t:"Top K Frequent Elements",s:true,d:"medium",tc:"n",sc:"n",ds:"Hash Map, Bucket Sort"},
+  {c:"Hash Map",n:2013,t:"Detect Squares",s:true,d:"medium",tc:"n",sc:"n",ds:"Hash Map, Geometry"},
   {c:"Heap",n:1488,t:"Avoid Flood in The City",s:false,d:"medium",tc:"n",sc:"n",ds:"Heap, HashMap"},
   {c:"Heap",n:1439,t:"Find the Kth Smallest Sum of a Matrix With Sorted Rows",s:false,d:"hard",tc:"n",sc:"n",ds:"Heap, Matrix"},
   {c:"Heap",n:632,t:"Smallest Range Covering Elements from K Lists",s:false,d:"hard",tc:"nlogn",sc:"n",ds:"Heap, Merge"},
@@ -1703,6 +1705,7 @@ const P = [
   {c:"Heap",n:973,t:"K Closest Points to Origin",s:true,d:"medium",tc:"n log k",sc:"k",ds:"Heap"},
   {c:"Heap",n:218,t:"The Skyline Problem",s:true,d:"hard",tc:"nlogn",sc:"n",ds:"Heap, Sweep Line"},
   {c:"Heap",n:502,t:"IPO",s:false,d:"hard",tc:"n",sc:"n",ds:"Heap,Greedy"},
+  {c:"Heap",n:1851,t:"Minimum Interval to Include Each Query",s:true,d:"hard",tc:"n log n + q log q",sc:"n + q",ds:"Heap, Sorting"},
   {c:"Integer",n:7,t:"Reverse Integer",s:true,d:"medium",tc:"logn",sc:"1",ds:"Integer"},
   {c:"Integer",n:9,t:"Palindrome Number",s:true,d:"easy",tc:"logn",sc:"1",ds:"Integer"},
   {c:"Integer",n:1185,t:"Day of the Week",s:false,d:"easy",tc:"n",sc:"n",ds:"Integer"},
@@ -1971,6 +1974,7 @@ const P = [
   {c:"Stack",n:844,t:"Backspace String Compare",s:false,d:"easy",tc:"n",sc:"n",ds:"Stack, String"},
   {c:"Stack",n:921,t:"Minimum Add to Make Parentheses Valid",s:false,d:"medium",tc:"n",sc:"1",ds:"Stack, String"},
   {c:"Greedy",n:678,t:"Valid Parenthesis String",s:true,d:"medium",tc:"n",sc:"1",ds:"Greedy, String"},
+  {c:"Greedy",n:1899,t:"Merge Triplets to Form Target Triplet",s:true,d:"medium",tc:"n",sc:"1",ds:"Greedy, Array"},
   {c:"Stack",n:1063,t:"Number of Valid Subarrays",s:false,d:"hard",tc:"n",sc:"n",ds:"Monotonic Stack"},
   {c:"Stack",n:1106,t:"Parsing A Boolean Expression",s:false,d:"hard",tc:"n",sc:"n",ds:"Stack, String"},
   {c:"Stack",n:1190,t:"Reverse Substrings Between Each Pair of Parentheses",s:false,d:"medium",tc:"n",sc:"n",ds:"Stack, String"},
@@ -2081,7 +2085,7 @@ const P = [
   {c:"Tree",n:1379,t:"Find a Corresponding Node of a Binary Tree in a Clone of That Tree",s:false,d:"easy",tc:"n",sc:"n",ds:"Tree, DFS"},
   {c:"Tree",n:1382,t:"Balance a Binary Search Tree",s:false,d:"medium",tc:"n",sc:"n",ds:"Tree, DFS"},
   {c:"Tree",n:1443,t:"Minimum Time to Collect All Apples in a Tree",s:false,d:"medium",tc:"n",sc:"n",ds:"Tree, DFS"},
-  {c:"Tree",n:1448,t:"Count Good Nodes in Binary Tree",s:false,d:"medium",tc:"n",sc:"n",ds:"Tree, DFS"},
+  {c:"Tree",n:1448,t:"Count Good Nodes in Binary Tree",s:true,d:"medium",tc:"n",sc:"h",ds:"Tree, DFS"},
   {c:"Tree",n:1490,t:"Clone N-ary Tree",s:false,d:"medium",tc:"n",sc:"n",ds:"Tree, DFS"},
   {c:"Tree",n:99,t:"Recover Binary Search Tree",s:true,d:"medium",tc:"n",sc:"h",ds:"Tree, DFS"},
   {c:"Tree",n:124,t:"Binary Tree Maximum Path Sum",s:true,d:"hard",tc:"n",sc:"h",ds:"Tree, DFS"},

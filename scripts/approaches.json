@@ -97,6 +97,7 @@
   "327": ["Binary Search, Merge Sort", "Merge sort to count inversions or range sums; binary search for the split boundary."],
   "347": ["Buckets by Count", "Count each number, drop it into the bucket numbered by its count, and collect from the highest bucket down until you have k."],
   "348": ["Array, Simulation", "Use per-row, per-column, and diagonal integer counters to detect wins in O(1) per move."],
+  "355": ["Merge Lists with a Heap", "The newest tweet is always the last one in somebody's list, so a heap over the last tweets of the f people followed gives the 10 newest."],
   "362": ["Circular Buffer", "Fixed 300 slots indexed by timestamp % 300; overwrite stale slots on hit() and sum valid slots on getHits()."],
   "367": ["Binary Search", "Halve the search space each step by comparing the midpoint to a monotone predicate."],
   "371": ["Bit Manipulation (carry simulation)", "Simulate addition with XOR for the sum bits and AND+shift for the carry; repeat until carry is zero."],
@@ -169,6 +170,7 @@
   "853": ["Sort, Remember the Last Fleet", "From front to back, a car starts a new fleet only if it would arrive later than the fleet ahead."],
   "875": ["Binary Search on Eating Speed", "Binary search on Koko's eating rate; count hours needed at each rate to find the minimum."],
   "973": ["Max-Heap of Size k", "Keep the best k points in a heap with the farthest on top, and throw that one out whenever there is one too many."],
+  "981": ["One Sorted List per Key", "New entries go at the end, so each key's list is sorted by time, and binary search finds the last one that isn't too late."],
   "994": ["BFS from All Rotten Oranges", "Put every rotten orange into one queue, spread one round per minute, and return -1 if a fresh orange is left."],
   "1000": ["Interval DP", "Split intervals at every k-1 step and use prefix sums to accumulate merge costs in a bottom-up DP table."],
   "1001": ["Hash Map Counters", "Maintain row, col, diagonal, and anti-diagonal counts; answer illumination queries in O(1) and turn off lamps in each 3x3 neighbourhood."],
@@ -323,6 +325,7 @@
   "1436": ["Source Hash Set", "Collect all source cities in a set in one pass; the unique destination absent from that set is the terminal city."],
   "1437": ["Array, Sliding Window", "Track the index of the last seen 1 and reject any pair whose gap falls below k."],
   "1442": ["Prefix XOR", "Use prefix XOR; when prefix[i]==prefix[k+1] the subarray XOR is zero, giving k-i valid triplets."],
+  "1448": ["Carry the Largest Value Down", "Each waiting node carries the largest number above it, so one comparison decides."],
   "1449": ["Unbounded Knapsack DP", "Maximize digit count at each cost with unbounded knapsack; reconstruct greedily from largest digit downward."],
   "1450": ["Single Pass", "Count students whose [startTime, endTime] interval contains queryTime using one linear pass."],
   "1453": ["Geometry", "For each pair of darts, compute two circle centers of radius r; count darts inside each candidate center."],
@@ -341,6 +344,10 @@
   "1491": ["Array, Sorting", "Find min and max in one pass, subtract both from the total sum, then divide by count minus two."],
   "1493": ["Array, Sliding Window", "Expand a window allowing at most one zero; shrink from the left when a second zero appears, answer is window size minus one."],
   "1498": ["Binary Search, Sorting", "Sort first, then binary search for target positions or boundaries."],
+  "1584": ["Prim Without a Heap", "One group grows by its cheapest connection, and each outside point remembers its best price."],
   "1646": ["Dynamic Programming", "Build the generated array bottom-up using two filling rules, then scan for the maximum value."],
-  "1817": ["Hash Map of Sets", "Map each user to a set of unique active minutes for automatic deduplication, then tally set sizes."]
+  "1817": ["Hash Map of Sets", "Map each user to a set of unique active minutes for automatic deduplication, then tally set sizes."],
+  "1851": ["Sorted Queries and a Heap", "Answer the queries from small to large, keep the started intervals in a heap by size, and throw away ended ones only when they reach the top."],
+  "1899": ["Merge Everything That Isn't Too Large", "A number that's too large can never be undone, and all other triplets are harmless."],
+  "2013": ["Look for the Opposite Corner", "The corner across the diagonal fixes the other two, so multiply how often each of the three is stored."]
 }

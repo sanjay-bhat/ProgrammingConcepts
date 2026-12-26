@@ -743,6 +743,7 @@
 | 1466 | [📓 Reorder Routes to Make All Paths Lead to the City Zero](../leetcode/1466.ipynb) | <span title="BFS on the undirected tree from city 0; count original-direction edges (pointing away from 0) — each needs one reversal.">BFS/DFS Undirected Traversal</span> | Time: O(n), Space: O(n) | Medium |
 | 1477 | [📓 Find Two Non-overlapping Sub-arrays Each With Target Sum](../leetcode/1477.ipynb) | <span title="Sliding window finds all target-sum subarrays; a prefix-min array stores the shortest left-side window for O(1) pairing.">Sliding Window + Prefix Min</span> | Time: O(n), Space: O(n) | Medium |
 | 1494 | [Parallel Courses II](https://leetcode.com/problems/parallel-courses-ii/) | Graph, Topological Sort | Time: O(n), Space: O(n) | Hard |
+| 1584 | [📓 Min Cost to Connect All Points](../leetcode/1584.ipynb) | <span title="One group grows by its cheapest connection, and each outside point remembers its best price.">Prim Without a Heap</span> | Time: O(n²), Space: O(n) | Medium |
 
 ## Greedy
 
@@ -798,6 +799,7 @@
 | 1383 | [Maximum Performance of a Team](https://leetcode.com/problems/maximum-performance-of-a-team/) | Greedy, Heap | Time: O(n), Space: O(n) | Hard |
 | 1405 | [Longest Happy String](https://leetcode.com/problems/longest-happy-string/) | Greedy, String | Time: O(n), Space: O(n) | Medium |
 | 1414 | [Find the Minimum Number of Fibonacci Numbers Whose Sum Is K](https://leetcode.com/problems/find-the-minimum-number-of-fibonacci-numbers-whose-sum-is-k/) | Greedy, Math | – | Medium |
+| 1899 | [📓 Merge Triplets to Form Target Triplet](../leetcode/1899.ipynb) | <span title="A number that&#x27;s too large can never be undone, and all other triplets are harmless.">Merge Everything That Isn't Too Large</span> | Time: O(n), Space: O(1) | Medium |
 
 ## Grid
 
@@ -826,7 +828,7 @@
 | 325 | [Maximum Size Subarray Sum Equals k](https://leetcode.com/problems/maximum-size-subarray-sum-equals-k/) | Hash Map | Time: O(n), Space: O(n) | Medium |
 | 347 | [📓 Top K Frequent Elements](../leetcode/0347.ipynb) | <span title="Count each number, drop it into the bucket numbered by its count, and collect from the highest bucket down until you have k.">Buckets by Count</span> | Time: O(n), Space: O(n) | Medium |
 | 350 | [Intersection of Two Arrays II](https://leetcode.com/problems/intersection-of-two-arrays-ii/) | Hash Map | Time: O(n), Space: O(n) | Easy |
-| 355 | [Design Twitter](https://leetcode.com/problems/design-twitter/) | Hash Map, Linked List | Time: O(1), Space: O(n) | Medium |
+| 355 | [📓 Design Twitter](../leetcode/0355.ipynb) | <span title="The newest tweet is always the last one in somebody&#x27;s list, so a heap over the last tweets of the f people followed gives the 10 newest.">Merge Lists with a Heap</span> | Time: O(f log f), Space: O(n) | Medium |
 | 359 | [Logger Rate Limiter](https://leetcode.com/problems/logger-rate-limiter/) | Hash Map | Time: O(1), Space: O(n) | Easy |
 | 380 | [📓 Insert Delete GetRandom O(1)](../leetcode/0380.ipynb) | Hash Map, Array | Time: O(1), Space: O(1) | Medium |
 | 381 | [Insert Delete GetRandom O(1) - Duplicates allowed](https://leetcode.com/problems/insert-delete-getrandom-o1-duplicates-allowed/) | Hash Map, Array | Time: O(1), Space: O(n) | Hard |
@@ -870,7 +872,7 @@
 | 916 | [Word Subsets](https://leetcode.com/problems/word-subsets/) | Hash Map, String | Time: O(n), Space: O(n) | Medium |
 | 954 | [Array of Doubled Pairs](https://leetcode.com/problems/array-of-doubled-pairs/) | Hash Map, Sorting | Time: O(n log n), Space: O(n) | Medium |
 | 974 | [📓 Subarray Sums Divisible by K](../leetcode/0974.ipynb) | Prefix Sum + Hash Map | Time: O(n), Space: O(k) | Medium |
-| 981 | [Time Based Key-Value Store](https://leetcode.com/problems/time-based-key-value-store/) | Hash Map, BST | Time: O(1), Space: O(n) | Medium |
+| 981 | [📓 Time Based Key-Value Store](../leetcode/0981.ipynb) | <span title="New entries go at the end, so each key&#x27;s list is sorted by time, and binary search finds the last one that isn&#x27;t too late.">One Sorted List per Key</span> | Time: O(log n), Space: O(n) | Medium |
 | 1010 | [Pairs of Songs With Total Durations Divisible by 60](https://leetcode.com/problems/pairs-of-songs-with-total-durations-divisible-by-60/) | Hash Map | Time: O(n), Space: O(n) | Medium |
 | 1124 | [Longest Well-Performing Interval](https://leetcode.com/problems/longest-well-performing-interval/) | Hash Map, Array | Time: O(n), Space: O(n) | Medium |
 | 1128 | [Number of Equivalent Domino Pairs](https://leetcode.com/problems/number-of-equivalent-domino-pairs/) | Hash Map | Time: O(n), Space: O(n) | Easy |
@@ -902,6 +904,7 @@
 | 1487 | [Making File Names Unique](https://leetcode.com/problems/making-file-names-unique/) | HashMap, Set | Time: O(n), Space: O(n) | Medium |
 | 1497 | [Check If Array Pairs Are Divisible by k](https://leetcode.com/problems/check-if-array-pairs-are-divisible-by-k/) | HashMap, Array | Time: O(n), Space: O(n) | Medium |
 | 1817 | [📓 Finding the Users Active Minutes](../leetcode/1817.ipynb) | <span title="Map each user to a set of unique active minutes for automatic deduplication, then tally set sizes.">Hash Map of Sets</span> | Time: O(n + k), Space: O(n + k) | Medium |
+| 2013 | [📓 Detect Squares](../leetcode/2013.ipynb) | <span title="The corner across the diagonal fixes the other two, so multiply how often each of the three is stored.">Look for the Opposite Corner</span> | Time: O(n), Space: O(n) | Medium |
 
 ## Hash Set
 
@@ -944,6 +947,7 @@
 | 1439 | [Find the Kth Smallest Sum of a Matrix With Sorted Rows](https://leetcode.com/problems/find-the-kth-smallest-sum-of-a-matrix-with-sorted-rows/) | Heap, Matrix | Time: O(n), Space: O(n) | Hard |
 | 1488 | [Avoid Flood in The City](https://leetcode.com/problems/avoid-flood-in-the-city/) | Heap, HashMap | Time: O(n), Space: O(n) | Medium |
 | 1500 | [Design a File Sharing System](https://leetcode.com/problems/design-a-file-sharing-system/) | Design, Hash Table, Data Stream | – | Medium |
+| 1851 | [📓 Minimum Interval to Include Each Query](../leetcode/1851.ipynb) | <span title="Answer the queries from small to large, keep the started intervals in a heap by size, and throw away ended ones only when they reach the top.">Sorted Queries and a Heap</span> | Time: O(n log n + q log q), Space: O(n + q) | Hard |
 
 ## Integer
 
@@ -1754,7 +1758,7 @@
 | 1382 | [Balance a Binary Search Tree](https://leetcode.com/problems/balance-a-binary-search-tree/) | Tree, DFS | Time: O(n), Space: O(n) | Medium |
 | 1430 | [Check If a String Is a Valid Sequence from Root to Leaves Path in a Binary Tree](https://leetcode.com/problems/check-if-a-string-is-a-valid-sequence-from-root-to-leaves-path-in-a-binary-tree/) | Tree, DFS, String | Time: O(n), Space: O(n) | Medium |
 | 1443 | [Minimum Time to Collect All Apples in a Tree](https://leetcode.com/problems/minimum-time-to-collect-all-apples-in-a-tree/) | Tree, DFS | Time: O(n), Space: O(n) | Medium |
-| 1448 | [Count Good Nodes in Binary Tree](https://leetcode.com/problems/count-good-nodes-in-binary-tree/) | Tree, DFS | Time: O(n), Space: O(n) | Medium |
+| 1448 | [📓 Count Good Nodes in Binary Tree](../leetcode/1448.ipynb) | <span title="Each waiting node carries the largest number above it, so one comparison decides.">Carry the Largest Value Down</span> | Time: O(n), Space: O(h) | Medium |
 | 1469 | [Find All The Lonely Nodes](https://leetcode.com/problems/find-all-the-lonely-nodes/) | Tree, Depth-First Search | Time: O(n), Space: O(n) | Easy |
 | 1483 | [Kth Ancestor of a Tree Node](https://leetcode.com/problems/kth-ancestor-of-a-tree-node/) | Tree, Binary Lifting | Time: O(n), Space: O(n) | Hard |
 | 1485 | [Clone Binary Tree With Random Pointer](https://leetcode.com/problems/clone-binary-tree-with-random-pointer/) | Tree, Depth-First Search, Breadth-First Search | – | Medium |

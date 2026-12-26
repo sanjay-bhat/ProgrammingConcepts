@@ -138,7 +138,7 @@ def readme(rows, notes):
     old = read('README.md')
     start = old.index('| # | Problem |')
     solved = sum(r['solved'] for r in rows)
-    intro = re.sub(r'^> Problem titles.*$',
+    intro = re.sub(r'^> 📓 marks the \d+ problems.*$',
                    f'> 📓 marks the {solved} problems with a **solution notebook**. The other titles link to the problem on LeetCode.',
                    old[:start], flags=re.M)
     lines = []

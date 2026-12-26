@@ -14,8 +14,8 @@
 
 <div align="center">
 
-| [🔍 Interactive Tracker](https://sanjay-bhat.github.io/ProgrammingConcepts/) | [📋 All Problems](lists/all-problems.md) | [🎯 By Difficulty](lists/by-difficulty.md) | [⚡ By Complexity](lists/by-complexity.md) | [🏗️ By Data Structure](lists/) |
-|:---:|:---:|:---:|:---:|:---:|
+| [🔍 Interactive Tracker](https://sanjay-bhat.github.io/ProgrammingConcepts/) | [🗓 Study Plans](https://sanjay-bhat.github.io/ProgrammingConcepts/plan.html) | [📋 All Problems](lists/all-problems.md) | [🎯 By Difficulty](lists/by-difficulty.md) | [⚡ By Complexity](lists/by-complexity.md) | [🏗️ By Data Structure](lists/) |
+|:---:|:---:|:---:|:---:|:---:|:---:|
 
 </div>
 

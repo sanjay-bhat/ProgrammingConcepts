@@ -11,7 +11,7 @@
 
 This repository contains:
 - **`tracker.html`** — the home page, a static app served via GitHub Pages
-- **`problem.html`**, `assets/problem.js` and **`walkthroughs/`** — the explained problems and their interactive pages
+- **`problem.html`**, **`plan.html`**, their scripts in `assets/` and **`walkthroughs/`** — the explained problems and their interactive pages
 - **Jupyter notebooks** (`.ipynb`) — solution notebooks, C#/Python/Go/Rust
 - **GitHub Actions workflows** — CI, deployment, and release automation
 

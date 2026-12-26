@@ -228,7 +228,11 @@ function start() {
   addEventListener('hashchange', () => { if (!$('tabs').hidden) show(location.hash.slice(1)); });
 
   // Going back keeps the list's search, filters and scroll position; following the link would reset them
-  $('back').onclick = e => {
+  const plan = { 4: '4', 8: '8' }[new URLSearchParams(location.search).get('plan')];
+  if (plan) {
+    $('back').href = `plan.html?weeks=${plan}`;
+    $('back').textContent = `← The ${plan}-week plan`;
+  } else $('back').onclick = e => {
     const home = new URL('./', location.href);
     const from = document.referrer && new URL(document.referrer);
     if (from && from.origin === home.origin && [home.pathname, `${home.pathname}tracker.html`].includes(from.pathname) && history.length > 1) {
@@ -236,6 +240,23 @@ function start() {
       history.back();
     }
   };
+
+  // Reached from a study plan: tick this problem off and go to the next one
+  async function drawPlan(get, facts) {
+    const all = (await get('plans.json'))[plan].flatMap(w => w.p);
+    const at = all.indexOf(n);
+    if (at < 0) return;
+    const next = facts.find(f => f.n === all[at + 1]);
+    const button = make('button', { className: 'step', type: 'button', textContent: next ? `Done. Next: ${next.t}` : 'Done. Back to the plan' });
+    button.onclick = () => {
+      let done = [];
+      try { done = JSON.parse(store.get('lc_done')) || []; } catch { /* unreadable: start again */ }
+      store.set('lc_done', JSON.stringify([...new Set([...done, n])]));   // plan.js reads the same list
+      location.href = next ? `problem.html?n=${next.n}&plan=${plan}` : `plan.html?weeks=${plan}`;
+    };
+    $('plan').append(make('p', { className: 'note', textContent: `Problem ${at + 1} of ${all.length} in the ${plan}-week plan.` }), button);
+    $('plan').hidden = false;
+  }
 
   async function load() {
     const get = async url => {
@@ -256,6 +277,7 @@ function start() {
     $('lc').href = p.u;
     $('gh').href = `https://github.com/sanjay-bhat/ProgrammingConcepts/blob/main/leetcode/${file}.ipynb`;
     $('lc').hidden = $('gh').hidden = false;
+    if (plan) drawPlan(get, facts).catch(console.error);   // the explanation matters more, so don't wait
     if (p.w) { $('walk').href = `walkthroughs/${file}.html`; $('walk').hidden = false; }
 
     const nb = readNotebook((await get(`${RAW}${file}.ipynb`)).cells);

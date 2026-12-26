@@ -81,6 +81,8 @@ newbie section into hints: the question is always visible, each `###` after it i
 the headings `### What the question is actually asking` and `### The one idea you need: ...`, and
 don't put the idea into the question's part. Its script is `assets/problem.js`; `problems.json` is generated.
 
+`plan.html` shows the 4- and 8-week study plans. Their problems are chosen by hand in `plans.json`; every one must be solved.
+
 GitHub runs these for every notebook on each pull request, plus `scripts/check_compile.py` for C# and Go.
 
 Making images needs macOS (its fonts) and Chrome; set `CHROME` if it isn't in `/Applications`.

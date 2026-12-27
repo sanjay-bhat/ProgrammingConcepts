@@ -122,7 +122,6 @@
 | 307 | [📓 Range Sum Query - Mutable](../leetcode/0307.ipynb) | <span title="Each number is in only a few blocks, and every sum from the start is made of only a few blocks, so updates and sums are both quick.">Fenwick Tree of Block Sums</span> | Time: O(log n), Space: O(n) | Medium |
 | 326 | [Power of Three](https://leetcode.com/problems/power-of-three/) | Math | Time: O(log n), Space: O(1) | Easy |
 | 367 | [📓 Valid Perfect Square](../leetcode/0367.ipynb) | <span title="Halve the search space each step by comparing the midpoint to a monotone predicate.">Binary Search</span> | Time: O(log n), Space: O(1) | Easy |
-| 372 | [Super Pow](https://leetcode.com/problems/super-pow/) | Divide and Conquer | Time: O(log n), Space: O(1) | Medium |
 | 374 | [📓 Guess Number Higher or Lower](../leetcode/0374.ipynb) | <span title="Halve the search space each step by comparing the midpoint to a monotone predicate.">Binary Search</span> | Time: O(log n), Space: O(1) | Easy |
 | 397 | [Integer Replacement](https://leetcode.com/problems/integer-replacement/) | Greedy | Time: O(log n), Space: O(1) | Medium |
 | 400 | [Nth Digit](https://leetcode.com/problems/nth-digit/) | Math | Time: O(log n), Space: O(1) | Medium |
@@ -322,15 +321,15 @@
 | 358 | [📓 Rearrange String k Distance Apart](../leetcode/0358.ipynb) | <span title="The letter with the most copies needs the most room, and a waiting line keeps it out until it&#x27;s far enough away.">Most Copies First, Then Wait</span> | Time: O(n), Space: O(n) | Hard |
 | 360 | [📓 Sort Transformed Array](../leetcode/0360.ipynb) | <span title="In a valley the largest value is always at one of the two ends, and in a hill the smallest one is.">Compare the Two Ends</span> | Time: O(n), Space: O(1) | Medium |
 | 364 | [📓 Nested List Weight Sum II](../leetcode/0364.ipynb) | <span title="Adding the running sum after every level counts each integer once per level, which is exactly its weight.">Level by Level, Running Sum</span> | Time: O(n), Space: O(n) | Medium |
-| 365 | [Water and Jug Problem](https://leetcode.com/problems/water-and-jug-problem/) | Math, BFS | Time: O(n), Space: O(n) | Medium |
 | 366 | [📓 Find Leaves of Binary Tree](../leetcode/0366.ipynb) | <span title="A node falls one round after the slower of its two sides, and that&#x27;s exactly its height.">The Height Is the Round</span> | Time: O(n), Space: O(n) | Medium |
-| 369 | [Plus One Linked List](https://leetcode.com/problems/plus-one-linked-list/) | Linked List | Time: O(n), Space: O(1) | Medium |
+| 369 | [📓 Plus One Linked List](../leetcode/0369.ipynb) | <span title="A carry only runs through the 9s at the end, so the digit before them is the only one that goes up.">Last Digit That Isn't a 9</span> | Time: O(n), Space: O(1) | Medium |
+| 372 | [📓 Super Pow](../leetcode/0372.ipynb) | <span title="Another digit makes the exponent ten times as large plus the digit, so the old result goes to the power of 10, times a to the digit.">One Exponent Digit at a Time</span> | Time: O(n), Space: O(1) | Medium |
 | 376 | [📓 Wiggle Subsequence](../leetcode/0376.ipynb) | <span title="A step up can only follow a step down, so each counter grows from the other one and a long climb counts once.">Two Counters, Up and Down</span> | Time: O(n), Space: O(1) | Medium |
-| 382 | [Linked List Random Node](https://leetcode.com/problems/linked-list-random-node/) | Reservoir Sampling | Time: O(n), Space: O(1) | Medium |
+| 382 | [📓 Linked List Random Node](../leetcode/0382.ipynb) | <span title="The k-th node takes over with a chance of 1 in k, so the pick is fair for everything seen so far, and nobody has to know the length.">Reservoir Sampling, One Walk</span> | Time: O(n), Space: O(1) | Medium |
 | 383 | [Ransom Note](https://leetcode.com/problems/ransom-note/) | Hash Map | Time: O(n), Space: O(n) | Easy |
-| 384 | [Shuffle an Array](https://leetcode.com/problems/shuffle-an-array/) | Random, Array | Time: O(n), Space: O(n) | Medium |
-| 385 | [Mini Parser](https://leetcode.com/problems/mini-parser/) | Stack | Time: O(n), Space: O(n) | Medium |
-| 386 | [Lexicographical Numbers](https://leetcode.com/problems/lexicographical-numbers/) | DFS | Time: O(n), Space: O(1) | Medium |
+| 384 | [📓 Shuffle an Array](../leetcode/0384.ipynb) | <span title="Each position draws from the numbers that are left, so there are n! runs, exactly one for each order.">Fisher-Yates Shuffle on a Copy</span> | Time: O(n), Space: O(n) | Medium |
+| 385 | [📓 Mini Parser](../leetcode/0385.ipynb) | <span title="The last list opened is the first one to close, so a stack always has the right list on top.">Stack of Open Lists</span> | Time: O(n), Space: O(n) | Medium |
+| 386 | [📓 Lexicographical Numbers](../leetcode/0386.ipynb) | <span title="The number itself says where you are in the tree of digits, so the way back up is a division by 10 and needs no stack.">Step to the Next Number</span> | Time: O(n), Space: O(1) | Medium |
 | 387 | [First Unique Character in a String](https://leetcode.com/problems/first-unique-character-in-a-string/) | Hash Map | Time: O(n), Space: O(n) | Easy |
 | 388 | [Longest Absolute File Path](https://leetcode.com/problems/longest-absolute-file-path/) | Stack | Time: O(n), Space: O(n) | Medium |
 | 389 | [Find the Difference](https://leetcode.com/problems/find-the-difference/) | Hash Map | Time: O(n), Space: O(n) | Easy |
@@ -1016,7 +1015,6 @@
 | 293 | [📓 Flip Game](../leetcode/0293.ipynb) | <span title="One sweep through the data, typically updating a counter or maximum in place.">Single Scan</span> | Time: O(n²), Space: O(n) | Easy |
 | 294 | [📓 Flip Game II](../leetcode/0294.ipynb) | <span title="Groups of plus signs are separate games, so each length gets the smallest number that no flip reaches, and equal numbers cancel out with XOR.">One Number per Group</span> | Time: O(n²), Space: O(n) | Medium |
 | 368 | [📓 Largest Divisible Subset](../leetcode/0368.ipynb) | <span title="In sorted order a number that the last one of a chain divides is divided by the whole chain, so one check per chain is enough.">Sort, Then Longest Chain</span> | Time: O(n²), Space: O(n) | Medium |
-| 375 | [Guess Number Higher or Lower II](https://leetcode.com/problems/guess-number-higher-or-lower-ii/) | Dynamic Programming | Time: O(n²), Space: O(n²) | Medium |
 | 403 | [📓 Frog Jump](../leetcode/0403.ipynb) | <span title="The stone and the last jump together decide where the frog can go next, so we keep every jump that can land on a stone.">Collect the Jumps That Reach Each Stone</span> | Time: O(n²), Space: O(n²) | Hard |
 | 406 | [📓 Queue Reconstruction by Height](../leetcode/0406.ipynb) | Greedy | Time: O(n²), Space: O(n) | Medium |
 | 411 | [Minimum Unique Word Abbreviation](https://leetcode.com/problems/minimum-unique-word-abbreviation/) | Greedy | Time: O(n²), Space: O(n) | Hard |
@@ -1104,6 +1102,7 @@
 | 139 | [📓 Word Break](../leetcode/0139.ipynb) | Dynamic Programming, Hash Set | Time: O(n³), Space: O(n) | Medium |
 | 306 | [📓 Additive Number](../leetcode/0306.ipynb) | <span title="The first two numbers decide all the others, so there are only two ends to choose. After that, we just look whether each sum is there.">Choose Two, Check the Rest</span> | Time: O(n³), Space: O(n) | Medium |
 | 312 | [📓 Burst Balloons](../leetcode/0312.ipynb) | <span title="For every stretch, from short to long, pick the balloon that bursts last, so its two sides are separate, already solved puzzles.">Choose the Last Balloon</span> | Time: O(n³), Space: O(n²) | Hard |
+| 375 | [📓 Guess Number Higher or Lower II](../leetcode/0375.ipynb) | <span title="A wrong guess always leaves a shorter range, so with the short ranges solved, every guess in a longer one can be priced.">Table of Ranges, Short Ones First</span> | Time: O(n³), Space: O(n²) | Medium |
 | 471 | [Encode String with Shortest Length](https://leetcode.com/problems/encode-string-with-shortest-length/) | Dynamic Programming | Time: O(n³), Space: O(n²) | Hard |
 | 546 | [Remove Boxes](https://leetcode.com/problems/remove-boxes/) | Dynamic Programming | Time: O(n³), Space: O(n³) | Hard |
 | 664 | [Strange Printer](https://leetcode.com/problems/strange-printer/) | Dynamic Programming | Time: O(n³), Space: O(n²) | Hard |
@@ -1255,6 +1254,7 @@
 | 355 | [📓 Design Twitter](../leetcode/0355.ipynb) | <span title="The newest tweet is always the last one in somebody&#x27;s list, so a heap over the last tweets of the f people followed gives the 10 newest.">Merge Lists with a Heap</span> | Time: O(f log f), Space: O(n) | Medium |
 | 361 | [📓 Bomb Enemy](../leetcode/0361.ipynb) | <span title="All squares between two walls see the same enemies in that direction, so one count is enough for all of them.">Count Each Stretch Once</span> | Time: O(m·n), Space: O(n) | Medium |
 | 363 | [📓 Max Sum of Rectangle No Larger Than K](../leetcode/0363.ipynb) | Segment Tree, Binary Search | Time: O(n²·m log m), Space: O(m) | Hard |
+| 365 | [📓 Water and Jug Problem](../leetcode/0365.ipynb) | <span title="Every amount in the jugs is a multiple of the greatest common divisor, and every multiple that fits can be reached.">Greatest Common Divisor</span> | Time: O(log min(x, y)), Space: O(1) | Medium |
 | 370 | [📓 Range Addition](../leetcode/0370.ipynb) | <span title="An update changes the values only at its start and right after its end, so two notes are enough, and a running total turns the notes into values.">Note Only the Changes</span> | Time: O(n + u), Space: O(n) | Medium |
 | 373 | [📓 Find K Pairs with Smallest Sums](../leetcode/0373.ipynb) | <span title="Each row of sums goes up, so only the first pair left in each row can be the next one.">Heap with One Pair per Row</span> | Time: O(k log k), Space: O(k) | Medium |
 | 377 | [📓 Combination Sum IV](../leetcode/0377.ipynb) | <span title="Every sequence has exactly one last number, and what comes before it is a sequence for a smaller total that&#x27;s already counted.">Count by the Last Number</span> | Time: O(target·n), Space: O(target) | Medium |

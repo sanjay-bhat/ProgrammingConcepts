@@ -2069,6 +2069,38 @@
    "why": "It was in the running sum after level 1, 2 and 3. Its weight is 3, so that's exactly right."
   }
  ],
+ "365": [
+  {
+   "before": "Both jugs full are 8 liters",
+   "ask": "What do we have to check before we look for a divisor?",
+   "right": "That both jugs together hold the target",
+   "wrong": [
+    "That one of the jugs holds the target",
+    "That the target is an even number"
+   ],
+   "why": "The total counts both jugs. If it's more than they hold together, no divisor can help."
+  },
+  {
+   "before": "4 is a multiple of 1",
+   "ask": "The divisor is 1. What does that say about a target that fits?",
+   "right": "Any such target is possible",
+   "wrong": [
+    "Only odd targets are possible",
+    "Only 3 and 5 are possible"
+   ],
+   "why": "Every whole number is a multiple of 1."
+  },
+  {
+   "before": "The 5 is full, so empty it",
+   "ask": "The total is 6, and the 5-liter jug is full. We empty it. What's the total now?",
+   "right": "1 liter",
+   "wrong": [
+    "0 liters",
+    "3 liters"
+   ],
+   "why": "Only the full jug is emptied. The liter that didn't fit is still in the small one."
+  }
+ ],
  "366": [
   {
    "before": "The 3 has no children",
@@ -2113,6 +2145,38 @@
    "why": "If 2 divides 4 and 4 divides 8, then 2 divides 8. One check covers everything below."
   }
  ],
+ "369": [
+  {
+   "before": "This is a 9. A carry would run through it",
+   "ask": "We walk on and meet a 9. Where does the pointer called last go?",
+   "right": "It stays on the 2",
+   "wrong": [
+    "It moves to the 9",
+    "It goes back to the extra 0"
+   ],
+   "why": "We're looking for the digit where a carry would stop, and a 9 passes it on."
+  },
+  {
+   "before": "The walk is over. The digit under last goes up",
+   "ask": "We're at the end of 1299. Which digit goes up by one?",
+   "right": "The 2",
+   "wrong": [
+    "The 1",
+    "The last 9"
+   ],
+   "why": "The carry runs through both 9s and stops at the 2."
+  },
+  {
+   "before": "The extra node is still 0",
+   "ask": "The list holds 0, 1, 3, 0, 0 now. What do we return?",
+   "right": "The list from the 1 on",
+   "wrong": [
+    "The list from the extra 0 on",
+    "The list from the 3 on"
+   ],
+   "why": "The carry didn't reach the extra node, so it isn't part of the number."
+  }
+ ],
  "370": [
   {
    "before": "The range stops after position 3",
@@ -2145,6 +2209,38 @@
    "why": "A change says how far the value moves from the position before it. Minus 2 plus 2 is 0."
   }
  ],
+ "372": [
+  {
+   "before": "Another digit makes the exponent 1 ten times as large",
+   "ask": "We have 2 to the power of 1, and the next digit is a 2. What comes first?",
+   "right": "Raise the result to the power of 10",
+   "wrong": [
+    "Multiply the result by 10",
+    "Raise the result to the power of 2"
+   ],
+   "why": "The exponent goes from 1 to 12. That's times 10 first, and times 10 in the exponent means to the power of 10."
+  },
+  {
+   "before": "1024 times 4 is 4096",
+   "ask": "The next product is 4096. What do we do with it?",
+   "right": "Keep its rest after dividing by 1337",
+   "wrong": [
+    "Keep it until all digits are read",
+    "Subtract 1337 from it once"
+   ],
+   "why": "Taking the rest at every step doesn't change the rest at the end, and it keeps the numbers small."
+  },
+  {
+   "before": "The digit is 3, so the exponent also grows by 3",
+   "ask": "The exponent went from 12 to 120. The digit is a 3. What's missing?",
+   "right": "Three more times the factor 2",
+   "wrong": [
+    "Raise the result to the power of 3",
+    "Three more times the old result"
+   ],
+   "why": "120 plus 3 means three more factors of a, and a is 2."
+  }
+ ],
  "373": [
   {
    "before": "The next pair in that row moves up: 1 plus 4",
@@ -2165,6 +2261,38 @@
     "Yes, it's smaller than the 13"
    ],
    "why": "In each row, the sums go up. So the first pair that's left is always at least as good as those behind it."
+  }
+ ],
+ "375": [
+  {
+   "before": "Guess 2. The left side costs 0, the right side 3",
+   "ask": "We guess 2 in the range from 1 to 4. The left side costs 0, the right side 3. What do we need?",
+   "right": "2 plus the larger side: 5",
+   "wrong": [
+    "2 plus the smaller side: 2",
+    "Only the larger side: 3"
+   ],
+   "why": "We don't choose the side, so we need enough for the expensive one. And the wrong guess has to be paid, too."
+  },
+  {
+   "before": "Guess 3. The left side costs 1, the right side 4",
+   "ask": "From 1 to 5, starting with 2 costs 6. Is the middle, 3, any better?",
+   "right": "No, it costs 7",
+   "wrong": [
+    "Yes, it costs 5",
+    "It costs 6, too"
+   ],
+   "why": "If the number is higher, 4 or 5 are left, and that can cost another 4."
+  },
+  {
+   "before": "The cheapest guess is 2. So 1 to 5 costs 6",
+   "ask": "The five possible guesses cost 7, 6, 7, 6 and 9. What do we write down for 1 to 5?",
+   "right": "6, the smallest",
+   "wrong": [
+    "9, the largest",
+    "7, the one in the middle"
+   ],
+   "why": "We choose the guess ourselves, so we take the cheapest one."
   }
  ],
  "376": [
@@ -2293,6 +2421,134 @@
     "All the positions behind it"
    ],
    "why": "The map still says position 2. A later remove(2) would hit the wrong place."
+  }
+ ],
+ "382": [
+  {
+   "before": "The second node may take over with a chance of 1 in 2. We roll 0.63",
+   "ask": "We hold the first node, and the second one comes. With what chance should it take over?",
+   "right": "1 in 2",
+   "wrong": [
+    "Always",
+    "1 in 3"
+   ],
+   "why": "There are two nodes so far, and each of them should have the same chance."
+  },
+  {
+   "before": "The third node may take over with a chance of 1 in 3. We roll 0.53",
+   "ask": "The third node takes over in 1 of 3 cases. What's left for the first node, which had 1/2?",
+   "right": "1/2 times 2/3, so 1/3",
+   "wrong": [
+    "Still 1/2, nothing changed",
+    "1/2 minus 1/3, so 1/6"
+   ],
+   "why": "It stays the pick in the 2 of 3 cases where the new one doesn't win."
+  },
+  {
+   "before": "The third node may take over with a chance of 1 in 3. We roll 0.20",
+   "ask": "We hold the 2 and roll 0.20 for the third node. Its limit is 0.33. What do we hold now?",
+   "right": "The 3, it takes over",
+   "wrong": [
+    "The 2, it was there first",
+    "Both, until the next roll"
+   ],
+   "why": "0.20 is below 1/3, so the new node wins. The old pick is gone for good."
+  }
+ ],
+ "384": [
+  {
+   "before": "Swap: the 3 goes to position 0",
+   "ask": "We drew the 3, and it goes to position 0. What happens to the 1 that stood there?",
+   "right": "It goes to where the 3 was",
+   "wrong": [
+    "It's removed from the array",
+    "Everything moves up by one"
+   ],
+   "why": "It hasn't been drawn yet, so it stays in the bag. The gap that the 3 left is just the right place."
+  },
+  {
+   "before": "Position 1: draw one of the 2 numbers in the bag. We roll 2, so it's the 1",
+   "ask": "Position 0 is finished. From which positions may we draw for position 1?",
+   "right": "From position 1 and 2",
+   "wrong": [
+    "From all three positions",
+    "Only from position 2"
+   ],
+   "why": "Position 0 must not change again. And the number at position 1 has to be able to stay."
+  },
+  {
+   "before": "reset(): we return a copy of the original",
+   "ask": "The last result was 3 1 2. What does reset() return?",
+   "right": "1 2 3, the original order",
+   "wrong": [
+    "3 1 2, the last result",
+    "A new random order"
+   ],
+   "why": "We only ever shuffle a copy, so the original is still there."
+  }
+ ],
+ "385": [
+  {
+   "before": "A comma, so the number before it is finished. Add 456",
+   "ask": "Two lists are open, [123] and an empty one. Where does the 456 go?",
+   "right": "Into the empty one, on top",
+   "wrong": [
+    "Into the one with the 123",
+    "Into a new list of its own"
+   ],
+   "why": "The empty list was opened last and isn't closed yet, so it's the innermost one."
+  },
+  {
+   "before": "The bracket closes [789]",
+   "ask": "The list [789] is complete. What happens to it now?",
+   "right": "It goes into the list with 456",
+   "wrong": [
+    "It goes into the outermost list",
+    "It stays on the stack"
+   ],
+   "why": "It leaves the stack, and the list below it is the one around it."
+  },
+  {
+   "before": "The bracket closes [456,[789]]",
+   "ask": "The next bracket comes right after another one. Is there a number to add first?",
+   "right": "No, there's no text in between",
+   "wrong": [
+    "Yes, a zero",
+    "Yes, the 789 again"
+   ],
+   "why": "A number is only there if there's text between its start and the bracket."
+  }
+ ],
+ "386": [
+  {
+   "before": "Add a zero: 10 isn't larger than 13",
+   "ask": "We've written down 1, and n is 13. Which number comes next in dictionary order?",
+   "right": "10, it starts with 1",
+   "wrong": [
+    "2, it's one larger",
+    "13, it's the largest"
+   ],
+   "why": "All the numbers that start with 1 come before 2, and the shortest of them is 10."
+  },
+  {
+   "before": "14 is larger than 13",
+   "ask": "We're at 13, and 14 is larger than n. Where do we go first?",
+   "right": "Up to 1, without the last digit",
+   "wrong": [
+    "Straight on to 14",
+    "Back to the start, to 0"
+   ],
+   "why": "Everything that starts with 1 is done. From 1, the way to the right leads to 2."
+  },
+  {
+   "before": "20 is larger than 13, so we can't go down. Go to the right, to 3",
+   "ask": "We're at 2. Do we go down from here?",
+   "right": "No, 20 is larger than 13",
+   "wrong": [
+    "Yes, to 20",
+    "Yes, to 12"
+   ],
+   "why": "Ten times 2 is 20, and that's more than n. So the next one is 3."
   }
  ],
  "402": [

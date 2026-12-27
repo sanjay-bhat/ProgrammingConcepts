@@ -179,10 +179,10 @@ def quiet(events):
     for e in events:
         if e['kind'] in ('write', 'read') and not e['kids']:
             if out and out[-1]['kind'] == e['kind'] and 'group' in out[-1]:
-                e = dict(e, group=out[-1]['group'] + [e['node']])
+                e['group'] = out[-1]['group'] + [e['node']]
                 out.pop()
             else:
-                e = dict(e, group=[e['node']])
+                e['group'] = [e['node']]
         out.append(e)
     return out
 

@@ -953,6 +953,28 @@
    "why": "As long as a list is open, there could still be a number in it, or only empty lists. We have to look."
   }
  ],
+ "373": [
+  {
+   "before": "The next pair in that row moves up: 1 plus 4",
+   "ask": "We've taken [1,2]. What goes into the heap now?",
+   "right": "[1,4], the next one in its row",
+   "wrong": [
+    "[7,2], the one below it",
+    "[1,4], [7,2] and [7,4]"
+   ],
+   "why": "Only this row has lost its front. The row below has had its first pair in the heap from the start."
+  },
+  {
+   "before": "The smallest sum in the heap is 5",
+   "ask": "The 11 in the middle isn't in the heap. Can it be the next one?",
+   "right": "No, the 9 before it is smaller",
+   "wrong": [
+    "Yes, nobody has looked at it yet",
+    "Yes, it's smaller than the 13"
+   ],
+   "why": "In each row, the sums go up. So the first pair that's left is always at least as good as those behind it."
+  }
+ ],
  "402": [
   {
    "before": "The 4 is larger than 3",
@@ -1297,6 +1319,28 @@
    "why": "The 2 only became the middle number because a larger one stands before it."
   }
  ],
+ "502": [
+  {
+   "before": "Project 1 needs 1, and we own 0",
+   "ask": "Project 2 brings the largest profit, 3. Can we start with it?",
+   "right": "No, it needs a capital of 1",
+   "wrong": [
+    "Yes, the best one always comes first",
+    "Yes, and then we owe 1"
+   ],
+   "why": "We own nothing yet. Only project 0 is affordable, however good the others are."
+  },
+  {
+   "before": "The largest profit in the heap is 3",
+   "ask": "We own 1. Projects 1 and 2 both need 1, and bring 2 and 3. How much do we own after this round?",
+   "right": "4: we add 3 and pay nothing",
+   "wrong": [
+    "3: the needed 1 is spent",
+    "6: we take both of them"
+   ],
+   "why": "The needed capital isn't used up. We only had to have it. And each round has time for one project."
+  }
+ ],
  "503": [
   {
    "before": "2 is larger, so it's the answer",
@@ -1531,6 +1575,60 @@
     "Into slot 1, where the head is"
    ],
    "why": "Behind the last slot, the ring goes on at slot 0. And that one has been free since the 1 left."
+  }
+ ],
+ "630": [
+  {
+   "before": "Take the course with 200 days",
+   "ask": "It's day 1100. The next course takes 200 days, and its last day is 1300. Does it fit?",
+   "right": "Yes, it ends exactly on day 1300",
+   "wrong": [
+    "No, it must end before day 1300",
+    "No, it can only start on day 1300"
+   ],
+   "why": "Finishing on the last day itself is still in time."
+  },
+  {
+   "before": "Drop the longest course",
+   "ask": "We're too late, so one course has to go. Which one?",
+   "right": "The longest, here the new one",
+   "wrong": [
+    "The oldest, with 100 days",
+    "The longest of the older ones, with 1000"
+   ],
+   "why": "All courses count the same, so the longest one costs us the most. The new course is treated like all the others."
+  }
+ ],
+ "632": [
+  {
+   "before": "The smallest number moves: list 2 goes on from 0",
+   "ask": "We hold 4, 0 and 5. Which one should move on in its list?",
+   "right": "The 0, because it's the smallest",
+   "wrong": [
+    "The 5, because it's the largest",
+    "All three, by one step each"
+   ],
+   "why": "Numbers only get larger when they move. As long as the 0 stays, the range can't get any shorter."
+  },
+  {
+   "before": "The smallest number is 4, so",
+   "ask": "Now we hold 4, 9 and 5. Which range do we remember?",
+   "right": "0 to 5, it starts further left",
+   "wrong": [
+    "4 to 9, it's the newer one",
+    "4 to 9, it has larger numbers"
+   ],
+   "why": "Both have the length 5. With equal lengths, the one with the smaller start counts."
+  },
+  {
+   "before": "The 20 was the last number",
+   "ask": "22 to 24 would be even shorter. Why can't we take it?",
+   "right": "It has no number from list 2",
+   "wrong": [
+    "24 isn't the end of list 1",
+    "A length of 2 is too short"
+   ],
+   "why": "The range needs a number from every list, and list 2 has nothing after the 20."
   }
  ],
  "641": [
@@ -1909,6 +2007,38 @@
    "why": "The graph may have separate parts, and each of them has to work."
   }
  ],
+ "786": [
+  {
+   "before": "Bottom 5: 2 fractions count",
+   "ask": "1/3 has counted. Now comes the bottom 5. Do we have to check 1/5?",
+   "right": "No, it's smaller than 1/3",
+   "wrong": [
+    "Yes, each column starts at the top",
+    "Yes, because 5 is larger than 3"
+   ],
+   "why": "A larger bottom makes a fraction smaller. What counted before still counts, so we go on from where we are."
+  },
+  {
+   "before": "We've counted 4, and we need 3",
+   "ask": "Four fractions are at most 0.5. Where's number 3?",
+   "right": "Below 0.5",
+   "wrong": [
+    "Above 0.5",
+    "It's 0.5 itself"
+   ],
+   "why": "With four of them up to 0.5, the third one can't be the largest of those. So the guess was too high."
+  },
+  {
+   "before": "We've counted exactly 3",
+   "ask": "1/3, 1/5 and 2/5 are up to 0.4375. What do we return?",
+   "right": "2/5, the largest of the three",
+   "wrong": [
+    "0.4375, the guess itself",
+    "1/3, the first one we counted"
+   ],
+   "why": "Exactly three are up to here, so the largest of them is number 3. The guess is only a number close to it."
+  }
+ ],
  "790": [
   {
    "before": "2 columns, one corner missing",
@@ -1995,6 +2125,28 @@
    "why": "The list also runs empty when some rooms can never be opened."
   }
  ],
+ "862": [
+  {
+   "before": "The start with 2 leaves at the back",
+   "ask": "The new sum is 1, and a start with the sum 2 is waiting. Can that one still be useful?",
+   "right": "No, the new start is always better",
+   "wrong": [
+    "Yes, it was there first",
+    "Yes, its sum is larger"
+   ],
+   "why": "The new start is later, so its pieces are shorter. And with a smaller sum to subtract, more is left over."
+  },
+  {
+   "before": "3 minus the front's 0 is 3",
+   "ask": "The sum is 3 now. The starts in the line have the sums 0 and 1. Which one gives us at least 3?",
+   "right": "Only the one with 0",
+   "wrong": [
+    "Only the one with 1",
+    "Both of them"
+   ],
+   "why": "3 minus 0 is 3, but 3 minus 1 is only 2. The front has the smallest sum, so it always works first."
+  }
+ ],
  "863": [
   {
    "before": "From 5, there's a way to 3",
@@ -2025,6 +2177,28 @@
     "3, 6, 2, 1, 7 and 4"
    ],
    "why": "The answer is the last ring only: exactly 2 steps away, in any direction."
+  }
+ ],
+ "871": [
+  {
+   "before": "We drive to mile 70",
+   "ask": "There are three stations before mile 70. At which ones do we stop?",
+   "right": "None yet, we only note them",
+   "wrong": [
+    "At the last one, at mile 60",
+    "At all three, to be safe"
+   ],
+   "why": "We don't know yet if we need them. As long as the fuel lasts, we don't have to decide."
+  },
+  {
+   "before": "The tank is empty at mile 70",
+   "ask": "The notes say 30, 30 and 40. Where should we have stopped?",
+   "right": "At the 40, it gets us the farthest",
+   "wrong": [
+    "At the first 30, it came first",
+    "At both 30s, that's 60 liters"
+   ],
+   "why": "Every stop counts the same. So one stop with 40 liters is better than one with 30, and one is enough here."
   }
  ],
  "875": [
@@ -2735,6 +2909,28 @@
     "5, the depth of the tree"
    ],
    "why": "The length counts steps. A single node has length 0."
+  }
+ ],
+ "1383": [
+  {
+   "before": "That's 3 people, one too many. Engineer 4",
+   "ask": "The team has the speeds 1, 5 and 2 now, but only two may stay. Who has to leave?",
+   "right": "The one with speed 1",
+   "wrong": [
+    "The one with speed 2, the newest",
+    "The one with the lowest efficiency"
+   ],
+   "why": "The lowest efficiency is fixed at 5 in this step. So only the speeds count, and the slowest one goes."
+  },
+  {
+   "before": "The speeds add up to 18. Times 2",
+   "ask": "The speeds are 10 and 8 now, the two fastest of all. Is this the best team?",
+   "right": "No, the efficiency is too low",
+   "wrong": [
+    "Yes, nobody is faster",
+    "Yes, the last team always wins"
+   ],
+   "why": "18 times 2 is only 36. The team with 15 times 4 had 60, and we've remembered that."
   }
  ],
  "1438": [

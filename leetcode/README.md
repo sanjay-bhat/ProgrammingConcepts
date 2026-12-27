@@ -263,6 +263,7 @@
 | 719 | [📓 Find K-th Smallest Pair Distance](0719.ipynb) | <span title="Sort first; binary search for the right boundary; sliding window counts pairs in O(n).">Binary Search, Two Pointer</span> | Time: O(n log n + n log W), Space: O(1) | Hard |
 | 744 | [📓 Find Smallest Letter Greater Than Target](0744.ipynb) | <span title="Halve the search space each step by comparing the midpoint to a monotone predicate.">Binary Search</span> | Time: O(log n), Space: O(1) | Easy |
 | 774 | [📓 Minimize Max Distance to Gas Station](0774.ipynb) | <span title="Halve the search space each step by comparing the midpoint to a monotone predicate.">Binary Search</span> | Time: O(100·n), Space: O(1) | Hard |
+| 786 | [📓 K-th Smallest Prime Fraction](0786.ipynb) | <span title="Counting the fractions up to a guess takes one walk, and exactly k of them means the largest one is the answer.">Guess a Value and Count</span> | Time: O(n log m), Space: O(1) | Medium |
 | 793 | [📓 Preimage Size of Factorial Zeroes Function](0793.ipynb) | <span title="Halve the search space each step by comparing the midpoint to a monotone predicate.">Binary Search</span> | Time: O(log² k), Space: O(1) | Hard |
 | 852 | [📓 Peak Index in a Mountain Array](0852.ipynb) | <span title="Halve the search space each step by comparing the midpoint to a monotone predicate.">Binary Search</span> | Time: O(log n), Space: O(1) | Medium |
 | 875 | [📓 Koko Eating Bananas](0875.ipynb) | <span title="Binary search on Koko&#x27;s eating rate; count hours needed at each rate to find the minimum.">Binary Search on Eating Speed</span> | Time: O(n log m), Space: O(1) | Medium |
@@ -462,7 +463,6 @@
 | 818 | [Race Car](https://leetcode.com/problems/race-car/) | Dynamic Programming | Time: O(n), Space: O(n) | Hard |
 | 823 | [Binary Trees With Factors](https://leetcode.com/problems/binary-trees-with-factors/) | Dynamic Programming, DP Table | Time: O(n²), Space: O(n) | Medium |
 | 837 | [New 21 Game](https://leetcode.com/problems/new-21-game/) | Dynamic Programming | Time: O(n), Space: O(n) | Medium |
-| 871 | [Minimum Number of Refueling Stops](https://leetcode.com/problems/minimum-number-of-refueling-stops/) | DP, Greedy, Heap | Time: O(n²), Space: O(n) | Hard |
 | 873 | [Length of Longest Fibonacci Subsequence](https://leetcode.com/problems/length-of-longest-fibonacci-subsequence/) | DP, Hash Map | Time: O(n²), Space: O(n) | Medium |
 | 877 | [Stone Game](https://leetcode.com/problems/stone-game/) | Dynamic Programming, DP Table | Time: O(n²), Space: O(n²) | Medium |
 | 879 | [Profitable Schemes](https://leetcode.com/problems/profitable-schemes/) | Dynamic Programming, DP Table | Time: O(n), Space: O(n) | Hard |
@@ -611,7 +611,6 @@
 | 517 | [Super Washing Machines](https://leetcode.com/problems/super-washing-machines/) | Dynamic Programming | Time: O(n²), Space: O(n) | Hard |
 | 605 | [📓 Can Place Flowers](0605.ipynb) | Array | Time: O(n), Space: O(1) | Easy |
 | 621 | [📓 Task Scheduler](0621.ipynb) | <span title="The most frequent task sets the rounds of n + 1 slots; the answer is that frame or the number of tasks, whichever is larger.">Count, Then Calculate</span> | Time: O(n), Space: O(1) | Medium |
-| 630 | [Course Schedule III](https://leetcode.com/problems/course-schedule-iii/) | Greedy, Heap | Time: O(n log n), Space: O(n) | Hard |
 | 659 | [Split Array into Consecutive Subsequences](https://leetcode.com/problems/split-array-into-consecutive-subsequences/) | Greedy, Hash Map | Time: O(n), Space: O(n) | Medium |
 | 667 | [Beautiful Arrangement II](https://leetcode.com/problems/beautiful-arrangement-ii/) | Greedy, Array | Time: O(n), Space: O(1) | Medium |
 | 678 | [📓 Valid Parenthesis String](0678.ipynb) | <span title="Keep the range of possible open brackets, cut it off at 0, and check that 0 is possible at the end.">Lowest and Highest Open Count</span> | Time: O(n), Space: O(1) | Medium |
@@ -637,7 +636,6 @@
 | 1247 | [Minimum Swaps to Make Strings Equal](https://leetcode.com/problems/minimum-swaps-to-make-strings-equal/) | Greedy, Math, String | – | Medium |
 | 1326 | [Minimum Number of Taps to Open to Water a Garden](https://leetcode.com/problems/minimum-number-of-taps-to-open-to-water-a-garden/) | Greedy, Array, Dynamic Programming | – | Hard |
 | 1353 | [Maximum Number of Events That Can Be Attended](https://leetcode.com/problems/maximum-number-of-events-that-can-be-attended/) | Greedy, Sorting | Time: O(n), Space: O(n) | Medium |
-| 1383 | [Maximum Performance of a Team](https://leetcode.com/problems/maximum-performance-of-a-team/) | Greedy, Heap | Time: O(n), Space: O(n) | Hard |
 | 1402 | [Reducing Dishes](https://leetcode.com/problems/reducing-dishes/) | Greedy, Array, Dynamic Programming | – | Hard |
 | 1405 | [Longest Happy String](https://leetcode.com/problems/longest-happy-string/) | Greedy, String | Time: O(n), Space: O(n) | Medium |
 | 1414 | [Find the Minimum Number of Fibonacci Numbers Whose Sum Is K](https://leetcode.com/problems/find-the-minimum-number-of-fibonacci-numbers-whose-sum-is-k/) | Greedy, Math | – | Medium |
@@ -759,19 +757,21 @@
 | 218 | [📓 The Skyline Problem](0218.ipynb) | Heap, Sweep Line | Time: O(n log n), Space: O(n) | Hard |
 | 295 | [📓 Find Median from Data Stream](0295.ipynb) | Heap | Time: O(log n), Space: O(1) | Hard |
 | 313 | [Super Ugly Number](https://leetcode.com/problems/super-ugly-number/) | Min-Heap | Time: O(log n), Space: O(n) | Medium |
-| 373 | [Find K Pairs with Smallest Sums](https://leetcode.com/problems/find-k-pairs-with-smallest-sums/) | Min-Heap | Time: O(log n), Space: O(n) | Medium |
+| 373 | [📓 Find K Pairs with Smallest Sums](0373.ipynb) | <span title="Each row of sums goes up, so only the first pair left in each row can be the next one.">Heap with One Pair per Row</span> | Time: O(k log k), Space: O(k) | Medium |
 | 407 | [Trapping Rain Water II](https://leetcode.com/problems/trapping-rain-water-ii/) | Min-Heap, BFS | Time: O(n log n), Space: O(n) | Hard |
 | 480 | [📓 Sliding Window Median](0480.ipynb) | Heap | Time: O(n·k), Space: O(k) | Hard |
-| 502 | [IPO](https://leetcode.com/problems/ipo/) | Heap,Greedy | Time: O(n), Space: O(n) | Hard |
-| 632 | [Smallest Range Covering Elements from K Lists](https://leetcode.com/problems/smallest-range-covering-elements-from-k-lists/) | Heap, Merge | Time: O(n log n), Space: O(n) | Hard |
+| 502 | [📓 IPO](0502.ipynb) | <span title="The capital never goes down, so affordable projects stay affordable, and the largest profit is always the best choice.">Sort by Need, Heap by Profit</span> | Time: O(n log n), Space: O(n) | Hard |
+| 630 | [📓 Course Schedule III](0630.ipynb) | <span title="Dropping the longest course keeps the count and frees the most days, so an early choice can be corrected later.">Take It, Then Drop the Longest</span> | Time: O(n log n), Space: O(n) | Hard |
+| 632 | [📓 Smallest Range Covering Elements from K Lists](0632.ipynb) | <span title="Only moving the smallest number can shorten the range, and a heap always knows which one that is.">One Number per List, Move the Smallest</span> | Time: O(n log k), Space: O(k) | Hard |
 | 703 | [Kth Largest Element in a Stream](https://leetcode.com/problems/kth-largest-element-in-a-stream/) | Heap | Time: O(log n), Space: O(n) | Easy |
-| 786 | [K-th Smallest Prime Fraction](https://leetcode.com/problems/k-th-smallest-prime-fraction/) | Heap, Binary Search | Time: O(n log n), Space: O(n) | Medium |
 | 855 | [Exam Room](https://leetcode.com/problems/exam-room/) | Priority Queue, Heap | Time: O(log n), Space: O(n) | Medium |
+| 871 | [📓 Minimum Number of Refueling Stops](0871.ipynb) | <span title="When the tank is empty, the station with the most fuel among those we&#x27;ve passed is the best stop to have made.">Decide Afterwards with a Heap</span> | Time: O(n log n), Space: O(n) | Hard |
 | 973 | [📓 K Closest Points to Origin](0973.ipynb) | <span title="Keep the best k points in a heap with the farthest on top, and throw that one out whenever there is one too many.">Max-Heap of Size k</span> | Time: O(n log k), Space: O(k) | Medium |
 | 1046 | [Last Stone Weight](https://leetcode.com/problems/last-stone-weight/) | Heap, Priority Queue | Time: O(n log n), Space: O(n) | Easy |
 | 1167 | [Minimum Cost to Connect Sticks](https://leetcode.com/problems/minimum-cost-to-connect-sticks/) | Priority Queue, Array | Time: O(n), Space: O(n) | Medium |
 | 1199 | [📓 Minimum Time to Build Blocks](1199.ipynb) | <span title="Repeatedly merge the two cheapest build-times via a min-heap; the last element is the minimum bottleneck time.">Huffman Greedy (Min-Heap)</span> | Time: O(n log n), Space: O(n) | Hard |
 | 1354 | [Construct Target Array With Multiple Sums](https://leetcode.com/problems/construct-target-array-with-multiple-sums/) | Priority Queue, Greedy | Time: O(n), Space: O(n) | Hard |
+| 1383 | [📓 Maximum Performance of a Team](1383.ipynb) | <span title="Going from the highest efficiency down fixes the minimum, so only the k fastest speeds seen so far matter, and a min-heap keeps them.">Sort by Efficiency, Min-Heap of Speeds</span> | Time: O(n log n), Space: O(n) | Hard |
 | 1439 | [Find the Kth Smallest Sum of a Matrix With Sorted Rows](https://leetcode.com/problems/find-the-kth-smallest-sum-of-a-matrix-with-sorted-rows/) | Heap, Matrix | Time: O(n), Space: O(n) | Hard |
 | 1488 | [Avoid Flood in The City](https://leetcode.com/problems/avoid-flood-in-the-city/) | Heap, HashMap | Time: O(n), Space: O(n) | Medium |
 | 1500 | [Design a File Sharing System](https://leetcode.com/problems/design-a-file-sharing-system/) | Design, Hash Table, Data Stream | – | Medium |
@@ -1265,7 +1265,7 @@
 | 772 | [Basic Calculator III](https://leetcode.com/problems/basic-calculator-iii/) | Stack, Recursion | Time: O(n), Space: O(n) | Hard |
 | 844 | [Backspace String Compare](https://leetcode.com/problems/backspace-string-compare/) | Stack, String | Time: O(n), Space: O(n) | Easy |
 | 856 | [Score of Parentheses](https://leetcode.com/problems/score-of-parentheses/) | Stack | Time: O(n), Space: O(n) | Medium |
-| 862 | [Shortest Subarray with Sum at Least K](https://leetcode.com/problems/shortest-subarray-with-sum-at-least-k/) | Deque, Sliding Window | Time: O(n), Space: O(n) | Hard |
+| 862 | [📓 Shortest Subarray with Sum at Least K](0862.ipynb) | <span title="A start with a larger sum before it is useless once a later one has less, so the line stays sorted and only its front matters.">Prefix Sums with a Monotonic Deque</span> | Time: O(n), Space: O(n) | Hard |
 | 895 | [Maximum Frequency Stack](https://leetcode.com/problems/maximum-frequency-stack/) | Stack, Hash Map | Time: O(1), Space: O(n) | Hard |
 | 901 | [📓 Online Stock Span](0901.ipynb) | <span title="Today&#x27;s price swallows the earlier ones that aren&#x27;t higher, together with all the days they cover.">Stack of Prices with Spans</span> | Time: O(1), Space: O(n) | Medium |
 | 907 | [📓 Sum of Subarray Minimums](0907.ipynb) | <span title="Every piece ends in one place, and a stack of groups keeps the sum of their minimums up to date.">Running Sum with Grouped Minimums</span> | Time: O(n), Space: O(n) | Medium |

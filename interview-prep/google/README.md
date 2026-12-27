@@ -53,7 +53,7 @@ Compiled from the [2024 Google Interview Questions thread](https://leetcode.com/
 | 561 | Array Partition | Easy | ✅ |
 | 605 | Can Place Flowers | Easy | ✅ |
 | 621 | Task Scheduler | Medium | ✅ |
-| 632 | Smallest Range Covering Elements from K Lists | Hard | ❌ |
+| 632 | Smallest Range Covering Elements from K Lists | Hard | ✅ |
 | 643 | Maximum Average Subarray I | Easy | ✅ |
 | 763 | Partition Labels | Medium | ✅ |
 | 896 | Monotonic Array | Easy | ✅ |
@@ -281,7 +281,7 @@ Compiled from the [2024 Google Interview Questions thread](https://leetcode.com/
 | 378 | Kth Smallest Element in a Sorted Matrix | Medium | ✅ |
 | 407 | Trapping Rain Water II | Hard | ❌ |
 | 480 | Sliding Window Median | Hard | ✅ |
-| 632 | Smallest Range Covering Elements from K Lists | Hard | ❌ |
+| 632 | Smallest Range Covering Elements from K Lists | Hard | ✅ |
 | 668 | Kth Smallest Number in Multiplication Table | Hard | ✅ |
 | 719 | Find K-th Smallest Pair Distance | Hard | ✅ |
 | 973 | K Closest Points to Origin | Medium | ✅ |
@@ -419,14 +419,14 @@ Compiled from the [2024 Google Interview Questions thread](https://leetcode.com/
 
 | Category | Total | Solved |
 |----------|-------|--------|
-| Arrays & Two Pointers | 47 | 41 |
+| Arrays & Two Pointers | 47 | 42 |
 | Strings | 33 | 28 |
 | Linked Lists | 21 | 21 |
 | Trees & BSTs | 43 | 19 |
 | Dynamic Programming | 32 | 26 |
 | Graphs | 21 | 20 |
 | Backtracking | 15 | 14 |
-| Heaps & Priority Queues | 12 | 10 |
+| Heaps & Priority Queues | 12 | 11 |
 | Binary Search | 25 | 25 |
 | Bit Manipulation | 14 | 13 |
 | Design & Data Structures | 16 | 12 |

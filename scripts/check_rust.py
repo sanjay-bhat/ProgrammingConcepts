@@ -54,6 +54,14 @@ impl ArrayReader { pub fn get(&self, index: i32) -> i32 { self.secret.get(index 
     impl Rng for ThreadRng {}
 }
 ''',
+    'NestedInteger': '''#[derive(Debug, PartialEq, Eq)]
+pub enum NestedInteger { Int(i32), List(Vec<NestedInteger>) }
+''',
+    'rand7': 'fn rand7() -> i32 { 1 }\n',
+    'CustomFunction': 'pub struct CustomFunction;\nimpl CustomFunction { pub fn f(&self, _x: i32, _y: i32) -> i32 { 0 } }\n',
+    'Master': 'pub struct Master;\nimpl Master { pub fn guess(&self, _word: String) -> i32 { 0 } }\n',
+    'Sea': 'pub struct Sea;\nimpl Sea { pub fn hasShips(&self, _topRight: Vec<i32>, _bottomLeft: Vec<i32>) -> bool { true } }\n',
+    'BinaryMatrix': 'pub struct BinaryMatrix;\nimpl BinaryMatrix { pub fn get(&self, _row: i32, _col: i32) -> i32 { 0 } pub fn dimensions(&self) -> Vec<i32> { vec![] } }\n',
     # #1095
     'MountainArray': '''pub struct MountainArray { pub values: Vec<i32> }
 impl MountainArray { pub fn get(&self, index: i32) -> i32 { self.values[index as usize] } pub fn length(&self) -> i32 { self.values.len() as i32 } }
@@ -61,13 +69,36 @@ impl MountainArray { pub fn get(&self, index: i32) -> i32 { self.values[index as
 }
 
 
+def commented(src):
+    """{type: definition} from comment blocks like "// pub struct Node { ... // }" and the "// impl Node" after it.
+    LeetCode has no Rust template for some problems, so there the cell's own comment says what it assumes."""
+    out, name = {}, None
+    for line in src.split('\n'):
+        m = re.match(r'\s*// ?(.*)', line)
+        if not m:
+            name = None
+            continue
+        start = re.match(r'(?:pub )?(?:struct|enum|impl) (\w+)', m[1])
+        if start:
+            name, depth = start[1], 0
+        if name:
+            out[name] = out.get(name, '') + m[1] + '\n'
+            depth += m[1].count('{') - m[1].count('}')
+            if depth <= 0:
+                name = None
+    return out
+
+
 def program(src):
     """The cell plus whatever LeetCode's own template would have supplied."""
     code = re.sub(r'/\*.*?\*/|//[^\n]*', '', src, flags=re.S)
-    uses = ''.join(f'use std::{mod}::{name};\n' for mod, name in (('rc', 'Rc'), ('cell', 'RefCell'))
+    own = {name: text for name, text in commented(src).items() if name not in ('Solution', 'TreeNode', 'ListNode', 'NestedInteger')
+           and re.search(rf'\b{name}\b', code) and not re.search(rf'\b(struct|enum) {name}\b', code)}
+    uses = ''.join(f'use std::{mod}::{name};\n' for mod, name in (('rc', 'Rc'), ('rc', 'Weak'), ('cell', 'RefCell'))
                    if not re.search(r'use std::[^;]*\b' + name + r'\b', code))
     stubs = ''.join(s for name, s in STUBS.items()
-                    if re.search(rf'\b{name}\b', code) and not re.search(rf'\b(struct|fn) {name}\b', code))
+                    if name not in own and re.search(rf'\b{name}\b', code) and not re.search(rf'\b(struct|fn) {name}\b', code))
+    stubs += ''.join(own.values())
     if not re.search(r'struct Solution\b', code):
         stubs += 'struct Solution;\n'
     main_fn = '' if re.search(r'\bfn main\b', code) else 'fn main() {}\n'

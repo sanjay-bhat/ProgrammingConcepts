@@ -91,7 +91,7 @@ Compiled from the [2024 Google Interview Questions thread](https://leetcode.com/
 | 388 | Longest Absolute File Path | Medium | ❌ |
 | 408 | Valid Word Abbreviation | Easy | ❌ |
 | 424 | Longest Repeating Character Replacement | Medium | ✅ |
-| 438 | Find All Anagrams in a String | Medium | ❌ |
+| 438 | Find All Anagrams in a String | Medium | ✅ |
 | 451 | Sort Characters by Frequency | Medium | ❌ |
 | 567 | Permutation in String | Medium | ✅ |
 | 647 | Palindromic Substrings | Medium | ✅ |
@@ -123,7 +123,7 @@ Compiled from the [2024 Google Interview Questions thread](https://leetcode.com/
 | 206 | Reverse Linked List | Easy | ✅ |
 | 234 | Palindrome Linked List | Easy | ✅ |
 | 237 | Delete Node in a Linked List | Medium | ✅ |
-| 328 | Odd Even Linked List | Medium | ❌ |
+| 328 | Odd Even Linked List | Medium | ✅ |
 | 460 | LFU Cache | Hard | ✅ |
 
 ---
@@ -160,11 +160,11 @@ Compiled from the [2024 Google Interview Questions thread](https://leetcode.com/
 | 236 | Lowest Common Ancestor of Binary Tree | Medium | ✅ |
 | 297 | Serialize and Deserialize Binary Tree | Hard | ✅ |
 | 310 | Minimum Height Trees | Medium | ✅ |
-| 337 | House Robber III | Medium | ❌ |
+| 337 | House Robber III | Medium | ✅ |
 | 404 | Sum of Left Leaves | Easy | ❌ |
-| 437 | Path Sum III | Medium | ❌ |
+| 437 | Path Sum III | Medium | ✅ |
 | 449 | Serialize and Deserialize BST | Medium | ❌ |
-| 450 | Delete Node in a BST | Medium | ❌ |
+| 450 | Delete Node in a BST | Medium | ✅ |
 | 513 | Find Bottom Left Tree Value | Medium | ✅ |
 | 515 | Find Largest Value in Each Tree Row | Medium | ✅ |
 | 530 | Minimum Absolute Difference in BST | Easy | ✅ |
@@ -210,10 +210,10 @@ Compiled from the [2024 Google Interview Questions thread](https://leetcode.com/
 | 403 | Frog Jump | Hard | ❌ |
 | 410 | Split Array Largest Sum | Hard | ✅ |
 | 416 | Partition Equal Subset Sum | Medium | ✅ |
-| 516 | Longest Palindromic Subsequence | Medium | ❌ |
+| 516 | Longest Palindromic Subsequence | Medium | ✅ |
 | 647 | Palindromic Substrings | Medium | ✅ |
 | 688 | Knight Probability in Chessboard | Medium | ❌ |
-| 740 | Delete and Earn | Medium | ❌ |
+| 740 | Delete and Earn | Medium | ✅ |
 | 887 | Super Egg Drop | Hard | ❌ |
 | 1143 | Longest Common Subsequence | Medium | ✅ |
 
@@ -238,11 +238,11 @@ Compiled from the [2024 Google Interview Questions thread](https://leetcode.com/
 | 399 | Evaluate Division | Medium | ✅ |
 | 417 | Pacific Atlantic Water Flow | Medium | ✅ |
 | 472 | Concatenated Words | Hard | ❌ |
-| 547 | Number of Provinces | Medium | ❌ |
+| 547 | Number of Provinces | Medium | ✅ |
 | 684 | Redundant Connection | Medium | ✅ |
 | 685 | Redundant Connection II | Hard | ✅ |
 | 743 | Network Delay Time | Medium | ✅ |
-| 785 | Is Graph Bipartite? | Medium | ❌ |
+| 785 | Is Graph Bipartite? | Medium | ✅ |
 | 1091 | Shortest Path in Binary Matrix | Medium | ✅ |
 
 ---
@@ -350,14 +350,14 @@ Compiled from the [2024 Google Interview Questions thread](https://leetcode.com/
 | 208 | Implement Trie (Prefix Tree) | Medium | ✅ |
 | 211 | Design Add and Search Words Data Structure | Medium | ✅ |
 | 295 | Find Median from Data Stream | Hard | ✅ |
-| 341 | Flatten Nested List Iterator | Medium | ❌ |
+| 341 | Flatten Nested List Iterator | Medium | ✅ |
 | 355 | Design Twitter | Medium | ✅ |
 | 380 | Insert Delete GetRandom O(1) | Medium | ✅ |
 | 460 | LFU Cache | Hard | ✅ |
 | 588 | Design In-Memory File System | Hard | ❌ |
 | 642 | Design Search Autocomplete System | Hard | ❌ |
 | 706 | Design HashMap | Easy | ❌ |
-| 707 | Design Linked List | Medium | ❌ |
+| 707 | Design Linked List | Medium | ✅ |
 | 729 | My Calendar I | Medium | ✅ |
 | 731 | My Calendar II | Medium | ✅ |
 | 732 | My Calendar III | Hard | ❌ |
@@ -375,7 +375,7 @@ Compiled from the [2024 Google Interview Questions thread](https://leetcode.com/
 | 85 | Maximal Rectangle | Hard | ✅ |
 | 155 | Min Stack | Medium | ✅ |
 | 496 | Next Greater Element I | Easy | ❌ |
-| 735 | Asteroid Collision | Medium | ❌ |
+| 735 | Asteroid Collision | Medium | ✅ |
 | 739 | Daily Temperatures | Medium | ✅ |
 
 ---
@@ -420,17 +420,17 @@ Compiled from the [2024 Google Interview Questions thread](https://leetcode.com/
 | Category | Total | Solved |
 |----------|-------|--------|
 | Arrays & Two Pointers | 47 | 41 |
-| Strings | 33 | 27 |
-| Linked Lists | 21 | 20 |
+| Strings | 33 | 28 |
+| Linked Lists | 21 | 21 |
 | Trees & BSTs | 43 | 19 |
-| Dynamic Programming | 32 | 24 |
-| Graphs | 21 | 18 |
+| Dynamic Programming | 32 | 26 |
+| Graphs | 21 | 20 |
 | Backtracking | 15 | 14 |
 | Heaps & Priority Queues | 12 | 10 |
 | Binary Search | 25 | 25 |
 | Bit Manipulation | 14 | 13 |
-| Design & Data Structures | 16 | 10 |
-| Stack & Monotonic Stack | 9 | 7 |
+| Design & Data Structures | 16 | 12 |
+| Stack & Monotonic Stack | 9 | 8 |
 | Math | 15 | 11 |
 | Sorting | 6 | 4 |
 

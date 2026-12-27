@@ -285,7 +285,7 @@
 | 281 | [Zigzag Iterator](https://leetcode.com/problems/zigzag-iterator/) | Iterator | Time: O(1), Space: O(n) | Medium |
 | 282 | [📓 Expression Add Operators](../leetcode/0282.ipynb) | Backtracking | Time: O(n·4^n), Space: O(n) | Hard |
 | 283 | [📓 Move Zeroes](../leetcode/0283.ipynb) | <span title="Write pointer fills valid elements in-place; fill pointer finishes trailing padding.">Two Pointers (Write + Fill)</span> | Time: O(n), Space: O(1) | Easy |
-| 284 | [Peeking Iterator](https://leetcode.com/problems/peeking-iterator/) | Iterator | Time: O(1), Space: O(1) | Medium |
+| 284 | [📓 Peeking Iterator](../leetcode/0284.ipynb) | <span title="The next value is taken out early and held in a variable, so peek only has to show it.">Always One Ahead</span> | Time: O(1), Space: O(1) | Medium |
 | 285 | [Inorder Successor in BST](https://leetcode.com/problems/inorder-successor-in-bst/) | Tree | Time: O(n), Space: O(1) | Medium |
 | 286 | [📓 Walls and Gates](../leetcode/0286.ipynb) | <span title="Breadth-first search with a queue; visit all neighbors level by level.">BFS (Queue)</span> | Time: O(m·n), Space: O(m·n) | Medium |
 | 287 | [📓 Find the Duplicate Number](../leetcode/0287.ipynb) | <span title="Read each number as an arrow to a position and use two walkers to find where the loop begins, which is the duplicate.">Follow the Arrows (Floyd)</span> | Time: O(n), Space: O(1) | Medium |
@@ -342,7 +342,7 @@
 | 338 | [Counting Bits](https://leetcode.com/problems/counting-bits/) | Dynamic Programming | Time: O(n), Space: O(n) | Easy |
 | 339 | [Nested List Weight Sum](https://leetcode.com/problems/nested-list-weight-sum/) | DFS, Recursion | Time: O(n), Space: O(n) | Medium |
 | 340 | [📓 Longest Substring with At Most K Distinct Characters](../leetcode/0340.ipynb) | Sliding Window | Time: O(n), Space: O(k) | Medium |
-| 341 | [Flatten Nested List Iterator](https://leetcode.com/problems/flatten-nested-list-iterator/) | Stack, Recursion | Time: O(n), Space: O(n) | Medium |
+| 341 | [📓 Flatten Nested List Iterator](../leetcode/0341.ipynb) | <span title="The stack holds the lists we&#x27;ve entered, each with the place where we carry on once the inner one is finished.">Stack of Open Lists</span> | Time: O(n), Space: O(d) | Medium |
 | 342 | [Power of Four](https://leetcode.com/problems/power-of-four/) | Math | Time: O(1), Space: O(1) | Easy |
 | 343 | [Integer Break](https://leetcode.com/problems/integer-break/) | Dynamic Programming | Time: O(n), Space: O(n) | Medium |
 | 344 | [Reverse String](https://leetcode.com/problems/reverse-string/) | Two Pointers | Time: O(n), Space: O(1) | Easy |
@@ -431,7 +431,7 @@
 | 427 | [Construct Quad Tree](https://leetcode.com/problems/construct-quad-tree/) | Divide and Conquer, Recursion | Time: O(n), Space: O(n) | Medium |
 | 428 | [Serialize and Deserialize N-ary Tree](https://leetcode.com/problems/serialize-and-deserialize-n-ary-tree/) | Tree, BFS/DFS | Time: O(n), Space: O(n) | Hard |
 | 429 | [📓 N-ary Tree Level Order Traversal](../leetcode/0429.ipynb) | <span title="Breadth-first search with a queue; visit all neighbors level by level.">BFS (Queue)</span> | Time: O(n), Space: O(n) | Medium |
-| 430 | [Flatten a Multilevel Doubly Linked List](https://leetcode.com/problems/flatten-a-multilevel-doubly-linked-list/) | Linked List | Time: O(n), Space: O(1) | Medium |
+| 430 | [📓 Flatten a Multilevel Doubly Linked List](../leetcode/0430.ipynb) | <span title="The rest of the list goes straight behind the end of the child list, so nothing has to be remembered for later.">Splice Each Child List In</span> | Time: O(n), Space: O(1) | Medium |
 | 431 | [Encode N-ary Tree to Binary Tree](https://leetcode.com/problems/encode-n-ary-tree-to-binary-tree/) | Tree | Time: O(n), Space: O(n) | Hard |
 | 432 | [All O`one Data Structure](https://leetcode.com/problems/all-oone-data-structure/) | Doubly Linked List, Hash Map | Time: O(1), Space: O(n) | Hard |
 | 433 | [📓 Minimum Genetic Mutation](../leetcode/0433.ipynb) | <span title="Breadth-first search with a queue; visit all neighbors level by level.">BFS (Queue)</span> | Time: O(N²·L), Space: O(N) | Medium |
@@ -446,7 +446,7 @@
 | 442 | [📓 Find All Duplicates in an Array](../leetcode/0442.ipynb) | <span title="Each number has a place of its own in the list, so a minus sign there records that the number was seen.">Minus Sign as a Tick</span> | Time: O(n), Space: O(1) | Medium |
 | 443 | [📓 String Compression](../leetcode/0443.ipynb) | <span title="Count a whole group ahead, then write its short form behind; it&#x27;s never longer than the group, so nothing unread is lost.">One Finger Reads, One Writes</span> | Time: O(n), Space: O(1) | Medium |
 | 444 | [Sequence Reconstruction](https://leetcode.com/problems/sequence-reconstruction/) | Topological Sort | Time: O(n), Space: O(n) | Medium |
-| 445 | [Add Two Numbers II](https://leetcode.com/problems/add-two-numbers-ii/) | Linked List, Stack | Time: O(n), Space: O(n) | Medium |
+| 445 | [📓 Add Two Numbers II](../leetcode/0445.ipynb) | <span title="Two stacks hand the digits back from right to left, which is the order in which we add.">Two Stacks</span> | Time: O(n + m), Space: O(n + m) | Medium |
 | 446 | [Arithmetic Slices II - Subsequence](https://leetcode.com/problems/arithmetic-slices-ii-subsequence/) | Dynamic Programming | Time: O(n²), Space: O(n²) | Hard |
 | 447 | [Number of Boomerangs](https://leetcode.com/problems/number-of-boomerangs/) | Hash Map | Time: O(n²), Space: O(n) | Medium |
 | 448 | [📓 Find All Numbers Disappeared in an Array](../leetcode/0448.ipynb) | <span title="Negate arr[\|val\|-1] to mark \|val\| as seen; positive indices signal missing values.">In-place Negation</span> | Time: O(n), Space: O(1) | Easy |
@@ -623,7 +623,7 @@
 | 619 | [Biggest Single Number](https://leetcode.com/problems/biggest-single-number/) | SQL | – | Easy |
 | 620 | [Not Boring Movies](https://leetcode.com/problems/not-boring-movies/) | SQL | – | Easy |
 | 621 | [📓 Task Scheduler](../leetcode/0621.ipynb) | <span title="The most frequent task sets the rounds of n + 1 slots; the answer is that frame or the number of tasks, whichever is larger.">Count, Then Calculate</span> | Time: O(n), Space: O(1) | Medium |
-| 622 | [Design Circular Queue](https://leetcode.com/problems/design-circular-queue/) | Array, Queue | Time: O(1), Space: O(n) | Medium |
+| 622 | [📓 Design Circular Queue](../leetcode/0622.ipynb) | <span title="The values stay in their slots, only the head moves on, and freed slots are used again after the end of the array.">Ring With Head and Count</span> | Time: O(1), Space: O(k) | Medium |
 | 623 | [📓 Add One Row to Tree](../leetcode/0623.ipynb) | <span title="Recursive DFS over a binary tree; return values up the call stack to accumulate the answer.">Binary Tree</span> | Time: O(n), Space: O(w) | Medium |
 | 624 | [Maximum Distance in Arrays](https://leetcode.com/problems/maximum-distance-in-arrays/) | Array | Time: O(n), Space: O(1) | Medium |
 | 625 | [Minimum Factorization](https://leetcode.com/problems/minimum-factorization/) | Math | Time: O(n), Space: O(1) | Medium |
@@ -642,7 +642,7 @@
 | 638 | [Shopping Offers](https://leetcode.com/problems/shopping-offers/) | Dynamic Programming | Time: O(n), Space: O(n) | Medium |
 | 639 | [Decode Ways II](https://leetcode.com/problems/decode-ways-ii/) | Dynamic Programming | Time: O(n), Space: O(1) | Hard |
 | 640 | [Solve the Equation](https://leetcode.com/problems/solve-the-equation/) | Math | Time: O(n), Space: O(1) | Medium |
-| 641 | [Design Circular Deque](https://leetcode.com/problems/design-circular-deque/) | Array, Deque | Time: O(1), Space: O(n) | Medium |
+| 641 | [📓 Design Circular Deque](../leetcode/0641.ipynb) | <span title="In a ring there is always a slot before the front, so both ends can grow without moving a single value.">Ring With Front and Count</span> | Time: O(1), Space: O(k) | Medium |
 | 642 | [Design Search Autocomplete System](https://leetcode.com/problems/design-search-autocomplete-system/) | Trie, String, Heap | Time: O(n), Space: O(n) | Hard |
 | 643 | [📓 Maximum Average Subarray I](../leetcode/0643.ipynb) | Array | Time: O(n), Space: O(1) | Easy |
 | 644 | [Maximum Average Subarray II](https://leetcode.com/problems/maximum-average-subarray-ii/) | Dynamic Programming | Time: O(n log n), Space: O(1) | Hard |
@@ -708,7 +708,7 @@
 | 704 | [📓 Binary Search](../leetcode/0704.ipynb) | <span title="Halve the search space each step by comparing the midpoint to a monotone predicate.">Binary Search</span> | Time: O(log n), Space: O(1) | Easy |
 | 705 | [Design HashSet](https://leetcode.com/problems/design-hashset/) | Hash Set | Time: O(1), Space: O(n) | Easy |
 | 706 | [Design HashMap](https://leetcode.com/problems/design-hashmap/) | Hash Map | Time: O(1), Space: O(n) | Easy |
-| 707 | [Design Linked List](https://leetcode.com/problems/design-linked-list/) | Linked List | Time: O(1), Space: O(n) | Medium |
+| 707 | [📓 Design Linked List](../leetcode/0707.ipynb) | <span title="A dummy at each end gives every node two neighbours, so adding and deleting have no special cases.">Two Arrows, Two Dummies</span> | Time: O(n), Space: O(n) | Medium |
 | 708 | [Insert into a Sorted Circular Linked List](https://leetcode.com/problems/insert-into-a-sorted-circular-linked-list/) | Linked List | Time: O(n), Space: O(1) | Medium |
 | 709 | [To Lower Case](https://leetcode.com/problems/to-lower-case/) | String | Time: O(n), Space: O(1) | Easy |
 | 710 | [Random Pick with Blacklist](https://leetcode.com/problems/random-pick-with-blacklist/) | Array, Hash Map | Time: O(1), Space: O(n) | Hard |
@@ -726,7 +726,7 @@
 | 722 | [Remove Comments](https://leetcode.com/problems/remove-comments/) | String | Time: O(n), Space: O(1) | Medium |
 | 723 | [📓 Candy Crush](../leetcode/0723.ipynb) | <span title="Mark visited elements by negating or cycling their values; no extra space needed.">In-place Marking</span> | Time: O((r·c)²), Space: O(1) | Medium |
 | 724 | [📓 Find Pivot Index](../leetcode/0724.ipynb) | <span title="Compute total sum once; at each index derive rightSum = totalSum − leftSum − nums[i] in O(1).">Prefix Sum</span> | Time: O(n), Space: O(1) | Easy |
-| 725 | [Split Linked List in Parts](https://leetcode.com/problems/split-linked-list-in-parts/) | Linked List | Time: O(n), Space: O(1) | Medium |
+| 725 | [📓 Split Linked List in Parts](../leetcode/0725.ipynb) | <span title="One walk gives the length, a division gives every size, and the second walk cuts the list at the right places.">Count, Divide, Cut</span> | Time: O(n + k), Space: O(1) | Medium |
 | 726 | [Number of Atoms](https://leetcode.com/problems/number-of-atoms/) | Hash Map, Stack | Time: O(n), Space: O(n) | Hard |
 | 727 | [📓 Minimum Window Subsequence](../leetcode/0727.ipynb) | Sliding Window, Two Pointer | Time: O(m·n), Space: O(1) | Hard |
 | 728 | [Self Dividing Numbers](https://leetcode.com/problems/self-dividing-numbers/) | Math | Time: O(n), Space: O(1) | Easy |

@@ -628,7 +628,7 @@ a.pl-open-btn { display: inline-flex; align-items: center; text-decoration: none
 
 <script>
 // The problems with a page in walkthroughs/. Written by scripts/build_lists.py
-const WALKS = new Set([2,3,4,5,6,7,8,10,11,12,15,16,17,18,19,22,23,24,25,29,30,31,32,33,34,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,59,60,61,62,63,64,65,68,71,72,73,74,75,76,77,78,79,80,81,82,84,85,86,87,89,90,91,92,93,95,96,97,98,99,100,102,103,104,105,106,107,109,110,113,114,115,116,117,120,122,123,124,126,127,128,129,130,131,132,133,134,135,137,138,139,140,142,143,146,147,148,149,150,151,152,153,154,155,156,158,159,161,162,163,164,165,166,167,172,173,174,179,186,187,188,189,198,199,200,201,204,207,208,209,210,211,212,213,214,215,216,218,220,221,222,223,224,227,229,230,233,235,236,237,238,239,240,241,244,245,247,248,249,250,251,253,254,256,259,260,261,264,265,267,269,271,272,273,274,275,276,277,279,282,286,287,289,295,297,300,304,308,309,310,312,315,316,318,322,323,327,328,329,331,332,334,336,337,340,347,354,355,362,363,371,378,380,393,394,399,402,406,410,416,417,421,424,425,429,433,435,436,437,438,442,443,450,452,454,456,460,475,477,480,490,493,494,503,510,513,515,518,519,523,525,528,536,538,540,542,543,545,547,549,560,567,606,611,621,623,647,652,658,662,668,678,684,685,695,701,702,713,719,721,723,727,729,731,735,739,743,751,752,763,774,778,784,785,787,793,802,841,846,852,853,863,875,881,886,901,904,907,946,958,973,974,981,986,992,994,1000,1001,1004,1011,1020,1024,1026,1027,1029,1031,1032,1034,1035,1036,1039,1043,1048,1049,1053,1055,1060,1062,1066,1067,1074,1079,1080,1091,1092,1094,1095,1105,1109,1115,1116,1117,1125,1129,1130,1135,1136,1139,1140,1143,1144,1145,1146,1155,1161,1182,1183,1186,1191,1192,1195,1197,1199,1203,1209,1210,1215,1216,1218,1219,1220,1222,1223,1226,1230,1231,1233,1235,1238,1240,1242,1244,1246,1248,1249,1254,1255,1256,1259,1262,1263,1268,1269,1277,1278,1283,1284,1286,1288,1289,1293,1298,1300,1301,1306,1307,1311,1312,1314,1329,1330,1333,1334,1335,1340,1345,1349,1352,1368,1371,1372,1375,1377,1386,1388,1391,1395,1397,1400,1401,1404,1406,1409,1411,1415,1416,1419,1420,1424,1425,1438,1442,1448,1449,1453,1456,1458,1462,1463,1466,1473,1477,1478,1482,1493,1498,1584,1817,1851,1899,2013,2444]);
+const WALKS = new Set([2,3,4,5,6,7,8,10,11,12,15,16,17,18,19,22,23,24,25,29,30,31,32,33,34,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,59,60,61,62,63,64,65,68,71,72,73,74,75,76,77,78,79,80,81,82,84,85,86,87,89,90,91,92,93,95,96,97,98,99,100,102,103,104,105,106,107,109,110,113,114,115,116,117,120,122,123,124,126,127,128,129,130,131,132,133,134,135,137,138,139,140,142,143,146,147,148,149,150,151,152,153,154,155,156,158,159,161,162,163,164,165,166,167,172,173,174,179,186,187,188,189,198,199,200,201,204,207,208,209,210,211,212,213,214,215,216,218,220,221,222,223,224,227,229,230,233,235,236,237,238,239,240,241,244,245,247,248,249,250,251,253,254,256,259,260,261,264,265,267,269,271,272,273,274,275,276,277,279,282,284,286,287,289,295,297,300,304,308,309,310,312,315,316,318,322,323,327,328,329,331,332,334,336,337,340,341,347,354,355,362,363,371,378,380,393,394,399,402,406,410,416,417,421,424,425,429,430,433,435,436,437,438,442,443,445,450,452,454,456,460,475,477,480,490,493,494,503,510,513,515,518,519,523,525,528,536,538,540,542,543,545,547,549,560,567,606,611,621,622,623,641,647,652,658,662,668,678,684,685,695,701,702,707,713,719,721,723,725,727,729,731,735,739,743,751,752,763,774,778,784,785,787,793,802,841,846,852,853,863,875,881,886,901,904,907,946,958,973,974,981,986,992,994,1000,1001,1004,1011,1020,1024,1026,1027,1029,1031,1032,1034,1035,1036,1039,1043,1048,1049,1053,1055,1060,1062,1066,1067,1074,1079,1080,1091,1092,1094,1095,1105,1109,1115,1116,1117,1125,1129,1130,1135,1136,1139,1140,1143,1144,1145,1146,1155,1161,1182,1183,1186,1191,1192,1195,1197,1199,1203,1209,1210,1215,1216,1218,1219,1220,1222,1223,1226,1230,1231,1233,1235,1238,1240,1242,1244,1246,1248,1249,1254,1255,1256,1259,1262,1263,1268,1269,1277,1278,1283,1284,1286,1288,1289,1293,1298,1300,1301,1306,1307,1311,1312,1314,1329,1330,1333,1334,1335,1340,1345,1349,1352,1368,1371,1372,1375,1377,1386,1388,1391,1395,1397,1400,1401,1404,1406,1409,1411,1415,1416,1419,1420,1424,1425,1438,1442,1448,1449,1453,1456,1458,1462,1463,1466,1473,1477,1478,1482,1493,1498,1584,1817,1851,1899,2013,2444]);
 
 const P = [
   {c:"Prefix Sum & Range Query",n:1074,t:"Number of Submatrices That Sum to Target",s:true,d:"hard",tc:"m²·n",sc:"n",ds:"2D Prefix Sum + Hash Map"},
@@ -709,7 +709,7 @@ const P = [
   {c:"Binary Search",n:4,t:"Median of Two Sorted Arrays",s:true,d:"hard",tc:"log(min(m, n))",sc:"1",ds:"Array, Binary Search"},
   {c:"Bit Manipulation",n:268,t:"Missing Number",s:true,d:"easy",tc:"n",sc:"1",ds:"XOR with Indices"},
   {c:"DFS",n:529,t:"Minesweeper",s:false,d:"medium",tc:"n",sc:"n",ds:"Array, Depth-First Search (DFS)"},
-  {c:"Stack & Queue",n:641,t:"Design Circular Deque",s:false,d:"medium",tc:"1",sc:"n",ds:"Array, Deque"},
+  {c:"Stack & Queue",n:641,t:"Design Circular Deque",s:true,d:"medium",tc:"1",sc:"k",ds:"Array, Deque"},
   {c:"Array & Matrix",n:915,t:"Partition Array into Disjoint Intervals",s:false,d:"medium",tc:"n",sc:"n",ds:"Array, Dynamic Programming"},
   {c:"Dynamic Programming",n:1191,t:"K-Concatenation Maximum Sum",s:true,d:"medium",tc:"n",sc:"1",ds:"Kadane + Math"},
   {c:"Array & Matrix",n:573,t:"Squirrel Simulation",s:false,d:"medium",tc:"n",sc:"n",ds:"Array, Dynamic Programming"},
@@ -749,7 +749,7 @@ const P = [
   {c:"Prefix Sum & Range Query",n:1013,t:"Partition Array Into Three Parts With Equal Sum",s:true,d:"easy",tc:"n",sc:"1",ds:"Array, Prefix Sum"},
   {c:"Array & Matrix",n:1375,t:"Number of Times Binary String Is Prefix-Aligned",s:true,d:"medium",tc:"n",sc:"1",ds:"Running Maximum"},
   {c:"Array & Matrix",n:1424,t:"Diagonal Traverse II",s:true,d:"medium",tc:"n",sc:"n",ds:"One List per Diagonal"},
-  {c:"Stack & Queue",n:622,t:"Design Circular Queue",s:false,d:"medium",tc:"1",sc:"n",ds:"Array, Queue"},
+  {c:"Stack & Queue",n:622,t:"Design Circular Queue",s:true,d:"medium",tc:"1",sc:"k",ds:"Array, Queue"},
   {c:"Array & Matrix",n:849,t:"Maximize Distance to Closest Person",s:false,d:"medium",tc:"n",sc:"1",ds:"Array, Simulation"},
   {c:"Array & Matrix",n:807,t:"Max Increase to Keep City Skyline",s:false,d:"medium",tc:"n2",sc:"n",ds:"Array, Simulation"},
   {c:"Array & Matrix",n:838,t:"Push Dominoes",s:false,d:"medium",tc:"n",sc:"n",ds:"Array, Simulation"},
@@ -1731,7 +1731,7 @@ const P = [
   {c:"Sorting & Intervals",n:759,t:"Employee Free Time",s:false,d:"hard",tc:"nlogn",sc:"n",ds:"Interval, Priority Queue"},
   {c:"Sorting & Intervals",n:1229,t:"Meeting Scheduler",s:false,d:"medium",tc:"n",sc:"n",ds:"Interval, Sorting"},
   {c:"Stack & Queue",n:281,t:"Zigzag Iterator",s:false,d:"medium",tc:"1",sc:"n",ds:"Iterator"},
-  {c:"Stack & Queue",n:284,t:"Peeking Iterator",s:false,d:"medium",tc:"1",sc:"1",ds:"Iterator"},
+  {c:"Stack & Queue",n:284,t:"Peeking Iterator",s:true,d:"medium",tc:"1",sc:"1",ds:"Iterator"},
   {c:"Dynamic Programming",n:918,t:"Maximum Sum Circular Subarray",s:false,d:"medium",tc:"n",sc:"1",ds:"Kadane's Algorithm, DP"},
   {c:"Linked List",n:21,t:"Merge Two Sorted Lists",s:true,d:"easy",tc:"m+n",sc:"1",ds:"Linked List"},
   {c:"Linked List",n:83,t:"Remove Duplicates from Sorted List",s:true,d:"easy",tc:"n",sc:"1",ds:"Linked List"},
@@ -1740,7 +1740,7 @@ const P = [
   {c:"Linked List",n:203,t:"Remove Linked List Elements",s:true,d:"easy",tc:"n",sc:"1",ds:"Linked List"},
   {c:"Linked List",n:206,t:"Reverse Linked List",s:true,d:"easy",tc:"n",sc:"1",ds:"Linked List"},
   {c:"Linked List",n:237,t:"Delete Node in a Linked List",s:true,d:"medium",tc:"1",sc:"1",ds:"Linked List"},
-  {c:"Linked List",n:707,t:"Design Linked List",s:false,d:"medium",tc:"1",sc:"n",ds:"Linked List"},
+  {c:"Linked List",n:707,t:"Design Linked List",s:true,d:"medium",tc:"n",sc:"n",ds:"Doubly Linked List"},
   {c:"Linked List",n:1206,t:"Design Skiplist",s:false,d:"hard",tc:"",sc:"",ds:"Design, Linked List"},
   {c:"Linked List",n:2,t:"Add Two Numbers",s:true,d:"medium",tc:"max(m, n)",sc:"max(m, n)",ds:"Linked List"},
   {c:"Linked List",n:19,t:"Remove Nth Node From End of List",s:true,d:"medium",tc:"n",sc:"1",ds:"One-Pass Two Pointers"},
@@ -1755,9 +1755,9 @@ const P = [
   {c:"Linked List",n:328,t:"Odd Even Linked List",s:true,d:"medium",tc:"n",sc:"1",ds:"Linked List"},
   {c:"Linked List",n:369,t:"Plus One Linked List",s:false,d:"medium",tc:"n",sc:"1",ds:"Linked List"},
   {c:"Linked List",n:379,t:"Design Phone Directory",s:false,d:"medium",tc:"1",sc:"n",ds:"Linked List"},
-  {c:"Linked List",n:430,t:"Flatten a Multilevel Doubly Linked List",s:false,d:"medium",tc:"n",sc:"1",ds:"Linked List"},
+  {c:"Linked List",n:430,t:"Flatten a Multilevel Doubly Linked List",s:true,d:"medium",tc:"n",sc:"1",ds:"Linked List"},
   {c:"Linked List",n:708,t:"Insert into a Sorted Circular Linked List",s:false,d:"medium",tc:"n",sc:"1",ds:"Linked List"},
-  {c:"Linked List",n:725,t:"Split Linked List in Parts",s:false,d:"medium",tc:"n",sc:"1",ds:"Linked List"},
+  {c:"Linked List",n:725,t:"Split Linked List in Parts",s:true,d:"medium",tc:"n + k",sc:"1",ds:"Linked List"},
   {c:"Linked List",n:25,t:"Reverse Nodes in k-Group",s:true,d:"hard",tc:"n",sc:"1",ds:"Linked List"},
   {c:"Linked List",n:142,t:"Linked List Cycle II",s:true,d:"medium",tc:"n",sc:"1",ds:"Linked List, Floyd's Cycle Detection"},
   {c:"Linked List",n:817,t:"Linked List Components",s:false,d:"medium",tc:"n",sc:"n",ds:"Linked List, Hash Set"},
@@ -1766,7 +1766,7 @@ const P = [
   {c:"Linked List",n:148,t:"Sort List",s:true,d:"medium",tc:"nlogn",sc:"logn",ds:"Linked List, Merge Sort"},
   {c:"Linked List",n:1474,t:"Delete N Nodes After M Nodes of a Linked List",s:false,d:"easy",tc:"n",sc:"n",ds:"Linked List, Simulation"},
   {c:"Linked List",n:234,t:"Palindrome Linked List",s:true,d:"easy",tc:"n",sc:"1",ds:"Linked List, Stack"},
-  {c:"Linked List",n:445,t:"Add Two Numbers II",s:false,d:"medium",tc:"n",sc:"n",ds:"Linked List, Stack"},
+  {c:"Linked List",n:445,t:"Add Two Numbers II",s:true,d:"medium",tc:"n + m",sc:"n + m",ds:"Linked List, Stack"},
   {c:"Linked List",n:109,t:"Convert Sorted List to Binary Search Tree",s:true,d:"medium",tc:"nlogn",sc:"logn",ds:"Linked List, Tree"},
   {c:"Linked List",n:876,t:"Middle of the Linked List",s:false,d:"easy",tc:"n",sc:"1",ds:"Linked List, Two Pointers"},
   {c:"Two Pointers",n:1471,t:"The k Strongest Values in an Array",s:false,d:"medium",tc:"",sc:"",ds:"Array, Two Pointers, Sorting"},
@@ -1982,7 +1982,7 @@ const P = [
   {c:"Stack & Queue",n:1265,t:"Print Immutable Linked List in Reverse",s:false,d:"medium",tc:"n",sc:"n",ds:"Stack, Linked List"},
   {c:"Stack & Queue",n:1472,t:"Design Browser History",s:false,d:"medium",tc:"n",sc:"n",ds:"Stack, Linked List"},
   {c:"Stack & Queue",n:1172,t:"Dinner Plate Stacks",s:false,d:"hard",tc:"n",sc:"n",ds:"Stack, Priority Queue"},
-  {c:"Stack & Queue",n:341,t:"Flatten Nested List Iterator",s:false,d:"medium",tc:"n",sc:"n",ds:"Stack, Recursion"},
+  {c:"Stack & Queue",n:341,t:"Flatten Nested List Iterator",s:true,d:"medium",tc:"n",sc:"d",ds:"Stack"},
   {c:"SQL & Shell",n:1440,t:"Evaluate Boolean Expression",s:false,d:"medium",tc:"n",sc:"n",ds:"SQL"},
   {c:"Stack & Queue",n:770,t:"Basic Calculator IV",s:false,d:"hard",tc:"n",sc:"n",ds:"Stack, Recursion"},
   {c:"Stack & Queue",n:772,t:"Basic Calculator III",s:false,d:"hard",tc:"n",sc:"n",ds:"Stack, Recursion"},

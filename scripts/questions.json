@@ -633,6 +633,38 @@
    "why": "Only the 0's own position gets a product without the 0 in it, and left times right finds it."
   }
  ],
+ "284": [
+  {
+   "before": "So take the 1 out",
+   "ask": "We can't look inside, and we can't put values back. How can we ever show the next one?",
+   "right": "Take it out early, and hold it",
+   "wrong": [
+    "Take it out, then put it back",
+    "Copy all the values into a list"
+   ],
+   "why": "Taking it out is the only way to see it. Nobody notices, as long as we give it to them later."
+  },
+  {
+   "before": "Someone calls next(). Save the 1",
+   "ask": "We hold the 1, and someone calls next(). What has to happen first?",
+   "right": "Save the 1 somewhere",
+   "wrong": [
+    "Take the 2 out",
+    "Ask if there's a 2"
+   ],
+   "why": "Taking the 2 overwrites the variable, and the 1 would be gone before we could return it."
+  },
+  {
+   "before": "Someone calls peek(). Show the 2",
+   "ask": "We hold the 2, and someone calls peek(). What happens to the iterator inside?",
+   "right": "Nothing at all",
+   "wrong": [
+    "It hands out the 3",
+    "It gets the 2 back"
+   ],
+   "why": "The 2 is already in our hand, so showing it is enough."
+  }
+ ],
  "289": [
   {
    "before": "Exactly three, so (1,0) is born",
@@ -889,6 +921,38 @@
    "why": "The robber is free to choose, so the larger number wins."
   }
  ],
+ "341": [
+  {
+   "before": "There's a list, [1,1]. Step past",
+   "ask": "The first thing is a list. What happens to our bookmark before we open it?",
+   "right": "It moves past the list",
+   "wrong": [
+    "It stays on the list",
+    "It goes back to the start"
+   ],
+   "why": "If it stayed, we'd find the same list again when we come back, and open it for ever."
+  },
+  {
+   "before": "The list [1,1] is finished",
+   "ask": "We've reached the end of the first inner list. Where do we carry on?",
+   "right": "At the bookmark in the outer list",
+   "wrong": [
+    "At the start of the outer list",
+    "At the first 1 again"
+   ],
+   "why": "The outer list is right below on the stack, and its bookmark already points to the 2."
+  },
+  {
+   "before": "The stack is empty, so",
+   "ask": "How does hasNext() know for certain that no number is left?",
+   "right": "No list is open any more",
+   "wrong": [
+    "The last thing was a number",
+    "It has counted the numbers"
+   ],
+   "why": "As long as a list is open, there could still be a number in it, or only empty lists. We have to look."
+  }
+ ],
  "402": [
   {
    "before": "The 4 is larger than 3",
@@ -941,6 +1005,38 @@
     "Every letter up to the first B"
    ],
    "why": "The window slides on at the same length. Only a longer one would be news."
+  }
+ ],
+ "430": [
+  {
+   "before": "Hang the rest behind it: the 10",
+   "ask": "We're at the 3, and the child list ends with the 10. Which pointer has to change first?",
+   "right": "The 10 has to point to the 4",
+   "wrong": [
+    "The 3 has to point to the 7",
+    "The 3 has to drop its child"
+   ],
+   "why": "The 3 is the only node that leads to the 4. If it changes first, the rest of the list is lost."
+  },
+  {
+   "before": "The 8 has a child list",
+   "ask": "The 8 comes from the second level, and it has a child as well. What do we do?",
+   "right": "The same as we did at the 3",
+   "wrong": [
+    "Go back to the first level",
+    "Put the 9 on a stack"
+   ],
+   "why": "The 8 is part of the one long list by now, so it doesn't matter which level it came from."
+  },
+  {
+   "before": "Hang the rest behind it: the 12",
+   "ask": "The end of this child list is the 12. Which node has to come right behind it?",
+   "right": "The 9, the next one after the 8",
+   "wrong": [
+    "The 4, the next one after the 3",
+    "None, it's the last one"
+   ],
+   "why": "The rest starts with the node that comes after cur, and cur is the 8. The 4 is already behind the 10."
   }
  ],
  "437": [
@@ -1059,6 +1155,38 @@
     "The string a2b2c3"
    ],
    "why": "Only the first six places hold the result. The seventh still has an old c."
+  }
+ ],
+ "445": [
+  {
+   "before": "The 7 goes in front",
+   "ask": "We've got the first digit of the answer, a 7. Where will the digits after it go?",
+   "right": "In front of the 7",
+   "wrong": [
+    "Behind the 7",
+    "Onto a third stack"
+   ],
+   "why": "We go from right to left, so every later digit belongs further to the left."
+  },
+  {
+   "before": "The 0 goes in front",
+   "ask": "The total is 10. What goes into the new node?",
+   "right": "The 0, and a 1 is carried",
+   "wrong": [
+    "The 1, and a 0 is carried",
+    "The whole 10"
+   ],
+   "why": "A node holds one digit. The 1 is worth ten of these, so it belongs to the column on the left."
+  },
+  {
+   "before": "Both stacks are empty, and there's no carry",
+   "ask": "Both stacks are empty now. When may the loop stop?",
+   "right": "When the carry is 0 as well",
+   "wrong": [
+    "Right away, in any case",
+    "When the answer has four digits"
+   ],
+   "why": "With a carry left over, there's one more digit to write, as in 95 plus 7."
   }
  ],
  "450": [
@@ -1341,6 +1469,70 @@
    "why": "A window needs \"longer means more\". Negative numbers break that."
   }
  ],
+ "622": [
+  {
+   "before": "enQueue(4): all the slots",
+   "ask": "Three slots hold 1, 2 and 3, and here comes a 4. What happens?",
+   "right": "It's refused, nothing changes",
+   "wrong": [
+    "It overwrites the 1",
+    "The array gets a fourth slot"
+   ],
+   "why": "The count is 3, as many as there are slots. The 1 is still waiting, so its slot isn't free."
+  },
+  {
+   "before": "deQueue(): the 1 leaves",
+   "ask": "The front value, the 1, is removed. What happens to the 2 and the 3?",
+   "right": "They stay where they are",
+   "wrong": [
+    "They move one slot forward",
+    "They swap their slots"
+   ],
+   "why": "Moving everybody would cost up to 999 steps. It's enough that the head points to the next slot."
+  },
+  {
+   "before": "enQueue(4): the free slot",
+   "ask": "The 4 comes again. The 2 and the 3 are in slots 1 and 2. Where does it go?",
+   "right": "Into slot 0, behind the 3",
+   "wrong": [
+    "Nowhere, slot 2 was the last",
+    "Into slot 1, where the head is"
+   ],
+   "why": "Behind the last slot, the ring goes on at slot 0. And that one has been free since the 1 left."
+  }
+ ],
+ "641": [
+  {
+   "before": "insertFront(3): the front takes",
+   "ask": "The 1 is in slot 0, and the 3 has to go in front of it. Which slot does it get?",
+   "right": "Slot 2, the last one",
+   "wrong": [
+    "Slot 0, and the others move",
+    "Slot 1, next to the 1"
+   ],
+   "why": "The array is a ring, so the slot before slot 0 is the last one. Nobody has to move."
+  },
+  {
+   "before": "deleteLast(): the count",
+   "ask": "The last value, the 2, has to go. What do we change?",
+   "right": "Only the count",
+   "wrong": [
+    "The front and the count",
+    "The slot, we erase the 2"
+   ],
+   "why": "The last value is found from the front and the count. With a smaller count, the 2 isn't part of the deque any more."
+  },
+  {
+   "before": "insertFront(4): the front takes one step",
+   "ask": "The front is in slot 2 now. Where does the 4 go?",
+   "right": "Into slot 1, over the old 2",
+   "wrong": [
+    "Into slot 0, over the 1",
+    "Nowhere, no slot is empty"
+   ],
+   "why": "One step back from slot 2 is slot 1. The old 2 is still written there, but it doesn't count any more."
+  }
+ ],
  "658": [
   {
    "before": "Try the start in the middle, position 1",
@@ -1383,6 +1575,38 @@
     "6 places"
    ],
    "why": "The gaps in between count, and so do both ends: 6 - 0 + 1 = 7."
+  }
+ ],
+ "707": [
+  {
+   "before": "addAtHead(1): the 1 goes",
+   "ask": "We add the 1 to an empty list. Which special case does that need?",
+   "right": "None, both neighbours exist",
+   "wrong": [
+    "One for an empty list",
+    "One for each end"
+   ],
+   "why": "The two dummies are always there, so the 1 simply goes between them."
+  },
+  {
+   "before": "Four arrows: two of the 1",
+   "ask": "The 1 goes between the two dummies. How many arrows have to be set?",
+   "right": "Four",
+   "wrong": [
+    "Two",
+    "One"
+   ],
+   "why": "The new node needs its own two, and each neighbour has one that has to point at the new node."
+  },
+  {
+   "before": "The 1 and the 3 point at",
+   "ask": "We've found the 2, and it has to go. Which arrows change?",
+   "right": "One of the 1 and one of the 3",
+   "wrong": [
+    "Both arrows of the 2",
+    "Every arrow behind the 2"
+   ],
+   "why": "The neighbours skip the 2. Its own arrows can stay as they are, because nobody gets to it any more."
   }
  ],
  "713": [
@@ -1437,6 +1661,38 @@
     "He has only one email"
    ],
    "why": "Two different people can have the same name."
+  }
+ ],
+ "725": [
+  {
+   "before": "So walk to the end once",
+   "ask": "We don't know where the first part ends. What do we need first?",
+   "right": "The length of the whole list",
+   "wrong": [
+    "A pointer for each part",
+    "The value of the last node"
+   ],
+   "why": "The size of every part depends on the number of nodes, so we have to count before we can cut."
+  },
+  {
+   "before": "Remember the 5, then cut",
+   "ask": "We're on the 4, the last node of the first part. What comes first?",
+   "right": "Remember the 5",
+   "wrong": [
+    "Cut the arrow behind the 4",
+    "Take one more step"
+   ],
+   "why": "The arrow of the 4 is the only way to the 5. After the cut, the rest would be lost."
+  },
+  {
+   "before": "Part 1 starts at the 5",
+   "ask": "The first part has 4 nodes. How many does the second part get?",
+   "right": "3, because nothing extra is left",
+   "wrong": [
+    "4, the same as the first",
+    "6, all that remain"
+   ],
+   "why": "10 divided by 3 is 3, and only one node was left over. The first part already has it."
   }
  ],
  "735": [

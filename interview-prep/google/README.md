@@ -350,14 +350,14 @@ Compiled from the [2024 Google Interview Questions thread](https://leetcode.com/
 | 208 | Implement Trie (Prefix Tree) | Medium | ✅ |
 | 211 | Design Add and Search Words Data Structure | Medium | ✅ |
 | 295 | Find Median from Data Stream | Hard | ✅ |
-| 341 | Flatten Nested List Iterator | Medium | ❌ |
+| 341 | Flatten Nested List Iterator | Medium | ✅ |
 | 355 | Design Twitter | Medium | ✅ |
 | 380 | Insert Delete GetRandom O(1) | Medium | ✅ |
 | 460 | LFU Cache | Hard | ✅ |
 | 588 | Design In-Memory File System | Hard | ❌ |
 | 642 | Design Search Autocomplete System | Hard | ❌ |
 | 706 | Design HashMap | Easy | ❌ |
-| 707 | Design Linked List | Medium | ❌ |
+| 707 | Design Linked List | Medium | ✅ |
 | 729 | My Calendar I | Medium | ✅ |
 | 731 | My Calendar II | Medium | ✅ |
 | 732 | My Calendar III | Hard | ❌ |
@@ -429,7 +429,7 @@ Compiled from the [2024 Google Interview Questions thread](https://leetcode.com/
 | Heaps & Priority Queues | 12 | 10 |
 | Binary Search | 25 | 25 |
 | Bit Manipulation | 14 | 13 |
-| Design & Data Structures | 16 | 10 |
+| Design & Data Structures | 16 | 12 |
 | Stack & Monotonic Stack | 9 | 8 |
 | Math | 15 | 11 |
 | Sorting | 6 | 4 |

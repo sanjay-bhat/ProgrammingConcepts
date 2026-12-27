@@ -570,6 +570,7 @@ a.pl-open-btn { display: inline-flex; align-items: center; text-decoration: none
     <button class="pill" data-sort="random" title="Click again to reshuffle">🎲 Random</button>
   </div>
   <a class="pl-open-btn" id="plans" href="plan.html">🗓 Study plans</a>
+  <a class="pl-open-btn" id="patterns" href="patterns/">🧭 Patterns</a>
   <a class="pl-open-btn" id="review" href="review.html">🔁 My review <span id="due"></span></a>
   <button class="pl-open-btn" id="pl-open">📋 Playlists</button>
   <button class="pl-open-btn" id="petal-toggle" aria-pressed="true" title="Falling petals on or off">🌸</button>
@@ -2254,6 +2255,7 @@ const content = document.getElementById('content');
 const SITE = location.protocol === 'file:' ? 'https://sanjay-bhat.github.io/ProgrammingConcepts/' : '';
 document.getElementById('plans').href = `${SITE}plan.html`;
 document.getElementById('review').href = `${SITE}review.html`;
+document.getElementById('patterns').href = `${SITE}patterns/`;
 let selReady = false;   // set once select mode is wired up (further down)
 
 const searchText = s => s.toLowerCase().replace(/[\s-]+/g, ' ');

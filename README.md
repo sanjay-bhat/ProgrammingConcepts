@@ -12,5 +12,6 @@
 </p>
 
 - **Preparing for interviews?** Follow the [4-week plan](https://sanjay-bhat.github.io/ProgrammingConcepts/plan.html?weeks=4) (60 problems) or the [8-week plan](https://sanjay-bhat.github.io/ProgrammingConcepts/plan.html?weeks=8) (120 problems).
+- **Learning the ideas?** The [pattern guides](https://sanjay-bhat.github.io/ProgrammingConcepts/patterns/) show how to spot each one, with a skeleton and problems in order.
 - **Stuck on one problem?** Most problem pages give you hints before the solution. Try [Number of Islands](https://sanjay-bhat.github.io/ProgrammingConcepts/problem.html?n=200).
 - **Browsing on GitHub?** See the problems [by number](lists/all-problems.md), [by category](lists/README.md), [by difficulty](lists/by-difficulty.md), [by complexity](lists/by-complexity.md) or [asked at Google](interview-prep/google/README.md). The notebooks are in [`leetcode/`](leetcode/).

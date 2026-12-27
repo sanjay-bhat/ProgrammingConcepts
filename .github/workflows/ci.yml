@@ -23,6 +23,9 @@ jobs:
       - name: Tracker, notebooks and lists agree
         run: python3 scripts/build_lists.py --check
 
+      - name: Pattern guides match their source, and their code works
+        run: python3 scripts/build_patterns.py --check
+
       - name: Pages, walkthroughs and links
         run: python3 scripts/check_site.py --offline
 

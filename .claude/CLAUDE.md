@@ -85,6 +85,10 @@ don't put the idea into the question's part. Its script is `assets/problem.js`; 
 
 `plan.html` shows the 4- and 8-week study plans. Their problems are chosen by hand in `plans.json`; every one must be solved.
 
+`patterns/` holds the pattern guides. They are written by hand in `scripts/patterns.py`; `python3 scripts/build_patterns.py`
+makes the pages and runs every skeleton's checks. The order of a guide's problems also makes the "What next" links on the
+problem pages, so put them from easy to hard.
+
 `review.html` lists what a reader marked on the problem pages, and when to try it again. The schedule and the saved copies
 are in `assets/progress.js`, tested by `node scripts/check_progress.cjs`. All of it stays in the reader's browser.
 

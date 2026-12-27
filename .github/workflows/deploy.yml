@@ -10,6 +10,8 @@ on:
       - plan.html
       - plans.json
       - review.html
+      - patterns/**
+      - patterns.json
       - assets/problem.js
       - assets/progress.js
       - assets/review.js
@@ -48,9 +50,12 @@ jobs:
           cp tracker.html _site/tracker.html
 
           # The page of one problem, the study plans, the reader's own marks, and the picture shown with shared links
-          cp problem.html problems.json plan.html plans.json review.html _site/
+          cp problem.html problems.json plan.html plans.json review.html patterns.json _site/
           mkdir -p _site/assets
           cp assets/problem.js assets/plan.js assets/progress.js assets/review.js assets/share.png _site/assets/
+
+          # Pattern guides (scripts/build_patterns.py)
+          cp -R patterns _site/patterns
 
           # Interactive walkthrough pages (scripts/motion_build.py)
           cp -R walkthroughs _site/walkthroughs

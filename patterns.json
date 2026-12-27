@@ -1,0 +1,19 @@
+[
+{"id":"two-pointers","t":"Two pointers","c":"Two Pointers","p":[125,167,283,11,15,75,18,42]},
+{"id":"sliding-window","t":"Sliding window","c":"Sliding Window","p":[643,3,209,567,424,340,76,2444]},
+{"id":"prefix-sum","t":"Prefix sums","c":"Prefix Sum & Range Query","p":[1480,724,238,560,974,1109,304,1074]},
+{"id":"binary-search","t":"Binary search","c":"Binary Search","p":[704,35,34,74,162,153,33,4]},
+{"id":"binary-search-on-the-answer","t":"Binary search on the answer","c":"","p":[875,1283,1011,1482,410,378,1231,719]},
+{"id":"monotonic-stack","t":"Stacks and monotonic stacks","c":"Stack & Queue","p":[20,155,150,394,739,84,85,239]},
+{"id":"linked-list","t":"Linked lists","c":"Linked List","p":[206,21,141,142,19,143,148,25]},
+{"id":"tree-recursion","t":"Trees and recursion","c":"Tree","p":[104,226,100,543,110,98,236,105,124,297]},
+{"id":"breadth-first-search","t":"Breadth-first search","c":"BFS","p":[102,994,286,1091,752,127,1129,1197,1345]},
+{"id":"flood-fill","t":"Flood fill and graph search","c":"DFS","p":[200,695,133,130,417,1254,399,329]},
+{"id":"topological-sort","t":"Topological sort","c":"","p":[207,210,1136,310,269,1203]},
+{"id":"union-find","t":"Union-find","c":"Union Find","p":[323,261,684,1584,1135,685]},
+{"id":"heap","t":"Heaps","c":"Heap","p":[215,973,347,23,253,743,295,480]},
+{"id":"intervals","t":"Intervals","c":"Sorting & Intervals","p":[252,56,57,435,253,729,1851]},
+{"id":"backtracking","t":"Backtracking","c":"Backtracking & Recursion","p":[78,77,39,46,90,22,79,131,51,37]},
+{"id":"dynamic-programming-1d","t":"Dynamic programming on a line","c":"Dynamic Programming","p":[70,198,213,322,518,139,300,152,416,1235]},
+{"id":"dynamic-programming-2d","t":"Dynamic programming on a table","c":"","p":[62,64,1143,72,5,221,97,115,10,312]}
+]

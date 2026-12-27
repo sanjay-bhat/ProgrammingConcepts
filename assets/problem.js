@@ -269,6 +269,25 @@ function start() {
     $('review').hidden = false;
   }
 
+  // The guide to this problem's pattern, and the problems before and after it there
+  async function drawNext(get, facts, p) {
+    const guides = await get('patterns.json');
+    const to = (k, text) => make('a', { href: `problem.html?n=${k}`, textContent: text || facts.find(f => f.n === k).t });
+    const guide = g => make('a', { href: `patterns/${g.id}.html`, textContent: g.t });
+    const mine = guides.filter(g => g.p.includes(n)).slice(0, 2);
+    for (const g of mine) {
+      const at = g.p.indexOf(n), line = make('p', {}, 'The pattern here: ', guide(g), '.');
+      if (!plan) {   // a study plan has its own next problem
+        if (at + 1 < g.p.length) line.append(' One step further: ', to(g.p[at + 1]), '.');
+        if (at > 0) line.append(' If this was too hard, try ', to(g.p[at - 1]), ' first.');
+      }
+      $('next').append(line);
+    }
+    const near = mine.length ? null : guides.find(g => g.c === p.c);
+    if (near) $('next').append(make('p', {}, 'Read the guide to this pattern: ', guide(near), '.'));
+    $('next').hidden = !mine.length && !near;
+  }
+
   // Reached from a study plan: tick this problem off and go to the next one
   async function drawPlan(get, facts) {
     const all = (await get('plans.json'))[plan].flatMap(w => w.p);
@@ -304,6 +323,7 @@ function start() {
     $('gh').href = `https://github.com/sanjay-bhat/ProgrammingConcepts/blob/main/leetcode/${file}.ipynb`;
     $('lc').hidden = $('gh').hidden = false;
     drawReview(facts);
+    drawNext(get, facts, p).catch(console.error);
     if (plan) drawPlan(get, facts).catch(console.error);   // the explanation matters more, so don't wait
     if (p.w) { $('walk').href = `walkthroughs/${file}.html`; $('walk').hidden = false; }
 

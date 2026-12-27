@@ -116,7 +116,7 @@ td .math { white-space: nowrap; }
 .marks .got[aria-pressed="true"] { background: var(--easy); } .marks .shaky[aria-pressed="true"] { background: var(--medium); } .marks .not[aria-pressed="true"] { background: var(--hard); }
 .step { appearance: none; border: 0; padding: 12px 18px; border-radius: 10px; background: var(--ink); color: var(--paper); font: 600 16px/1.35 var(--body); text-align: left; cursor: pointer; }
 .step:hover { text-decoration: underline; }
-@media print { #plan, #review, [role="tablist"], .hint, .quiet, .go, .back, .langs { display: none !important; } }
+@media print { #plan, #review, #next, [role="tablist"], .hint, .quiet, .go, .back, .langs { display: none !important; } }
 </style>
 </head>
 <body>
@@ -148,6 +148,7 @@ td .math { white-space: nowrap; }
       <div class="marks" id="marks" role="group" aria-labelledby="review-title"></div>
       <p class="note" id="mark-note" role="status"></p>
     </section>
+    <nav class="done" id="next" aria-labelledby="next-title" hidden><h2 id="next-title">What next</h2></nav>
     <nav class="done" id="plan" aria-label="Study plan" hidden></nav>
     <noscript>This page needs JavaScript. The notebooks are also on GitHub.</noscript>
   </main>

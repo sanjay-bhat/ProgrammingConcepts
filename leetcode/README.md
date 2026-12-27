@@ -26,7 +26,7 @@
 | 311 | [📓 Sparse Matrix Multiplication](0311.ipynb) | <span title="An entry in column j only ever meets row j of the other matrix, so short lists without the zeros are enough.">Only Pairs Without a Zero</span> | Time: O(m·k·n), Space: O(k·n) | Medium |
 | 348 | [📓 Design Tic-Tac-Toe](0348.ipynb) | <span title="Use per-row, per-column, and diagonal integer counters to detect wins in O(1) per move.">Array, Simulation</span> | Time: O(1), Space: O(n) | Medium |
 | 361 | [📓 Bomb Enemy](0361.ipynb) | <span title="All squares between two walls see the same enemies in that direction, so one count is enough for all of them.">Count Each Stretch Once</span> | Time: O(m·n), Space: O(n) | Medium |
-| 419 | [Battleships in a Board](https://leetcode.com/problems/battleships-in-a-board/) | Array | Time: O(n), Space: O(1) | Medium |
+| 419 | [📓 Battleships in a Board](0419.ipynb) | <span title="Each ship has exactly one square with no X above it and none to its left, so counting those squares counts the ships.">Count Only the First Squares</span> | Time: O(m·n), Space: O(1) | Medium |
 | 422 | [Valid Word Square](https://leetcode.com/problems/valid-word-square/) | Matrix | Time: O(n²), Space: O(1) | Easy |
 | 442 | [📓 Find All Duplicates in an Array](0442.ipynb) | <span title="Each number has a place of its own in the list, so a minus sign there records that the number was seen.">Minus Sign as a Tick</span> | Time: O(n), Space: O(1) | Medium |
 | 448 | [📓 Find All Numbers Disappeared in an Array](0448.ipynb) | <span title="Negate arr[\|val\|-1] to mark \|val\| as seen; positive indices signal missing values.">In-place Negation</span> | Time: O(n), Space: O(1) | Easy |
@@ -202,6 +202,7 @@
 | 320 | [📓 Generalized Abbreviation](0320.ipynb) | <span title="If every letter goes or stays, neighbours that go are always one piece, so two numbers can never touch.">Keep or Swallow Each Letter</span> | Time: O(n·2^n), Space: O(n²) | Medium |
 | 351 | [📓 Android Unlock Patterns](0351.ipynb) | <span title="A jump is allowed or not depending on which dots are used already, so patterns have to be drawn dot by dot.">Draw, Count, Take Back</span> | Time: O(9!), Space: O(9) | Medium |
 | 395 | [📓 Longest Substring with At Least K Repeating Characters](0395.ipynb) | <span title="A letter that comes fewer than k times can&#x27;t be in any good piece, so the string is cut there, and each part is counted and solved again.">Cut at Rare Letters</span> | Time: O(n), Space: O(1) | Medium |
+| 411 | [📓 Minimum Unique Word Abbreviation](0411.ipynb) | <span title="As long as a word still fits the short form, one of the letters where that word differs has to stay, so only those are worth trying.">Let the Words Choose the Letters</span> | Time: O(2^m·(m + n)), Space: O(2^m) | Hard |
 | 425 | [📓 Word Squares](0425.ipynb) | Backtracking | Time: O(P·L), Space: O(n·L) | Hard |
 | 473 | [📓 Matchsticks to Square](0473.ipynb) | <span title="The used sticks decide what&#x27;s left and how long the open side is, so a set that failed once will fail in any order.">Never Fail Twice at the Same Sticks</span> | Time: O(n·2^n), Space: O(2^n) | Medium |
 | 488 | [Zuma Game](https://leetcode.com/problems/zuma-game/) | Backtracking | Time: O(2^n), Space: O(n) | Hard |
@@ -412,7 +413,6 @@
 | 403 | [📓 Frog Jump](0403.ipynb) | <span title="The stone and the last jump together decide where the frog can go next, so we keep every jump that can land on a stone.">Collect the Jumps That Reach Each Stone</span> | Time: O(n²), Space: O(n²) | Hard |
 | 413 | [📓 Arithmetic Slices](0413.ipynb) | <span title="If the step stays the same, every slice that ended at the number before gets one longer and one short one is new.">Count the Slices Ending Here</span> | Time: O(n), Space: O(1) | Medium |
 | 416 | [📓 Partition Equal Subset Sum](0416.ipynb) | <span title="Track which sums up to half the total can be reached, walking down so each number is used once.">Reachable Sums, Walked Down</span> | Time: O(n·total), Space: O(total) | Medium |
-| 418 | [Sentence Screen Fitting](https://leetcode.com/problems/sentence-screen-fitting/) | Dynamic Programming | Time: O(n), Space: O(1) | Medium |
 | 446 | [📓 Arithmetic Slices II - Subsequence](0446.ipynb) | <span title="Everything that ends at an earlier number with the same step gets one longer, and pairs are stored because they can still grow.">Count Endings per Step, Pairs Included</span> | Time: O(n²), Space: O(n²) | Hard |
 | 464 | [Can I Win](https://leetcode.com/problems/can-i-win/) | Dynamic Programming | Time: O(2^n), Space: O(2^n) | Medium |
 | 465 | [📓 Optimal Account Balancing](0465.ipynb) | <span title="A group whose balances cancel out saves one payment, so we look for the line of people whose running sum hits 0 most often.">Line People Up, Count the Zeros</span> | Time: O(n·2^n), Space: O(2^n) | Hard |
@@ -604,8 +604,7 @@
 | 343 | [📓 Integer Break](0343.ipynb) | <span title="Any piece of 5 or more gets better by cutting off a 3. What&#x27;s left at the end is 2, 3 or 4, and that stays in one piece.">Cut Off 3s</span> | Time: O(n), Space: O(1) | Medium |
 | 358 | [📓 Rearrange String k Distance Apart](0358.ipynb) | <span title="The letter with the most copies needs the most room, and a waiting line keeps it out until it&#x27;s far enough away.">Most Copies First, Then Wait</span> | Time: O(n), Space: O(n) | Hard |
 | 406 | [📓 Queue Reconstruction by Height](0406.ipynb) | Greedy | Time: O(n²), Space: O(n) | Medium |
-| 411 | [Minimum Unique Word Abbreviation](https://leetcode.com/problems/minimum-unique-word-abbreviation/) | Greedy | Time: O(n²), Space: O(n) | Hard |
-| 420 | [Strong Password Checker](https://leetcode.com/problems/strong-password-checker/) | Greedy | Time: O(n), Space: O(1) | Hard |
+| 420 | [📓 Strong Password Checker](0420.ipynb) | <span title="A replacement can break a group and add a missing kind at once, so only the deletions come on top, and they go where they save the most.">Let Each Step Do Two Jobs</span> | Time: O(n²), Space: O(n) | Hard |
 | 455 | [Assign Cookies](https://leetcode.com/problems/assign-cookies/) | Greedy | Time: O(n log n), Space: O(1) | Easy |
 | 484 | [Find Permutation](https://leetcode.com/problems/find-permutation/) | Greedy | Time: O(n), Space: O(1) | Medium |
 | 517 | [Super Washing Machines](https://leetcode.com/problems/super-washing-machines/) | Dynamic Programming | Time: O(n²), Space: O(n) | Hard |
@@ -677,7 +676,7 @@
 | 391 | [📓 Perfect Rectangle](0391.ipynb) | <span title="The areas have to add up to the outer box, and after corners cancel out in pairs, only the four corners of that box may be left.">Area and Lonely Corners</span> | Time: O(n), Space: O(n) | Hard |
 | 398 | [📓 Random Pick Index](0398.ipynb) | <span title="The numbers never change, so the positions of each one are written down once, and every pick only rolls one entry of the right list.">Positions Listed per Number</span> | Time: O(n), Space: O(n) | Medium |
 | 409 | [Longest Palindrome](https://leetcode.com/problems/longest-palindrome/) | Hash Map | Time: O(n), Space: O(n) | Easy |
-| 423 | [Reconstruct Original Digits from English](https://leetcode.com/problems/reconstruct-original-digits-from-english/) | Hash Map | Time: O(n), Space: O(1) | Medium |
+| 423 | [📓 Reconstruct Original Digits from English](0423.ipynb) | <span title="In a fixed order, each word has a letter that no other word left has, so its count is the count of the digit.">Letters That Give the Word Away</span> | Time: O(n), Space: O(1) | Medium |
 | 432 | [📓 All O`one Data Structure](0432.ipynb) | <span title="A count changes only by one, so one swap to the edge of its group keeps every word in order, and the answers stand at the two ends.">Row Sorted Into Groups</span> | Time: O(1), Space: O(n) | Hard |
 | 447 | [📓 Number of Boomerangs](0447.ipynb) | <span title="Both arms start at the corner, so with the corner fixed you only need to know how often each distance comes up.">Fix the Corner, Tally Distances</span> | Time: O(n²), Space: O(n) | Medium |
 | 451 | [📓 Sort Characters By Frequency](0451.ipynb) | <span title="Equal characters stay together anyway, so you only have to sort the few different characters and write each one out in one go.">Count, Then Sort the Groups</span> | Time: O(n), Space: O(n) | Medium |
@@ -1320,6 +1319,7 @@
 | 306 | [📓 Additive Number](0306.ipynb) | <span title="The first two numbers decide all the others, so there are only two ends to choose. After that, we just look whether each sum is there.">Choose Two, Check the Rest</span> | Time: O(n³), Space: O(n) | Medium |
 | 408 | [Valid Word Abbreviation](https://leetcode.com/problems/valid-word-abbreviation/) | String | Time: O(n), Space: O(1) | Easy |
 | 415 | [Add Strings](https://leetcode.com/problems/add-strings/) | String | Time: O(n), Space: O(1) | Easy |
+| 418 | [📓 Sentence Screen Fitting](0418.ipynb) | <span title="Only the word at the edge of a line can fail to fit, so each line is one jump and a few steps back to a space.">Cut One Endless Text into Lines</span> | Time: O(rows·w), Space: O(L) | Medium |
 | 434 | [Number of Segments in a String](https://leetcode.com/problems/number-of-segments-in-a-string/) | String | Time: O(n), Space: O(1) | Easy |
 | 439 | [📓 Ternary Expression Parser](0439.ipynb) | <span title="A true condition leads straight inside, and for a false one, a counter finds the colon that belongs to it.">Skip to the Matching Colon</span> | Time: O(n), Space: O(1) | Medium |
 | 459 | [Repeated Substring Pattern](https://leetcode.com/problems/repeated-substring-pattern/) | String | Time: O(n), Space: O(1) | Easy |
@@ -1442,9 +1442,9 @@
 | 331 | [📓 Verify Preorder Serialization of a Binary Tree](0331.ipynb) | <span title="Every value fills one free place and opens two, every # only fills one. No place may be missing, and none may be left over.">Count the Free Places</span> | Time: O(n), Space: O(1) | Medium |
 | 333 | [📓 Largest BST Subtree](0333.ipynb) | <span title="The largest value on the left and the smallest on the right speak for all the others, so no node is read again.">Three Numbers From Each Side</span> | Time: O(n), Space: O(n) | Medium |
 | 404 | [Sum of Left Leaves](https://leetcode.com/problems/sum-of-left-leaves/) | Tree | Time: O(n), Space: O(n) | Easy |
-| 426 | [Convert Binary Search Tree to Sorted Doubly Linked List](https://leetcode.com/problems/convert-binary-search-tree-to-sorted-doubly-linked-list/) | Tree, In-order Traversal | Time: O(n), Space: O(n) | Medium |
-| 427 | [Construct Quad Tree](https://leetcode.com/problems/construct-quad-tree/) | Divide and Conquer, Recursion | Time: O(n), Space: O(n) | Medium |
-| 428 | [Serialize and Deserialize N-ary Tree](https://leetcode.com/problems/serialize-and-deserialize-n-ary-tree/) | Tree, BFS/DFS | Time: O(n), Space: O(n) | Hard |
+| 426 | [📓 Convert Binary Search Tree to Sorted Doubly Linked List](0426.ipynb) | <span title="An in-order walk calls the nodes from the smallest to the largest, so each one only has to be linked with the one before it.">In-Order Walk, Link With the Last One</span> | Time: O(n), Space: O(h) | Medium |
+| 427 | [📓 Construct Quad Tree](0427.ipynb) | <span title="The four quarters are built first, so four comparisons tell whether a whole area has only one value.">Glue Four Equal Leaves Together</span> | Time: O(n²), Space: O(log n) | Medium |
+| 428 | [📓 Serialize and Deserialize N-ary Tree](0428.ipynb) | <span title="With the number of children behind each value, a queue knows exactly which of the next nodes in the text belong to whom.">Write the Number of Children</span> | Time: O(n), Space: O(n) | Hard |
 | 431 | [📓 Encode N-ary Tree to Binary Tree](0431.ipynb) | <span title="A node only has to know its first child, because that child knows the next one, so two pointers are enough for any family.">First Child Left, Next Sibling Right</span> | Time: O(n), Space: O(n) | Hard |
 | 449 | [📓 Serialize and Deserialize BST](0449.ipynb) | <span title="In a search tree, the size of each value tells where it belongs, so the empty places need no mark.">Preorder Values, Rebuilt With a Stack</span> | Time: O(n), Space: O(n) | Medium |
 | 450 | [📓 Delete Node in a BST](0450.ipynb) | <span title="A node with two children takes the next larger value, and that value&#x27;s old node has at most one child, so one link is enough.">Let the Next Larger Value Move In</span> | Time: O(h), Space: O(1) | Medium |

@@ -2883,6 +2883,38 @@
    "why": "The water rises to 3, and the block takes up 2 of that. The lower neighbour at (1,2) is already full up to 3."
   }
  ],
+ "411": [
+  {
+   "before": "So we try the places where blade differs",
+   "ask": "The form 5 also fits blade. Which letters are worth keeping now?",
+   "right": "Those where blade is different",
+   "wrong": [
+    "Any of the five letters",
+    "Those that blade has as well"
+   ],
+   "why": "Keep the e, and blade still fits, because it ends in e as well. Only a different letter rules it out."
+  },
+  {
+   "before": "Keep the a and the second p: a1p2",
+   "ask": "Our best form has length 3. The next one is a1p2. What happens?",
+   "right": "It has length 4, so we stop",
+   "wrong": [
+    "We check it against every word",
+    "It replaces ap3"
+   ],
+   "why": "a, 1, p and 2 are four parts. More letters never make a form shorter, so nothing below it can win."
+  },
+  {
+   "before": "Keep the first p: 1p3",
+   "ask": "1p3 keeps only one letter, and ap3 keeps two. Is 1p3 better?",
+   "right": "No, both have length 3",
+   "wrong": [
+    "Yes, it keeps fewer letters",
+    "Yes, it has fewer parts"
+   ],
+   "why": "Each number counts as well. 1, p and 3 are three parts, and so are a, p and 3."
+  }
+ ],
  "413": [
   {
    "before": "The same step, so the count goes up by one: 2",
@@ -2905,6 +2937,124 @@
    "why": "Every piece that ends at the 8 would contain both steps, and they're different."
   }
  ],
+ "418": [
+  {
+   "before": "Line 1: go back",
+   "ask": "The jump ended on the e. What does that mean for the first line?",
+   "right": "The e doesn't fit, so go back",
+   "wrong": [
+    "The e is the last letter on it",
+    "Half of the word stays here"
+   ],
+   "why": "The place that we jump to is one behind the edge of the screen. Only a space may be there."
+  },
+  {
+   "before": "Line 2: go back",
+   "ask": "We've landed on the d of bcd. How far do we have to go back?",
+   "right": "To the space before bcd",
+   "wrong": [
+    "Only by one, to the c",
+    "To the start of the line"
+   ],
+   "why": "A word can't be split, so all of bcd moves to the next line."
+  },
+  {
+   "before": "We're at 16",
+   "ask": "All lines are full, and the position is 16. One sentence takes 8. What's the answer?",
+   "right": "2, only complete sentences count",
+   "wrong": [
+    "3, because it was started again",
+    "1, the second one was cut"
+   ],
+   "why": "16 divided by 8 is 2, and the position is always at the end of a complete word."
+  }
+ ],
+ "419": [
+  {
+   "before": "(0,3) is an X",
+   "ask": "There's an X at (0,3), in the first row. Is it a new ship?",
+   "right": "Yes, there's water to its left",
+   "wrong": [
+    "No, (0,0) is in the same row",
+    "We have to follow it down first"
+   ],
+   "why": "In the first row, nothing is above. The square to its left is water, so nothing is in front of it."
+  },
+  {
+   "before": "(1,3) is an X",
+   "ask": "Now there's an X at (1,3), below the one we've just counted. What do we do?",
+   "right": "Skip it, it's the same ship",
+   "wrong": [
+    "Count it, it's another X",
+    "Count it and erase it"
+   ],
+   "why": "The X above it belongs to the same ship, and that one was counted when we met its first square."
+  }
+ ],
+ "420": [
+  {
+   "before": "Delete number 1",
+   "ask": "Three characters must go. Which group gets the first deletion?",
+   "right": "The b's, one deletion makes them harmless",
+   "wrong": [
+    "The c's, they're the longest group",
+    "The a's, because they come first"
+   ],
+   "why": "A group of 3 becomes 2 with a single deletion, and that saves a whole replacement. The c's would need three deletions for that."
+  },
+  {
+   "before": "Delete number 3",
+   "ask": "The a's have shrunk from 4 to 3. Where does the last deletion go?",
+   "right": "To the a's again, to finish the job",
+   "wrong": [
+    "To the c's, it's their turn",
+    "To the b's, down to 1"
+   ],
+   "why": "With 3 left, one more deletion makes the a's harmless. The c's would need three."
+  },
+  {
+   "before": "The c's still need 1 replacement",
+   "ask": "The c's need one replacement, and an uppercase letter is missing. How many more steps?",
+   "right": "1, one step can do both",
+   "wrong": [
+    "2, one for each fault",
+    "0, the deletions covered it"
+   ],
+   "why": "Replace the c in the middle by an uppercase letter, and both faults are gone."
+  }
+ ],
+ "423": [
+  {
+   "before": "There's one z",
+   "ask": "Which letter should you count first?",
+   "right": "z, because only zero has it",
+   "wrong": [
+    "o, because there are the most",
+    "e, because nearly every word has it"
+   ],
+   "why": "A letter that's in only one word tells you how often that word was there. The o and the e are in many words."
+  },
+  {
+   "before": "There's one o",
+   "ask": "Why does the o mean \"one\" now, and didn't at the start?",
+   "right": "Zero, two and four are gone",
+   "wrong": [
+    "It's the last letter in the pile",
+    "The words are sorted by digit"
+   ],
+   "why": "At the start, an o could be from zero, one, two or four. The other three were taken out before, so only one is left."
+  },
+  {
+   "before": "All 10 letters are used up",
+   "ask": "The clues found 0, then 2, then 1. What do you return?",
+   "right": "012, because digits must be ascending",
+   "wrong": [
+    "021, the order we found them",
+    "210, the last one comes first"
+   ],
+   "why": "The task wants ascending order. So the counts are stored per digit, and written out from 0 to 9 at the end."
+  }
+ ],
  "424": [
   {
    "before": "B comes in. 5 letters",
@@ -2925,6 +3075,102 @@
     "Every letter up to the first B"
    ],
    "why": "The window slides on at the same length. Only a longer one would be news."
+  }
+ ],
+ "426": [
+  {
+   "before": "The 1 is the smallest",
+   "ask": "The 4, the 2 and the 1 are on the stack. Which one has its turn first?",
+   "right": "The 1, it's on top and smallest",
+   "wrong": [
+    "The 4, because it's the root",
+    "The 2, because it's in the middle"
+   ],
+   "why": "Everything on the left of a node is smaller. So go left until there's nothing more: that's the smallest value."
+  },
+  {
+   "before": "Next is the 4",
+   "ask": "The 4 has its turn. Which node do you link it with?",
+   "right": "The 3, which came just before",
+   "wrong": [
+    "The 2, its left child",
+    "The 1, the start of the list"
+   ],
+   "why": "The variable last still holds the 3. It's the largest value on the left side of the 4, though it isn't a child of it."
+  },
+  {
+   "before": "The tree is used up",
+   "ask": "All five are in the list. What's still missing?",
+   "right": "The link between 5 and 1",
+   "wrong": [
+    "Sorting the values once more",
+    "The way back to the root"
+   ],
+   "why": "The list should be a circle. So the last one and the first one have to point at each other."
+  }
+ ],
+ "427": [
+  {
+   "before": "The top left quarter",
+   "ask": "The top left quarter now has four finished parts. How many cells must we still read?",
+   "right": "None, the four parts are enough",
+   "wrong": [
+    "All 16 cells of the quarter",
+    "The four cells in its corners"
+   ],
+   "why": "Each part already knows that it's a leaf, and which value it has. So four comparisons are enough, no matter how large the area is."
+  },
+  {
+   "before": "The top right quarter",
+   "ask": "Two parts are 0 and two are 1. What does this quarter become?",
+   "right": "A parent with four children",
+   "wrong": [
+    "A leaf with a 0",
+    "Two leaves, one per value"
+   ],
+   "why": "The values are different, so one leaf can't stand for all of them. A node that isn't a leaf always has exactly four children."
+  },
+  {
+   "before": "The whole grid",
+   "ask": "One quarter is mixed, the other three are leaves. Can the root be a leaf?",
+   "right": "No, all four must be leaves",
+   "wrong": [
+    "Yes, most of them are leaves",
+    "Yes, if their stored values match"
+   ],
+   "why": "A mixed quarter holds different values, so the whole grid does, too. The value stored in a mixed node means nothing."
+  }
+ ],
+ "428": [
+  {
+   "before": "Take the 1 out",
+   "ask": "The 1 has the children 3, 2 and 4. What do we write for it?",
+   "right": "1 and 3, the number of children",
+   "wrong": [
+    "1, 3, 2 and 4, all at once",
+    "Only the 1, the rest follows anyway"
+   ],
+   "why": "The children have their own turn later, with their own numbers. For now, it's enough to say how many will come."
+  },
+  {
+   "before": "The 1 is first in line",
+   "ask": "The root needs 3 children. Where in the text are they?",
+   "right": "They're the next three pairs",
+   "wrong": [
+    "They're the last three pairs",
+    "Wherever a 3 is written"
+   ],
+   "why": "When writing, the children of the first node went into the queue first. So they're next in the text, too."
+  },
+  {
+   "before": "The 3 is first in line",
+   "ask": "The 3, the 2 and the 4 are waiting. Who gets the next pair, the 5?",
+   "right": "The 3, it's first and needs two",
+   "wrong": [
+    "The 4, it came last",
+    "The 2, it has none yet"
+   ],
+   "why": "The nodes leave the queue in the same order as when writing. The 3 needs two children, so it takes 5 and 6."
   }
  ],
  "430": [

@@ -628,7 +628,7 @@ a.pl-open-btn { display: inline-flex; align-items: center; text-decoration: none
 
 <script>
 // The problems with a page in walkthroughs/. Written by scripts/build_lists.py
-const WALKS = new Set([2,3,4,5,6,7,8,10,11,12,15,16,17,18,19,22,23,24,25,29,30,31,32,33,34,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,59,60,61,62,63,64,65,68,71,72,73,74,75,76,77,78,79,80,81,82,84,85,86,87,89,90,91,92,93,95,96,97,98,99,100,102,103,104,105,106,107,109,110,113,114,115,116,117,120,122,123,124,126,127,128,129,130,131,132,133,134,135,137,138,139,140,142,143,146,147,148,149,150,151,152,153,154,155,156,158,159,161,162,163,164,165,166,167,172,173,174,179,186,187,188,189,198,199,200,201,204,207,208,209,210,211,212,213,214,215,216,218,220,221,222,223,224,227,229,230,233,235,236,237,238,239,240,241,244,245,247,248,249,250,251,253,254,256,259,260,261,264,265,267,269,271,272,273,274,275,276,277,279,281,282,284,285,286,287,289,295,297,298,299,300,301,304,307,308,309,310,311,312,314,315,316,318,319,320,322,323,325,327,328,329,331,332,333,334,336,337,339,340,341,347,353,354,355,362,363,366,368,370,371,373,376,377,378,379,380,381,393,394,399,402,403,406,407,410,413,416,417,421,424,425,429,430,432,433,435,436,437,438,442,443,445,449,450,452,454,456,460,465,472,473,474,475,477,480,490,493,494,502,503,510,513,515,516,518,519,523,525,528,536,538,540,542,543,545,547,549,560,567,583,588,606,611,621,622,623,630,632,641,642,647,652,658,662,668,669,678,679,684,685,687,695,698,701,702,707,712,713,714,716,718,719,721,723,725,727,729,731,735,739,740,743,751,752,763,774,778,784,785,786,787,790,793,802,815,841,846,852,853,862,863,871,875,881,886,895,901,904,907,909,918,919,930,931,934,946,947,951,958,973,974,981,983,986,990,992,994,1000,1001,1004,1010,1011,1014,1020,1024,1026,1027,1029,1031,1032,1034,1035,1036,1039,1043,1048,1049,1053,1055,1060,1062,1066,1067,1074,1079,1080,1091,1092,1094,1095,1105,1109,1115,1116,1117,1125,1129,1130,1135,1136,1139,1140,1143,1144,1145,1146,1151,1155,1161,1162,1182,1183,1186,1191,1192,1195,1197,1199,1202,1203,1208,1209,1210,1215,1216,1218,1219,1220,1222,1223,1226,1230,1231,1233,1235,1238,1240,1242,1244,1246,1248,1249,1254,1255,1256,1259,1262,1263,1268,1269,1277,1278,1283,1284,1286,1288,1289,1293,1298,1300,1301,1306,1307,1311,1312,1314,1319,1329,1330,1333,1334,1335,1340,1345,1349,1352,1368,1371,1372,1375,1377,1383,1386,1388,1391,1395,1397,1400,1401,1404,1406,1409,1411,1415,1416,1419,1420,1423,1424,1425,1438,1442,1448,1449,1453,1456,1458,1462,1463,1466,1473,1477,1478,1482,1493,1498,1584,1817,1851,1899,2013,2444]);
+const WALKS = new Set([2,3,4,5,6,7,8,10,11,12,15,16,17,18,19,22,23,24,25,29,30,31,32,33,34,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,59,60,61,62,63,64,65,68,71,72,73,74,75,76,77,78,79,80,81,82,84,85,86,87,89,90,91,92,93,95,96,97,98,99,100,102,103,104,105,106,107,109,110,113,114,115,116,117,120,122,123,124,126,127,128,129,130,131,132,133,134,135,137,138,139,140,142,143,146,147,148,149,150,151,152,153,154,155,156,158,159,161,162,163,164,165,166,167,172,173,174,179,186,187,188,189,198,199,200,201,204,207,208,209,210,211,212,213,214,215,216,218,220,221,222,223,224,227,229,230,233,235,236,237,238,239,240,241,244,245,247,248,249,250,251,253,254,255,256,259,260,261,264,265,267,269,271,272,273,274,275,276,277,279,280,281,282,284,285,286,287,288,289,291,294,295,296,297,298,299,300,301,302,304,305,307,308,309,310,311,312,314,315,316,318,319,320,322,323,325,327,328,329,331,332,333,334,336,337,339,340,341,347,353,354,355,362,363,366,368,370,371,373,376,377,378,379,380,381,393,394,399,402,403,406,407,410,413,416,417,421,424,425,429,430,432,433,435,436,437,438,442,443,445,449,450,452,454,456,460,465,472,473,474,475,477,480,490,493,494,502,503,510,513,515,516,518,519,523,525,528,536,538,540,542,543,545,547,549,560,567,583,588,606,611,621,622,623,630,632,641,642,647,652,658,662,668,669,678,679,684,685,687,695,698,701,702,707,712,713,714,716,718,719,721,723,725,727,729,731,735,739,740,743,751,752,763,774,778,784,785,786,787,790,793,802,815,841,846,852,853,862,863,871,875,881,886,895,901,904,907,909,918,919,930,931,934,946,947,951,958,973,974,981,983,986,990,992,994,1000,1001,1004,1010,1011,1014,1020,1024,1026,1027,1029,1031,1032,1034,1035,1036,1039,1043,1048,1049,1053,1055,1060,1062,1066,1067,1074,1079,1080,1091,1092,1094,1095,1105,1109,1115,1116,1117,1125,1129,1130,1135,1136,1139,1140,1143,1144,1145,1146,1151,1155,1161,1162,1182,1183,1186,1191,1192,1195,1197,1199,1202,1203,1208,1209,1210,1215,1216,1218,1219,1220,1222,1223,1226,1230,1231,1233,1235,1238,1240,1242,1244,1246,1248,1249,1254,1255,1256,1259,1262,1263,1268,1269,1277,1278,1283,1284,1286,1288,1289,1293,1298,1300,1301,1306,1307,1311,1312,1314,1319,1329,1330,1333,1334,1335,1340,1345,1349,1352,1368,1371,1372,1375,1377,1383,1386,1388,1391,1395,1397,1400,1401,1404,1406,1409,1411,1415,1416,1419,1420,1423,1424,1425,1438,1442,1448,1449,1453,1456,1458,1462,1463,1466,1473,1477,1478,1482,1493,1498,1584,1817,1851,1899,2013,2444]);
 
 const P = [
   {c:"Prefix Sum & Range Query",n:1074,t:"Number of Submatrices That Sum to Target",s:true,d:"hard",tc:"m²·n",sc:"n",ds:"2D Prefix Sum + Hash Map"},
@@ -688,7 +688,7 @@ const P = [
   {c:"Array & Matrix",n:163,t:"Missing Ranges",s:true,d:"easy",tc:"n",sc:"1",ds:"Array"},
   {c:"Prefix Sum & Range Query",n:238,t:"Product of Array Except Self",s:true,d:"medium",tc:"n",sc:"1",ds:"Array"},
   {c:"Array & Matrix",n:289,t:"Game of Life",s:true,d:"medium",tc:"m·n",sc:"1",ds:"Matrix, Bits"},
-  {c:"Array & Matrix",n:302,t:"Smallest Rectangle Enclosing Black Pixels",s:false,d:"hard",tc:"n",sc:"1",ds:"Array"},
+  {c:"Binary Search",n:302,t:"Smallest Rectangle Enclosing Black Pixels",s:true,d:"hard",tc:"m·log n + n·log m",sc:"1",ds:"Binary Search, Matrix"},
   {c:"Array & Matrix",n:311,t:"Sparse Matrix Multiplication",s:true,d:"medium",tc:"m·k·n",sc:"k·n",ds:"Matrix, Lists"},
   {c:"Array & Matrix",n:348,t:"Design Tic-Tac-Toe",s:true,d:"medium",tc:"1",sc:"n",ds:"Array, Simulation"},
   {c:"Array & Matrix",n:419,t:"Battleships in a Board",s:false,d:"medium",tc:"n",sc:"1",ds:"Array"},
@@ -1042,8 +1042,8 @@ const P = [
   {c:"Backtracking & Recursion",n:216,t:"Combination Sum III",s:true,d:"medium",tc:"2^9·k",sc:"k",ds:"Backtracking"},
   {c:"Backtracking & Recursion",n:254,t:"Factor Combinations",s:true,d:"medium",tc:"√n·C",sc:"logn",ds:"Backtracking"},
   {c:"Backtracking & Recursion",n:267,t:"Palindrome Permutation II",s:true,d:"medium",tc:"(n/2)!·n",sc:"n",ds:"Backtracking"},
-  {c:"Backtracking & Recursion",n:291,t:"Word Pattern II",s:false,d:"medium",tc:"exp",sc:"n",ds:"Backtracking"},
-  {c:"Backtracking & Recursion",n:294,t:"Flip Game II",s:false,d:"medium",tc:"n",sc:"n",ds:"Backtracking"},
+  {c:"Backtracking & Recursion",n:291,t:"Word Pattern II",s:true,d:"medium",tc:"n·2^n",sc:"n",ds:"Backtracking, Hash Map"},
+  {c:"Dynamic Programming",n:294,t:"Flip Game II",s:true,d:"medium",tc:"n2",sc:"n",ds:"Game Theory, Dynamic Programming"},
   {c:"Backtracking & Recursion",n:320,t:"Generalized Abbreviation",s:true,d:"medium",tc:"n·2^n",sc:"n2",ds:"Recursion"},
   {c:"Backtracking & Recursion",n:351,t:"Android Unlock Patterns",s:false,d:"medium",tc:"n",sc:"1",ds:"Backtracking"},
   {c:"Backtracking & Recursion",n:491,t:"Non-decreasing Subsequences",s:false,d:"medium",tc:"exp",sc:"n",ds:"Backtracking"},
@@ -1477,7 +1477,7 @@ const P = [
   {c:"Graph",n:1153,t:"String Transforms Into Another String",s:false,d:"hard",tc:"",sc:"",ds:"Graph, Hash Table, String"},
   {c:"Graph",n:1584,t:"Min Cost to Connect All Points",s:true,d:"medium",tc:"n2",sc:"n",ds:"Graph, Minimum Spanning Tree"},
   {c:"Math & Geometry",n:1093,t:"Statistics from a Large Sample",s:false,d:"medium",tc:"",sc:"",ds:"Array, Math, Probability and Statistics"},
-  {c:"Math & Geometry",n:296,t:"Best Meeting Point",s:false,d:"hard",tc:"n",sc:"1",ds:"Manhatten Distance"},
+  {c:"Math & Geometry",n:296,t:"Best Meeting Point",s:true,d:"hard",tc:"m·n",sc:"m·n",ds:"Median, Matrix"},
   {c:"Math & Geometry",n:13,t:"Roman to Integer",s:true,d:"easy",tc:"n",sc:"1",ds:"Math"},
   {c:"Math & Geometry",n:69,t:"Sqrt(x)",s:true,d:"easy",tc:"log x",sc:"1",ds:"Math"},
   {c:"Math & Geometry",n:168,t:"Excel Sheet Column Title",s:true,d:"easy",tc:"log₂₆ n",sc:"log₂₆ n",ds:"Math"},
@@ -1622,7 +1622,7 @@ const P = [
   {c:"Hash Map & Set",n:49,t:"Group Anagrams",s:true,d:"medium",tc:"n·k",sc:"n·k",ds:"Hash Map"},
   {c:"Hash Map & Set",n:244,t:"Shortest Word Distance II",s:true,d:"medium",tc:"n",sc:"m + k",ds:"Hash Map"},
   {c:"Hash Map & Set",n:249,t:"Group Shifted Strings",s:true,d:"medium",tc:"n·k",sc:"n·k",ds:"Hash Map"},
-  {c:"Hash Map & Set",n:288,t:"Unique Word Abbreviation",s:false,d:"medium",tc:"n",sc:"n",ds:"Hash Map"},
+  {c:"Hash Map & Set",n:288,t:"Unique Word Abbreviation",s:true,d:"medium",tc:"n",sc:"n",ds:"Hash Map"},
   {c:"Hash Map & Set",n:299,t:"Bulls and Cows",s:true,d:"medium",tc:"n",sc:"1",ds:"Counting Array"},
   {c:"Prefix Sum & Range Query",n:325,t:"Maximum Size Subarray Sum Equals k",s:true,d:"medium",tc:"n",sc:"n",ds:"Hash Map"},
   {c:"Hash Map & Set",n:423,t:"Reconstruct Original Digits from English",s:false,d:"medium",tc:"n",sc:"1",ds:"Hash Map"},
@@ -1856,7 +1856,7 @@ const P = [
   {c:"Union Find",n:1489,t:"Find Critical and Pseudo-Critical Edges in Minimum Spanning Tree",s:false,d:"hard",tc:"",sc:"",ds:"Union Find, Graph, Kruskal"},
   {c:"Graph",n:1102,t:"Path With Maximum Minimum Value",s:false,d:"medium",tc:"",sc:"",ds:"Depth-First Search, Breadth-First Search, Union Find"},
   {c:"Union Find",n:1061,t:"Lexicographically Smallest Equivalent String",s:false,d:"medium",tc:"n",sc:"n",ds:"Union Find"},
-  {c:"Union Find",n:305,t:"Number of Islands II",s:false,d:"hard",tc:"nlogn",sc:"n",ds:"Union Find"},
+  {c:"Union Find",n:305,t:"Number of Islands II",s:true,d:"hard",tc:"m·n + k·log(m·n)",sc:"m·n",ds:"Union-Find, Matrix"},
   {c:"Union Find",n:952,t:"Largest Component Size by Common Factor",s:false,d:"hard",tc:"nlogn",sc:"n",ds:"Union Find"},
   {c:"Union Find",n:261,t:"Graph Valid Tree",s:true,d:"medium",tc:"n·α(n)",sc:"n",ds:"Union Find, DFS"},
   {c:"Union Find",n:990,t:"Satisfiability of Equality Equations",s:true,d:"medium",tc:"n",sc:"1",ds:"Union Find"},
@@ -1935,7 +1935,7 @@ const P = [
   {c:"Two Pointers",n:18,t:"4Sum",s:true,d:"medium",tc:"n3",sc:"1",ds:"Sorting, Two Pointers"},
   {c:"Two Pointers",n:75,t:"Sort Colors",s:true,d:"medium",tc:"n",sc:"1",ds:"Sorting, Two Pointers"},
   {c:"Two Pointers",n:259,t:"3Sum Smaller",s:true,d:"medium",tc:"n2",sc:"1",ds:"Sorting, Two Pointers"},
-  {c:"Sorting & Intervals",n:280,t:"Wiggle Sort",s:false,d:"medium",tc:"nlogn",sc:"1",ds:"Sorting, Two Pointers"},
+  {c:"Greedy",n:280,t:"Wiggle Sort",s:true,d:"medium",tc:"n",sc:"1",ds:"Array"},
   {c:"Sorting & Intervals",n:324,t:"Wiggle Sort II",s:false,d:"medium",tc:"nlogn",sc:"n",ds:"Sorting, Two Pointers"},
   {c:"Sorting & Intervals",n:870,t:"Advantage Shuffle",s:false,d:"medium",tc:"nlogn",sc:"n",ds:"Sorting, Two Pointers"},
   {c:"Graph",n:1059,t:"All Paths from Source Lead to Destination",s:false,d:"medium",tc:"",sc:"",ds:"Graph, Topological Sort, Kosaraju"},
@@ -1948,7 +1948,7 @@ const P = [
   {c:"Stack & Queue",n:71,t:"Simplify Path",s:true,d:"medium",tc:"n",sc:"n",ds:"Stack"},
   {c:"Stack & Queue",n:150,t:"Evaluate Reverse Polish Notation",s:true,d:"medium",tc:"n",sc:"n",ds:"Stack"},
   {c:"Stack & Queue",n:227,t:"Basic Calculator II",s:true,d:"medium",tc:"n",sc:"n",ds:"Stack"},
-  {c:"Stack & Queue",n:255,t:"Verify Preorder Sequence in Binary Search Tree",s:false,d:"medium",tc:"n",sc:"1",ds:"Stack, Binary Search Tree"},
+  {c:"Stack & Queue",n:255,t:"Verify Preorder Sequence in Binary Search Tree",s:true,d:"medium",tc:"n",sc:"1",ds:"Stack, Binary Search Tree"},
   {c:"Tree",n:331,t:"Verify Preorder Serialization of a Binary Tree",s:true,d:"medium",tc:"n",sc:"1",ds:"Count the Free Places"},
   {c:"Stack & Queue",n:385,t:"Mini Parser",s:false,d:"medium",tc:"n",sc:"n",ds:"Stack"},
   {c:"Stack & Queue",n:388,t:"Longest Absolute File Path",s:false,d:"medium",tc:"n",sc:"n",ds:"Stack"},

@@ -633,6 +633,50 @@
    "why": "Only the 0's own position gets a product without the 0 in it, and left times right finds it."
   }
  ],
+ "255": [
+  {
+   "before": "The 5 is smaller than the 6 as well",
+   "ask": "The 6 has taken the 2 off the stack. What happens to the 5 below it?",
+   "right": "It goes too, it's smaller than 6",
+   "wrong": [
+    "It stays, one node is enough",
+    "It stays, because it's the root"
+   ],
+   "why": "The 6 is on the right of the 5. So the left side of the 5 is finished, and the 5 is the new floor."
+  },
+  {
+   "before": "The 1 is below the floor",
+   "ask": "The next number is 1. Is there a place for it?",
+   "right": "No, that side is finished",
+   "wrong": [
+    "Yes, on the left of the 2",
+    "Yes, on the left of the 6"
+   ],
+   "why": "On the left of the 2, it would have come before the 6. On the left of the 6, it would have to be larger than 5."
+  }
+ ],
+ "280": [
+  {
+   "before": "Swapped. The valley got lower",
+   "ask": "We swap the 2 and the 1. Can that break the pair before, 5 and 2?",
+   "right": "No, the valley only gets lower",
+   "wrong": [
+    "Yes, we have to go back",
+    "Only if two numbers are equal"
+   ],
+   "why": "The pair before goes down, from 5 to 2. After the swap, it goes from 5 to 1, and that's down as well."
+  },
+  {
+   "before": "From 2 to 6, it should go down",
+   "ask": "The next pair is 2 and 6, at the positions 3 and 4. Is it right?",
+   "right": "No, it should go down",
+   "wrong": [
+    "Yes, the 2 is smaller",
+    "Yes, the 2 was just swapped"
+   ],
+   "why": "Position 3 is odd, so it has to be a peak. The 2 is lower than the 6, so the two are swapped."
+  }
+ ],
  "281": [
   {
    "before": "After it comes the 2. So v1",
@@ -719,6 +763,38 @@
    "why": "The 12 is on the left of the 20, so it's closer to 8. But the 10 is still ahead."
   }
  ],
+ "288": [
+  {
+   "before": "\"door\" becomes d2r, too",
+   "ask": "The owner of d2r is \"deer\". Now \"door\" comes, with the same short form. Who's the owner?",
+   "right": "Nobody, d2r is shared now",
+   "wrong": [
+    "\"door\", because it came last",
+    "\"deer\", because it was first"
+   ],
+   "why": "The two words can be confused with each other. So neither of them may use d2r."
+  },
+  {
+   "before": "c2e belongs to \"cake\"",
+   "ask": "Is \"cane\" unique? Its short form is c2e.",
+   "right": "No, \"cake\" has it already",
+   "wrong": [
+    "Yes, it's not in the dictionary",
+    "Yes, only one word has c2e"
+   ],
+   "why": "One word has c2e, but it's a different word. That's enough to confuse them."
+  },
+  {
+   "before": "The owner is \"cake\" itself",
+   "ask": "And is \"cake\" unique?",
+   "right": "Yes, it's the only owner",
+   "wrong": [
+    "No, c2e is taken",
+    "No, \"cane\" has it as well"
+   ],
+   "why": "A word can't be confused with itself. And \"cane\" isn't in the dictionary, it was only a question."
+  }
+ ],
  "289": [
   {
    "before": "Exactly three, so (1,0) is born",
@@ -751,6 +827,50 @@
    "why": "2 and 3 are alive next, and both become 1. 0 and 1 become 0."
   }
  ],
+ "291": [
+  {
+   "before": "The next letter is a again. It needs \"r\", but",
+   "ask": "We said a = r and b = e. The next pattern letter is a. What has to come now?",
+   "right": "Another r, since a comes again",
+   "wrong": [
+    "A d, to finish the word red",
+    "Anything, a gets a new word"
+   ],
+   "why": "The same letter always stands for the same word. That's how a wrong guess is found."
+  },
+  {
+   "before": "The pattern and the string end together",
+   "ask": "Everything fits with a = r and b = edblue. Is that a right answer, although it isn't red and blue?",
+   "right": "Yes, it follows all three rules",
+   "wrong": [
+    "No, it has to be red and blue",
+    "No, one character is no word"
+   ],
+   "why": "The words don't have to mean anything. Any split is fine if it follows the rules."
+  }
+ ],
+ "294": [
+  {
+   "before": "From 2 plus signs, we reach 0",
+   "ask": "With 2 plus signs, the only flip reaches 0. What are 2 plus signs worth?",
+   "right": "1, the smallest missing number",
+   "wrong": [
+    "0, the number that we reach",
+    "2, one for each plus sign"
+   ],
+   "why": "The value is the smallest number that no flip reaches. The 0 is reached, so the next one is 1."
+  },
+  {
+   "before": "Flip 2 for 4 plus signs",
+   "ask": "The next flip is in the middle of four. It leaves one plus sign on each side. Which number do we reach?",
+   "right": "0, nobody can move there",
+   "wrong": [
+    "2, since there are two left",
+    "1, like the first flip"
+   ],
+   "why": "A single plus sign is worth 0, because it can't be flipped. The other player is stuck."
+  }
+ ],
  "295": [
   {
    "before": "Now the upper heap has more (1 vs 0)",
@@ -781,6 +901,28 @@
     "Somewhere inside the larger heap"
    ],
    "why": "The lower heap holds the extra one, and its largest is on top."
+  }
+ ],
+ "296": [
+  {
+   "before": "The list is in order. The friend in the middle has row 0",
+   "ask": "The friends live in the rows 0, 0 and 2. Which row is the best one to meet?",
+   "right": "Row 0, the middle entry",
+   "wrong": [
+    "Row 1, halfway between 0 and 2",
+    "Any row, it makes no difference"
+   ],
+   "why": "In row 0, only one friend has to walk, and that's 2 steps. In row 1, all three would walk, and that's 3."
+  },
+  {
+   "before": "They meet at row 0, column 2",
+   "ask": "The best row is 0 and the best column is 2. Nobody lives at that square. Can they meet there?",
+   "right": "Yes, any square is allowed",
+   "wrong": [
+    "No, it has to be a home",
+    "No, the two don't fit together"
+   ],
+   "why": "The row and the column don't affect each other. So the best of both is the best square, with a home on it or without."
   }
  ],
  "298": [
@@ -899,6 +1041,60 @@
     "It already has a partner"
    ],
    "why": "3 and 4 stand next to each other and look the same. Without either of them, the text is the same."
+  }
+ ],
+ "302": [
+  {
+   "before": "Row 2 has a black pixel in it",
+   "ask": "Row 0 has the given pixel, and row 2 has black in it as well. What do we know about row 1?",
+   "right": "It has black in it, too",
+   "wrong": [
+    "Nothing, we have to check it",
+    "It has only white pixels"
+   ],
+   "why": "The shape hangs together. To get from row 0 to row 2, it has to go through row 1."
+  },
+  {
+   "before": "Column 0 has only white pixels",
+   "ask": "Column 1 is black, so the left edge is there or before it. We check column 0, and it's white. Where's the left edge?",
+   "right": "At column 1",
+   "wrong": [
+    "At column 0",
+    "At column 2"
+   ],
+   "why": "Column 1 was the best one so far, and we kept it. Nothing before it has black, so it's the first one."
+  },
+  {
+   "before": "3 - 0 is 3 rows",
+   "ask": "The top is 0 and the bottom is 3, which is the first row after the shape. How many rows does the shape need?",
+   "right": "3, simply the difference",
+   "wrong": [
+    "4, the difference plus one",
+    "2, the difference minus one"
+   ],
+   "why": "The bottom is one step behind the shape already. So the rows are 0, 1 and 2, and that's 3 - 0."
+  }
+ ],
+ "305": [
+  {
+   "before": "Neighbor 0 belongs to another island",
+   "ask": "Square 1 was counted as a new island, so we're at 2. Its left neighbor is square 0, which is land. How many islands are there now?",
+   "right": "1, they're connected",
+   "wrong": [
+    "2, each has a leader",
+    "0, both are gone"
+   ],
+   "why": "Plus 1 for the new square, and minus 1 because it touches another island. The two are one now."
+  },
+  {
+   "before": "Square 5 becomes land",
+   "ask": "Next is square 5, in row 1 and column 2. It touches square 1 only at a corner. What happens to the number of islands?",
+   "right": "It goes up to 2",
+   "wrong": [
+    "It stays at 1",
+    "It goes down to 0"
+   ],
+   "why": "Only up, down, left and right count. Square 5 has no neighbor that's land, so it's one more island."
   }
  ],
  "307": [

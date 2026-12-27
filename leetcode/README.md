@@ -23,7 +23,6 @@
 | 245 | [📓 Shortest Word Distance III](0245.ipynb) | Array, Hash Map | Time: O(n), Space: O(1) | Medium |
 | 251 | [📓 Flatten 2D Vector](0251.ipynb) | Array, Iterator | Time: O(1), Space: O(1) | Medium |
 | 289 | [📓 Game of Life](0289.ipynb) | <span title="Add 2 to every square that will be alive, so odd still means alive now, and halve all the numbers at the end.">Old and New in One Number</span> | Time: O(m·n), Space: O(1) | Medium |
-| 302 | [Smallest Rectangle Enclosing Black Pixels](https://leetcode.com/problems/smallest-rectangle-enclosing-black-pixels/) | Array | Time: O(n), Space: O(1) | Hard |
 | 311 | [📓 Sparse Matrix Multiplication](0311.ipynb) | <span title="An entry in column j only ever meets row j of the other matrix, so short lists without the zeros are enough.">Only Pairs Without a Zero</span> | Time: O(m·k·n), Space: O(k·n) | Medium |
 | 348 | [📓 Design Tic-Tac-Toe](0348.ipynb) | <span title="Use per-row, per-column, and diagonal integer counters to detect wins in O(1) per move.">Array, Simulation</span> | Time: O(1), Space: O(n) | Medium |
 | 361 | [Bomb Enemy](https://leetcode.com/problems/bomb-enemy/) | Grid, DFS | Time: O(n), Space: O(n) | Medium |
@@ -197,8 +196,7 @@
 | 254 | [📓 Factor Combinations](0254.ipynb) | Backtracking | Time: O(√n·C), Space: O(log n) | Medium |
 | 267 | [📓 Palindrome Permutation II](0267.ipynb) | Backtracking | Time: O((n/2)!·n), Space: O(n) | Medium |
 | 282 | [📓 Expression Add Operators](0282.ipynb) | Backtracking | Time: O(n·4^n), Space: O(n) | Hard |
-| 291 | [Word Pattern II](https://leetcode.com/problems/word-pattern-ii/) | Backtracking | Time: O(2^n), Space: O(n) | Medium |
-| 294 | [Flip Game II](https://leetcode.com/problems/flip-game-ii/) | Backtracking | Time: O(n), Space: O(n) | Medium |
+| 291 | [📓 Word Pattern II](0291.ipynb) | <span title="A new letter tries every word that starts here, a repeated letter has to match its word, and a wrong guess is taken back from the map and the set.">Try, Check, Take Back</span> | Time: O(n·2^n), Space: O(n) | Medium |
 | 301 | [📓 Remove Invalid Parentheses](0301.ipynb) | <span title="Where the count of open brackets falls below 0, one of the closing brackets so far has to go, so no removal is wasted.">Repair From the Left, Then the Right</span> | Time: O(n·2^n), Space: O(n²) | Hard |
 | 306 | [Additive Number](https://leetcode.com/problems/additive-number/) | String, Backtracking | Time: O(n³), Space: O(1) | Medium |
 | 320 | [📓 Generalized Abbreviation](0320.ipynb) | <span title="If every letter goes or stays, neighbours that go are always one piece, so two numbers can never touch.">Keep or Swallow Each Letter</span> | Time: O(n·2^n), Space: O(n²) | Medium |
@@ -247,6 +245,7 @@
 | 240 | [📓 Search a 2D Matrix II](0240.ipynb) | <span title="Start at top-right corner of a sorted 2D matrix; eliminate a row or column each step.">Staircase Search</span> | Time: O(m + n), Space: O(1) | Medium |
 | 275 | [📓 H-Index II](0275.ipynb) | <span title="Binary search directly on the answer value; use a feasibility check to halve the range.">Binary Search on Answer</span> | Time: O(log n), Space: O(1) | Medium |
 | 278 | [📓 First Bad Version](0278.ipynb) | <span title="Halve the search space each step by comparing the midpoint to a monotone predicate.">Binary Search</span> | Time: O(log n), Space: O(1) | Easy |
+| 302 | [📓 Smallest Rectangle Enclosing Black Pixels](0302.ipynb) | <span title="The shape is connected, so rows and columns with black in them have no gaps, and from the given pixel outward they change only once on each side.">Binary Search for Four Edges</span> | Time: O(m·log n + n·log m), Space: O(1) | Hard |
 | 367 | [📓 Valid Perfect Square](0367.ipynb) | <span title="Halve the search space each step by comparing the midpoint to a monotone predicate.">Binary Search</span> | Time: O(log n), Space: O(1) | Easy |
 | 374 | [📓 Guess Number Higher or Lower](0374.ipynb) | <span title="Halve the search space each step by comparing the midpoint to a monotone predicate.">Binary Search</span> | Time: O(log n), Space: O(1) | Easy |
 | 378 | [📓 Kth Smallest Element in a Sorted Matrix](0378.ipynb) | <span title="Guess a value and count how many numbers are not above it, walking the matrix like a staircase. Halve the range of values.">Binary Search on the Value</span> | Time: O(n log(max - min)), Space: O(1) | Medium |
@@ -399,6 +398,7 @@
 | 265 | [📓 Paint House II](0265.ipynb) | Dynamic Programming | Time: O(n·k), Space: O(1) | Hard |
 | 276 | [📓 Paint Fence](0276.ipynb) | Dynamic Programming | Time: O(n), Space: O(1) | Medium |
 | 279 | [📓 Perfect Squares](0279.ipynb) | Dynamic Programming | Time: O(n √n), Space: O(n) | Medium |
+| 294 | [📓 Flip Game II](0294.ipynb) | <span title="Groups of plus signs are separate games, so each length gets the smallest number that no flip reaches, and equal numbers cancel out with XOR.">One Number per Group</span> | Time: O(n²), Space: O(n) | Medium |
 | 300 | [📓 Longest Increasing Subsequence](0300.ipynb) | <span title="Keep the smallest ending for each chain length and binary search where every new number goes.">Lowest Ending per Length</span> | Time: O(n log n), Space: O(n) | Medium |
 | 309 | [📓 Best Time to Buy and Sell Stock with Cooldown](0309.ipynb) | <span title="Carry the best money for holding, just sold and free from day to day; no move from sold to holding is the cooldown.">Three Running Totals</span> | Time: O(n), Space: O(1) | Medium |
 | 312 | [📓 Burst Balloons](0312.ipynb) | <span title="For every stretch, from short to long, pick the balloon that bursts last, so its two sides are separate, already solved puzzles.">Choose the Last Balloon</span> | Time: O(n³), Space: O(n²) | Hard |
@@ -599,6 +599,7 @@
 | 122 | [📓 Best Time to Buy and Sell Stock II](0122.ipynb) | Greedy | Time: O(n), Space: O(1) | Medium |
 | 134 | [📓 Gas Station](0134.ipynb) | Greedy | Time: O(n), Space: O(1) | Medium |
 | 135 | [📓 Candy](0135.ipynb) | Greedy | Time: O(n), Space: O(n) | Hard |
+| 280 | [📓 Wiggle Sort](0280.ipynb) | <span title="Swapping a pair that goes the wrong way only makes a peak higher or a valley lower, so the pair before it stays right and one walk is enough.">Fix Each Pair Once</span> | Time: O(n), Space: O(1) | Medium |
 | 321 | [Create Maximum Number](https://leetcode.com/problems/create-maximum-number/) | Greedy, Stack | Time: O(n), Space: O(n) | Hard |
 | 330 | [Patching Array](https://leetcode.com/problems/patching-array/) | Greedy | Time: O(log n), Space: O(1) | Hard |
 | 334 | [📓 Increasing Triplet Subsequence](0334.ipynb) | <span title="Remember the smallest number and the smallest end of a rising pair, and any number above that end completes three.">Two Lowest Ends</span> | Time: O(n), Space: O(1) | Medium |
@@ -660,7 +661,7 @@
 | 244 | [📓 Shortest Word Distance II](0244.ipynb) | Hash Map | Time: O(n), Space: O(m + k) | Medium |
 | 249 | [📓 Group Shifted Strings](0249.ipynb) | Hash Map | Time: O(n·k), Space: O(n·k) | Medium |
 | 266 | [📓 Palindrome Permutation](0266.ipynb) | Hash Map | Time: O(n), Space: O(n) | Easy |
-| 288 | [Unique Word Abbreviation](https://leetcode.com/problems/unique-word-abbreviation/) | Hash Map | Time: O(n), Space: O(n) | Medium |
+| 288 | [📓 Unique Word Abbreviation](0288.ipynb) | <span title="For each short form, it&#x27;s enough to remember the only word that has it, or a mark that says that different words share it.">One Owner per Short Form</span> | Time: O(n), Space: O(n) | Medium |
 | 290 | [Word Pattern](https://leetcode.com/problems/word-pattern/) | Hash Map | Time: O(n), Space: O(n) | Easy |
 | 299 | [📓 Bulls and Cows](0299.ipynb) | <span title="With the bulls gone, the places don&#x27;t matter, so each digit gives as many cows as the side with fewer of them.">Count What's Left Over</span> | Time: O(n), Space: O(1) | Medium |
 | 336 | [📓 Palindrome Pairs](0336.ipynb) | <span title="Split each word in two. If one half is a palindrome, look up the other half reversed.">Hash Map of Reversed Words</span> | Time: O(n·k²), Space: O(n·k) | Hard |
@@ -844,7 +845,7 @@
 | 263 | [📓 Ugly Number](0263.ipynb) | Math | Time: O(log n), Space: O(1) | Easy |
 | 273 | [📓 Integer to English Words](0273.ipynb) | Math | Time: O(d), Space: O(d) | Hard |
 | 292 | [Nim Game](https://leetcode.com/problems/nim-game/) | Game Theory | Time: O(1), Space: O(1) | Easy |
-| 296 | [Best Meeting Point](https://leetcode.com/problems/best-meeting-point/) | Manhatten Distance | Time: O(n), Space: O(1) | Hard |
+| 296 | [📓 Best Meeting Point](0296.ipynb) | <span title="Rows and columns can be solved separately, and on a line the total distance is smallest at the median, with as many friends on one side as on the other.">Middle Friend per Direction</span> | Time: O(m·n), Space: O(m·n) | Hard |
 | 319 | [📓 Bulb Switcher](0319.ipynb) | <span title="The rounds that flip a bulb come in pairs and cancel out, except in a square number, where one round is its own partner.">Count the Square Numbers</span> | Time: O(√n), Space: O(1) | Medium |
 | 326 | [Power of Three](https://leetcode.com/problems/power-of-three/) | Math | Time: O(log n), Space: O(1) | Easy |
 | 335 | [Self Crossing](https://leetcode.com/problems/self-crossing/) | Geometry | Time: O(n), Space: O(1) | Hard |
@@ -1171,7 +1172,6 @@
 | 252 | [📓 Meeting Rooms](0252.ipynb) | Greedy | Time: O(n log n), Space: O(1) | Easy |
 | 253 | [📓 Meeting Rooms II](0253.ipynb) | <span title="Sort the start times and the end times apart, then walk both: a start before the earliest end needs another room.">Two Sorted Lists</span> | Time: O(n log n), Space: O(n) | Medium |
 | 274 | [📓 H-Index](0274.ipynb) | Sorting | Time: O(n), Space: O(n) | Medium |
-| 280 | [Wiggle Sort](https://leetcode.com/problems/wiggle-sort/) | Sorting, Two Pointers | Time: O(n log n), Space: O(1) | Medium |
 | 324 | [Wiggle Sort II](https://leetcode.com/problems/wiggle-sort-ii/) | Sorting, Two Pointers | Time: O(n log n), Space: O(n) | Medium |
 | 352 | [Data Stream as Disjoint Intervals](https://leetcode.com/problems/data-stream-as-disjoint-intervals/) | TreeMap | Time: O(log n), Space: O(n) | Hard |
 | 360 | [Sort Transformed Array](https://leetcode.com/problems/sort-transformed-array/) | Sorting | Time: O(n log n), Space: O(n) | Medium |
@@ -1233,7 +1233,7 @@
 | 227 | [📓 Basic Calculator II](0227.ipynb) | Stack | Time: O(n), Space: O(n) | Medium |
 | 232 | [📓 Implement Queue using Stacks](0232.ipynb) | Stack | Time: O(1), Space: O(n) | Easy |
 | 239 | [📓 Sliding Window Maximum](0239.ipynb) | Deque | Time: O(n), Space: O(k) | Hard |
-| 255 | [Verify Preorder Sequence in Binary Search Tree](https://leetcode.com/problems/verify-preorder-sequence-in-binary-search-tree/) | Stack, Binary Search Tree | Time: O(n), Space: O(1) | Medium |
+| 255 | [📓 Verify Preorder Sequence in Binary Search Tree](0255.ipynb) | <span title="A larger number means the walk turned right, so the last smaller node on the stack becomes a floor that no later number may go below.">Stack Inside the List</span> | Time: O(n), Space: O(1) | Medium |
 | 281 | [📓 Zigzag Iterator](0281.ipynb) | <span title="Only lists with something left are in the line, so nobody has to search for the next one.">Lists Standing in Line</span> | Time: O(1), Space: O(k) | Medium |
 | 284 | [📓 Peeking Iterator](0284.ipynb) | <span title="The next value is taken out early and held in a variable, so peek only has to show it.">Always One Ahead</span> | Time: O(1), Space: O(1) | Medium |
 | 316 | [📓 Remove Duplicate Letters](0316.ipynb) | <span title="A larger letter can leave the stack for a smaller one, but only if it comes again later.">Stack with Last Positions</span> | Time: O(n), Space: O(1) | Medium |
@@ -1607,7 +1607,7 @@
 | # | Problem | Approach | Complexity | Level |
 |:---:|---|---|---|---|
 | 261 | [📓 Graph Valid Tree](0261.ipynb) | Union Find, DFS | Time: O(n·α(n)), Space: O(n) | Medium |
-| 305 | [Number of Islands II](https://leetcode.com/problems/number-of-islands-ii/) | Union Find | Time: O(n log n), Space: O(n) | Hard |
+| 305 | [📓 Number of Islands II](0305.ipynb) | <span title="A new square adds one island and takes off one for each different island it touches, and the leaders tell which neighbors belong together.">One Leader per Island</span> | Time: O(m·n + k·log(m·n)), Space: O(m·n) | Hard |
 | 323 | [📓 Number of Connected Components in an Undirected Graph](0323.ipynb) | <span title="Start with n groups and take one off for every line that joins two different groups.">Union-Find, Counting Down</span> | Time: O(n + E), Space: O(n) | Medium |
 | 684 | [📓 Redundant Connection](0684.ipynb) | Union-Find | Time: O(n·α(n)), Space: O(n) | Medium |
 | 685 | [📓 Redundant Connection II](0685.ipynb) | Union-Find | Time: O(n·α(n)), Space: O(n) | Hard |

@@ -659,15 +659,15 @@
 | 467 | [📓 Unique Substrings in Wraparound String](../leetcode/0467.ipynb) | <span title="A piece of the alphabet is fixed by its last letter and its length, so the longest run for each letter is also the count.">Longest Run per Last Letter</span> | Time: O(n), Space: O(1) | Medium |
 | 468 | [📓 Validate IP Address](../leetcode/0468.ipynb) | <span title="After cutting at the dots or colons, each rule is one small question about a short part.">Split, Then Check Each Part</span> | Time: O(n), Space: O(n) | Medium |
 | 469 | [📓 Convex Polygon](../leetcode/0469.ipynb) | <span title="Without a dent, you always turn the same way. The sign of the cross product shows the direction in whole numbers.">Same Turn at Every Corner</span> | Time: O(n), Space: O(1) | Medium |
-| 470 | [Implement Rand10() Using Rand7()](https://leetcode.com/problems/implement-rand10-using-rand7/) | Random, Math | Time: O(1), Space: O(1) | Medium |
+| 470 | [📓 Implement Rand10() Using Rand7()](../leetcode/0470.ipynb) | <span title="Two rolls pick one of 49 equally likely squares, 40 of them are shared out four to a number, and the other nine mean rolling again.">Two Rolls, 49 Equal Squares</span> | Time: O(1), Space: O(1) | Medium |
 | 473 | [📓 Matchsticks to Square](../leetcode/0473.ipynb) | <span title="The used sticks decide what&#x27;s left and how long the open side is, so a set that failed once will fail in any order.">Never Fail Twice at the Same Sticks</span> | Time: O(n·2^n), Space: O(2^n) | Medium |
 | 474 | [📓 Ones and Zeroes](../leetcode/0474.ipynb) | <span title="For every budget of zeros and ones, a string is either left out or paid for, and going from large to small uses it only once.">Two Budgets, Filled Backwards</span> | Time: O(k·m·n), Space: O(m·n) | Medium |
 | 475 | [📓 Heaters](../leetcode/0475.ipynb) | <span title="Halve the search space each step by comparing the midpoint to a monotone predicate.">Binary Search</span> | Time: O((m + n) log n), Space: O(1) | Medium |
 | 477 | [📓 Total Hamming Distance](../leetcode/0477.ipynb) | <span title="For each bit, count 1-bits (k); contribution is k*(n-k) since 1s pair with 0s across all numbers.">Per-Bit Population Count</span> | Time: O(n), Space: O(1) | Medium |
-| 478 | [Generate Random Point in a Circle](https://leetcode.com/problems/generate-random-point-in-a-circle/) | Geometry, Math | Time: O(1), Space: O(1) | Medium |
-| 481 | [Magical String](https://leetcode.com/problems/magical-string/) | Math | Time: O(n), Space: O(n) | Medium |
-| 484 | [Find Permutation](https://leetcode.com/problems/find-permutation/) | Greedy | Time: O(n), Space: O(1) | Medium |
-| 486 | [Predict the Winner](https://leetcode.com/problems/predict-the-winner/) | Dynamic Programming | Time: O(n²), Space: O(n²) | Medium |
+| 478 | [📓 Generate Random Point in a Circle](../leetcode/0478.ipynb) | <span title="A random angle fixes the direction, and the square root of a random share of the area gives the distance, because there&#x27;s more room farther out.">Random Angle, Square-Root Distance</span> | Time: O(1), Space: O(1) | Medium |
+| 481 | [📓 Magical String](../leetcode/0481.ipynb) | <span title="The string holds its own group lengths, so one position reads the next length while the matching group is written at the end.">Read Lengths, Write Groups</span> | Time: O(n), Space: O(n) | Medium |
+| 484 | [📓 Find Permutation](../leetcode/0484.ipynb) | <span title="1, 2, 3, ... is the smallest order, and each run of Ds only needs the numbers it covers turned around.">Reverse Each Run of Ds</span> | Time: O(n), Space: O(1) | Medium |
+| 486 | [📓 Predict the Winner](../leetcode/0486.ipynb) | <span title="What&#x27;s left is always one connected part of the row, and its best lead follows from the two parts that are one number shorter.">Best Lead for Each Part</span> | Time: O(n²), Space: O(n²) | Medium |
 | 487 | [Max Consecutive Ones II](https://leetcode.com/problems/max-consecutive-ones-ii/) | Sliding Window | Time: O(n), Space: O(1) | Medium |
 | 490 | [📓 The Maze](../leetcode/0490.ipynb) | BFS, DFS | Time: O(m·n·max(m, n)), Space: O(m·n) | Medium |
 | 491 | [Non-decreasing Subsequences](https://leetcode.com/problems/non-decreasing-subsequences/) | Backtracking | Time: O(2^n), Space: O(n) | Medium |
@@ -1295,11 +1295,11 @@
 | 460 | [📓 LFU Cache](../leetcode/0460.ipynb) | Hash Map, Double Linked List | Time: O(1), Space: O(n) | Hard |
 | 465 | [📓 Optimal Account Balancing](../leetcode/0465.ipynb) | <span title="A group whose balances cancel out saves one payment, so we look for the line of people whose running sum hits 0 most often.">Line People Up, Count the Zeros</span> | Time: O(n·2^n), Space: O(2^n) | Hard |
 | 466 | [📓 Count The Repetitions](../leetcode/0466.ipynb) | <span title="The rest of the walk depends only on the position in s2, and there are at most 100, so it soon repeats and can be multiplied.">Find the Round, Then Jump</span> | Time: O(m·n), Space: O(n) | Hard |
-| 471 | [Encode String with Shortest Length](https://leetcode.com/problems/encode-string-with-shortest-length/) | Dynamic Programming | Time: O(n³), Space: O(n²) | Hard |
+| 471 | [📓 Encode String with Shortest Length](../leetcode/0471.ipynb) | <span title="Every best form is either one repeated unit or two parts side by side, and both are made of shorter pieces that are already solved.">Best Form of Every Piece</span> | Time: O(n³), Space: O(n³) | Hard |
 | 472 | [📓 Concatenated Words](../leetcode/0472.ipynb) | <span title="How you got to a place in the word doesn&#x27;t matter, so one yes or no per place replaces all the ways of splitting it.">Mark the Places You Can Get To</span> | Time: O(n·L^2), Space: O(n) | Hard |
-| 479 | [Largest Palindrome Product](https://leetcode.com/problems/largest-palindrome-product/) | Math | Time: O(n²), Space: O(1) | Hard |
+| 479 | [📓 Largest Palindrome Product](../leetcode/0479.ipynb) | <span title="Palindromes are built from the largest downward, and since 11 divides each of them, only multiples of 11 have to be tried as a factor.">Palindromes Down, Multiples of 11</span> | Time: O(10^n), Space: O(1) | Hard |
 | 480 | [📓 Sliding Window Median](../leetcode/0480.ipynb) | Heap | Time: O(n·k), Space: O(k) | Hard |
-| 483 | [Smallest Good Base](https://leetcode.com/problems/smallest-good-base/) | Math | Time: O(log n), Space: O(1) | Hard |
+| 483 | [📓 Smallest Good Base](../leetcode/0483.ipynb) | <span title="There are at most 60 possible numbers of ones, and for each one the value grows with the base, so halving the range finds the base quickly.">Binary Search per Number of Ones</span> | Time: O(log³ n), Space: O(1) | Hard |
 | 488 | [Zuma Game](https://leetcode.com/problems/zuma-game/) | Backtracking | Time: O(2^n), Space: O(n) | Hard |
 | 489 | [Robot Room Cleaner](https://leetcode.com/problems/robot-room-cleaner/) | Backtracking | Time: O(2^n), Space: O(n) | Hard |
 | 493 | [📓 Reverse Pairs](../leetcode/0493.ipynb) | <span title="Fenwick tree: update index i with i += i &amp; -i; prefix-query with i -= i &amp; -i. O(log n) per op.">Binary Indexed Tree</span> | Time: O(n log n), Space: O(n) | Hard |

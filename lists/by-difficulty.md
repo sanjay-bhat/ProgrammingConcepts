@@ -585,7 +585,7 @@
 | 347 | [📓 Top K Frequent Elements](../leetcode/0347.ipynb) | <span title="Count each number, drop it into the bucket numbered by its count, and collect from the highest bucket down until you have k.">Buckets by Count</span> | Time: O(n), Space: O(n) | Medium |
 | 348 | [📓 Design Tic-Tac-Toe](../leetcode/0348.ipynb) | <span title="Use per-row, per-column, and diagonal integer counters to detect wins in O(1) per move.">Array, Simulation</span> | Time: O(1), Space: O(n) | Medium |
 | 351 | [Android Unlock Patterns](https://leetcode.com/problems/android-unlock-patterns/) | Backtracking | Time: O(n), Space: O(1) | Medium |
-| 353 | [Design Snake Game](https://leetcode.com/problems/design-snake-game/) | Queue | Time: O(1), Space: O(n) | Medium |
+| 353 | [📓 Design Snake Game](../leetcode/0353.ipynb) | <span title="A move changes only the two ends of the snake, so a queue moves it, and a set with the same squares finds a crash in one step.">Queue and Set of Squares</span> | Time: O(1), Space: O(k) | Medium |
 | 355 | [📓 Design Twitter](../leetcode/0355.ipynb) | <span title="The newest tweet is always the last one in somebody&#x27;s list, so a heap over the last tweets of the f people followed gives the 10 newest.">Merge Lists with a Heap</span> | Time: O(f log f), Space: O(n) | Medium |
 | 356 | [Line Reflection](https://leetcode.com/problems/line-reflection/) | Hash Set | Time: O(n), Space: O(n) | Medium |
 | 357 | [Count Numbers with Unique Digits](https://leetcode.com/problems/count-numbers-with-unique-digits/) | Math | Time: O(n), Space: O(1) | Medium |
@@ -605,7 +605,7 @@
 | 376 | [📓 Wiggle Subsequence](../leetcode/0376.ipynb) | <span title="A step up can only follow a step down, so each counter grows from the other one and a long climb counts once.">Two Counters, Up and Down</span> | Time: O(n), Space: O(1) | Medium |
 | 377 | [📓 Combination Sum IV](../leetcode/0377.ipynb) | <span title="Every sequence has exactly one last number, and what comes before it is a sequence for a smaller total that&#x27;s already counted.">Count by the Last Number</span> | Time: O(target·n), Space: O(target) | Medium |
 | 378 | [📓 Kth Smallest Element in a Sorted Matrix](../leetcode/0378.ipynb) | <span title="Guess a value and count how many numbers are not above it, walking the matrix like a staircase. Halve the range of values.">Binary Search on the Value</span> | Time: O(n log(max - min)), Space: O(1) | Medium |
-| 379 | [Design Phone Directory](https://leetcode.com/problems/design-phone-directory/) | Linked List | Time: O(1), Space: O(n) | Medium |
+| 379 | [📓 Design Phone Directory](../leetcode/0379.ipynb) | <span title="With all the free numbers on a stack, there&#x27;s nothing to search for, and a flag for each number stops it from going out twice.">Stack of Free Numbers</span> | Time: O(1), Space: O(n) | Medium |
 | 380 | [📓 Insert Delete GetRandom O(1)](../leetcode/0380.ipynb) | Hash Map, Array | Time: O(1), Space: O(1) | Medium |
 | 382 | [Linked List Random Node](https://leetcode.com/problems/linked-list-random-node/) | Reservoir Sampling | Time: O(n), Space: O(1) | Medium |
 | 384 | [Shuffle an Array](https://leetcode.com/problems/shuffle-an-array/) | Random, Array | Time: O(n), Space: O(n) | Medium |
@@ -1278,7 +1278,7 @@
 | 354 | [📓 Russian Doll Envelopes](../leetcode/0354.ipynb) | Sorting, Binary Search | Time: O(n log n), Space: O(n) | Hard |
 | 358 | [Rearrange String k Distance Apart](https://leetcode.com/problems/rearrange-string-k-distance-apart/) | Greedy, Heap | Time: O(n log n), Space: O(n) | Hard |
 | 363 | [📓 Max Sum of Rectangle No Larger Than K](../leetcode/0363.ipynb) | Segment Tree, Binary Search | Time: O(n²·m log m), Space: O(m) | Hard |
-| 381 | [Insert Delete GetRandom O(1) - Duplicates allowed](https://leetcode.com/problems/insert-delete-getrandom-o1-duplicates-allowed/) | Hash Map, Array | Time: O(1), Space: O(n) | Hard |
+| 381 | [📓 Insert Delete GetRandom O(1) - Duplicates allowed](../leetcode/0381.ipynb) | <span title="The last copy fills the hole, and since it knows its line in the list of positions, that line is corrected without a search.">Array With a Two-Way Link</span> | Time: O(1), Space: O(n) | Hard |
 | 391 | [Perfect Rectangle](https://leetcode.com/problems/perfect-rectangle/) | Sweep Line | Time: O(n log n), Space: O(n) | Hard |
 | 403 | [📓 Frog Jump](../leetcode/0403.ipynb) | <span title="The stone and the last jump together decide where the frog can go next, so we keep every jump that can land on a stone.">Collect the Jumps That Reach Each Stone</span> | Time: O(n²), Space: O(n²) | Hard |
 | 407 | [📓 Trapping Rain Water II](../leetcode/0407.ipynb) | <span title="Water runs off at the lowest place of the wall around it, so the squares behind that place get their final level first.">Close In From the Lowest Wall</span> | Time: O(m·n·log(m·n)), Space: O(m·n) | Hard |
@@ -1288,7 +1288,7 @@
 | 425 | [📓 Word Squares](../leetcode/0425.ipynb) | Backtracking | Time: O(P·L), Space: O(n·L) | Hard |
 | 428 | [Serialize and Deserialize N-ary Tree](https://leetcode.com/problems/serialize-and-deserialize-n-ary-tree/) | Tree, BFS/DFS | Time: O(n), Space: O(n) | Hard |
 | 431 | [Encode N-ary Tree to Binary Tree](https://leetcode.com/problems/encode-n-ary-tree-to-binary-tree/) | Tree | Time: O(n), Space: O(n) | Hard |
-| 432 | [All O`one Data Structure](https://leetcode.com/problems/all-oone-data-structure/) | Doubly Linked List, Hash Map | Time: O(1), Space: O(n) | Hard |
+| 432 | [📓 All O`one Data Structure](../leetcode/0432.ipynb) | <span title="A count changes only by one, so one swap to the edge of its group keeps every word in order, and the answers stand at the two ends.">Row Sorted Into Groups</span> | Time: O(1), Space: O(n) | Hard |
 | 440 | [K-th Smallest in Lexicographical Order](https://leetcode.com/problems/k-th-smallest-in-lexicographical-order/) | Backtracking | Time: O(n), Space: O(1) | Hard |
 | 446 | [Arithmetic Slices II - Subsequence](https://leetcode.com/problems/arithmetic-slices-ii-subsequence/) | Dynamic Programming | Time: O(n²), Space: O(n²) | Hard |
 | 458 | [Poor Pigs](https://leetcode.com/problems/poor-pigs/) | Math | Time: O(1), Space: O(1) | Hard |
@@ -1317,7 +1317,7 @@
 | 571 | [Find Median Given Frequency of Numbers](https://leetcode.com/problems/find-median-given-frequency-of-numbers/) | SQL | Time: O(n log n), Space: O(n) | Hard |
 | 579 | [Find Cumulative Salary of an Employee](https://leetcode.com/problems/find-cumulative-salary-of-an-employee/) | SQL | – | Hard |
 | 587 | [Erect the Fence](https://leetcode.com/problems/erect-the-fence/) | Geometry | Time: O(n log n), Space: O(n) | Hard |
-| 588 | [Design In-Memory File System](https://leetcode.com/problems/design-in-memory-file-system/) | Hash Map | Time: O(n), Space: O(n) | Hard |
+| 588 | [📓 Design In-Memory File System](../leetcode/0588.ipynb) | <span title="Every directory maps names to the entries inside it, so all four operations are one walk along the path and a small step at the end.">Tree of Names</span> | Time: O(m + klogk), Space: O(n) | Hard |
 | 591 | [Tag Validator](https://leetcode.com/problems/tag-validator/) | Stack | Time: O(n), Space: O(n) | Hard |
 | 600 | [Non-negative Integers without Consecutive Ones](https://leetcode.com/problems/non-negative-integers-without-consecutive-ones/) | Dynamic Programming | Time: O(log n), Space: O(log n) | Hard |
 | 601 | [Human Traffic of Stadium](https://leetcode.com/problems/human-traffic-of-stadium/) | SQL | Time: O(n), Space: O(1) | Hard |
@@ -1328,7 +1328,7 @@
 | 631 | [Design Excel Sum Formula](https://leetcode.com/problems/design-excel-sum-formula/) | Graph, Topological Sort | – | Hard |
 | 632 | [📓 Smallest Range Covering Elements from K Lists](../leetcode/0632.ipynb) | <span title="Only moving the smallest number can shorten the range, and a heap always knows which one that is.">One Number per List, Move the Smallest</span> | Time: O(n log k), Space: O(k) | Hard |
 | 639 | [Decode Ways II](https://leetcode.com/problems/decode-ways-ii/) | Dynamic Programming | Time: O(n), Space: O(1) | Hard |
-| 642 | [Design Search Autocomplete System](https://leetcode.com/problems/design-search-autocomplete-system/) | Trie, String, Heap | Time: O(n), Space: O(n) | Hard |
+| 642 | [📓 Design Search Autocomplete System](../leetcode/0642.ipynb) | <span title="Each node keeps its three hottest sentences, so a letter is one step down, and only the # has to update the lists on one path.">Trie With Top Three</span> | Time: O(1), Space: O(n * m) | Hard |
 | 644 | [Maximum Average Subarray II](https://leetcode.com/problems/maximum-average-subarray-ii/) | Dynamic Programming | Time: O(n log n), Space: O(1) | Hard |
 | 656 | [Coin Path](https://leetcode.com/problems/coin-path/) | Dynamic Programming | Time: O(n²), Space: O(n) | Hard |
 | 660 | [Remove 9](https://leetcode.com/problems/remove-9/) | Math | Time: O(log n), Space: O(1) | Hard |
@@ -1344,7 +1344,7 @@
 | 710 | [Random Pick with Blacklist](https://leetcode.com/problems/random-pick-with-blacklist/) | Array, Hash Map | Time: O(1), Space: O(n) | Hard |
 | 711 | [Number of Distinct Islands II](https://leetcode.com/problems/number-of-distinct-islands-ii/) | DFS, Union-Find | Time: O(n), Space: O(n) | Hard |
 | 715 | [Range Module](https://leetcode.com/problems/range-module/) | Interval | Time: O(n), Space: O(n) | Hard |
-| 716 | [Max Stack](https://leetcode.com/problems/max-stack/) | Stack | Time: O(1), Space: O(n) | Hard |
+| 716 | [📓 Max Stack](../leetcode/0716.ipynb) | <span title="The stack gives the last number and the heap the biggest. What one hands out is noted, and the other drops it when it gets to the top.">Stack, Heap and Tickets</span> | Time: O(log n), Space: O(n) | Hard |
 | 719 | [📓 Find K-th Smallest Pair Distance](../leetcode/0719.ipynb) | <span title="Sort first; binary search for the right boundary; sliding window counts pairs in O(n).">Binary Search, Two Pointer</span> | Time: O(n log n + n log W), Space: O(1) | Hard |
 | 726 | [Number of Atoms](https://leetcode.com/problems/number-of-atoms/) | Hash Map, Stack | Time: O(n), Space: O(n) | Hard |
 | 727 | [📓 Minimum Window Subsequence](../leetcode/0727.ipynb) | Sliding Window, Two Pointer | Time: O(m·n), Space: O(1) | Hard |
@@ -1393,7 +1393,7 @@
 | 882 | [Reachable Nodes In Subdivided Graph](https://leetcode.com/problems/reachable-nodes-in-subdivided-graph/) | Graph, DFS, BFS | Time: O(n²), Space: O(n) | Hard |
 | 887 | [Super Egg Drop](https://leetcode.com/problems/super-egg-drop/) | Dynamic Programming, DP Table | Time: O(n log n), Space: O(n) | Hard |
 | 891 | [Sum of Subsequence Widths](https://leetcode.com/problems/sum-of-subsequence-widths/) | Sorting, Math | Time: O(n log n), Space: O(n) | Hard |
-| 895 | [Maximum Frequency Stack](https://leetcode.com/problems/maximum-frequency-stack/) | Stack, Hash Map | Time: O(1), Space: O(n) | Hard |
+| 895 | [📓 Maximum Frequency Stack](../leetcode/0895.ipynb) | <span title="The n-th copy of a number goes on stack n, so the top of the highest stack is the most frequent number that came last.">One Stack per Count</span> | Time: O(1), Space: O(n) | Hard |
 | 899 | [Orderly Queue](https://leetcode.com/problems/orderly-queue/) | String, Sorting | Time: O(n log n), Space: O(n) | Hard |
 | 902 | [Numbers At Most N Given Digit Set](https://leetcode.com/problems/numbers-at-most-n-given-digit-set/) | Backtracking, DFS | Time: O(n), Space: O(1) | Hard |
 | 903 | [Valid Permutations for DI Sequence](https://leetcode.com/problems/valid-permutations-for-di-sequence/) | DP, Backtracking | Time: O(n²), Space: O(n) | Hard |

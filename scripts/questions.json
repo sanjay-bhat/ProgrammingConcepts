@@ -1083,6 +1083,38 @@
    "why": "As long as a list is open, there could still be a number in it, or only empty lists. We have to look."
   }
  ],
+ "353": [
+  {
+   "before": "There's no food at (0, 1). So",
+   "ask": "The second piece of food belongs at (0, 1). Does the snake eat it now?",
+   "right": "No, it isn't there yet",
+   "wrong": [
+    "Yes, and it gets a point",
+    "Yes, but without a point"
+   ],
+   "why": "A piece of food only shows up when the one before it is eaten. The first piece is still waiting at (1, 2)."
+  },
+  {
+   "before": "The food is at (1, 2)",
+   "ask": "The head arrives at the food. What does the tail do?",
+   "right": "It stays where it is",
+   "wrong": [
+    "It moves up, as always",
+    "It leaves the queue, not the set"
+   ],
+   "why": "The head gets a new square and no square is taken away. That makes the snake one longer."
+  },
+  {
+   "before": "There's no square (-1, 1)",
+   "ask": "The head wants to go to row -1. What does move return?",
+   "right": "-1, the game is over",
+   "wrong": [
+    "2, the score so far",
+    "2, the head stays there"
+   ],
+   "why": "There's no row -1, so the snake hits the wall."
+  }
+ ],
  "366": [
   {
    "before": "The 3 has no children",
@@ -1243,6 +1275,70 @@
     "The box for 4"
    ],
    "why": "Take the 1 off the end, and what's left makes 3."
+  }
+ ],
+ "379": [
+  {
+   "before": "check 2: its flag says that it's free",
+   "ask": "Somebody asks for check(2). Where do we look?",
+   "right": "At the flag of the 2",
+   "wrong": [
+    "Through the stack, one by one",
+    "At the top of the stack"
+   ],
+   "why": "The flag is one look. The stack would have to be searched."
+  },
+  {
+   "before": "check 2: its flag says that it's taken",
+   "ask": "The 2 has just gone out. What did get change, besides the stack?",
+   "right": "The flag of the 2",
+   "wrong": [
+    "Nothing, that's enough",
+    "The flags of all numbers"
+   ],
+   "why": "Without it, check would still say that the 2 is free, and release would ignore it when it comes back."
+  },
+  {
+   "before": "release 2: it was taken",
+   "ask": "Somebody brings the 2 back. What do we look at first?",
+   "right": "Its flag: is it taken?",
+   "wrong": [
+    "Nothing, we just add it",
+    "The top of the stack"
+   ],
+   "why": "If the 2 were free already, it'd be on the stack twice, and two people would get it."
+  }
+ ],
+ "381": [
+  {
+   "before": "insert(1): it goes to position 1",
+   "ask": "There's a 1 in the bag already, and we insert another. What happens?",
+   "right": "It goes in, and we return false",
+   "wrong": [
+    "Nothing goes in, we return false",
+    "It goes in, and we return true"
+   ],
+   "why": "Duplicates are allowed. The return value only says if it's the first copy."
+  },
+  {
+   "before": "getRandom(): we roll a position from 0 to 2",
+   "ask": "The bag holds 1, 1 and 2. What's the chance to draw the 1?",
+   "right": "Two in three",
+   "wrong": [
+    "One in two",
+    "One in three"
+   ],
+   "why": "We draw one of the three positions, not one of the two different values. The 1 is at two of them."
+  },
+  {
+   "before": "The 2 fills the hole",
+   "ask": "The 2 moves from position 2 into the hole at position 1. What else has to change?",
+   "right": "Its position in the map",
+   "wrong": [
+    "Nothing, the row is right",
+    "All the positions behind it"
+   ],
+   "why": "The map still says position 2. A later remove(2) would hit the wrong place."
   }
  ],
  "402": [
@@ -1415,6 +1511,38 @@
     "None, it's the last one"
    ],
    "why": "The rest starts with the node that comes after cur, and cur is the 8. The 4 is already behind the 10."
+  }
+ ],
+ "432": [
+  {
+   "before": "getMinKey(): the last word of the row is hello",
+   "ask": "There's only one word, with a count of 2. What does getMinKey return?",
+   "right": "hello, the same word",
+   "wrong": [
+    "An empty string",
+    "Nothing, 2 isn't a minimum"
+   ],
+   "why": "The only word has the highest and the lowest count at the same time."
+  },
+  {
+   "before": "inc(leet): it's a new word",
+   "ask": "A new word comes in. Where in the row does it go?",
+   "right": "To the end",
+   "wrong": [
+    "To the front",
+    "Behind hello, by the alphabet"
+   ],
+   "why": "No count is lower than that of a new word, and the row is sorted by count, highest first."
+  },
+  {
+   "before": "getMinKey(): the last word of the row is leet",
+   "ask": "Now there are two words. How do we find the one with the lowest count?",
+   "right": "Look at the end of the row",
+   "wrong": [
+    "Compare the counts of all words",
+    "Remember the lowest one so far"
+   ],
+   "why": "The row is always sorted, so there's nothing to compare."
   }
  ],
  "437": [
@@ -2083,6 +2211,38 @@
    "why": "Delete the t and use the answer for \"sea\" and \"ea\". Replacing isn't allowed here."
   }
  ],
+ "588": [
+  {
+   "before": "mkdir(/a/b/c): there's no a",
+   "ask": "mkdir gets /a/b/c, but there isn't even an a. What happens?",
+   "right": "We make a, then b, then c",
+   "wrong": [
+    "Nothing, a has to exist first",
+    "Only c is made"
+   ],
+   "why": "mkdir also makes all the directories that are missing on the way."
+  },
+  {
+   "before": "ls(/): we return the names",
+   "ask": "Now there are a, b, c and d. What does ls of the root return?",
+   "right": "Only a",
+   "wrong": [
+    "a, b, c and d",
+    "The whole path, /a/b/c/d"
+   ],
+   "why": "ls shows what's directly inside. The others are further down."
+  },
+  {
+   "before": "readContentFromFile(/a/b/c/d): we go",
+   "ask": "How do we find the file with the path /a/b/c/d?",
+   "right": "Follow the names from the root",
+   "wrong": [
+    "Search through all the files",
+    "Look up the whole path at once"
+   ],
+   "why": "Each entry only knows the names inside it. So we go down one name at a time."
+  }
+ ],
  "622": [
   {
    "before": "enQueue(4): all the slots",
@@ -2199,6 +2359,38 @@
     "Nowhere, no slot is empty"
    ],
    "why": "One step back from slot 2 is slot 1. The old 2 is still written there, but it doesn't count any more."
+  }
+ ],
+ "642": [
+  {
+   "before": "The user types i.",
+   "ask": "The user types i. The sentences iroman and \"i love leetcode\" are tied with 2. Which one is shown?",
+   "right": "i love leetcode, a space comes first",
+   "wrong": [
+    "iroman, because it's shorter",
+    "Both of them, as third and fourth"
+   ],
+   "why": "A tie is broken by ASCII order, and a space comes before all the letters. And there are at most three."
+  },
+  {
+   "before": "The user types a.",
+   "ask": "Nothing stored begins with \"i a\". What do we do?",
+   "right": "Return an empty list, remember the letters",
+   "wrong": [
+    "Go back to the root and look for a",
+    "Forget what was typed so far"
+   ],
+   "why": "The whole text has to match. And we need all the letters when the # comes."
+  },
+  {
+   "before": "The # ends the sentence.",
+   "ask": "Now the # comes. Which lists can change?",
+   "right": "Only those on the path of this sentence",
+   "wrong": [
+    "All the lists in the trie",
+    "Only the list at the last letter"
+   ],
+   "why": "Only this sentence gets a higher count, and it's only in the lists on its own path."
   }
  ],
  "658": [
@@ -2469,6 +2661,38 @@
     "Neither, 4 is too expensive"
    ],
    "why": "5 minus 4 is 1, and that's more than minus 1. With the first sale behind us, a new share is the better start."
+  }
+ ],
+ "716": [
+  {
+   "before": "popMax(): the heap hands out 5.",
+   "ask": "There are two 5s, with tickets 0 and 2. Which one does popMax take?",
+   "right": "Ticket 2, it came last",
+   "wrong": [
+    "Ticket 0, it was there first",
+    "Both of them"
+   ],
+   "why": "If the maximum is there twice, the one closest to the top of the stack goes."
+  },
+  {
+   "before": "peekMax(): the 5 is on top",
+   "ask": "One 5 was taken. What does peekMax say now?",
+   "right": "5, there's another one",
+   "wrong": [
+    "1, the 5 is gone",
+    "Nothing, the heap is empty"
+   ],
+   "why": "Only ticket 2 is gone. The first 5 is still in the stack and in the heap."
+  },
+  {
+   "before": "pop(): the stack hands out 1.",
+   "ask": "Now pop takes the 1 from the stack. What about the 1 in the heap?",
+   "right": "Note its ticket, and leave it there",
+   "wrong": [
+    "Search the heap and take it out",
+    "Build a new heap without it"
+   ],
+   "why": "It does no harm further down. It's thrown away when it gets to the top."
   }
  ],
  "718": [
@@ -3027,6 +3251,38 @@
     "More than two groups at the end"
    ],
    "why": "Everybody in a group was forced into it, so such a pair can't be pulled apart."
+  }
+ ],
+ "895": [
+  {
+   "before": "push(5): it's the second copy",
+   "ask": "A second 5 comes in. Where does it go, and what about the first one?",
+   "right": "On stack 2, the first one stays",
+   "wrong": [
+    "On stack 1, on top of the 7",
+    "On stack 2, and the first one moves along"
+   ],
+   "why": "Each copy gets its own place. If the second 5 goes away, the first one is still where it was."
+  },
+  {
+   "before": "pop(): we take the 7",
+   "ask": "Now 5 and 7 are there twice each. Which one goes?",
+   "right": "7, on top of stack 2",
+   "wrong": [
+    "5, it was there first",
+    "4, on top of stack 1"
+   ],
+   "why": "Both have the highest count, and the second 7 came after the second 5."
+  },
+  {
+   "before": "pop(): we take the 4",
+   "ask": "Only stack 1 is left, with 5, 7 and 4. What does the last pop return?",
+   "right": "4",
+   "wrong": [
+    "5, because it was there most often",
+    "7"
+   ],
+   "why": "Now each number is there once. It's a tie, so the one on top goes."
   }
  ],
  "901": [

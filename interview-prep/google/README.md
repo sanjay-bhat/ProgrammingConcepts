@@ -354,8 +354,8 @@ Compiled from the [2024 Google Interview Questions thread](https://leetcode.com/
 | 355 | Design Twitter | Medium | ✅ |
 | 380 | Insert Delete GetRandom O(1) | Medium | ✅ |
 | 460 | LFU Cache | Hard | ✅ |
-| 588 | Design In-Memory File System | Hard | ❌ |
-| 642 | Design Search Autocomplete System | Hard | ❌ |
+| 588 | Design In-Memory File System | Hard | ✅ |
+| 642 | Design Search Autocomplete System | Hard | ✅ |
 | 706 | Design HashMap | Easy | ❌ |
 | 707 | Design Linked List | Medium | ✅ |
 | 729 | My Calendar I | Medium | ✅ |
@@ -429,7 +429,7 @@ Compiled from the [2024 Google Interview Questions thread](https://leetcode.com/
 | Heaps & Priority Queues | 12 | 12 |
 | Binary Search | 25 | 25 |
 | Bit Manipulation | 14 | 13 |
-| Design & Data Structures | 16 | 12 |
+| Design & Data Structures | 16 | 14 |
 | Stack & Monotonic Stack | 9 | 8 |
 | Math | 15 | 11 |
 | Sorting | 6 | 4 |

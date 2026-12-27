@@ -1115,6 +1115,28 @@
    "why": "At 12, it also catches [10, 16]. At 7 or 8, it wouldn't."
   }
  ],
+ "454": [
+  {
+   "before": "2 plus minus 2 is 0",
+   "ask": "The sum is 0 again, just as it was for 1 and minus 1. What goes into the map?",
+   "right": "The tally for 0 goes up",
+   "wrong": [
+    "Nothing, 0 is there already",
+    "Both pairs, as a list"
+   ],
+   "why": "They're two different ways to make 0, and all we need later is how many there are."
+  },
+  {
+   "before": "Minus 1 plus 0 is minus 1",
+   "ask": "This pair adds up to minus 1. Which sum do we look up in the map?",
+   "right": "1, the opposite",
+   "wrong": [
+    "Minus 1, the same sum",
+    "0, the target itself"
+   ],
+   "why": "The four numbers have to add up to 0, so the other pair has to cancel this one out."
+  }
+ ],
  "456": [
   {
    "before": "2 is larger than 0, and stands before it",
@@ -1177,6 +1199,60 @@
     "Yes: equal is good enough"
    ],
    "why": "It has to be strictly larger. That's why the largest number ends up with -1."
+  }
+ ],
+ "523": [
+  {
+   "before": "Remainder 5 is new",
+   "ask": "After 23, the remainder is 5. What's worth writing down about it?",
+   "right": "Its position, for when it returns",
+   "wrong": [
+    "The total, for adding up later",
+    "Only that it has come up"
+   ],
+   "why": "A piece needs two numbers or more, so we have to know how far apart two equal remainders are."
+  },
+  {
+   "before": "Remainder 5 came up before",
+   "ask": "The remainder is 5 again, just as it was after 23. What does that say about 2 and 4?",
+   "right": "They add up to a multiple of 6",
+   "wrong": [
+    "They leave remainder 5 as well",
+    "One of them divides by 6"
+   ],
+   "why": "The total left remainder 5 and came back to it, so what was added since is a multiple of 6."
+  }
+ ],
+ "525": [
+  {
+   "before": "The balance was 0 before",
+   "ask": "The balance is 0 again, as it was at the start. What does that say about the numbers since then?",
+   "right": "They hold as many 1s as 0s",
+   "wrong": [
+    "They hold only 0s",
+    "They hold more 1s than 0s"
+   ],
+   "why": "Each 1 went up and each 0 went down. To get back to the same height, you need as many of each."
+  },
+  {
+   "before": "The balance was 3 before",
+   "ask": "The balance is 3 again, and it was 3 at position 4. Which position should the map keep?",
+   "right": "Position 4, the first one",
+   "wrong": [
+    "Position 6, the latest one",
+    "Both, to be on the safe side"
+   ],
+   "why": "The first position gives the longest piece, now and for every later visit."
+  },
+  {
+   "before": "The balance was 1 before",
+   "ask": "The balance is 1 now, and it was 1 at position 2. We're at position 8. How long is the piece?",
+   "right": "6 numbers",
+   "wrong": [
+    "7 numbers",
+    "8 numbers"
+   ],
+   "why": "It starts after position 2, so it's 8 minus 2, with no plus 1."
   }
  ],
  "542": [
@@ -1263,6 +1339,28 @@
     "It works just as well, only slower"
    ],
    "why": "A window needs \"longer means more\". Negative numbers break that."
+  }
+ ],
+ "658": [
+  {
+   "before": "Try the start in the middle, position 1",
+   "ask": "The window can begin at position 0, 1 or 2. Where do we look first?",
+   "right": "At start 1, in the middle",
+   "wrong": [
+    "At the number closest to x",
+    "At start 0, then step by step"
+   ],
+   "why": "We search for the start itself. One question in the middle rules out half of the starts."
+  },
+  {
+   "before": "The one we'd gain isn't closer",
+   "ask": "Pushing the window right would lose a 1 and gain the 5. x is minus 1. Should we push it?",
+   "right": "No, 5 is further away",
+   "wrong": [
+    "Yes, 5 is the larger number",
+    "Yes, to see what comes next"
+   ],
+   "why": "The 1 is 2 away from x, and the 5 is 6 away. So we'd get worse, and starts further right would be worse still."
   }
  ],
  "662": [
@@ -1587,6 +1685,38 @@
    "why": "Eating slower never takes less time."
   }
  ],
+ "881": [
+  {
+   "before": "That's too heavy",
+   "ask": "The 3 and the 1 weigh 4 together, and the limit is 3. What now?",
+   "right": "The 3 goes alone",
+   "wrong": [
+    "Try the 3 with a 2",
+    "The 1 goes alone"
+   ],
+   "why": "The 1 was the lightest. If that doesn't fit, a 2 doesn't fit either."
+  },
+  {
+   "before": "That's within the limit",
+   "ask": "The 2 and the 1 weigh 3 together. Should the 1 take the second seat?",
+   "right": "Yes, nobody loses by that",
+   "wrong": [
+    "No, save it for later",
+    "No, the two 2s should share"
+   ],
+   "why": "Everyone who's left is no heavier than this 2, so whoever fits here also fits with them."
+  },
+  {
+   "before": "The 2 takes the last boat",
+   "ask": "One person is left in the middle, with no partner. What happens?",
+   "right": "They get a boat of their own",
+   "wrong": [
+    "The loop ends without them",
+    "They join the first boat"
+   ],
+   "why": "That's why the loop runs as long as light is less than or equal to heavy."
+  }
+ ],
  "886": [
   {
    "before": "1 has an enemy already",
@@ -1757,6 +1887,38 @@
     "It's fine, the 7 has a parent"
    ],
    "why": "The last level may only have gaps at its right end. This one is in front of a node."
+  }
+ ],
+ "986": [
+  {
+   "before": "The one from 0 to 2 ends first",
+   "ask": "0 to 2 and 1 to 5 have been compared. What do we do next?",
+   "right": "Drop 0 to 2, it ends first",
+   "wrong": [
+    "Drop 1 to 5, it starts later",
+    "Drop both, they've been compared"
+   ],
+   "why": "Everything else in the second list starts after 5, so 0 to 2 is finished. 1 to 5 may still meet others."
+  },
+  {
+   "before": "So both of them cover the single point 5",
+   "ask": "The later start is 5, and the earlier end is 5. Do they have anything in common?",
+   "right": "Yes, the point 5",
+   "wrong": [
+    "No, they only touch",
+    "Yes, from 1 to 10"
+   ],
+   "why": "Both ends belong to the intervals, so touching is enough."
+  },
+  {
+   "before": "The one from 8 to 12 ends first",
+   "ask": "13 to 23 and 8 to 12 have nothing in common. Which one goes?",
+   "right": "8 to 12, it ends first",
+   "wrong": [
+    "13 to 23, it starts later",
+    "Both, there's a gap"
+   ],
+   "why": "It's the same rule with and without an overlap: the one that ends first can't meet anything else."
   }
  ],
  "992": [
@@ -1973,6 +2135,60 @@
     "If one pair contains another"
    ],
    "why": "Whatever is still open at the end is never closed. Counts alone don't tell you which one."
+  }
+ ],
+ "1268": [
+  {
+   "before": "5 words begin with m",
+   "ask": "All five words begin with m. Which three do we suggest?",
+   "right": "The first three of the range",
+   "wrong": [
+    "The three shortest ones",
+    "The last three of the range"
+   ],
+   "why": "The range is sorted, so its first three are the first in alphabetical order."
+  },
+  {
+   "before": "Mobile has a b there",
+   "ask": "Now the u is typed. What happens to mobile, which has a b in that place?",
+   "right": "It drops out for good",
+   "wrong": [
+    "It moves to the end",
+    "It's skipped for this letter only"
+   ],
+   "why": "It doesn't begin with mou, so it can't begin with anything longer that starts with mou."
+  },
+  {
+   "before": "Only mouse and mousepad are left",
+   "ask": "Three words have dropped out at the start. What do we suggest now?",
+   "right": "The two that are left",
+   "wrong": [
+    "Three, with the closest one",
+    "Nothing, three are needed"
+   ],
+   "why": "It's up to three suggestions. If only two match, it's two."
+  }
+ ],
+ "1288": [
+  {
+   "before": "It ends at 8",
+   "ask": "[2, 8] starts inside [1, 4]. Does it stay?",
+   "right": "Yes, it reaches further",
+   "wrong": [
+    "No, the two overlap",
+    "No, [1, 4] starts earlier"
+   ],
+   "why": "Overlapping isn't covering. No earlier interval gets as far as 8."
+  },
+  {
+   "before": "It ends at 6",
+   "ask": "[3, 6] is next, and the furthest end so far is 8. What about it?",
+   "right": "It's covered by [2, 8]",
+   "wrong": [
+    "It stays, 6 is past 4",
+    "It gets merged with [2, 8]"
+   ],
+   "why": "The interval that reaches 8 has started already, so it contains [3, 6] completely."
   }
  ],
  "1293": [

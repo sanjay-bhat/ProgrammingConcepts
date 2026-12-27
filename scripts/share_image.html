@@ -1,0 +1,38 @@
+<!doctype html>
+<!--
+  The picture people see when a link to the site is shared: assets/share.png, 1200 x 630.
+  It holds no counts, so it doesn't go stale. After changing it, from the repo's root:
+
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars \
+    --virtual-time-budget=5000 --window-size=1200,630 --screenshot=assets/share.png scripts/share_image.html
+-->
+<html lang="en"><head><meta charset="utf-8">
+<title>Share picture</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,750&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@700&display=block">
+<style>
+* { box-sizing: border-box; margin: 0; }
+body { width: 1200px; height: 630px; overflow: hidden; background: #edf2f5; color: #13212b;
+  display: grid; grid-template-columns: 1fr 500px; align-items: center; gap: 40px; padding: 0 64px;
+  font-family: "IBM Plex Sans", system-ui, sans-serif; }
+.brand { font: 700 34px "JetBrains Mono", monospace; color: #df5a12; }
+h1 { font: 750 84px/1 "Bricolage Grotesque", system-ui, sans-serif; letter-spacing: -.012em; margin: 26px 0 28px; }
+p { font-size: 33px; line-height: 1.35; color: #45596a; }
+.grid { display: grid; grid-template-columns: repeat(5, 88px); gap: 12px; justify-content: end; }
+.grid i { height: 88px; border-radius: 14px; border: 3px solid; display: grid; place-items: center;
+  font: 700 36px "JetBrains Mono", monospace; font-style: normal; }
+.w { background: #dde7ee; border-color: #c6d2dc !important; color: #9fb0bd; }
+.a { background: #d4f5d4; border-color: #2f9e58 !important; color: #1f7a41; }
+.b { background: #ffd9e6; border-color: #d6538a !important; color: #a92f63; }
+.c { background: #d4e8f5; border-color: #2f7e9e !important; color: #1f617c; }
+.now { outline: 7px solid #df5a12; outline-offset: 4px; }
+</style></head><body>
+<div><div class="brand">DS+Algo</div>
+<h1>LeetCode, one step at a time</h1>
+<p>Plain-language solutions in C#, Python, Go and Rust</p></div>
+<div class="grid">
+<i class="a">1</i><i class="a">1</i><i class="w">0</i><i class="w">0</i><i class="b">2</i>
+<i class="a">1</i><i class="w">0</i><i class="w">0</i><i class="b">2</i><i class="b">2</i>
+<i class="w">0</i><i class="w">0</i><i class="w">0</i><i class="w">0</i><i class="w">0</i>
+<i class="w">0</i><i class="c">3</i><i class="c now">3</i><i class="w">0</i><i class="w">0</i>
+<i class="c">3</i><i class="c">3</i><i class="w">0</i><i class="w">0</i><i class="w">0</i>
+</div></body></html>

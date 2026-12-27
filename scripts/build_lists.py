@@ -5,8 +5,8 @@
 
 The problems (number, title, solved, level, complexity, category) live in tracker.html, in `const P`.
 What an approach means (the tooltips) lives in scripts/approaches.json: {"number": [name, explanation]}.
-After adding a notebook or a walkthrough, edit those two and run this. It writes README.md,
-leetcode/README.md, the four files in lists/, the ticks and totals in interview-prep/google/README.md,
+After adding a notebook or a walkthrough, edit those two and run this. It writes the counts in
+README.md, leetcode/README.md, the four files in lists/, the ticks and totals in interview-prep/google/README.md,
 problems.json (what problem.html knows about each problem) and the list of walkthroughs in tracker.html.
 """
 import argparse
@@ -15,19 +15,14 @@ import json
 import os
 import re
 import sys
-from urllib.parse import quote
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FIELD = r'"((?:[^"\\]|\\.)*)"'
 ROW = re.compile(rf'\{{c:{FIELD},n:(\d+),t:{FIELD},s:(true|false),d:{FIELD},tc:{FIELD},sc:{FIELD},ds:{FIELD}\}}')
 
-# The short names of the tracker, slowest-growing first, with the colour each one has in the README
-COMPLEXITY = {
-    '1': ('O(1)', '166534'), 'logn': ('O(log n)', '0e7490'), 'n': ('O(n)', '1d4ed8'),
-    'nlogn': ('O(n log n)', '6d28d9'), 'n2': ('O(n²)', 'c2410c'), 'n3': ('O(n³)', '9f1239'),
-    'exp': ('O(2^n)', '7c2d12'),
-}
-LEVEL = {'easy': ('Easy', '166534'), 'medium': ('Medium', 'a16207'), 'hard': ('Hard', '991b1b')}
+# The short names of the tracker, slowest-growing first
+COMPLEXITY = {'1': 'O(1)', 'logn': 'O(log n)', 'n': 'O(n)', 'nlogn': 'O(n log n)', 'n2': 'O(n²)', 'n3': 'O(n³)', 'exp': 'O(2^n)'}
+LEVEL = {'easy': 'Easy', 'medium': 'Medium', 'hard': 'Hard'}
 
 
 def read(path):
@@ -99,7 +94,7 @@ def approach(r, notes):
 
 
 def complexity(key):
-    return COMPLEXITY[key][0] if key in COMPLEXITY else f'O({key})' if key else '–'
+    return COMPLEXITY[key] if key in COMPLEXITY else f'O({key})' if key else '–'
 
 
 def cost(r):
@@ -108,52 +103,26 @@ def cost(r):
     return f"Time: {complexity(r['time'])}, Space: {complexity(r['space'])}".replace('|', '\\|')
 
 
-def badge(text, colour):
-    label = quote(text.replace('-', '--').replace('_', '__').replace(' ', '_'), safe='')
-    return f'![{text}](https://img.shields.io/badge/{label}-{colour}?style=flat-square)'.replace('|', '\\|')
-
-
-def colour(key):
-    if key in COMPLEXITY:
-        return COMPLEXITY[key][1]
-    if re.search(r'\^[a-zA-Z(]|!', key):
-        return COMPLEXITY['exp'][1]
-    if re.fullmatch(r'log[^·+]*', key):
-        return COMPLEXITY['logn'][1]
-    if '²' in key or '³' in key or '^' in key:
-        return COMPLEXITY['n2'][1]
-    return COMPLEXITY['nlogn'][1] if 'log' in key else COMPLEXITY['n'][1]
-
-
 HEAD = '| # | Problem | Approach | Complexity | Level |\n|:---:|---|---|---|---|\n'
 
 
 def table(rows, folder, notes):
     return HEAD + ''.join(
-        f"| {r['n']} | {link(r, folder)} | {approach(r, notes)} | {cost(r)} | {LEVEL[r['level']][0]} |\n" for r in rows)
+        f"| {r['n']} | {link(r, folder)} | {approach(r, notes)} | {cost(r)} | {LEVEL[r['level']]} |\n" for r in rows)
 
 
 def sections(groups, folder, notes):
     return '\n'.join(f'## {name}\n\n{table(rows, folder, notes)}' for name, rows in groups if rows)
 
 
-def readme(rows, notes):
-    """The front page: its own introduction, then every problem, with badges on the solved ones."""
-    old = read('README.md')
-    start = old.index('| # | Problem |')
-    solved = sum(r['solved'] for r in rows)
-    intro = re.sub(r'^> 📓 marks the \d+ problems.*$',
-                   f'> 📓 marks the {solved} problems with a **solution notebook**. The other titles link to the problem on LeetCode.',
-                   old[:start], flags=re.M)
-    lines = []
-    for r in rows:
-        if r['solved'] and r['time']:
-            price = ' · '.join(badge(complexity(k), colour(k)) for k in (r['time'], r['space']) if k)
-        else:
-            price = cost(r)
-        level = badge(*LEVEL[r['level']]) if r['solved'] else LEVEL[r['level']][0]
-        lines.append(f"| {r['n']} | {link(r, 'leetcode/')} | {approach(r, notes)} | {price} | {level} |\n")
-    return intro + '| # | Problem | Approach | Complexity | Level |\n|:---:|---|---|:---:|:---:|\n' + ''.join(lines)
+def readme(rows, walks):
+    """The front page is written by hand; only its two counts are filled in."""
+    text = read('README.md')
+    for count, words in ((sum(r['solved'] for r in rows), 'LeetCode problems'), (len(walks), 'of them')):
+        text, found = re.subn(rf'\*\*\d+ {words}\*\*', f'**{count} {words}**', text)
+        if found != 1:
+            sys.exit(f'README.md: expected **<number> {words}** once, found it {found} times')
+    return text
 
 
 def google(rows):
@@ -201,14 +170,14 @@ def build(rows):
     notes = json.loads(read('scripts/approaches.json'))
     rows = sorted(rows, key=lambda r: r['n'])
     by_category = [(c, [r for r in rows if r['category'] == c]) for c in sorted({r['category'] for r in rows})]
-    by_level = [(name, [r for r in rows if r['level'] == k]) for k, (name, _) in LEVEL.items()]
-    by_time = [(f'{label} time', [r for r in rows if r['time'] == k]) for k, (label, _) in COMPLEXITY.items()]
+    by_level = [(name, [r for r in rows if r['level'] == k]) for k, name in LEVEL.items()]
+    by_time = [(f'{label} time', [r for r in rows if r['time'] == k]) for k, label in COMPLEXITY.items()]
     by_time += [('More than one size, or another formula', [r for r in rows if r['time'] and r['time'] not in COMPLEXITY]),
                 ('Not worked out yet', [r for r in rows if not r['time']])]
     up = '../leetcode/'
     walks = walkthroughs()
     return {
-        'README.md': readme(rows, notes),
+        'README.md': readme(rows, walks),
         'leetcode/README.md': '# Problems by category\n\n' + sections(by_category, '', notes),
         'lists/README.md': '# Problems by category\n\n' + sections(by_category, up, notes),
         'lists/all-problems.md': '# All problems, by number\n\n' + table(rows, up, notes),

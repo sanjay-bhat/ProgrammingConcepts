@@ -238,6 +238,15 @@ def write_index(out_dir):
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>LeetCode Walkthroughs</title>
 <meta name="description" content="{len(rows)} LeetCode problems you can play, pause and step through, each with a harder example.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DS+Algo">
+<meta property="og:title" content="LeetCode Walkthroughs">
+<meta property="og:description" content="{len(rows)} LeetCode problems you can play, pause and step through, each with a harder example.">
+<meta property="og:image" content="https://sanjay-bhat.github.io/ProgrammingConcepts/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A grid with three islands, being counted one square at a time">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root{{--bg:#edf2f5;--card:#fff;--ink:#13212b;--muted:#566875;--line:#cfd9e1;--accent:#df5a12}}
 @media (prefers-color-scheme:dark){{:root{{--bg:#0d1820;--card:#13232d;--ink:#e5edf2;--muted:#93a5b2;--line:#263d4b;--accent:#ff7b34;color-scheme:dark}}}}

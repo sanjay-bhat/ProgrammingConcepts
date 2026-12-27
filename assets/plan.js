@@ -19,7 +19,7 @@ async function load() {
   const [plans, facts] = await Promise.all([get('plans.json'), get('problems.json')]);
   const weeks = plans[chosen], all = weeks.flatMap(w => w.p);
   const about = new Map(facts.map(f => [f.n, f]));
-  const page = n => `problem.html?n=${n}&plan=${chosen}`;
+  const page = n => `problems/${about.get(n).u.split('/').at(-2)}.html?plan=${chosen}`;
   const counts = [];
 
   function count() {

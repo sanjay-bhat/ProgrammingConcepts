@@ -16,7 +16,7 @@ function draw() {
     const f = about.get(e.n);
     return make('li', {},
       make('span', { className: 'n', textContent: e.n }),
-      make('a', { className: 't', href: `problem.html?n=${e.n}`, textContent: f.t }),
+      make('a', { className: 't', href: `problems/${f.u.split('/').at(-2)}.html`, textContent: f.t }),
       make('span', { className: `d ${f.d}`, textContent: f.d[0].toUpperCase() + f.d.slice(1) }),
       make('span', { className: `m ${e.m}`, textContent: Progress.MARKS[e.m] }),
       make('span', { className: 'w', textContent: e.due > day ? Progress.when(e.due, day) : e.due === day ? 'today' : `${day - e.due} ${day - e.due === 1 ? 'day' : 'days'} late` }));

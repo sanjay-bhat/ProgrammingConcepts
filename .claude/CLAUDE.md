@@ -75,13 +75,16 @@ the counts in `README.md`, `leetcode/README.md`, `lists/*.md` or the ticks in `i
 python3 scripts/build_lists.py            # after editing tracker.html or scripts/approaches.json
 python3 scripts/check_rust.py 200         # the Rust cell compiles (C# and Go are compiled on GitHub)
 python3 scripts/check_site.py --offline   # pages, walkthrough index, links
-node scripts/check_reader.mjs             # problem.html finds every part of the notebook
+python3 scripts/build_pages.py            # every notebook becomes a web page (into problems/, not committed)
 ```
 
-`problem.html?n=200` shows a notebook on the site. It finds the parts by their headings and turns the
+`problems/number-of-islands.html` shows `0200.ipynb` on the site. The pages are built when the site is published;
+run `build_pages.py` first to see them locally. It finds the parts by their headings and turns the
 newbie section into hints: the question is always visible, each `###` after it is one hint. So keep
 the headings `### What the question is actually asking` and `### The one idea you need: ...`, and
-don't put the idea into the question's part. Its script is `assets/problem.js`; `problems.json` is generated.
+don't put the idea into the question's part. The first sentences of the question become the text in search results.
+The frame is `scripts/problem_page.html`, its script `assets/problem.js`; `problems.json` is generated. Notebook text
+goes through `scripts/markdown_lite.py`, which knows only the Markdown the notebooks use and shows the rest as plain text.
 
 `plan.html` shows the 4- and 8-week study plans. Their problems are chosen by hand in `plans.json`; every one must be solved.
 

@@ -26,6 +26,10 @@ jobs:
       - name: Pattern guides match their source, and their code works
         run: python3 scripts/build_patterns.py --check
 
+      # Also finds notebooks with a missing part or a heading the page doesn't recognise
+      - name: Every notebook becomes a page
+        run: python3 scripts/build_pages.py
+
       - name: Pages, walkthroughs and links
         run: python3 scripts/check_site.py --offline
 
@@ -40,15 +44,12 @@ jobs:
           "
           node --check /tmp/tracker.js
           node --check assets/problem.js
+          node --check assets/goto.js
           node --check assets/plan.js
           node --check assets/review.js
 
       - name: The review schedule and saved copies work
         run: node scripts/check_progress.cjs
-
-      # problem.html finds each part of a notebook by its heading
-      - name: The problem page can show every notebook
-        run: node scripts/check_reader.mjs
 
   audit:
     name: Audit changed notebooks

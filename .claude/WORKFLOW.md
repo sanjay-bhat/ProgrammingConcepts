@@ -13,7 +13,7 @@ What a notebook must contain is in [CLAUDE.md](CLAUDE.md). This is the order of 
    describe the approach in `scripts/approaches.json`. Then run `python3 scripts/build_lists.py`,
    which rewrites all the lists.
 5. **Check it:** `python3 scripts/audit_notebooks.py --list`, `python3 scripts/check_rust.py NNNN`,
-   `python3 scripts/check_site.py --offline` and `node scripts/check_reader.mjs`.
+   `python3 scripts/check_site.py --offline` and `python3 scripts/build_pages.py`.
 6. **Open one pull request.** GitHub compiles the C#, Go and Rust of every notebook and checks the
    lists, pages and links.
 

@@ -3,9 +3,11 @@
     python3 scripts/check_site.py            # everything
     python3 scripts/check_site.py --offline  # without downloading the CDN scripts
 
-The home page (tracker.html), problem.html, plan.html, review.html, the pattern guides and every walkthrough:
+The home page (tracker.html), problem.html, plan.html, review.html, the pattern guides, every walkthrough,
+and the problem pages if scripts/build_pages.py has made them:
   - have a Content-Security-Policy and a viewport, and external links carry rel="noopener"
   - have the tags for a link preview, with a picture that exists and gets published
+  - link only to pages and files of this site that exist
   - load scripts and stylesheets from elsewhere only with an integrity hash, and the hash matches the real file
 Every walkthrough is in the index and has a notebook that links to it, and the other way round.
 Every relative link in the Markdown files leads to a file.
@@ -59,6 +61,10 @@ def check_page(path, hashes):
             yield f'{url} is loaded without integrity and crossorigin'
         elif hashes.setdefault(url, mark[1]) != mark[1]:
             yield f'{url} has another integrity hash than on other pages'
+    if os.path.isdir(os.path.join(ROOT, 'problems')):
+        for to in re.findall(r'<(?:a|img)\b[^>]*?(?:href|src)="([^"#?$]+)', src):
+            if not re.match(r'[a-z]+:', to) and not os.path.exists(os.path.join(ROOT, os.path.dirname(path), to)):
+                yield f'broken link: {to}'
     for tag in re.findall(r'<a\b[^>]*target="_blank"[^>]*>', src):
         if 'noopener' not in tag:
             yield f'a link opens a new tab without rel="noopener": {tag[:90]}'
@@ -109,7 +115,7 @@ def main():
     offline = ap.parse_args().offline
 
     faults, hashes = [], {}
-    pages = ['tracker.html', 'problem.html', 'plan.html', 'review.html'] + sorted(os.path.relpath(p, ROOT) for g in ('patterns/*.html', 'walkthroughs/[0-9]*.html') for p in glob.glob(os.path.join(ROOT, g)))
+    pages = ['tracker.html', 'problem.html', 'plan.html', 'review.html'] + sorted(os.path.relpath(p, ROOT) for g in ('patterns/*.html', 'problems/[a-z0-9]*.html', 'walkthroughs/[0-9]*.html') for p in glob.glob(os.path.join(ROOT, g)))
     for path in pages:
         faults += [(path, f) for f in check_page(path, hashes)]
     if not hashes:

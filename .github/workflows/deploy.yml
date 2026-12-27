@@ -12,7 +12,13 @@ on:
       - review.html
       - patterns/**
       - patterns.json
+      - leetcode/*.ipynb
+      - scripts/build_pages.py
+      - scripts/build_lists.py
+      - scripts/markdown_lite.py
+      - scripts/problem_page.html
       - assets/problem.js
+      - assets/goto.js
       - assets/progress.js
       - assets/review.js
       - assets/plan.js
@@ -49,10 +55,10 @@ jobs:
           cp tracker.html _site/index.html
           cp tracker.html _site/tracker.html
 
-          # The page of one problem, the study plans, the reader's own marks, and the picture shown with shared links
+          # Old links to a problem, the study plans, the reader's own marks, and the picture shown with shared links
           cp problem.html problems.json plan.html plans.json review.html patterns.json _site/
           mkdir -p _site/assets
-          cp assets/problem.js assets/plan.js assets/progress.js assets/review.js assets/share.png _site/assets/
+          cp assets/problem.js assets/goto.js assets/plan.js assets/progress.js assets/review.js assets/share.png _site/assets/
 
           # Pattern guides (scripts/build_patterns.py)
           cp -R patterns _site/patterns
@@ -60,8 +66,8 @@ jobs:
           # Interactive walkthrough pages (scripts/motion_build.py)
           cp -R walkthroughs _site/walkthroughs
 
-          # robots.txt
-          printf "User-agent: *\nAllow: /\n" > _site/robots.txt
+          # A page for every problem, from its notebook, and sitemap.xml
+          python3 scripts/build_pages.py _site
 
           # Prevent Jekyll processing
           touch _site/.nojekyll

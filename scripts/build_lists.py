@@ -7,7 +7,7 @@ The problems (number, title, solved, level, complexity, category) live in tracke
 What an approach means (the tooltips) lives in scripts/approaches.json: {"number": [name, explanation]}.
 After adding a notebook or a walkthrough, edit those two and run this. It writes the counts in
 README.md, leetcode/README.md, the four files in lists/, the ticks and totals in interview-prep/google/README.md,
-problems.json (what problem.html knows about each problem) and the list of walkthroughs in tracker.html.
+problems.json (what the site knows about each problem) and the list of walkthroughs in tracker.html.
 """
 import argparse
 import html

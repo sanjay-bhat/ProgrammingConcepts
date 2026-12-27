@@ -88,11 +88,11 @@ Compiled from the [2024 Google Interview Questions thread](https://leetcode.com/
 | 242 | Valid Anagram | Easy | ✅ |
 | 336 | Palindrome Pairs | Hard | ✅ |
 | 340 | Longest Substring with At Most K Distinct Characters | Medium | ✅ |
-| 388 | Longest Absolute File Path | Medium | ❌ |
+| 388 | Longest Absolute File Path | Medium | ✅ |
 | 408 | Valid Word Abbreviation | Easy | ❌ |
 | 424 | Longest Repeating Character Replacement | Medium | ✅ |
 | 438 | Find All Anagrams in a String | Medium | ✅ |
-| 451 | Sort Characters by Frequency | Medium | ❌ |
+| 451 | Sort Characters by Frequency | Medium | ✅ |
 | 567 | Permutation in String | Medium | ✅ |
 | 647 | Palindromic Substrings | Medium | ✅ |
 | 639 | Decode Ways II | Hard | ❌ |
@@ -395,8 +395,8 @@ Compiled from the [2024 Google Interview Questions thread](https://leetcode.com/
 | 279 | Perfect Squares | Medium | ✅ |
 | 326 | Power of Three | Easy | ❌ |
 | 367 | Valid Perfect Square | Easy | ✅ |
-| 390 | Elimination Game | Medium | ❌ |
-| 400 | Nth Digit | Medium | ❌ |
+| 390 | Elimination Game | Medium | ✅ |
+| 400 | Nth Digit | Medium | ✅ |
 | 412 | Fizz Buzz | Easy | ❌ |
 | 441 | Arranging Coins | Easy | ✅ |
 
@@ -409,9 +409,9 @@ Compiled from the [2024 Google Interview Questions thread](https://leetcode.com/
 | 75 | Sort Colors | Medium | ✅ |
 | 148 | Sort List | Medium | ✅ |
 | 215 | Kth Largest Element in an Array | Medium | ✅ |
-| 324 | Wiggle Sort II | Medium | ❌ |
+| 324 | Wiggle Sort II | Medium | ✅ |
 | 347 | Top K Frequent Elements | Medium | ✅ |
-| 451 | Sort Characters by Frequency | Medium | ❌ |
+| 451 | Sort Characters by Frequency | Medium | ✅ |
 
 ---
 
@@ -420,7 +420,7 @@ Compiled from the [2024 Google Interview Questions thread](https://leetcode.com/
 | Category | Total | Solved |
 |----------|-------|--------|
 | Arrays & Two Pointers | 47 | 43 |
-| Strings | 33 | 28 |
+| Strings | 33 | 30 |
 | Linked Lists | 21 | 21 |
 | Trees & BSTs | 43 | 19 |
 | Dynamic Programming | 32 | 28 |
@@ -431,8 +431,8 @@ Compiled from the [2024 Google Interview Questions thread](https://leetcode.com/
 | Bit Manipulation | 14 | 13 |
 | Design & Data Structures | 16 | 14 |
 | Stack & Monotonic Stack | 9 | 8 |
-| Math | 15 | 11 |
-| Sorting | 6 | 4 |
+| Math | 15 | 13 |
+| Sorting | 6 | 6 |
 
 > ✅ = solved in this repo · ❌ = not yet solved
 

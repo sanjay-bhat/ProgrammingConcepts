@@ -160,11 +160,11 @@ Compiled from the [2024 Google Interview Questions thread](https://leetcode.com/
 | 236 | Lowest Common Ancestor of Binary Tree | Medium | ✅ |
 | 297 | Serialize and Deserialize Binary Tree | Hard | ✅ |
 | 310 | Minimum Height Trees | Medium | ✅ |
-| 337 | House Robber III | Medium | ❌ |
+| 337 | House Robber III | Medium | ✅ |
 | 404 | Sum of Left Leaves | Easy | ❌ |
-| 437 | Path Sum III | Medium | ❌ |
+| 437 | Path Sum III | Medium | ✅ |
 | 449 | Serialize and Deserialize BST | Medium | ❌ |
-| 450 | Delete Node in a BST | Medium | ❌ |
+| 450 | Delete Node in a BST | Medium | ✅ |
 | 513 | Find Bottom Left Tree Value | Medium | ✅ |
 | 515 | Find Largest Value in Each Tree Row | Medium | ✅ |
 | 530 | Minimum Absolute Difference in BST | Easy | ✅ |

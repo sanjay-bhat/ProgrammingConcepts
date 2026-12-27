@@ -729,6 +729,38 @@
    "why": "6 and four 1s are five coins. Two 5s are enough."
   }
  ],
+ "337": [
+  {
+   "before": "The 1 reports",
+   "ask": "The 1 at the bottom is worth 1 if robbed, and 0 if not. What does its parent get if the parent is robbed?",
+   "right": "0, the 1 can't be robbed",
+   "wrong": [
+    "1, the larger number",
+    "4, both houses together"
+   ],
+   "why": "A house and its parent can't both be robbed, so the 1 has to be left alone."
+  },
+  {
+   "before": "The 2 reports",
+   "ask": "The 2 has 2 if it's robbed, and 3 if it's left alone. What does the root get if the root is left alone?",
+   "right": "3, the larger of the two",
+   "wrong": [
+    "2, because now it must be robbed",
+    "5, both numbers together"
+   ],
+   "why": "If the root is left alone, the 2 may be robbed, but it doesn't have to be."
+  },
+  {
+   "before": "Finished",
+   "ask": "The root has 7 if it's robbed, and 6 if it's left alone. What's the answer?",
+   "right": "7, the larger one",
+   "wrong": [
+    "6, the smaller one",
+    "13, both together"
+   ],
+   "why": "The robber is free to choose, so the larger number wins."
+  }
+ ],
  "424": [
   {
    "before": "B comes in. 5 letters",
@@ -749,6 +781,38 @@
     "Every letter up to the first B"
    ],
    "why": "The window slides on at the same length. Only a longer one would be news."
+  }
+ ],
+ "437": [
+  {
+   "before": "At 3, the total is 18",
+   "ask": "The total at this 3 is 18, and the target is 8. Which earlier total do we need?",
+   "right": "10",
+   "wrong": [
+    "8",
+    "26"
+   ],
+   "why": "The path is the piece in between, and 18 - 10 = 8."
+  },
+  {
+   "before": "We leave the 3 and take its total, 21",
+   "ask": "Everything below this 3 is done. What happens to its total, 21?",
+   "right": "It comes out of the map again",
+   "wrong": [
+    "It stays there for other branches",
+    "It's added to the parent's total"
+   ],
+   "why": "The other branches don't go through this node. If its total stayed, we'd count paths that jump across the tree."
+  },
+  {
+   "before": "At 1, the total is 18",
+   "ask": "The total is 18 once more, now at the 1. How many paths end here?",
+   "right": "One, because the 10 is still there",
+   "wrong": [
+    "None, because 18 came up before",
+    "Two, because 18 came up twice"
+   ],
+   "why": "Only totals on the way to this node count, and the root's 10 is on it."
   }
  ],
  "438": [
@@ -773,6 +837,28 @@
    "why": "The window slides on by one letter. The others may still belong to the next anagram."
   }
  ],
+ "450": [
+  {
+   "before": "Step to the right",
+   "ask": "The 3 has two children. Which value can take its place?",
+   "right": "The smallest one on its right",
+   "wrong": [
+    "The largest one on its right",
+    "The root's value, the 5"
+   ],
+   "why": "It's larger than everything on the left, and smaller than everything else on the right."
+  },
+  {
+   "before": "Now take out the lower 4",
+   "ask": "The 3 has become a 4. What's left to do?",
+   "right": "Remove the 4 further down",
+   "wrong": [
+    "Move the 2 to the right",
+    "Return the 4 as the root"
+   ],
+   "why": "The value was copied, so it's in the tree twice now."
+  }
+ ],
  "560": [
   {
    "before": "Look for 2 - 2 = 0",
@@ -793,6 +879,28 @@
     "It works just as well, only slower"
    ],
    "why": "A window needs \"longer means more\". Negative numbers break that."
+  }
+ ],
+ "662": [
+  {
+   "before": "9 is the right child",
+   "ask": "The 2 is at place 1. Where does its right child, the 9, go?",
+   "right": "To place 3",
+   "wrong": [
+    "To place 1",
+    "To place 2"
+   ],
+   "why": "A right child gets twice its parent's place, plus 1. Places 1 and 2 are gaps."
+  },
+  {
+   "before": "This level goes from place 0 to place 6",
+   "ask": "Only the 6 and the 7 are on this level, at places 0 and 6. How wide is it?",
+   "right": "7 places",
+   "wrong": [
+    "2 places",
+    "6 places"
+   ],
+   "why": "The gaps in between count, and so do both ends: 6 - 0 + 1 = 7."
   }
  ],
  "713": [
@@ -871,6 +979,38 @@
    "why": "With the line alone, you'd get the shortest next line, not the signal that arrives next."
   }
  ],
+ "863": [
+  {
+   "before": "From 5, there's a way to 3",
+   "ask": "We stand on the 5. Which nodes are one step away?",
+   "right": "3, 6 and 2",
+   "wrong": [
+    "Only 6 and 2",
+    "3, 6, 2 and 1"
+   ],
+   "why": "A step can go down or up. The parent is a neighbour like the children."
+  },
+  {
+   "before": "From 3, there's a way back",
+   "ask": "The 3's neighbours are 5 and 1. Which of them joins the next ring?",
+   "right": "Only the 1",
+   "wrong": [
+    "Only the 5",
+    "Both of them"
+   ],
+   "why": "We came from the 5, so it's been seen already."
+  },
+  {
+   "before": "Ring 2 is complete",
+   "ask": "k is 2. Which nodes are the answer?",
+   "right": "1, 7 and 4",
+   "wrong": [
+    "7 and 4",
+    "3, 6, 2, 1, 7 and 4"
+   ],
+   "why": "The answer is the last ring only: exactly 2 steps away, in any direction."
+  }
+ ],
  "875": [
   {
    "before": "Pile 3: 3 bananas",
@@ -923,6 +1063,28 @@
     "The answer is 2: one tree per basket"
    ],
    "why": "You have two baskets, but you don't have to use both. At most two kinds are allowed."
+  }
+ ],
+ "958": [
+  {
+   "before": "3 is a node",
+   "ask": "The 3 has no left child, only the 7. What joins the queue?",
+   "right": "An empty place, and then the 7",
+   "wrong": [
+    "Only the 7",
+    "Nothing, the 3 is skipped"
+   ],
+   "why": "The missing child has to be in the queue. Otherwise, nothing would show us the gap."
+  },
+  {
+   "before": "7 is a node",
+   "ask": "We've met an empty place, and the 7 comes next. What does that mean?",
+   "right": "The tree isn't complete",
+   "wrong": [
+    "It's fine, the last level may have gaps",
+    "It's fine, the 7 has a parent"
+   ],
+   "why": "The last level may only have gaps at its right end. This one is in front of a node."
   }
  ],
  "992": [
@@ -1001,6 +1163,28 @@
    "why": "Only one zero has to go. The ones in front of it have to leave with it."
   }
  ],
+ "1026": [
+  {
+   "before": "1 is the smallest number",
+   "ask": "The 1 carries the numbers 3 and 8. How large is the difference here?",
+   "right": "7, from the 8 and the 1",
+   "wrong": [
+    "2, from the 3 and the 1",
+    "5, from the 8 and the 3"
+   ],
+   "why": "The 1 is the new smallest number, and the largest one on this way is still 8."
+  },
+  {
+   "before": "14 is the largest number",
+   "ask": "The tree has a 1 on the left, and now comes the 14. Is the best difference 13?",
+   "right": "No, the 1 isn't above the 14",
+   "wrong": [
+    "Yes, because 14 - 1 = 13",
+    "Yes, but only at the bottom"
+   ],
+   "why": "One of the two has to be an ancestor of the other. The 14 only knows the 8 and the 10 above it."
+  }
+ ],
  "1143": [
   {
    "before": "'a' ≠ 'c'",
@@ -1053,6 +1237,38 @@
     "1: only the longest one"
    ],
    "why": "An even number doesn't change how many odd ones there are. So every old start is still good."
+  }
+ ],
+ "1372": [
+  {
+   "before": "Going right again",
+   "ask": "The last step went right, and the next one goes right again. How long is the zigzag now?",
+   "right": "1, this step starts a new one",
+   "wrong": [
+    "0, the zigzag is over",
+    "2, one longer than before"
+   ],
+   "why": "The old zigzag ends, but this step is already the first one of the next."
+  },
+  {
+   "before": "Going right is a turn",
+   "ask": "The length is 2, and the last step went left. Now we go right. What's the length?",
+   "right": "3, because it's a turn",
+   "wrong": [
+    "1, because we start over",
+    "2, because it's only a turn"
+   ],
+   "why": "Left and then right is a turn, so the zigzag gets one longer."
+  },
+  {
+   "before": "Nobody is waiting",
+   "ask": "The longest zigzag here goes through 4 nodes. What's the answer?",
+   "right": "3, the number of steps",
+   "wrong": [
+    "4, the number of nodes",
+    "5, the depth of the tree"
+   ],
+   "why": "The length counts steps. A single node has length 0."
   }
  ],
  "1438": [

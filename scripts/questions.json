@@ -1535,6 +1535,70 @@
    "why": "As long as a list is open, there could still be a number in it, or only empty lists. We have to look."
   }
  ],
+ "351": [
+  {
+   "before": "1 to 3: the line",
+   "ask": "We're on 1, and only 1 is used. Can we go to 3?",
+   "right": "No, 2 is in between and unused",
+   "wrong": [
+    "Yes, 3 is still free",
+    "Yes, but 2 gets used as well"
+   ],
+   "why": "The line from 1 to 3 runs over 2. It's only allowed once 2 is part of the pattern."
+  },
+  {
+   "before": "Every way from 1 is counted",
+   "ask": "Every way from 1 is counted. What has to happen before we start at 2?",
+   "right": "Take the mark off dot 1",
+   "wrong": [
+    "Keep the mark on dot 1",
+    "Put a mark on every corner"
+   ],
+   "why": "Patterns that start at 2 may use dot 1. If its mark stays, they'd never go there."
+  },
+  {
+   "before": "5 to 1: nothing in the way",
+   "ask": "We're at 5 now. How many of its eight lines are blocked?",
+   "right": "None of them",
+   "wrong": [
+    "The four to the corners",
+    "The four to the sides"
+   ],
+   "why": "Every other dot is right next to 5, so nothing can be in between."
+  }
+ ],
+ "352": [
+  {
+   "before": "3 doesn't touch it",
+   "ask": "1 is there, and 3 comes in. What happens?",
+   "right": "3 gets a range of its own",
+   "wrong": [
+    "The range grows to 1 to 3",
+    "The range moves on to 3"
+   ],
+   "why": "2 hasn't come yet. The numbers have to be exactly one apart to touch."
+  },
+  {
+   "before": "2 touches both",
+   "ask": "The neighbours of 2 are 1 and 3. What happens to the ranges?",
+   "right": "Both become one range",
+   "wrong": [
+    "Only the left one gets longer",
+    "2 gets a range of its own"
+   ],
+   "why": "2 is one more than 1 and one less than 3. If only one range grew, two ranges would touch."
+  },
+  {
+   "before": "6 touches only the range",
+   "ask": "Which range changes when 6 comes in?",
+   "right": "The one with 7, at its start",
+   "wrong": [
+    "The one from 1 to 3",
+    "None, 6 stays alone"
+   ],
+   "why": "6 is exactly one less than 7. From 3 to 6, two numbers are missing."
+  }
+ ],
  "353": [
   {
    "before": "There's no food at (0, 1). So",
@@ -1565,6 +1629,188 @@
     "2, the head stays there"
    ],
    "why": "There's no row -1, so the snake hits the wall."
+  }
+ ],
+ "356": [
+  {
+   "before": "The left edge is 1",
+   "ask": "The outermost points are at 1 and 5. Where can the line be?",
+   "right": "Only halfway, at 3",
+   "wrong": [
+    "Anywhere between 1 and 5",
+    "At one of the two edges"
+   ],
+   "why": "After folding, the left edge has to land on the right edge. Only the line in the middle does that."
+  },
+  {
+   "before": "The point 2, 3.",
+   "ask": "Next is the point 2, 3. Where does its partner have to be?",
+   "right": "At 4, 3",
+   "wrong": [
+    "At 3, 2",
+    "At 5, 3"
+   ],
+   "why": "The two x have to add up to 6, and the height stays the same."
+  },
+  {
+   "before": "The point 3, 2.",
+   "ask": "The last point is right on the line. What is its partner?",
+   "right": "The point itself",
+   "wrong": [
+    "It has none, so false",
+    "The nearest other point"
+   ],
+   "why": "6 minus 3 is 3 again. A point on the fold doesn't move."
+  }
+ ],
+ "357": [
+  {
+   "before": "Now a number with one digit",
+   "ask": "Now the first digit of a number. How many choices are there?",
+   "right": "9, because 0 isn't allowed",
+   "wrong": [
+    "10, any digit is fine",
+    "8, two digits are taken"
+   ],
+   "why": "If the first digit were 0, the number would be shorter, and it's counted there already."
+  },
+  {
+   "before": "One more place",
+   "ask": "The first digit is chosen. How many choices has the second?",
+   "right": "9, because 0 is allowed now",
+   "wrong": [
+    "8, one less than before",
+    "10, any digit again"
+   ],
+   "why": "There are ten digits, and only the first one is used up. 0 comes in, and one goes out."
+  }
+ ],
+ "358": [
+  {
+   "before": "a has waited long enough",
+   "ask": "k is 2, and two letters are in the waiting line. What happens to a?",
+   "right": "It goes back into the pile",
+   "wrong": [
+    "It waits for one more place",
+    "It's gone, it was used already"
+   ],
+   "why": "a was used at place 0, and the next place is 2. That's exactly 2 apart, so it's allowed."
+  },
+  {
+   "before": "The top letter is a, with 1 copy",
+   "ask": "a is next, with its last copy. Does it still go into the line?",
+   "right": "Yes, to mark the filled place",
+   "wrong": [
+    "No, it's used up",
+    "Only if nobody else waits"
+   ],
+   "why": "The line counts places. Without this entry, the letters behind it would come out too late."
+  },
+  {
+   "before": "The pile is empty",
+   "ask": "The pile is empty now. How do we know that it worked?",
+   "right": "All 8 letters are placed",
+   "wrong": [
+    "The waiting line is empty",
+    "No letter was used twice"
+   ],
+   "why": "The line may still hold a letter without copies, such as d. Only the length of the word counts."
+  }
+ ],
+ "360": [
+  {
+   "before": "33 goes to",
+   "ask": "33 is the largest value of all. Where does it go?",
+   "right": "Into the last place",
+   "wrong": [
+    "Into the first place",
+    "Right behind the 9"
+   ],
+   "why": "The answer has to be in ascending order. In a valley, we find the large values first, so we fill from the back."
+  },
+  {
+   "before": "Compare the two ends: 9 on the left, and 15",
+   "ask": "The right end was used. Which two values are compared next?",
+   "right": "9 and 15",
+   "wrong": [
+    "3 and 15",
+    "9 and 3"
+   ],
+   "why": "Only the end that was used moves inwards. The left end stays where it is."
+  },
+  {
+   "before": "Only one number is left",
+   "ask": "One value is still missing. Which one comes last?",
+   "right": "3, the bottom of the valley",
+   "wrong": [
+    "-4, the smallest number",
+    "5, the value of c"
+   ],
+   "why": "We've worked from the outside in, so the lowest point is left over. We never had to look for it."
+  }
+ ],
+ "361": [
+  {
+   "before": "Row 0, column 2 is empty",
+   "ask": "The row had 1 enemy when we counted it. How many does this square see in its row?",
+   "right": "1, the same as before",
+   "wrong": [
+    "0, the enemy is behind us",
+    "We have to count again"
+   ],
+   "why": "The blast goes both ways. As long as there's no wall in between, the number stays the same."
+  },
+  {
+   "before": "Row 1, column 1 is empty",
+   "ask": "Column 1 was counted in row 0. Can we use that number in row 1?",
+   "right": "Yes, there was no wall",
+   "wrong": [
+    "No, count from here down",
+    "Only the enemy below counts"
+   ],
+   "why": "Both squares are in the same stretch of the column, so they see the same enemies."
+  },
+  {
+   "before": "Behind the wall, a new stretch of the row",
+   "ask": "The square on the left is a wall. What about the number for the row?",
+   "right": "Count the row again from here",
+   "wrong": [
+    "Keep it until the row ends",
+    "Add the new enemies to it"
+   ],
+   "why": "The blast can't get through the wall. The enemies on the other side don't count here."
+  }
+ ],
+ "364": [
+  {
+   "before": "Level 2: here's an integer",
+   "ask": "The running sum is 1 after level 1. What happens to it on level 2?",
+   "right": "It stays, and we add to it",
+   "wrong": [
+    "It goes back to 0",
+    "It gets multiplied by 2"
+   ],
+   "why": "The integers from further out have to be added again, so they must stay in the running sum."
+  },
+  {
+   "before": "Level 2 is finished",
+   "ask": "Level 2 is done, and the running sum is 5. What's the total now?",
+   "right": "6, so 1 + 5",
+   "wrong": [
+    "5, only the running sum",
+    "9, so 1 + 2 * 4"
+   ],
+   "why": "After each level, the running sum is added to the total. The 1 is in there for the second time."
+  },
+  {
+   "before": "There's no deeper level",
+   "ask": "How often has the 1 been added by now?",
+   "right": "Three times, once per level",
+   "wrong": [
+    "Once, on its own level",
+    "Twice, on levels 2 and 3"
+   ],
+   "why": "It was in the running sum after level 1, 2 and 3. Its weight is 3, so that's exactly right."
   }
  ],
  "366": [

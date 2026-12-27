@@ -10,6 +10,7 @@ and the problem pages if scripts/build_pages.py has made them:
   - link only to pages and files of this site that exist
   - load scripts and stylesheets from elsewhere only with an integrity hash, and the hash matches the real file
 Every walkthrough is in the index and has a notebook that links to it, and the other way round.
+The quiz questions in scripts/questions.json are on their walkthroughs.
 Every relative link in the Markdown files leads to a file.
 """
 import argparse
@@ -94,6 +95,9 @@ def check_walkthroughs():
         linked |= links & {num}
         if links - pages:
             yield f'leetcode/{num}.ipynb links to missing walkthroughs {sorted(links - pages)}'
+    for n, questions in json.loads(read('scripts/questions.json')).items():
+        if n.zfill(4) not in pages or read(f'walkthroughs/{n.zfill(4)}.html').count('"ask":{') != len(questions):
+            yield f'walkthroughs/{n.zfill(4)}.html lacks a question of scripts/questions.json: run python3 scripts/motion_build.py {n}'
     yield from (f'walkthroughs/{n}.html is not in walkthroughs/index.html' for n in sorted(pages - listed))
     yield from (f'walkthroughs/index.html lists {n}, which does not exist' for n in sorted(listed - pages))
     yield from (f'walkthroughs/{n}.html is not linked from its notebook' for n in sorted(pages - linked))

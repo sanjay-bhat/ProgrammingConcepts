@@ -28,6 +28,7 @@ import multiprocessing
 import os
 import re
 import sys
+import zlib
 from html import escape
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -183,12 +184,48 @@ def style_tokens():
 
 
 # ------------------------------------------------------------------ page
+def read_json(*path):
+    with open(os.path.join(ROOT, *path), encoding='utf-8') as f:
+        return json.load(f)
+
+
+def slug(problem):
+    return problem['u'].rstrip('/').split('/')[-1]
+
+
+def add_questions(num, frames):
+    """Puts the written quiz questions (scripts/questions.json) on the steps they come before."""
+    at = 0
+    for q in read_json('scripts', 'questions.json').get(str(num), []):
+        found = [i for i, f in enumerate(frames) if f['caption'].startswith(q['before'])]
+        if not found or found[0] <= at:
+            raise SystemExit(f"#{num}: no later step begins with {q['before']!r}, see scripts/questions.json")
+        at = found[0]
+        options = [q['right'], *q['wrong']]
+        turn = zlib.crc32(q['ask'].encode()) % len(options)      # the right answer isn't always in the same place
+        options = options[-turn:] + options[:-turn] if turn else options
+        frames[at] = {**frames[at], 'ask': {'q': q['ask'], 'options': options, 'right': options.index(q['right']), 'why': q['why']}}
+
+
+def onward(num, problems):
+    """'One step further': the next problem in this pattern's guide."""
+    for guide in read_json('patterns.json'):
+        if num in guide['p'][:-1]:
+            p = problems[guide['p'][guide['p'].index(num) + 1]]
+            to = f"{p['n']:04d}.html" if p['w'] else f'../problems/{slug(p)}.html'
+            return (f'<span>One step further: <a href="{to}">{escape(p["t"])}</a> · '
+                    f'the pattern: <a href="../patterns/{guide["id"]}.html">{escape(guide["t"])}</a></span>\n    ')
+    return ''
+
+
 def page_html(num, scenarios, code=()):
     tpl = open(os.path.join(HERE, 'motion_player.html')).read()
     first = scenarios[0]['scene']
+    problems = {p['n']: p for p in read_json('problems.json')}
+    if num not in problems:
+        raise SystemExit(f'#{num} is not marked solved in tracker.html, or scripts/build_lists.py has not run since')
+    add_questions(num, first.specs)
     data = {
-        'num': num,
-        'title': first.title,
         'subtitle': first.subtitle,
         'code': list(code),
         'scenarios': [dict(name=s['name'], blurb=s['blurb'], subtitle=s['scene'].subtitle,
@@ -198,9 +235,13 @@ def page_html(num, scenarios, code=()):
                    **{anim_lib.style(n)[1]: f'var(--{n}-b)' for n in anim_lib.STYLES}},
     }
     light, dark = style_tokens()
-    title = re.sub(r'^#\d+\s*', '', first.title).split(':')[0].strip()
-    desc = f'Step through LeetCode #{num}, {title}: watch the solution run one step at a time, with the code beside it and a harder example.'
-    html = (tpl.replace('__PAGE_TITLE__', escape(f'#{num} {title} Walkthrough')).replace('__PAGE_DESC__', escape(desc))
+    title = problems[num]['t']      # LeetCode's own; a scene may shorten it
+    how = first.title.partition(':')[2].strip()
+    desc = f'Step through LeetCode {num}, {title}: watch the solution run one step at a time, with the code beside it and a harder example.'
+    html = (tpl.replace('__PAGE_TITLE__', escape(f'{title} (LeetCode {num}), step by step')).replace('__PAGE_DESC__', escape(desc))
+               .replace('__ADDRESS__', PAGES_URL.format(num=num)).replace('__NUM__', str(num)).replace('__SLUG__', slug(problems[num]))
+               .replace('__HEADING__', escape(f'{title}: {how}' if how else title)).replace('__SUBTITLE__', escape(first.subtitle or ''))
+               .replace('__NEXT__', onward(num, problems))
                .replace('__STYLE_LIGHT__', light).replace('__STYLE_DARK__', dark)
                .replace('__DATA__', json.dumps(data, separators=(',', ':'), ensure_ascii=False)))
     return html
@@ -225,19 +266,17 @@ def link_notebook(num):
 
 def write_index(out_dir):
     """walkthroughs/index.html: every page, linked, in problem order."""
-    rows = []
+    rows, titles = [], {p['n']: p['t'] for p in read_json('problems.json')}
     for f in sorted(os.listdir(out_dir)):
         m = re.fullmatch(r'(\d{4})\.html', f)
         if not m:
             continue
-        html = open(os.path.join(out_dir, f)).read(8192)
-        t = re.search(r'<title>(.*?)</title>', html)
-        name = re.sub(r'^#\d+\s*|\s*Walkthrough$', '', t.group(1)) if t else f
-        rows.append(f'<li><a href="{f}"><b>#{int(m.group(1))}</b> {name}</a></li>')
+        rows.append(f'<li><a href="{f}"><b>#{int(m.group(1))}</b> {escape(titles.get(int(m.group(1)), f))}</a></li>')
     page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>LeetCode Walkthroughs</title>
 <meta name="description" content="{len(rows)} LeetCode problems you can play, pause and step through, each with a harder example.">
+<link rel="canonical" href="https://sanjay-bhat.github.io/ProgrammingConcepts/walkthroughs/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DS+Algo">
 <meta property="og:title" content="LeetCode Walkthroughs">
@@ -265,8 +304,13 @@ a:hover,a:focus-visible{{border-color:var(--accent);outline:none}} b{{color:var(
 
 
 def build(num, out_dir, link):
-    scenarios, code = capture(num)
-    html = page_html(num, scenarios, code)
+    styles = dict(anim_lib.STYLES)            # a script may add its own colours: they must not reach the next page
+    try:
+        scenarios, code = capture(num)
+        html = page_html(num, scenarios, code)
+    finally:
+        anim_lib.STYLES.clear()
+        anim_lib.STYLES.update(styles)
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, f'{num:04d}.html')
     with open(path, 'w') as f:

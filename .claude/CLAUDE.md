@@ -499,8 +499,14 @@ The page explains more than the GIF does, with no extra work per problem:
 - **Narrate** reads the captions aloud with the browser's own voice and moves on
   when it finishes. Write captions that sound right spoken: whole sentences,
   and symbols only where they carry the point.
-- **Quiz me** stops before every `KEY` step and asks what happens next, so a
-  `KEY` hold should mark something the reader could predict.
+- **Quiz me** asks the written questions in `scripts/questions.json`, if the problem has any:
+  each has the start of the caption it comes before, the right answer, two wrong ones and a reason.
+  Take the wrong answers from the notebook's "Mistakes people make", and make sure the step before
+  doesn't give the answer away. Without written questions it stops before every `KEY` step and asks
+  what happens next, so a `KEY` hold should mark something the reader could predict.
+- **Links to a step** (`0200.html#step=24`, `#example=2&step=9`): the address follows the reader.
+- **The picture in words** for screen readers: `inWords` in the player describes every view. A new
+  kind of drawing needs a line there as well.
 
 After changing a script or the player, check the highlights by eye against the
 captions on a few problems. A wrong line teaches worse than none.

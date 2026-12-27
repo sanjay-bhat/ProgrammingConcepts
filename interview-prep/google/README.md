@@ -123,7 +123,7 @@ Compiled from the [2024 Google Interview Questions thread](https://leetcode.com/
 | 206 | Reverse Linked List | Easy | ✅ |
 | 234 | Palindrome Linked List | Easy | ✅ |
 | 237 | Delete Node in a Linked List | Medium | ✅ |
-| 328 | Odd Even Linked List | Medium | ❌ |
+| 328 | Odd Even Linked List | Medium | ✅ |
 | 460 | LFU Cache | Hard | ✅ |
 
 ---
@@ -375,7 +375,7 @@ Compiled from the [2024 Google Interview Questions thread](https://leetcode.com/
 | 85 | Maximal Rectangle | Hard | ✅ |
 | 155 | Min Stack | Medium | ✅ |
 | 496 | Next Greater Element I | Easy | ❌ |
-| 735 | Asteroid Collision | Medium | ❌ |
+| 735 | Asteroid Collision | Medium | ✅ |
 | 739 | Daily Temperatures | Medium | ✅ |
 
 ---
@@ -421,7 +421,7 @@ Compiled from the [2024 Google Interview Questions thread](https://leetcode.com/
 |----------|-------|--------|
 | Arrays & Two Pointers | 47 | 41 |
 | Strings | 33 | 28 |
-| Linked Lists | 21 | 20 |
+| Linked Lists | 21 | 21 |
 | Trees & BSTs | 43 | 19 |
 | Dynamic Programming | 32 | 24 |
 | Graphs | 21 | 18 |
@@ -430,7 +430,7 @@ Compiled from the [2024 Google Interview Questions thread](https://leetcode.com/
 | Binary Search | 25 | 25 |
 | Bit Manipulation | 14 | 13 |
 | Design & Data Structures | 16 | 10 |
-| Stack & Monotonic Stack | 9 | 7 |
+| Stack & Monotonic Stack | 9 | 8 |
 | Math | 15 | 11 |
 | Sorting | 6 | 4 |
 

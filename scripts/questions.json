@@ -633,6 +633,38 @@
    "why": "Only the 0's own position gets a product without the 0 in it, and left times right finds it."
   }
  ],
+ "289": [
+  {
+   "before": "Exactly three, so (1,0) is born",
+   "ask": "(1,0) is dead, and has three living neighbours. What do we write there?",
+   "right": "2: dead now, alive next",
+   "wrong": [
+    "1: it's alive from now on",
+    "3: it has three neighbours"
+   ],
+   "why": "A 1 would tell the next squares that it's alive already."
+  },
+  {
+   "before": "(2,0) is alive",
+   "ask": "(2,0) sees a 2 above it and a 1 to its right. How many living neighbours is that?",
+   "right": "One: only the 1 is odd",
+   "wrong": [
+    "Two: both aren't zero",
+    "Three: 2 plus 1"
+   ],
+   "why": "The 2 was dead when this round began, and that's what counts."
+  },
+  {
+   "before": "Halve every number in row 0",
+   "ask": "Every square has its mark. How do these numbers turn into the next board?",
+   "right": "Halve them and drop the remainder",
+   "wrong": [
+    "Subtract 1 from every number",
+    "Keep the odd ones, clear the rest"
+   ],
+   "why": "2 and 3 are alive next, and both become 1. 0 and 1 become 0."
+  }
+ ],
  "295": [
   {
    "before": "Now the upper heap has more (1 vs 0)",
@@ -727,6 +759,70 @@
     "It fails only if there's no coin of 1"
    ],
    "why": "6 and four 1s are five coins. Two 5s are enough."
+  }
+ ],
+ "328": [
+  {
+   "before": "Remember the first even node",
+   "ask": "The 1 is about to skip the 2. What has to happen before that?",
+   "right": "Save where the 2 is",
+   "wrong": [
+    "Let the 2 point at null",
+    "Copy the values into an array"
+   ],
+   "why": "Once the 1 points at the 3, no arrow leads to the 2 any more."
+  },
+  {
+   "before": "Now the 2 skips the 3",
+   "ask": "The odd pointer has just moved to the 3. Where will the 2 point now?",
+   "right": "At the 4, behind the 3",
+   "wrong": [
+    "At the 5, the last node",
+    "Back at the 1"
+   ],
+   "why": "The next even node is always right behind the newest odd one."
+  },
+  {
+   "before": "The last odd node, the 5",
+   "ask": "We have two complete chains. How do they become one list?",
+   "right": "The 5 points at the saved 2",
+   "wrong": [
+    "The 5 points at head.next",
+    "The 4 points at the 1"
+   ],
+   "why": "By now, head.next is the 3. Only the saved pointer still leads to the 2."
+  }
+ ],
+ "334": [
+  {
+   "before": "5 is higher than 1",
+   "ask": "The 5 is higher than first, and second is still empty. What does the 5 become?",
+   "right": "second: the 1 came before it",
+   "wrong": [
+    "first: it's the newest number",
+    "The third step: return true"
+   ],
+   "why": "It ends a rising pair, 1 and then 5. Two aren't three yet."
+  },
+  {
+   "before": "0 is lower than 1",
+   "ask": "The 0 becomes first. What happens to the 5 in second?",
+   "right": "It stays: the 1 came before it",
+   "wrong": [
+    "It's cleared: the 0 comes after it",
+    "It's replaced by the old first, 1"
+   ],
+   "why": "second only promises that something smaller came before it. A new first doesn't change that."
+  },
+  {
+   "before": "4 is higher than 0",
+   "ask": "The 4 is higher than the 0, and lower than the 5. What's that good for?",
+   "right": "It's a lower second step",
+   "wrong": [
+    "Nothing: we have a pair already",
+    "It's the third step: return true"
+   ],
+   "why": "Now anything above 4 is enough. Before, it had to be above 5."
   }
  ],
  "337": [
@@ -837,6 +933,70 @@
    "why": "The window slides on by one letter. The others may still belong to the next anagram."
   }
  ],
+ "442": [
+  {
+   "before": "No tick there yet. So turn the 7",
+   "ask": "The number 4 goes to its place, which holds a 7. What do we do there?",
+   "right": "Make the 7 negative",
+   "wrong": [
+    "Replace the 7 with the 4",
+    "Make the 4 negative"
+   ],
+   "why": "The sign is the tick for number 4. The 7 can still be read later."
+  },
+  {
+   "before": "Place 2 says -2",
+   "ask": "Place 2 is next, and it holds -2. Which place does that send us to?",
+   "right": "Place 1, for the number 2",
+   "wrong": [
+    "Place -3, one less than -2",
+    "None: it's done already"
+   ],
+   "why": "The minus sign belongs to the place. The value is still a 2."
+  },
+  {
+   "before": "There's a tick already. So 2",
+   "ask": "This 2 goes to place 1 and finds -3 there. What does the minus tell us?",
+   "right": "Another 2 was here before",
+   "wrong": [
+    "The 3 is a duplicate",
+    "The list holds a negative number"
+   ],
+   "why": "Place 1 stands for the number 2. Whatever value sits there doesn't matter."
+  }
+ ],
+ "443": [
+  {
+   "before": "Write 2 at place 1",
+   "ask": "The a is written, and its group has two characters. What goes into the next place?",
+   "right": "The character 2",
+   "wrong": [
+    "The second a",
+    "Nothing: the a is enough"
+   ],
+   "why": "A group of more than one is written as the letter and the count."
+  },
+  {
+   "before": "Write the b at place 2",
+   "ask": "The group of b is counted. Where does its letter go?",
+   "right": "To place 2, where write stands",
+   "wrong": [
+    "To place 4, where read stands",
+    "To the end of the array"
+   ],
+   "why": "The result grows from the front, without gaps. Everything up to read may be overwritten."
+  },
+  {
+   "before": "Everything is read",
+   "ask": "All the groups are written. What do we return?",
+   "right": "6, where write stands",
+   "wrong": [
+    "7, the length of the array",
+    "The string a2b2c3"
+   ],
+   "why": "Only the first six places hold the result. The seventh still has an old c."
+  }
+ ],
  "450": [
   {
    "before": "Step to the right",
@@ -857,6 +1017,38 @@
     "Return the 4 as the root"
    ],
    "why": "The value was copied, so it's in the tree twice now."
+  }
+ ],
+ "452": [
+  {
+   "before": "So it needs an arrow. Shoot at its end, 6",
+   "ask": "[1, 6] ends first, so some arrow has to hit it. Which position is best?",
+   "right": "6, its right end",
+   "wrong": [
+    "1, its left end",
+    "4, close to its middle"
+   ],
+   "why": "All the others end at 6 or later, so moving right only gains balloons."
+  },
+  {
+   "before": "It had started already",
+   "ask": "[2, 8] starts at 2, and the last arrow flew at 6. Does it need a new arrow?",
+   "right": "No, that arrow went through it",
+   "wrong": [
+    "Yes, it goes on after 6",
+    "Yes, each balloon needs its own"
+   ],
+   "why": "It started before 6 and ends after it, so 6 is inside."
+  },
+  {
+   "before": "That's after the last arrow",
+   "ask": "[7, 12] starts after the last arrow. Where does the next one fly?",
+   "right": "At 12, where it ends",
+   "wrong": [
+    "At 7, where it starts",
+    "At 8, where [2, 8] ends"
+   ],
+   "why": "At 12, it also catches [10, 16]. At 7 or 8, it wouldn't."
   }
  ],
  "560": [
@@ -923,6 +1115,38 @@
     "Only if nothing else fits"
    ],
    "why": "The question asks for products strictly below k. So a number has to leave."
+  }
+ ],
+ "735": [
+  {
+   "before": "It meets the newest survivor",
+   "ask": "The 6 flies to the left. Whom does it meet first?",
+   "right": "The 5, the newest survivor",
+   "wrong": [
+    "The 3, the first in the row",
+    "The 2, its neighbour on the right"
+   ],
+   "why": "It flies backwards over the row, so the last one that joined is the nearest."
+  },
+  {
+   "before": "It flies on, and meets the 3",
+   "ask": "The 6 has destroyed the 5. What happens now?",
+   "right": "It flies on and meets the 3",
+   "wrong": [
+    "It joins, right behind the 3",
+    "It's gone: one crash each"
+   ],
+   "why": "The winner keeps its size, and there's still somebody ahead who flies right."
+  },
+  {
+   "before": "It meets the 2, which is larger",
+   "ask": "The 1 flies left. The 2 is on top of the stack, and the 6 is below. Who explodes?",
+   "right": "Only the 1",
+   "wrong": [
+    "The 1 and the 2",
+    "The 2, then the 6"
+   ],
+   "why": "The 2 is larger and keeps flying. A 1 that's gone can't meet the 6."
   }
  ],
  "739": [
@@ -1237,6 +1461,38 @@
     "1: only the longest one"
    ],
    "why": "An even number doesn't change how many odd ones there are. So every old start is still good."
+  }
+ ],
+ "1249": [
+  {
+   "before": "Place 7 closes",
+   "ask": "The brackets at places 3 and 5 are open. Place 7 closes one. Which comes off the stack?",
+   "right": "Place 5, the newest",
+   "wrong": [
+    "Place 3, the oldest",
+    "Both of them"
+   ],
+   "why": "One closing bracket ends one open one, and the newest is on top."
+  },
+  {
+   "before": "Place 12 closes",
+   "ask": "The last character is a closing bracket, and the stack is empty. What does that mean?",
+   "right": "It has no partner",
+   "wrong": [
+    "The string is valid",
+    "It closes place 3"
+   ],
+   "why": "Place 3 already has a partner, and nothing else is open."
+  },
+  {
+   "before": "The string is over",
+   "ask": "We've reached the end. When would there be more to mark?",
+   "right": "If something is left on the stack",
+   "wrong": [
+    "If the counts are different",
+    "If one pair contains another"
+   ],
+   "why": "Whatever is still open at the end is never closed. Counts alone don't tell you which one."
   }
  ],
  "1372": [

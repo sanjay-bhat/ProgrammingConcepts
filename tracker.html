@@ -628,7 +628,7 @@ a.pl-open-btn { display: inline-flex; align-items: center; text-decoration: none
 
 <script>
 // The problems with a page in walkthroughs/. Written by scripts/build_lists.py
-const WALKS = new Set([2,3,4,5,6,7,8,10,11,12,15,16,17,18,19,22,23,24,25,29,30,31,32,33,34,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,59,60,61,62,63,64,65,68,71,72,73,74,75,76,77,78,79,80,81,82,84,85,86,87,89,90,91,92,93,95,96,97,98,99,100,102,103,104,105,106,107,109,110,113,114,115,116,117,120,122,123,124,126,127,128,129,130,131,132,133,134,135,137,138,139,140,142,143,146,147,148,149,150,151,152,153,154,155,156,158,159,161,162,163,164,165,166,167,172,173,174,179,186,187,188,189,198,199,200,201,204,207,208,209,210,211,212,213,214,215,216,218,220,221,222,223,224,227,229,230,233,235,236,237,238,239,240,241,244,245,247,248,249,250,251,253,254,256,259,260,261,264,265,267,269,271,272,273,274,275,276,277,279,282,286,287,295,297,300,304,308,309,310,312,315,318,322,323,327,329,331,332,336,337,340,347,354,355,362,363,371,378,380,393,394,399,406,410,416,417,421,424,425,429,433,435,436,437,438,450,460,475,477,480,490,493,494,510,513,515,518,519,528,536,538,540,543,545,549,560,567,606,611,621,623,647,652,662,668,678,684,685,695,701,702,713,719,723,727,729,731,739,743,751,752,763,774,778,784,787,793,846,852,853,863,875,904,958,973,974,981,992,994,1000,1001,1004,1011,1020,1024,1026,1027,1029,1031,1032,1034,1035,1036,1039,1043,1048,1049,1053,1055,1060,1062,1066,1067,1074,1079,1080,1091,1092,1094,1095,1105,1109,1115,1116,1117,1125,1129,1130,1135,1136,1139,1140,1143,1144,1145,1146,1155,1161,1182,1183,1186,1191,1192,1195,1197,1199,1203,1210,1215,1216,1218,1219,1220,1222,1223,1226,1230,1231,1233,1235,1238,1240,1242,1244,1246,1248,1254,1255,1256,1259,1262,1263,1269,1277,1278,1283,1284,1286,1289,1298,1300,1301,1306,1307,1311,1312,1314,1329,1330,1333,1334,1335,1340,1345,1349,1352,1368,1371,1372,1375,1377,1386,1388,1391,1395,1397,1400,1401,1404,1406,1409,1411,1415,1416,1419,1420,1424,1425,1438,1442,1448,1449,1453,1456,1458,1462,1463,1466,1473,1477,1478,1482,1493,1498,1584,1817,1851,1899,2013,2444]);
+const WALKS = new Set([2,3,4,5,6,7,8,10,11,12,15,16,17,18,19,22,23,24,25,29,30,31,32,33,34,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,59,60,61,62,63,64,65,68,71,72,73,74,75,76,77,78,79,80,81,82,84,85,86,87,89,90,91,92,93,95,96,97,98,99,100,102,103,104,105,106,107,109,110,113,114,115,116,117,120,122,123,124,126,127,128,129,130,131,132,133,134,135,137,138,139,140,142,143,146,147,148,149,150,151,152,153,154,155,156,158,159,161,162,163,164,165,166,167,172,173,174,179,186,187,188,189,198,199,200,201,204,207,208,209,210,211,212,213,214,215,216,218,220,221,222,223,224,227,229,230,233,235,236,237,238,239,240,241,244,245,247,248,249,250,251,253,254,256,259,260,261,264,265,267,269,271,272,273,274,275,276,277,279,282,286,287,289,295,297,300,304,308,309,310,312,315,318,322,323,327,328,329,331,332,334,336,337,340,347,354,355,362,363,371,378,380,393,394,399,406,410,416,417,421,424,425,429,433,435,436,437,438,442,443,450,452,460,475,477,480,490,493,494,510,513,515,518,519,528,536,538,540,543,545,549,560,567,606,611,621,623,647,652,662,668,678,684,685,695,701,702,713,719,723,727,729,731,735,739,743,751,752,763,774,778,784,787,793,846,852,853,863,875,904,958,973,974,981,992,994,1000,1001,1004,1011,1020,1024,1026,1027,1029,1031,1032,1034,1035,1036,1039,1043,1048,1049,1053,1055,1060,1062,1066,1067,1074,1079,1080,1091,1092,1094,1095,1105,1109,1115,1116,1117,1125,1129,1130,1135,1136,1139,1140,1143,1144,1145,1146,1155,1161,1182,1183,1186,1191,1192,1195,1197,1199,1203,1210,1215,1216,1218,1219,1220,1222,1223,1226,1230,1231,1233,1235,1238,1240,1242,1244,1246,1248,1249,1254,1255,1256,1259,1262,1263,1269,1277,1278,1283,1284,1286,1289,1298,1300,1301,1306,1307,1311,1312,1314,1329,1330,1333,1334,1335,1340,1345,1349,1352,1368,1371,1372,1375,1377,1386,1388,1391,1395,1397,1400,1401,1404,1406,1409,1411,1415,1416,1419,1420,1424,1425,1438,1442,1448,1449,1453,1456,1458,1462,1463,1466,1473,1477,1478,1482,1493,1498,1584,1817,1851,1899,2013,2444]);
 
 const P = [
   {c:"Prefix Sum & Range Query",n:1074,t:"Number of Submatrices That Sum to Target",s:true,d:"hard",tc:"m²·n",sc:"n",ds:"2D Prefix Sum + Hash Map"},
@@ -687,12 +687,12 @@ const P = [
   {c:"Two Pointers",n:80,t:"Remove Duplicates from Sorted Array II",s:true,d:"medium",tc:"n",sc:"1",ds:"Two Pointers"},
   {c:"Array & Matrix",n:163,t:"Missing Ranges",s:true,d:"easy",tc:"n",sc:"1",ds:"Array"},
   {c:"Prefix Sum & Range Query",n:238,t:"Product of Array Except Self",s:true,d:"medium",tc:"n",sc:"1",ds:"Array"},
-  {c:"Array & Matrix",n:289,t:"Game of Life",s:false,d:"medium",tc:"n",sc:"1",ds:"Array"},
+  {c:"Array & Matrix",n:289,t:"Game of Life",s:true,d:"medium",tc:"m·n",sc:"1",ds:"Matrix, Bits"},
   {c:"Array & Matrix",n:302,t:"Smallest Rectangle Enclosing Black Pixels",s:false,d:"hard",tc:"n",sc:"1",ds:"Array"},
   {c:"Array & Matrix",n:311,t:"Sparse Matrix Multiplication",s:false,d:"medium",tc:"n",sc:"n",ds:"Array"},
   {c:"Array & Matrix",n:348,t:"Design Tic-Tac-Toe",s:true,d:"medium",tc:"1",sc:"n",ds:"Array, Simulation"},
   {c:"Array & Matrix",n:419,t:"Battleships in a Board",s:false,d:"medium",tc:"n",sc:"1",ds:"Array"},
-  {c:"Array & Matrix",n:443,t:"String Compression",s:false,d:"medium",tc:"n",sc:"1",ds:"Array"},
+  {c:"Two Pointers",n:443,t:"String Compression",s:true,d:"medium",tc:"n",sc:"1",ds:"Array, Two Pointers"},
   {c:"Array & Matrix",n:498,t:"Diagonal Traverse",s:false,d:"medium",tc:"n",sc:"1",ds:"Array"},
   {c:"Array & Matrix",n:556,t:"Next Greater Element III",s:false,d:"medium",tc:"n",sc:"n",ds:"Array"},
   {c:"Array & Matrix",n:565,t:"Array Nesting",s:false,d:"medium",tc:"n",sc:"n",ds:"Array"},
@@ -731,7 +731,7 @@ const P = [
   {c:"Array & Matrix",n:710,t:"Random Pick with Blacklist",s:false,d:"hard",tc:"1",sc:"n",ds:"Array, Hash Map"},
   {c:"Array & Matrix",n:645,t:"Set Mismatch",s:false,d:"easy",tc:"n",sc:"n",ds:"Array, Hash Set"},
   {c:"Array & Matrix",n:961,t:"N-Repeated Element in Size 2N Array",s:false,d:"easy",tc:"n",sc:"n",ds:"Array, Hash Set"},
-  {c:"Array & Matrix",n:442,t:"Find All Duplicates in an Array",s:false,d:"medium",tc:"n",sc:"n",ds:"Array, Hash Set"},
+  {c:"Array & Matrix",n:442,t:"Find All Duplicates in an Array",s:true,d:"medium",tc:"n",sc:"1",ds:"Array, Sign as Marker"},
   {c:"Array & Matrix",n:945,t:"Minimum Increment to Make Array Unique",s:false,d:"medium",tc:"nlogn",sc:"n",ds:"Array, Hash Set"},
   {c:"Sliding Window",n:1176,t:"Diet Plan Performance",s:true,d:"easy",tc:"n",sc:"1",ds:"Sliding Window"},
   {c:"Array & Matrix",n:1287,t:"Element Appearing More Than 25% In Sorted Array",s:true,d:"easy",tc:"n",sc:"1",ds:"Quarter-Jump Check"},
@@ -805,7 +805,7 @@ const P = [
   {c:"Greedy",n:667,t:"Beautiful Arrangement II",s:false,d:"medium",tc:"n",sc:"1",ds:"Greedy, Array"},
   {c:"Sliding Window",n:1151,t:"Minimum Swaps to Group All 1's Together",s:false,d:"medium",tc:"n",sc:"1",ds:"Greedy, Array"},
   {c:"Stack & Queue",n:1130,t:"Minimum Cost Tree From Leaf Values",s:true,d:"medium",tc:"n",sc:"n",ds:"Monotonic Stack"},
-  {c:"Greedy",n:334,t:"Increasing Triplet Subsequence",s:false,d:"medium",tc:"n",sc:"1",ds:"Greedy, Dynamic Programming"},
+  {c:"Greedy",n:334,t:"Increasing Triplet Subsequence",s:true,d:"medium",tc:"n",sc:"1",ds:"Greedy, Array"},
   {c:"Greedy",n:763,t:"Partition Labels",s:true,d:"medium",tc:"n",sc:"1",ds:"Greedy"},
   {c:"Greedy",n:1072,t:"Flip Columns For Maximum Number of Equal Rows",s:false,d:"medium",tc:"n",sc:"n",ds:"Greedy, Hash Map"},
   {c:"Greedy",n:659,t:"Split Array into Consecutive Subsequences",s:false,d:"medium",tc:"n",sc:"n",ds:"Greedy, Hash Map"},
@@ -816,7 +816,7 @@ const P = [
   {c:"Greedy",n:621,t:"Task Scheduler",s:true,d:"medium",tc:"n",sc:"1",ds:"Greedy, Counting"},
   {c:"Greedy",n:767,t:"Reorganize String",s:false,d:"medium",tc:"nlogn",sc:"n",ds:"Greedy, Priority Queue"},
   {c:"Sliding Window",n:995,t:"Minimum Number of K Consecutive Bit Flips",s:false,d:"hard",tc:"n",sc:"1",ds:"Greedy, Sliding Window"},
-  {c:"Sorting & Intervals",n:452,t:"Minimum Number of Arrows to Burst Balloons",s:false,d:"medium",tc:"nlogn",sc:"1",ds:"Greedy, Sorting"},
+  {c:"Sorting & Intervals",n:452,t:"Minimum Number of Arrows to Burst Balloons",s:true,d:"medium",tc:"nlogn",sc:"1",ds:"Greedy, Sorting"},
   {c:"Sorting & Intervals",n:646,t:"Maximum Length of Pair Chain",s:false,d:"medium",tc:"nlogn",sc:"1",ds:"Greedy, Sorting"},
   {c:"Greedy",n:826,t:"Most Profit Assigning Work",s:false,d:"medium",tc:"nlogn",sc:"n",ds:"Greedy, Sorting"},
   {c:"Greedy",n:1007,t:"Minimum Domino Rotations For Equal Row",s:false,d:"medium",tc:"n",sc:"1",ds:"Greedy, Sorting"},
@@ -1752,7 +1752,7 @@ const P = [
   {c:"Linked List",n:138,t:"Copy List with Random Pointer",s:true,d:"medium",tc:"n",sc:"n",ds:"Linked List"},
   {c:"Linked List",n:143,t:"Reorder List",s:true,d:"medium",tc:"n",sc:"1",ds:"Linked List"},
   {c:"Linked List",n:147,t:"Insertion Sort List",s:true,d:"medium",tc:"n2",sc:"1",ds:"Linked List"},
-  {c:"Linked List",n:328,t:"Odd Even Linked List",s:false,d:"medium",tc:"n",sc:"1",ds:"Linked List"},
+  {c:"Linked List",n:328,t:"Odd Even Linked List",s:true,d:"medium",tc:"n",sc:"1",ds:"Linked List"},
   {c:"Linked List",n:369,t:"Plus One Linked List",s:false,d:"medium",tc:"n",sc:"1",ds:"Linked List"},
   {c:"Linked List",n:379,t:"Design Phone Directory",s:false,d:"medium",tc:"1",sc:"n",ds:"Linked List"},
   {c:"Linked List",n:430,t:"Flatten a Multilevel Doubly Linked List",s:false,d:"medium",tc:"n",sc:"1",ds:"Linked List"},
@@ -1958,7 +1958,7 @@ const P = [
   {c:"Stack & Queue",n:456,t:"132 Pattern",s:false,d:"medium",tc:"n",sc:"n",ds:"Stack"},
   {c:"Stack & Queue",n:503,t:"Next Greater Element II",s:false,d:"medium",tc:"n",sc:"n",ds:"Stack"},
   {c:"Stack & Queue",n:636,t:"Exclusive Time of Functions",s:false,d:"medium",tc:"n",sc:"n",ds:"Stack"},
-  {c:"Stack & Queue",n:735,t:"Asteroid Collision",s:false,d:"medium",tc:"n",sc:"n",ds:"Stack"},
+  {c:"Stack & Queue",n:735,t:"Asteroid Collision",s:true,d:"medium",tc:"n",sc:"n",ds:"Stack"},
   {c:"Stack & Queue",n:739,t:"Daily Temperatures",s:true,d:"medium",tc:"n",sc:"n",ds:"Monotonic Stack"},
   {c:"Stack & Queue",n:856,t:"Score of Parentheses",s:false,d:"medium",tc:"n",sc:"n",ds:"Stack"},
   {c:"Stack & Queue",n:901,t:"Online Stock Span",s:false,d:"medium",tc:"1",sc:"n",ds:"Stack"},
@@ -1995,7 +1995,7 @@ const P = [
   {c:"Stack & Queue",n:1106,t:"Parsing A Boolean Expression",s:false,d:"hard",tc:"n",sc:"n",ds:"Stack, String"},
   {c:"Stack & Queue",n:1190,t:"Reverse Substrings Between Each Pair of Parentheses",s:false,d:"medium",tc:"n",sc:"n",ds:"Stack, String"},
   {c:"Stack & Queue",n:1209,t:"Remove All Adjacent Duplicates in String II",s:false,d:"medium",tc:"n",sc:"n",ds:"Stack, String"},
-  {c:"Stack & Queue",n:1249,t:"Minimum Remove to Make Valid Parentheses",s:false,d:"medium",tc:"n",sc:"n",ds:"Stack, String"},
+  {c:"Stack & Queue",n:1249,t:"Minimum Remove to Make Valid Parentheses",s:true,d:"medium",tc:"n",sc:"n",ds:"Stack, String"},
   {c:"Stack & Queue",n:1111,t:"Maximum Nesting Depth of Two Valid Parentheses Strings",s:false,d:"medium",tc:"",sc:"",ds:"Stack, String, Parentheses"},
   {c:"Stack & Queue",n:1081,t:"Smallest Subsequence of Distinct Characters",s:false,d:"medium",tc:"",sc:"",ds:"Stack, Greedy, String"},
   {c:"Trie",n:1316,t:"Distinct Echo Substrings",s:false,d:"hard",tc:"",sc:"",ds:"Trie, String, Suffix Array"},

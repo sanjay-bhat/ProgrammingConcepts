@@ -92,7 +92,7 @@ Compiled from the [2024 Google Interview Questions thread](https://leetcode.com/
 | 408 | Valid Word Abbreviation | Easy | ❌ |
 | 424 | Longest Repeating Character Replacement | Medium | ✅ |
 | 438 | Find All Anagrams in a String | Medium | ✅ |
-| 451 | Sort Characters by Frequency | Medium | ❌ |
+| 451 | Sort Characters by Frequency | Medium | ✅ |
 | 567 | Permutation in String | Medium | ✅ |
 | 647 | Palindromic Substrings | Medium | ✅ |
 | 639 | Decode Ways II | Hard | ❌ |
@@ -411,7 +411,7 @@ Compiled from the [2024 Google Interview Questions thread](https://leetcode.com/
 | 215 | Kth Largest Element in an Array | Medium | ✅ |
 | 324 | Wiggle Sort II | Medium | ✅ |
 | 347 | Top K Frequent Elements | Medium | ✅ |
-| 451 | Sort Characters by Frequency | Medium | ❌ |
+| 451 | Sort Characters by Frequency | Medium | ✅ |
 
 ---
 
@@ -420,7 +420,7 @@ Compiled from the [2024 Google Interview Questions thread](https://leetcode.com/
 | Category | Total | Solved |
 |----------|-------|--------|
 | Arrays & Two Pointers | 47 | 43 |
-| Strings | 33 | 29 |
+| Strings | 33 | 30 |
 | Linked Lists | 21 | 21 |
 | Trees & BSTs | 43 | 19 |
 | Dynamic Programming | 32 | 28 |
@@ -432,7 +432,7 @@ Compiled from the [2024 Google Interview Questions thread](https://leetcode.com/
 | Design & Data Structures | 16 | 14 |
 | Stack & Monotonic Stack | 9 | 8 |
 | Math | 15 | 13 |
-| Sorting | 6 | 5 |
+| Sorting | 6 | 6 |
 
 > ✅ = solved in this repo · ❌ = not yet solved
 

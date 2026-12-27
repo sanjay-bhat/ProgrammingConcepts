@@ -2959,6 +2959,38 @@
    "why": "The rest starts with the node that comes after cur, and cur is the 8. The 4 is already behind the 10."
   }
  ],
+ "431": [
+  {
+   "before": "The 2 isn't the first child",
+   "ask": "The 3 hangs on the left of the 1. Where does the 2 go, the next child of the 1?",
+   "right": "To the right of the 3",
+   "wrong": [
+    "To the right of the 1",
+    "To the left of the 3"
+   ],
+   "why": "The right place means: the next child of my parent. If the 2 went to the right of the 1, there'd be no place for the 4."
+  },
+  {
+   "before": "The 5 is the first child",
+   "ask": "The 3 already leads to the 2. Where does its own child, the 5, go?",
+   "right": "To the left of the 3",
+   "wrong": [
+    "To the right of the 2",
+    "Nowhere, the 3 is full"
+   ],
+   "why": "Left is for the first child and right is for the next sibling. The 3 uses both places, and they don't get in each other's way."
+  },
+  {
+   "before": "One step to the right: that's the 2",
+   "ask": "Now we decode. The 2 hangs on the right of the 3. Whose child is it?",
+   "right": "The child of the 1",
+   "wrong": [
+    "The child of the 3",
+    "The child of the 4"
+   ],
+   "why": "A step to the right stays in the same family. The 3 is a child of the 1, so the 2 is one, too."
+  }
+ ],
  "432": [
   {
    "before": "getMinKey(): the last word of the row is hello",
@@ -3045,6 +3077,70 @@
    "why": "The window slides on by one letter. The others may still belong to the next anagram."
   }
  ],
+ "439": [
+  {
+   "before": "A colon, but it closes",
+   "ask": "The next character is the first colon we meet. Is the first choice over?",
+   "right": "No, an inner question is still open",
+   "wrong": [
+    "Yes, go on right behind it",
+    "No, only the last colon counts"
+   ],
+   "why": "Two questions are open: our own and the inner one. A colon closes the newest one, so ours is still open."
+  },
+  {
+   "before": "True, so step over",
+   "ask": "The condition is true. Where do we go from here?",
+   "right": "Right behind the question mark",
+   "wrong": [
+    "Right behind the next colon",
+    "Straight to the end"
+   ],
+   "why": "The first choice starts behind the question mark. We don't have to know where it ends."
+  },
+  {
+   "before": "There's no question mark behind the 4",
+   "ask": "We're at the 4, and a colon comes next. What does that mean?",
+   "right": "The 4 is the result",
+   "wrong": [
+    "The 5 is the result",
+    "The count goes down by one"
+   ],
+   "why": "Without a question mark behind it, a character isn't a condition. Then it's the value we've been looking for."
+  }
+ ],
+ "440": [
+  {
+   "before": "That's more than the 26",
+   "ask": "37 numbers start with 1, and we have 26 places to go. What do we do?",
+   "right": "Go into the block of the 1",
+   "wrong": [
+    "Skip the block, go to the 2",
+    "Jump straight to the 26"
+   ],
+   "why": "The block is longer than our way, so our number has to be inside. The next number after the 1 is the 10."
+  },
+  {
+   "before": "Our place comes later, so skip all 11 numbers. We're at 11",
+   "ask": "11 numbers start with 10, and we have 25 places to go. How do we get past them?",
+   "right": "In one step, all together",
+   "wrong": [
+    "In 11 steps, one by one",
+    "In 10 steps, without the 10"
+   ],
+   "why": "They stand together in dictionary order. We subtract 11 and go straight to the 11."
+  },
+  {
+   "before": "How many numbers start with 12",
+   "ask": "We're at the 12, and n is 125. How many numbers start with 12?",
+   "right": "7",
+   "wrong": [
+    "11",
+    "6"
+   ],
+   "why": "The 12 itself, and 120 to 125. A full block would have 11, but the numbers end at 125."
+  }
+ ],
  "442": [
   {
    "before": "No tick there yet. So turn the 7",
@@ -3109,6 +3205,28 @@
    "why": "Only the first six places hold the result. The seventh still has an old c."
   }
  ],
+ "444": [
+  {
+   "before": "1 and then 4",
+   "ask": "The next sequence has a 1 directly followed by a 4, just like nums. What does that tell us?",
+   "right": "These two can't swap places",
+   "wrong": [
+    "Only that 1 is smaller",
+    "Nothing without the 3"
+   ],
+   "why": "Every list that contains this sequence has the 1 before the 4. So this gap is fixed."
+  },
+  {
+   "before": "3 and then 4",
+   "ask": "The last sequence says 3, then 4. In nums, the 1 stands in between. Does that fix a gap?",
+   "right": "No, they aren't neighbours in nums",
+   "wrong": [
+    "Yes, the gap behind the 3",
+    "Yes, the gap before the 4"
+   ],
+   "why": "It's true that the 3 comes before the 4, but it doesn't say where the 1 is. Only pairs of neighbours fix a gap."
+  }
+ ],
  "445": [
   {
    "before": "The 7 goes in front",
@@ -3139,6 +3257,70 @@
     "When the answer has four digits"
    ],
    "why": "With a carry left over, there's one more digit to write, as in 95 plus 7."
+  }
+ ],
+ "446": [
+  {
+   "before": "From the 4 to the 6",
+   "ask": "The pair 2, 4 is stored at the 4, with step +2. Now we look from the 4 to the 6. How much does the answer go up?",
+   "right": "By 1, for 2, 4, 6",
+   "wrong": [
+    "By 2, for both pairs",
+    "Not at all, pairs don't count"
+   ],
+   "why": "The stored pair grows into a pick of three. The new pair 4, 6 is written down, but it doesn't count."
+  },
+  {
+   "before": "From the 6 to the 8",
+   "ask": "Two picks with step +2 end at the 6: 4, 6 and 2, 4, 6. How much does the answer go up at the 8?",
+   "right": "By 2, because both grow",
+   "wrong": [
+    "By 1, the longer one grows",
+    "By 3, with the new pair"
+   ],
+   "why": "The pair becomes 4, 6, 8, and the pick of three becomes 2, 4, 6, 8. The new pair 6, 8 has to wait."
+  },
+  {
+   "before": "From the 6 to the 10",
+   "ask": "Now the step is +4. What can grow into a pick of three?",
+   "right": "The pair 2, 6",
+   "wrong": [
+    "The pair 4, 6",
+    "The pair 2, 4"
+   ],
+   "why": "It ends at the 6 and has the step +4. That gives 2, 6, 10, the only pick that skips numbers."
+  }
+ ],
+ "447": [
+  {
+   "before": "To 2,0, it's 1",
+   "ask": "The corner is 1,0. The point 0,0 is 1 away, and now 2,0 is 1 away as well. How many boomerangs is that?",
+   "right": "2, one for each order",
+   "wrong": [
+    "1, because it's one pair",
+    "None, they're on a line"
+   ],
+   "why": "The two ends can be named in either order, and the question counts both. Being on a line doesn't matter."
+  },
+  {
+   "before": "To 1,1, it's 1",
+   "ask": "Two points at this distance are in the tally. Now a third one comes. How much does it add?",
+   "right": "4, a pair with each of them",
+   "wrong": [
+    "2, a pair with the last one",
+    "3, one for each point"
+   ],
+   "why": "It makes a pair with both earlier points, and each pair counts in two orders. So 2 times 2."
+  },
+  {
+   "before": "Stand on 2,0",
+   "ask": "The first two corners are done. What happens to the tally before we stand on 2,0?",
+   "right": "It's wiped",
+   "wrong": [
+    "It's kept and added to",
+    "Only the 0 is removed"
+   ],
+   "why": "Both arms have to start at the same corner. Distances from another corner don't belong with these."
   }
  ],
  "449": [
@@ -3185,6 +3367,28 @@
    "why": "The value was copied, so it's in the tree twice now."
   }
  ],
+ "451": [
+  {
+   "before": "Now forget the text",
+   "ask": "All four characters are counted. How many things do we have to sort now?",
+   "right": "3, one for each pile",
+   "wrong": [
+    "4, one for each character",
+    "2, one for each count"
+   ],
+   "why": "The two e belong together in any case. So we sort the piles of t, r and e, and not the characters."
+  },
+  {
+   "before": "Write out the whole pile of t",
+   "ask": "The two e are written. The piles of t and r both have one. Which one has to come next?",
+   "right": "Either one is right",
+   "wrong": [
+    "t, it's first in the text",
+    "r, it's first in the alphabet"
+   ],
+   "why": "In a tie, the question allows any order. So eetr and eert are both right."
+  }
+ ],
  "452": [
   {
    "before": "So it needs an arrow. Shoot at its end, 6",
@@ -3215,6 +3419,38 @@
     "At 8, where [2, 8] ends"
    ],
    "why": "At 12, it also catches [10, 16]. At 7 or 8, it wouldn't."
+  }
+ ],
+ "453": [
+  {
+   "before": "Go back, and take one block",
+   "ask": "The 2 and the 1 went up by one. Which single change gives the same steps between the columns?",
+   "right": "Take 1 away from the 4",
+   "wrong": [
+    "Add 1 to the 4",
+    "Take 1 away from the 1"
+   ],
+   "why": "Only the differences count. Whether two columns go up or the third one goes down, the 4 comes one block closer."
+  },
+  {
+   "before": "Now nobody goes up",
+   "ask": "From now on, a move lowers one number by 1. Where do they all meet with the fewest moves?",
+   "right": "At the smallest number",
+   "wrong": [
+    "At the middle number",
+    "At zero"
+   ],
+   "why": "Nobody can go up, so they can't meet above the smallest number. And going below it only costs more moves."
+  },
+  {
+   "before": "The 4 is 3 above",
+   "ask": "The smallest number is 1. How many moves does the 4 need?",
+   "right": "3, one for each block above",
+   "wrong": [
+    "4, one for each block",
+    "2, down to the next number"
+   ],
+   "why": "It has to come down from 4 to 1, and each move takes one block away."
   }
  ],
  "454": [

@@ -4447,6 +4447,70 @@
    "why": "It has to be strictly larger. That's why the largest number ends up with -1."
   }
  ],
+ "508": [
+  {
+   "before": "It's the turn of this -3",
+   "ask": "The list is 5, 2, -3. Which node's sum can we finish first?",
+   "right": "The -3, at the end",
+   "wrong": [
+    "The 5, at the top",
+    "All three at once"
+   ],
+   "why": "The -3 has nothing below it. The 5 has to wait until both children are finished."
+  },
+  {
+   "before": "Now it hands its whole sum up. The total of the 5 goes from 2",
+   "ask": "The total of the 5 stands at 2. The 2 is finished as well. What happens now?",
+   "right": "The 5 gets 2 more: 4",
+   "wrong": [
+    "The 5 starts over: 5 + 2",
+    "Nothing, the 5 is finished"
+   ],
+   "why": "The total of the 5 already holds the -3. It only takes in the sum of the other child."
+  },
+  {
+   "before": "-3, 2 and 4 each came up",
+   "ask": "Every sum came up once. What's the answer?",
+   "right": "All three sums",
+   "wrong": [
+    "Only the largest sum",
+    "Only the first sum we saw"
+   ],
+   "why": "They're tied for the highest count, and then all of them belong in the answer."
+  }
+ ],
+ "514": [
+  {
+   "before": "The g at place 6",
+   "ask": "Place 6 is the last one on the ring. What does it cost to go there and press?",
+   "right": "2, because it's next to place 0",
+   "wrong": [
+    "7, because it's 6 steps away",
+    "1, because pressing is free"
+   ],
+   "why": "It's a ring, so there's a way to the left as well. That's one step, and one more for the press."
+  },
+  {
+   "before": "The next letter is d",
+   "ask": "The g at place 0 costs 1, the one at place 6 costs 2. Which do we keep?",
+   "right": "Both, with their prices",
+   "wrong": [
+    "Only the cheaper one",
+    "Only the nearer one"
+   ],
+   "why": "The expensive stop may have the shorter walk to the next letter. We can't know that yet."
+  },
+  {
+   "before": "The d at place 2",
+   "ask": "What's the lowest price for the d at place 2?",
+   "right": "1 + 2 + 1 = 4",
+   "wrong": [
+    "1 + 2 = 3",
+    "2 + 3 + 1 = 6"
+   ],
+   "why": "Coming from place 0 costs 1 so far, the walk is 2 steps, and the press is one more."
+  }
+ ],
  "516": [
   {
    "before": "\"bab\": both ends",
@@ -4479,6 +4543,70 @@
    "why": "The two ends are a pair, so they add 2."
   }
  ],
+ "517": [
+  {
+   "before": "The first machine has 1 too few",
+   "ask": "The first machine is missing one dress. What does that mean for the gap next to it?",
+   "right": "One dress has to come through it",
+   "wrong": [
+    "Nothing, a gap is no limit",
+    "Three dresses have to come through it"
+   ],
+   "why": "There's no other way to get to the first machine. All it's missing comes through this gap."
+  },
+  {
+   "before": "The first 2 machines together have",
+   "ask": "The first machine is missing 1, the second 2. How many dresses must cross the second gap?",
+   "right": "3, for both machines",
+   "wrong": [
+    "2, for the second machine",
+    "1, because the rest is there"
+   ],
+   "why": "Everything the two are missing together has to come from the right, through this one gap."
+  },
+  {
+   "before": "The highest limit is 3",
+   "ask": "The busiest gap says 3, and the fullest machine says 3. How many moves does it take?",
+   "right": "3, the larger of the two",
+   "wrong": [
+    "6, both together",
+    "4, the gaps added up"
+   ],
+   "why": "Everything happens at the same time, so only the largest number counts."
+  }
+ ],
+ "522": [
+  {
+   "before": "We need a, but here's c",
+   "ask": "We're looking for aba in cdc. We need an a, but the first letter is c. What now?",
+   "right": "Skip the c and go on",
+   "wrong": [
+    "Stop, aba isn't hidden here",
+    "Look for the b instead"
+   ],
+   "why": "A subsequence may have gaps, so letters in between don't hurt. Only the end of the word settles it."
+  },
+  {
+   "before": "That's the end of eae",
+   "ask": "In eae, we found an a, but no b after it. Is aba hidden in eae?",
+   "right": "No, the b is missing",
+   "wrong": [
+    "Yes, the a is enough",
+    "Yes, both have three letters"
+   ],
+   "why": "Every letter of the word has to be found, in the right order."
+  },
+  {
+   "before": "The word aba isn't hidden",
+   "ask": "The word aba is in neither of the others. What now?",
+   "right": "Stop and return 3",
+   "wrong": [
+    "Check cdc and eae as well",
+    "Return -1"
+   ],
+   "why": "The words are sorted by length. None of those that come later can be longer."
+  }
+ ],
  "523": [
   {
    "before": "Remainder 5 is new",
@@ -4499,6 +4627,38 @@
     "One of them divides by 6"
    ],
    "why": "The total left remainder 5 and came back to it, so what was added since is a multiple of 6."
+  }
+ ],
+ "524": [
+  {
+   "before": "We need p, but here's c",
+   "ask": "We're testing apple. We've taken the first p, and now there's a c. What happens?",
+   "right": "Delete the c, wait for the next p",
+   "wrong": [
+    "Use the same p a second time",
+    "Give up, apple doesn't fit"
+   ],
+   "why": "Each letter of s can be used only once, but we may delete as many as we like in between."
+  },
+  {
+   "before": "The word monkey is longer than apple",
+   "ask": "Our best word is apple. Next is monkey. Do we test it?",
+   "right": "Yes, because it's longer",
+   "wrong": [
+    "No, we already have a word",
+    "No, it's later in the alphabet"
+   ],
+   "why": "The length counts first. The alphabet only matters if two words are equally long."
+  },
+  {
+   "before": "The word plea is shorter than apple",
+   "ask": "Last comes plea, and all its letters are in s. What do we do?",
+   "right": "Skip it, it's shorter than apple",
+   "wrong": [
+    "Test it, and keep both words",
+    "Test it, and replace apple"
+   ],
+   "why": "Even if it fits, it can't win. So we save ourselves the walk through s."
   }
  ],
  "525": [
@@ -4531,6 +4691,102 @@
     "8 numbers"
    ],
    "why": "It starts after position 2, so it's 8 minus 2, with no plus 1."
+  }
+ ],
+ "526": [
+  {
+   "before": "With 1 used: the 3 doesn't fit place 2",
+   "ask": "The 1 is used, and we're filling place 2. Can the 3 go there?",
+   "right": "No, neither divides the other",
+   "wrong": [
+    "Yes, 3 is larger than 2",
+    "Yes, 3 hasn't been used yet"
+   ],
+   "why": "A number fits if it can be divided by the place, or the place by the number. 3 and 2 do neither."
+  },
+  {
+   "before": "With 2 used: the 1 fits place 2",
+   "ask": "The set 1, 2 already has 1 way. Now the 2 came first, and the 1 fits place 2. What do we do?",
+   "right": "Add it: the same set has 2 ways now",
+   "wrong": [
+    "Make a second entry for 2, 1",
+    "Skip it, we've seen this set"
+   ],
+   "why": "From here on, the order doesn't matter any more. So both beginnings go into one entry."
+  },
+  {
+   "before": "With 1 and 2 used: the 3 fits place 3",
+   "ask": "Two ways lead to the set 1, 2, and the 3 fits place 3. How many ways does that give for 1, 2, 3?",
+   "right": "2, both ways go on",
+   "wrong": [
+    "1, it's one new number",
+    "3, one for each number"
+   ],
+   "why": "Every way that led here goes on with the 3. That's why we add the count, and not just one."
+  }
+ ],
+ "527": [
+  {
+   "before": "The word internet has 8 letters",
+   "ask": "Now comes internet. It starts like internal, and it's just as long. Can the two clash?",
+   "right": "No, they end with different letters",
+   "wrong": [
+    "Yes, both start with intern",
+    "Yes, both have 8 letters"
+   ],
+   "why": "The last letter is always part of the short form. So a different last letter means a different short form."
+  },
+  {
+   "before": "To tell them apart, both have to show at least 6 letters",
+   "ask": "The words internal and interval share 5 letters. How many does each have to show in front?",
+   "right": "6, up to the first difference",
+   "wrong": [
+    "5, all the shared ones",
+    "8, the whole word"
+   ],
+   "why": "With 5 letters, both would still look the same. The sixth is the first one that differs."
+  },
+  {
+   "before": "With 6 letters in front, internal",
+   "ask": "So internal shows 6 letters and the last one. Only one letter would be hidden. What's the answer for it?",
+   "right": "The word itself",
+   "wrong": [
+    "intern1l",
+    "i6l"
+   ],
+   "why": "A short form has to be shorter than the word. The number 1 takes up as much room as the letter it hides."
+  }
+ ],
+ "529": [
+  {
+   "before": "The square in row 2, column 1 touches one mine",
+   "ask": "Next in the queue is row 2, column 1. The mine is diagonally above it. What happens?",
+   "right": "It shows a 1 and doesn't spread",
+   "wrong": [
+    "It stays blank, corners don't count",
+    "It shows a 1 and opens its neighbors"
+   ],
+   "why": "All eight directions count. And a square with a number is the border, so nothing spreads from it."
+  },
+  {
+   "before": "There are no mines around row 0, column 0 either",
+   "ask": "The top left corner is blank, and all its neighbors are marked already. What goes into the queue?",
+   "right": "Nothing",
+   "wrong": [
+    "All three neighbors again",
+    "Only the blank neighbor"
+   ],
+   "why": "We mark a square when it goes in. So it can't go in a second time."
+  },
+  {
+   "before": "The queue is empty",
+   "ask": "The queue is empty. What about the square in row 0, column 2, right above the mine?",
+   "right": "It stays hidden",
+   "wrong": [
+    "It shows a 1",
+    "It becomes blank"
+   ],
+   "why": "Only blank squares open their neighbors, and this one has only numbers and the mine around it."
   }
  ],
  "542": [

@@ -142,6 +142,7 @@
 | 490 | [📓 The Maze](0490.ipynb) | BFS, DFS | Time: O(m·n·max(m, n)), Space: O(m·n) | Medium |
 | 499 | [The Maze III](https://leetcode.com/problems/the-maze-iii/) | BFS | Time: O(n), Space: O(n) | Hard |
 | 505 | [The Maze II](https://leetcode.com/problems/the-maze-ii/) | Breadth-First Search | Time: O(n), Space: O(n) | Medium |
+| 529 | [📓 Minesweeper](0529.ipynb) | <span title="Each blank square puts its hidden neighbors into a queue once, so one pass opens the whole area without deep recursion.">Spread Out With a Queue</span> | Time: O(m·n), Space: O(m·n) | Medium |
 | 662 | [📓 Maximum Width of Binary Tree](0662.ipynb) | <span title="Each node knows its place in a tree without gaps, so a level&#x27;s width is the last place minus the first, plus 1.">Number the Places on Each Level</span> | Time: O(n), Space: O(w) | Medium |
 | 675 | [Cut Off Trees for Golf Event](https://leetcode.com/problems/cut-off-trees-for-golf-event/) | BFS, Graph, Priority Queue | Time: O(n log n), Space: O(n) | Hard |
 | 752 | [📓 Open the Lock](0752.ipynb) | <span title="Breadth-first search with a queue; visit all neighbors level by level.">BFS (Queue)</span> | Time: O(N + D), Space: O(N + D) | Medium |
@@ -208,7 +209,6 @@
 | 488 | [Zuma Game](https://leetcode.com/problems/zuma-game/) | Backtracking | Time: O(2^n), Space: O(n) | Hard |
 | 489 | [Robot Room Cleaner](https://leetcode.com/problems/robot-room-cleaner/) | Backtracking | Time: O(2^n), Space: O(n) | Hard |
 | 491 | [Non-decreasing Subsequences](https://leetcode.com/problems/non-decreasing-subsequences/) | Backtracking | Time: O(2^n), Space: O(n) | Medium |
-| 526 | [Beautiful Arrangement](https://leetcode.com/problems/beautiful-arrangement/) | Backtracking, Dynamic Programming | Time: O(2^n), Space: O(n) | Medium |
 | 679 | [📓 24 Game](0679.ipynb) | <span title="Brackets only decide which two numbers get merged first, so trying every pair in every step covers all of them.">Merge Two Numbers Into One</span> | Time: O(1), Space: O(1) | Hard |
 | 779 | [K-th Symbol in Grammar](https://leetcode.com/problems/k-th-symbol-in-grammar/) | Recursion | Time: O(log n), Space: O(1) | Medium |
 | 784 | [📓 Letter Case Permutation](0784.ipynb) | <span title="DFS with explicit undo steps; prune branches early when constraints are already violated.">Backtracking (DFS)</span> | Time: O(n·2^n), Space: O(n) | Medium |
@@ -351,7 +351,6 @@
 | 366 | [📓 Find Leaves of Binary Tree](0366.ipynb) | <span title="A node falls one round after the slower of its two sides, and that&#x27;s exactly its height.">The Height Is the Round</span> | Time: O(n), Space: O(n) | Medium |
 | 386 | [📓 Lexicographical Numbers](0386.ipynb) | <span title="The number itself says where you are in the tree of digits, so the way back up is a division by 10 and needs no stack.">Step to the Next Number</span> | Time: O(n), Space: O(1) | Medium |
 | 417 | [📓 Pacific Atlantic Water Flow](0417.ipynb) | DFS | Time: O(m·n), Space: O(m·n) | Medium |
-| 529 | [Minesweeper](https://leetcode.com/problems/minesweeper/) | Array, Depth-First Search (DFS) | Time: O(n), Space: O(n) | Medium |
 | 547 | [📓 Number of Provinces](0547.ipynb) | <span title="A walk from an unvisited city ticks off exactly one province, so the number of walks is the answer.">One walk per province</span> | Time: O(n²), Space: O(n) | Medium |
 | 694 | [Number of Distinct Islands](https://leetcode.com/problems/number-of-distinct-islands/) | DFS, Hash Set | Time: O(n), Space: O(n) | Medium |
 | 695 | [📓 Max Area of Island](0695.ipynb) | <span title="Measure each island once with a stack, turning each square to water when it goes on, and keep the largest area.">Flood Fill with a Stack</span> | Time: O(m·n), Space: O(m·n) | Medium |
@@ -424,9 +423,10 @@
 | 486 | [📓 Predict the Winner](0486.ipynb) | <span title="What&#x27;s left is always one connected part of the row, and its best lead follows from the two parts that are one number shorter.">Best Lead for Each Part</span> | Time: O(n²), Space: O(n²) | Medium |
 | 494 | [📓 Target Sum](0494.ipynb) | Dynamic Programming | Time: O(n·S), Space: O(S) | Medium |
 | 509 | [Fibonacci Number](https://leetcode.com/problems/fibonacci-number/) | Recursion,Dynamic Programming | Time: O(n), Space: O(n) | Easy |
-| 514 | [Freedom Trail](https://leetcode.com/problems/freedom-trail/) | Dynamic Programming, Binary Search | Time: O(n), Space: O(n) | Hard |
+| 514 | [📓 Freedom Trail](0514.ipynb) | <span title="For each letter of the key, keep the lowest price of every place where it stands, because the nearest place isn&#x27;t always the best one.">One List of Stops per Letter</span> | Time: O(k·n2), Space: O(n) | Hard |
 | 516 | [📓 Longest Palindromic Subsequence](0516.ipynb) | <span title="Equal ends go around the best of the inside, and with different ends, the better result without one of them counts.">Compare the Two Ends</span> | Time: O(n²), Space: O(n) | Medium |
 | 518 | [📓 Coin Change II](0518.ipynb) | <span title="Bring out one kind of coin at a time and add the ways to pay the amount minus that coin, so each handful is counted once.">One Coin at a Time</span> | Time: O(coins·amount), Space: O(amount) | Medium |
+| 526 | [📓 Beautiful Arrangement](0526.ipynb) | <span title="What can follow depends only on which numbers are used, so equal sets are counted together and handled once.">Count the Ways per Set</span> | Time: O(2^n·n), Space: O(2^n) | Medium |
 | 542 | [📓 01 Matrix](0542.ipynb) | <span title="Each square is one step further than its best neighbour, and two opposite sweeps cover all four directions.">Two sweeps over the grid</span> | Time: O(m·n), Space: O(1) | Medium |
 | 546 | [Remove Boxes](https://leetcode.com/problems/remove-boxes/) | Dynamic Programming | Time: O(n³), Space: O(n³) | Hard |
 | 548 | [Split Array with Equal Sum](https://leetcode.com/problems/split-array-with-equal-sum/) | Dynamic Programming, Prefix Sum | Time: O(n²), Space: O(n) | Hard |
@@ -608,7 +608,7 @@
 | 420 | [📓 Strong Password Checker](0420.ipynb) | <span title="A replacement can break a group and add a missing kind at once, so only the deletions come on top, and they go where they save the most.">Let Each Step Do Two Jobs</span> | Time: O(n²), Space: O(n) | Hard |
 | 455 | [Assign Cookies](https://leetcode.com/problems/assign-cookies/) | Greedy | Time: O(n log n), Space: O(1) | Easy |
 | 484 | [📓 Find Permutation](0484.ipynb) | <span title="1, 2, 3, ... is the smallest order, and each run of Ds only needs the numbers it covers turned around.">Reverse Each Run of Ds</span> | Time: O(n), Space: O(1) | Medium |
-| 517 | [Super Washing Machines](https://leetcode.com/problems/super-washing-machines/) | Dynamic Programming | Time: O(n²), Space: O(n) | Hard |
+| 517 | [📓 Super Washing Machines](0517.ipynb) | <span title="A gap lets one dress through per move and a machine gives away one per move, so the worst of these places decides.">Busiest Gap or Fullest Machine</span> | Time: O(n), Space: O(1) | Hard |
 | 605 | [📓 Can Place Flowers](0605.ipynb) | Array | Time: O(n), Space: O(1) | Easy |
 | 621 | [📓 Task Scheduler](0621.ipynb) | <span title="The most frequent task sets the rounds of n + 1 slots; the answer is that frame or the number of tasks, whichever is larger.">Count, Then Calculate</span> | Time: O(n), Space: O(1) | Medium |
 | 659 | [Split Array into Consecutive Subsequences](https://leetcode.com/problems/split-array-into-consecutive-subsequences/) | Greedy, Hash Map | Time: O(n), Space: O(n) | Medium |
@@ -1328,8 +1328,8 @@
 | 500 | [Keyboard Row](https://leetcode.com/problems/keyboard-row/) | String | Time: O(n), Space: O(1) | Easy |
 | 520 | [Detect Capital](https://leetcode.com/problems/detect-capital/) | String | Time: O(n), Space: O(1) | Easy |
 | 521 | [Longest Uncommon Subsequence I](https://leetcode.com/problems/longest-uncommon-subsequence-i/) | String | Time: O(n), Space: O(1) | Easy |
-| 522 | [Longest Uncommon Subsequence II](https://leetcode.com/problems/longest-uncommon-subsequence-ii/) | String | Time: O(n²), Space: O(n²) | Medium |
-| 527 | [Word Abbreviation](https://leetcode.com/problems/word-abbreviation/) | String | Time: O(n), Space: O(n) | Hard |
+| 522 | [📓 Longest Uncommon Subsequence II](0522.ipynb) | <span title="If a piece of a word is uncommon, the whole word is too, so only whole words have to be checked, the longest first.">Longest Whole Words First</span> | Time: O(n2·L), Space: O(n) | Medium |
+| 527 | [📓 Word Abbreviation](0527.ipynb) | <span title="Only words with the same length and ends can clash, and in sorted order the most similar word is always a neighbor.">Sort Groups, Compare Neighbors</span> | Time: O(n log n·L), Space: O(n) | Hard |
 | 537 | [Complex Number Multiplication](https://leetcode.com/problems/complex-number-multiplication/) | String | Time: O(1), Space: O(1) | Medium |
 | 541 | [Reverse String II](https://leetcode.com/problems/reverse-string-ii/) | String | Time: O(n), Space: O(n) | Easy |
 | 544 | [Output Contest Matches](https://leetcode.com/problems/output-contest-matches/) | String | Time: O(n log n), Space: O(n) | Medium |
@@ -1448,7 +1448,7 @@
 | 449 | [📓 Serialize and Deserialize BST](0449.ipynb) | <span title="In a search tree, the size of each value tells where it belongs, so the empty places need no mark.">Preorder Values, Rebuilt With a Stack</span> | Time: O(n), Space: O(n) | Medium |
 | 450 | [📓 Delete Node in a BST](0450.ipynb) | <span title="A node with two children takes the next larger value, and that value&#x27;s old node has at most one child, so one link is enough.">Let the Next Larger Value Move In</span> | Time: O(h), Space: O(1) | Medium |
 | 501 | [Find Mode in Binary Search Tree](https://leetcode.com/problems/find-mode-in-binary-search-tree/) | Tree,Depth-First Search | Time: O(n), Space: O(n) | Easy |
-| 508 | [Most Frequent Subtree Sum](https://leetcode.com/problems/most-frequent-subtree-sum/) | Tree,HashMap | Time: O(n), Space: O(n) | Medium |
+| 508 | [📓 Most Frequent Subtree Sum](0508.ipynb) | <span title="Children are finished before their parent, so each node only counts its sum and hands it one step up.">Read the Node List Backwards</span> | Time: O(n), Space: O(n) | Medium |
 | 510 | [📓 Inorder Successor in BST II](0510.ipynb) | <span title="Use BST ordering property to search, insert, or traverse in O(h) time.">Binary Search Tree (BST)</span> | Time: O(h), Space: O(1) | Medium |
 | 513 | [📓 Find Bottom Left Tree Value](0513.ipynb) | <span title="Queue-based BFS; collect all nodes at each depth before advancing to the next level.">BFS Level Order</span> | Time: O(n), Space: O(w) | Medium |
 | 515 | [📓 Find Largest Value in Each Tree Row](0515.ipynb) | <span title="Queue-based BFS; collect all nodes at each depth before advancing to the next level.">BFS Level Order</span> | Time: O(n), Space: O(w) | Medium |
@@ -1584,7 +1584,7 @@
 | 443 | [📓 String Compression](0443.ipynb) | <span title="Count a whole group ahead, then write its short form behind; it&#x27;s never longer than the group, so nothing unread is lost.">One Finger Reads, One Writes</span> | Time: O(n), Space: O(1) | Medium |
 | 457 | [📓 Circular Array Loop](0457.ipynb) | <span title="Every index has one next index, so a fast walker catches a slow one in a loop, and a failed path can be erased for good.">Slow and Fast Walker, Erase Dead Ends</span> | Time: O(n), Space: O(1) | Medium |
 | 481 | [📓 Magical String](0481.ipynb) | <span title="The string holds its own group lengths, so one position reads the next length while the matching group is written at the end.">Read Lengths, Write Groups</span> | Time: O(n), Space: O(n) | Medium |
-| 524 | [Longest Word in Dictionary through Deleting](https://leetcode.com/problems/longest-word-in-dictionary-through-deleting/) | Dynamic Programming | Time: O(n), Space: O(n) | Medium |
+| 524 | [📓 Longest Word in Dictionary through Deleting](0524.ipynb) | <span title="Taking each letter at its first chance is always safe, so one walk through s tells whether a word fits.">One Walk per Word</span> | Time: O(n·m), Space: O(1) | Medium |
 | 611 | [📓 Valid Triangle Number](0611.ipynb) | Sorting, Two Pointers | Time: O(n²), Space: O(1) | Medium |
 | 633 | [Sum of Square Numbers](https://leetcode.com/problems/sum-of-square-numbers/) | Math, Two Pointer | Time: O(n), Space: O(1) | Medium |
 | 680 | [Valid Palindrome II](https://leetcode.com/problems/valid-palindrome-ii/) | String | Time: O(n), Space: O(1) | Easy |

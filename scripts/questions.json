@@ -1097,6 +1097,38 @@
    "why": "Only up, down, left and right count. Square 5 has no neighbor that's land, so it's one more island."
   }
  ],
+ "306": [
+  {
+   "before": "1 + 9 = 10, but",
+   "ask": "We start with 1 and 9. What has to come next in the string?",
+   "right": "The digits 1 and 0",
+   "wrong": [
+    "Any digits that don't start with 0",
+    "The next digit, whatever it is"
+   ],
+   "why": "The third number has to be 1 + 9 = 10. From here on, there's nothing left to choose."
+  },
+  {
+   "before": "Start with 1 and 99",
+   "ask": "1 and 9 didn't work. What do we try next?",
+   "right": "A longer second number",
+   "wrong": [
+    "A longer third number",
+    "Nothing, the answer is false"
+   ],
+   "why": "One wrong start doesn't mean that all are wrong. The third number is always a sum, so only the first two can change."
+  },
+  {
+   "before": "99 + 100 = 199, and",
+   "ask": "1, 99 and 100 fit. Are we done?",
+   "right": "No, some digits are left",
+   "wrong": [
+    "Yes, three numbers are enough",
+    "No, we need another start"
+   ],
+   "why": "Every digit has to be used. So the string has to go on with 99 + 100."
+  }
+ ],
  "307": [
   {
    "before": "Now the first 2 numbers",
@@ -1161,6 +1193,38 @@
    "why": "The row comes from mat1, and the column from mat2. The other two numbers only had to match."
   }
  ],
+ "313": [
+  {
+   "before": "7 is the smallest front",
+   "ask": "The list is 1, 2, 4. Which number is next?",
+   "right": "7, the smallest front",
+   "wrong": [
+    "8, the next product of 2",
+    "6, because 2 divides it"
+   ],
+   "why": "The next number is always the smallest front of all rows. 6 would need a 3, and that's not in the list of primes."
+  },
+  {
+   "before": "The row for 7 moves on. Its next product is 2 times 7",
+   "ask": "We've just added the 7. What's next in its row?",
+   "right": "14, from 2 times 7",
+   "wrong": [
+    "49, from 7 times 7",
+    "21, from 3 times 7"
+   ],
+   "why": "The row for 7 goes through the list from left to right. After 1 comes 2. There's no 3 in the list."
+  },
+  {
+   "before": "14 is on top again",
+   "ask": "14 is in the list, and now it's on top once more. What do we do?",
+   "right": "Don't add it, but move its row",
+   "wrong": [
+    "Add it a second time",
+    "Skip it, and leave its row"
+   ],
+   "why": "14 is 2 times 7 and 7 times 2. It belongs in the list once, but both rows have to move on."
+  }
+ ],
  "314": [
   {
    "before": "The children of the 9",
@@ -1213,6 +1277,38 @@
     "Between a and c"
    ],
    "why": "If the d goes, it's missing in the result. And nothing can move past a letter that has to stay."
+  }
+ ],
+ "317": [
+  {
+   "before": "2 squares are 2 steps away",
+   "ask": "The two squares at distance 1 are done. What comes next?",
+   "right": "All squares that are 2 steps away",
+   "wrong": [
+    "One path, as far as it goes",
+    "The second building, one step"
+   ],
+   "why": "We go ring by ring. That way, the first time we get to a square is always the shortest way."
+  },
+  {
+   "before": "Building B, at (0,4), starts",
+   "ask": "Which squares may building B walk on?",
+   "right": "Only those that building A reached",
+   "wrong": [
+    "All empty squares on the map",
+    "Only those with a small sum"
+   ],
+   "why": "A square that one building can't reach is out of the race. Those that A reached say -1, so B looks for -1."
+  },
+  {
+   "before": "All 3 buildings are done",
+   "ask": "Every building has added its steps. How do we choose?",
+   "right": "Smallest sum that all of them reached",
+   "wrong": [
+    "Any smallest sum on the map",
+    "The square closest to one building"
+   ],
+   "why": "A sum only counts if every building is in it. Here, all eleven squares were reached by all three."
   }
  ],
  "319": [
@@ -1279,6 +1375,38 @@
    "why": "Nothing was cut out between the r and the d, so there's no number between them."
   }
  ],
+ "321": [
+  {
+   "before": "Split 1 and 4",
+   "ask": "With 0 digits from nums1, we got 9 2 5 8 3. What now?",
+   "right": "Try 1 from nums1, 4 from nums2",
+   "wrong": [
+    "Stop, there's a 9 in front",
+    "Swap the 2 for a 6"
+   ],
+   "why": "Nobody can tell how many digits each list should give. So we try every split and keep the largest result."
+  },
+  {
+   "before": "9 is larger than 6, so take the 9 from nums2",
+   "ask": "The picks are 6 and 9 5 8 3. How do we mix them?",
+   "right": "Always take from the larger one",
+   "wrong": [
+    "First nums1, then nums2",
+    "Sort all of the digits"
+   ],
+   "why": "The largest digit has to come first. But the order within a list can't change, so sorting isn't allowed."
+  },
+  {
+   "before": "This split gives 9 8 4 6 5",
+   "ask": "The best so far is 9 8 6 5 3. Is 9 8 4 6 5 better?",
+   "right": "No, 4 is smaller than 6",
+   "wrong": [
+    "Yes, its last digit is larger",
+    "Yes, its digits add up to more"
+   ],
+   "why": "The first position where they're different decides, like in any number. That's the third one here."
+  }
+ ],
  "322": [
   {
    "before": "Amount 5, last coin 5",
@@ -1309,6 +1437,38 @@
     "It fails only if there's no coin of 1"
    ],
    "why": "6 and four 1s are five coins. Two 5s are enough."
+  }
+ ],
+ "324": [
+  {
+   "before": "All numbers are counted",
+   "ask": "The table says how often each number occurs. Do we still need the old list?",
+   "right": "No, the table is enough",
+   "wrong": [
+    "Yes, for the old positions",
+    "Yes, we have to sort it"
+   ],
+   "why": "Only the numbers themselves matter, not where they were. And going through the table from top to bottom is as good as sorting."
+  },
+  {
+   "before": "First round",
+   "ask": "Where does the largest number go?",
+   "right": "On the first peak, position 1",
+   "wrong": [
+    "On the last peak, position 5",
+    "At the start, position 0"
+   ],
+   "why": "We deal from large to small, and from left to right. If the peaks went from small to large, equal numbers could end up side by side."
+  },
+  {
+   "before": "Second round",
+   "ask": "The peaks are 6, 5 and 4. Where do the other numbers go?",
+   "right": "Into the valleys, left to right",
+   "wrong": [
+    "Into the valleys, right to left",
+    "Behind the last peak"
+   ],
+   "why": "The next number is the largest one left. It could be equal to the last peak, so it has to go as far away from it as possible: to the left."
   }
  ],
  "325": [
@@ -1375,6 +1535,38 @@
    "why": "By now, head.next is the 3. Only the saved pointer still leads to the 2."
   }
  ],
+ "330": [
+  {
+   "before": "Add 2 ourselves",
+   "ask": "Which number should we add ourselves?",
+   "right": "2, the missing number itself",
+   "wrong": [
+    "1, the smallest one there is",
+    "3, to get further ahead"
+   ],
+   "why": "It has to be 2 or smaller, or 2 stays missing. Of those, the largest one gets us the furthest."
+  },
+  {
+   "before": "4 is missing, and the next",
+   "ask": "Everything from 1 to 3 works now. Can we use the 5?",
+   "right": "No, 4 would still be missing",
+   "wrong": [
+    "Yes, it's the next number",
+    "Yes, 5 is larger than 3"
+   ],
+   "why": "With the 5, we'd get 5 to 8, but not 4. So the 5 has to wait, and we add another number first."
+  },
+  {
+   "before": "The next number in the list is 5",
+   "ask": "Everything up to 7 works. How far do we get with the 5?",
+   "right": "Up to 12",
+   "wrong": [
+    "Up to 8",
+    "Up to 35"
+   ],
+   "why": "Every sum from 0 to 7 also works with 5 added to it. That's 5 to 12, and it joins the old part without a gap."
+  }
+ ],
  "333": [
   {
    "before": "But 7 isn't larger than 15.",
@@ -1437,6 +1629,38 @@
     "It's the third step: return true"
    ],
    "why": "Now anything above 4 is enough. Before, it had to be above 5."
+  }
+ ],
+ "335": [
+  {
+   "before": "Line 3 goes 4 east",
+   "ask": "Line 2 is 4 long, and line 0 is 1 long. Can line 3 hit line 0?",
+   "right": "No, it passes below line 0",
+   "wrong": [
+    "Yes, because it goes east",
+    "Yes, if it's long enough"
+   ],
+   "why": "Line 2 goes down further than line 0 does. So line 3 runs below the start, no matter how long it is."
+  },
+  {
+   "before": "Does it hit line 0? No. Lines 3 and 1",
+   "ask": "Line 4 runs parallel to line 0. Could two such lines ever touch?",
+   "right": "Yes, on the same track",
+   "wrong": [
+    "No, parallel lines never touch",
+    "Yes, if both are long enough"
+   ],
+   "why": "If lines 1 and 3 are equally long, line 4 is right below line 0, and can run into it from behind."
+  },
+  {
+   "before": "Line 6 hits line 3",
+   "ask": "Line 6 goes 2 south. Which line could stop it?",
+   "right": "Line 3, the wall below it",
+   "wrong": [
+    "Line 1, the wall above it",
+    "Line 0, the first line"
+   ],
+   "why": "The path is trapped now. Line 6 goes back down, and line 3 is the bottom of the room."
   }
  ],
  "337": [
@@ -1533,6 +1757,38 @@
     "It has counted the numbers"
    ],
    "why": "As long as a list is open, there could still be a number in it, or only empty lists. We have to look."
+  }
+ ],
+ "343": [
+  {
+   "before": "10 is left",
+   "ask": "A rope of 6: three pieces of 2, or two pieces of 3?",
+   "right": "Two 3s: 9 is more than 8",
+   "wrong": [
+    "Three 2s: more pieces are better",
+    "Both give the same product"
+   ],
+   "why": "2 · 2 · 2 is 8, and 3 · 3 is 9. So whenever there are three 2s, two 3s are better."
+  },
+  {
+   "before": "4 is left. That's not more",
+   "ask": "4 is left. Should we cut off another 3?",
+   "right": "No, that would leave a 1",
+   "wrong": [
+    "Yes, 3s are always best",
+    "Yes, more pieces are better"
+   ],
+   "why": "3 · 1 is only 3, and the 4 in one piece counts 4."
+  },
+  {
+   "before": "Multiply by the last piece",
+   "ask": "The product is 9, and the last piece is 4. What's the answer?",
+   "right": "36",
+   "wrong": [
+    "13",
+    "27"
+   ],
+   "why": "The last piece has to be multiplied as well: 9 · 4 = 36."
   }
  ],
  "351": [

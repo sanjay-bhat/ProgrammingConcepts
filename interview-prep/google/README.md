@@ -409,7 +409,7 @@ Compiled from the [2024 Google Interview Questions thread](https://leetcode.com/
 | 75 | Sort Colors | Medium | ✅ |
 | 148 | Sort List | Medium | ✅ |
 | 215 | Kth Largest Element in an Array | Medium | ✅ |
-| 324 | Wiggle Sort II | Medium | ❌ |
+| 324 | Wiggle Sort II | Medium | ✅ |
 | 347 | Top K Frequent Elements | Medium | ✅ |
 | 451 | Sort Characters by Frequency | Medium | ❌ |
 
@@ -432,7 +432,7 @@ Compiled from the [2024 Google Interview Questions thread](https://leetcode.com/
 | Design & Data Structures | 16 | 14 |
 | Stack & Monotonic Stack | 9 | 8 |
 | Math | 15 | 11 |
-| Sorting | 6 | 4 |
+| Sorting | 6 | 5 |
 
 > ✅ = solved in this repo · ❌ = not yet solved
 

@@ -135,7 +135,7 @@
 | 127 | [📓 Word Ladder](0127.ipynb) | BFS, Graph | Time: O(n·26·L²), Space: O(n·L) | Hard |
 | 286 | [📓 Walls and Gates](0286.ipynb) | <span title="Breadth-first search with a queue; visit all neighbors level by level.">BFS (Queue)</span> | Time: O(m·n), Space: O(m·n) | Medium |
 | 314 | [📓 Binary Tree Vertical Order Traversal](0314.ipynb) | <span title="Read line by line, the values reach each column from top to bottom, so nothing has to be sorted.">Level by Level With Column Numbers</span> | Time: O(n), Space: O(n) | Medium |
-| 317 | [Shortest Distance from All Buildings](https://leetcode.com/problems/shortest-distance-from-all-buildings/) | BFS | Time: O(n), Space: O(n) | Hard |
+| 317 | [📓 Shortest Distance from All Buildings](0317.ipynb) | <span title="A path is as long as the path back, so the buildings do the walking. Each one lowers the land it reaches, and the next one only walks there.">One Search per Building</span> | Time: O(b·m·n), Space: O(m·n) | Hard |
 | 364 | [📓 Nested List Weight Sum II](0364.ipynb) | <span title="Adding the running sum after every level counts each integer once per level, which is exactly its weight.">Level by Level, Running Sum</span> | Time: O(n), Space: O(n) | Medium |
 | 429 | [📓 N-ary Tree Level Order Traversal](0429.ipynb) | <span title="Breadth-first search with a queue; visit all neighbors level by level.">BFS (Queue)</span> | Time: O(n), Space: O(n) | Medium |
 | 433 | [📓 Minimum Genetic Mutation](0433.ipynb) | <span title="Breadth-first search with a queue; visit all neighbors level by level.">BFS (Queue)</span> | Time: O(N²·L), Space: O(N) | Medium |
@@ -199,7 +199,6 @@
 | 282 | [📓 Expression Add Operators](0282.ipynb) | Backtracking | Time: O(n·4^n), Space: O(n) | Hard |
 | 291 | [📓 Word Pattern II](0291.ipynb) | <span title="A new letter tries every word that starts here, a repeated letter has to match its word, and a wrong guess is taken back from the map and the set.">Try, Check, Take Back</span> | Time: O(n·2^n), Space: O(n) | Medium |
 | 301 | [📓 Remove Invalid Parentheses](0301.ipynb) | <span title="Where the count of open brackets falls below 0, one of the closing brackets so far has to go, so no removal is wasted.">Repair From the Left, Then the Right</span> | Time: O(n·2^n), Space: O(n²) | Hard |
-| 306 | [Additive Number](https://leetcode.com/problems/additive-number/) | String, Backtracking | Time: O(n³), Space: O(1) | Medium |
 | 320 | [📓 Generalized Abbreviation](0320.ipynb) | <span title="If every letter goes or stays, neighbours that go are always one piece, so two numbers can never touch.">Keep or Swallow Each Letter</span> | Time: O(n·2^n), Space: O(n²) | Medium |
 | 351 | [📓 Android Unlock Patterns](0351.ipynb) | <span title="A jump is allowed or not depending on which dots are used already, so patterns have to be drawn dot by dot.">Draw, Count, Take Back</span> | Time: O(9!), Space: O(9) | Medium |
 | 395 | [Longest Substring with At Least K Repeating Characters](https://leetcode.com/problems/longest-substring-with-at-least-k-repeating-characters/) | Divide and Conquer | Time: O(n log n), Space: O(n) | Medium |
@@ -405,7 +404,6 @@
 | 322 | [📓 Coin Change](0322.ipynb) | <span title="Fill in the fewest coins for every amount from 0 up, trying each coin as the last one on top of a smaller, finished answer.">Bottom-Up Coin Table</span> | Time: O(amount·coins), Space: O(amount) | Medium |
 | 337 | [📓 House Robber III](0337.ipynb) | <span title="If each house reports its best result robbed and its best result left alone, its parent can work out both of its own numbers.">Two Numbers per House</span> | Time: O(n), Space: O(n) | Medium |
 | 338 | [Counting Bits](https://leetcode.com/problems/counting-bits/) | Dynamic Programming | Time: O(n), Space: O(n) | Easy |
-| 343 | [Integer Break](https://leetcode.com/problems/integer-break/) | Dynamic Programming | Time: O(n), Space: O(n) | Medium |
 | 354 | [📓 Russian Doll Envelopes](0354.ipynb) | Sorting, Binary Search | Time: O(n log n), Space: O(n) | Hard |
 | 368 | [📓 Largest Divisible Subset](0368.ipynb) | <span title="In sorted order a number that the last one of a chain divides is divided by the whole chain, so one check per chain is enough.">Sort, Then Longest Chain</span> | Time: O(n²), Space: O(n) | Medium |
 | 375 | [Guess Number Higher or Lower II](https://leetcode.com/problems/guess-number-higher-or-lower-ii/) | Dynamic Programming | Time: O(n²), Space: O(n²) | Medium |
@@ -600,9 +598,10 @@
 | 134 | [📓 Gas Station](0134.ipynb) | Greedy | Time: O(n), Space: O(1) | Medium |
 | 135 | [📓 Candy](0135.ipynb) | Greedy | Time: O(n), Space: O(n) | Hard |
 | 280 | [📓 Wiggle Sort](0280.ipynb) | <span title="Swapping a pair that goes the wrong way only makes a peak higher or a valley lower, so the pair before it stays right and one walk is enough.">Fix Each Pair Once</span> | Time: O(n), Space: O(1) | Medium |
-| 321 | [Create Maximum Number](https://leetcode.com/problems/create-maximum-number/) | Greedy, Stack | Time: O(n), Space: O(n) | Hard |
-| 330 | [Patching Array](https://leetcode.com/problems/patching-array/) | Greedy | Time: O(log n), Space: O(1) | Hard |
+| 321 | [📓 Create Maximum Number](0321.ipynb) | <span title="Once we decide how many digits come from each list, the rest is two easy jobs: pick the best digits of one list, and mix two numbers.">Split, Pick, Merge</span> | Time: O(k·(m + n + k2)), Space: O(m + n) | Hard |
+| 330 | [📓 Patching Array](0330.ipynb) | <span title="Everything below the first missing number works. A number from the list that isn&#x27;t larger pushes it forward, and if there&#x27;s none, adding the missing number itself doubles it.">Push the First Missing Number</span> | Time: O(m + logn), Space: O(1) | Hard |
 | 334 | [📓 Increasing Triplet Subsequence](0334.ipynb) | <span title="Remember the smallest number and the smallest end of a rising pair, and any number above that end completes three.">Two Lowest Ends</span> | Time: O(n), Space: O(1) | Medium |
+| 343 | [📓 Integer Break](0343.ipynb) | <span title="Any piece of 5 or more gets better by cutting off a 3. What&#x27;s left at the end is 2, 3 or 4, and that stays in one piece.">Cut Off 3s</span> | Time: O(n), Space: O(1) | Medium |
 | 358 | [📓 Rearrange String k Distance Apart](0358.ipynb) | <span title="The letter with the most copies needs the most room, and a waiting line keeps it out until it&#x27;s far enough away.">Most Copies First, Then Wait</span> | Time: O(n), Space: O(n) | Hard |
 | 397 | [Integer Replacement](https://leetcode.com/problems/integer-replacement/) | Greedy | Time: O(log n), Space: O(1) | Medium |
 | 406 | [📓 Queue Reconstruction by Height](0406.ipynb) | Greedy | Time: O(n²), Space: O(n) | Medium |
@@ -758,7 +757,7 @@
 | 215 | [📓 Kth Largest Element in an Array](0215.ipynb) | Heap | Time: O(n log k), Space: O(k) | Medium |
 | 218 | [📓 The Skyline Problem](0218.ipynb) | Heap, Sweep Line | Time: O(n log n), Space: O(n) | Hard |
 | 295 | [📓 Find Median from Data Stream](0295.ipynb) | Heap | Time: O(log n), Space: O(1) | Hard |
-| 313 | [Super Ugly Number](https://leetcode.com/problems/super-ugly-number/) | Min-Heap | Time: O(log n), Space: O(n) | Medium |
+| 313 | [📓 Super Ugly Number](0313.ipynb) | <span title="Every super ugly number is an earlier one times a prime. So each prime has a sorted row of products, and the smallest front is always next.">One Row per Prime, in a Heap</span> | Time: O(nlogk), Space: O(n + k) | Medium |
 | 373 | [📓 Find K Pairs with Smallest Sums](0373.ipynb) | <span title="Each row of sums goes up, so only the first pair left in each row can be the next one.">Heap with One Pair per Row</span> | Time: O(k log k), Space: O(k) | Medium |
 | 407 | [📓 Trapping Rain Water II](0407.ipynb) | <span title="Water runs off at the lowest place of the wall around it, so the squares behind that place get their final level first.">Close In From the Lowest Wall</span> | Time: O(m·n·log(m·n)), Space: O(m·n) | Hard |
 | 480 | [📓 Sliding Window Median](0480.ipynb) | Heap | Time: O(n·k), Space: O(k) | Hard |
@@ -848,7 +847,7 @@
 | 296 | [📓 Best Meeting Point](0296.ipynb) | <span title="Rows and columns can be solved separately, and on a line the total distance is smallest at the median, with as many friends on one side as on the other.">Middle Friend per Direction</span> | Time: O(m·n), Space: O(m·n) | Hard |
 | 319 | [📓 Bulb Switcher](0319.ipynb) | <span title="The rounds that flip a bulb come in pairs and cancel out, except in a square number, where one round is its own partner.">Count the Square Numbers</span> | Time: O(√n), Space: O(1) | Medium |
 | 326 | [Power of Three](https://leetcode.com/problems/power-of-three/) | Math | Time: O(log n), Space: O(1) | Easy |
-| 335 | [Self Crossing](https://leetcode.com/problems/self-crossing/) | Geometry | Time: O(n), Space: O(1) | Hard |
+| 335 | [📓 Self Crossing](0335.ipynb) | <span title="The path is a spiral. A new line can only hit the line three, four or five before it, and comparing a few lengths is enough to find out.">Check Three, Four and Five Back</span> | Time: O(n), Space: O(1) | Hard |
 | 342 | [Power of Four](https://leetcode.com/problems/power-of-four/) | Math | Time: O(1), Space: O(1) | Easy |
 | 357 | [📓 Count Numbers with Unique Digits](0357.ipynb) | <span title="It doesn&#x27;t matter which digits are used up, only how many, so the choices for each place can be multiplied.">Multiply the Choices</span> | Time: O(n), Space: O(1) | Medium |
 | 365 | [Water and Jug Problem](https://leetcode.com/problems/water-and-jug-problem/) | Math, BFS | Time: O(n), Space: O(n) | Medium |
@@ -1172,7 +1171,7 @@
 | 252 | [📓 Meeting Rooms](0252.ipynb) | Greedy | Time: O(n log n), Space: O(1) | Easy |
 | 253 | [📓 Meeting Rooms II](0253.ipynb) | <span title="Sort the start times and the end times apart, then walk both: a start before the earliest end needs another room.">Two Sorted Lists</span> | Time: O(n log n), Space: O(n) | Medium |
 | 274 | [📓 H-Index](0274.ipynb) | Sorting | Time: O(n), Space: O(n) | Medium |
-| 324 | [Wiggle Sort II](https://leetcode.com/problems/wiggle-sort-ii/) | Sorting, Two Pointers | Time: O(n log n), Space: O(n) | Medium |
+| 324 | [📓 Wiggle Sort II](0324.ipynb) | <span title="Deal the numbers from large to small, first to all peaks and then to all valleys. That keeps equal numbers as far apart as possible.">Count, Then Deal From the Top</span> | Time: O(n + V), Space: O(V) | Medium |
 | 352 | [📓 Data Stream as Disjoint Intervals](0352.ipynb) | <span title="A new number can only touch the range just before it and the range just after it, so the finished summary can be kept all the time.">Sorted Ranges, Two Neighbours</span> | Time: O(k), Space: O(k) | Hard |
 | 391 | [Perfect Rectangle](https://leetcode.com/problems/perfect-rectangle/) | Sweep Line | Time: O(n log n), Space: O(n) | Hard |
 | 414 | [Third Maximum Number](https://leetcode.com/problems/third-maximum-number/) | Sorting | Time: O(n log n), Space: O(1) | Easy |
@@ -1320,6 +1319,7 @@
 | 248 | [📓 Strobogrammatic Number III](0248.ipynb) | String | Time: O(L·5^L/2), Space: O(L·5^L/2) | Hard |
 | 271 | [📓 Encode and Decode Strings](0271.ipynb) | String | Time: O(n), Space: O(n) | Medium |
 | 293 | [📓 Flip Game](0293.ipynb) | <span title="One sweep through the data, typically updating a counter or maximum in place.">Single Scan</span> | Time: O(n²), Space: O(n) | Easy |
+| 306 | [📓 Additive Number](0306.ipynb) | <span title="The first two numbers decide all the others, so there are only two ends to choose. After that, we just look whether each sum is there.">Choose Two, Check the Rest</span> | Time: O(n³), Space: O(n) | Medium |
 | 408 | [Valid Word Abbreviation](https://leetcode.com/problems/valid-word-abbreviation/) | String | Time: O(n), Space: O(1) | Easy |
 | 415 | [Add Strings](https://leetcode.com/problems/add-strings/) | String | Time: O(n), Space: O(1) | Easy |
 | 434 | [Number of Segments in a String](https://leetcode.com/problems/number-of-segments-in-a-string/) | String | Time: O(n), Space: O(1) | Easy |

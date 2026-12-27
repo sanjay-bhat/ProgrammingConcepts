@@ -210,10 +210,10 @@ Compiled from the [2024 Google Interview Questions thread](https://leetcode.com/
 | 403 | Frog Jump | Hard | ❌ |
 | 410 | Split Array Largest Sum | Hard | ✅ |
 | 416 | Partition Equal Subset Sum | Medium | ✅ |
-| 516 | Longest Palindromic Subsequence | Medium | ❌ |
+| 516 | Longest Palindromic Subsequence | Medium | ✅ |
 | 647 | Palindromic Substrings | Medium | ✅ |
 | 688 | Knight Probability in Chessboard | Medium | ❌ |
-| 740 | Delete and Earn | Medium | ❌ |
+| 740 | Delete and Earn | Medium | ✅ |
 | 887 | Super Egg Drop | Hard | ❌ |
 | 1143 | Longest Common Subsequence | Medium | ✅ |
 
@@ -423,7 +423,7 @@ Compiled from the [2024 Google Interview Questions thread](https://leetcode.com/
 | Strings | 33 | 28 |
 | Linked Lists | 21 | 21 |
 | Trees & BSTs | 43 | 19 |
-| Dynamic Programming | 32 | 24 |
+| Dynamic Programming | 32 | 26 |
 | Graphs | 21 | 20 |
 | Backtracking | 15 | 14 |
 | Heaps & Priority Queues | 12 | 10 |

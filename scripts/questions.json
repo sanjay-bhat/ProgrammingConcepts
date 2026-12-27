@@ -1329,6 +1329,38 @@
    "why": "It has to be strictly larger. That's why the largest number ends up with -1."
   }
  ],
+ "516": [
+  {
+   "before": "\"bab\": both ends",
+   "ask": "In bab, both ends are b. The a between them gives 1. How long is the longest palindrome?",
+   "right": "3, both b go around the a",
+   "wrong": [
+    "2, only the two b count",
+    "1, the ends don't touch"
+   ],
+   "why": "Two equal ends can always be put around the palindrome between them, so it gets longer by 2."
+  },
+  {
+   "before": "\"bba\": the ends",
+   "ask": "In bba, the ends b and a are different. What do we do?",
+   "right": "Try it without each one, keep the better",
+   "wrong": [
+    "Leave out both ends at once",
+    "Always leave out the last letter"
+   ],
+   "why": "One of the two may still have a partner inside. Here, the first b has one, and the a doesn't."
+  },
+  {
+   "before": "\"bbbab\": both ends",
+   "ask": "In bbbab, both ends are b. What's between them, bba, gives 2. What's the answer for the whole string?",
+   "right": "4, two more than the inside",
+   "wrong": [
+    "3, one more than the inside",
+    "5, all the letters fit"
+   ],
+   "why": "The two ends are a pair, so they add 2."
+  }
+ ],
  "523": [
   {
    "before": "Remainder 5 is new",
@@ -1631,6 +1663,38 @@
    "why": "The question asks for products strictly below k. So a number has to leave."
   }
  ],
+ "714": [
+  {
+   "before": "Day 1, free",
+   "ask": "We've bought at 1, and today's price is 3. The fee is 2. What does selling leave us with?",
+   "right": "0, the fee takes the whole gain",
+   "wrong": [
+    "2, the fee only counts when buying",
+    "Minus 2, the fee counts twice"
+   ],
+   "why": "Minus 1 plus 3 is 2, and then the fee of 2 is paid once for the whole trade."
+  },
+  {
+   "before": "Day 2, free",
+   "ask": "The price drops from 3 to 2. What should we do with our share, if the fee is 2?",
+   "right": "Keep it, the dip is small",
+   "wrong": [
+    "Sell it before it falls further",
+    "Sell it and buy it back cheaper"
+   ],
+   "why": "Selling and buying again would save 1 at most, and it would cost a second fee of 2."
+  },
+  {
+   "before": "Day 4, holding",
+   "ask": "We could still own the old share at minus 1, or buy one today at 4 with the 5 we've made. Which is better?",
+   "right": "Buy today, that leaves 1",
+   "wrong": [
+    "Keep the old one, it was cheaper",
+    "Neither, 4 is too expensive"
+   ],
+   "why": "5 minus 4 is 1, and that's more than minus 1. With the first sale behind us, a new share is the better start."
+  }
+ ],
  "721": [
   {
    "before": "Account 1 has johnsmith",
@@ -1759,6 +1823,38 @@
    "why": "It never got warmer for them."
   }
  ],
+ "740": [
+  {
+   "before": "Position 3 is a 3",
+   "ask": "Say we take one 3. What happens to the other 3s?",
+   "right": "They stay, and we can take them too",
+   "wrong": [
+    "They disappear with the 2s and the 4",
+    "They stay, but they're worth nothing"
+   ],
+   "why": "Only numbers 1 below and 1 above disappear. So all the copies of a number belong together, in one pile."
+  },
+  {
+   "before": "Number 3: leave it",
+   "ask": "The best total so far is 4, from the 2s. The pile of 3s is worth 9. What do we have if we take it?",
+   "right": "9, because the 2s are lost",
+   "wrong": [
+    "13, because 4 and 9 add up",
+    "3, because only one copy counts"
+   ],
+   "why": "2 and 3 are neighbours. So the 9 can only be added to the total from before the 2s, and that's 0."
+  },
+  {
+   "before": "Number 4: leave it",
+   "ask": "Now the 4s, worth 4. Which older total may we add them to?",
+   "right": "The one up to number 2",
+   "wrong": [
+    "The one up to number 3",
+    "None, the 4s are always lost"
+   ],
+   "why": "The 3s have to be left alone if we take the 4s. The best total without them is the one from two piles back."
+  }
+ ],
  "743": [
   {
    "before": "Time 1. The next signal",
@@ -1811,6 +1907,28 @@
     "When there's no triangle"
    ],
    "why": "The graph may have separate parts, and each of them has to work."
+  }
+ ],
+ "790": [
+  {
+   "before": "2 columns, one corner missing",
+   "ask": "We put a tromino on the empty board. How many boards with two columns and one missing corner does that give?",
+   "right": "2, the corner is at the top or bottom",
+   "wrong": [
+    "1, turning it changes nothing",
+    "4, one for each way to turn it"
+   ],
+   "why": "The tromino has to cover the whole first column. Its third square is at the top or at the bottom."
+  },
+  {
+   "before": "3 columns, straight end: a tromino",
+   "ask": "There are 2 notched boards with two columns. How many full boards with three columns do we get from them?",
+   "right": "2, one from each",
+   "wrong": [
+    "4, two from each",
+    "0, a corner can't be closed"
+   ],
+   "why": "In each notch, there's only one position in which a tromino closes it."
   }
  ],
  "802": [
@@ -2091,6 +2209,60 @@
    "why": "Four pieces end at the 4, one for each start. The group with the 1 stands for two of them."
   }
  ],
+ "918": [
+  {
+   "before": "The largest piece goes on: 2",
+   "ask": "The piece that ends at the minus 3 is worth 2. Now a 5 comes. What's the best we can do with it?",
+   "right": "Go on: 2 plus 5 is 7",
+   "wrong": [
+    "Start again: 5 is more than 2",
+    "Start again: the -3 was a loss"
+   ],
+   "why": "As long as the old piece is worth more than 0, it helps. 7 is more than 5 alone."
+  },
+  {
+   "before": "The whole list adds up",
+   "ask": "The total is 7, and the smallest piece is minus 3. How much is the best piece that runs over the end?",
+   "right": "10, the total without the minus 3",
+   "wrong": [
+    "4, the total plus the minus 3",
+    "14, the list counted twice"
+   ],
+   "why": "A piece over the end leaves out one piece in the middle. 7 minus minus 3 is 10."
+  }
+ ],
+ "931": [
+  {
+   "before": "Row 1, column 0",
+   "ask": "The 6 can be reached from the 2 and from the 1. What does the cheapest path to it cost?",
+   "right": "7, coming from the 1",
+   "wrong": [
+    "8, coming straight down from the 2",
+    "9, adding everything above it"
+   ],
+   "why": "We take the smallest total above, that's 1, and add the 6."
+  },
+  {
+   "before": "Row 1, column 2",
+   "ask": "Next is the 4 in the last column. Which totals may we choose from?",
+   "right": "The 1 and the 3 above it",
+   "wrong": [
+    "The 1, the 3 and the 6 beside it",
+    "The 3 only, straight above"
+   ],
+   "why": "A path falls one row with each step, so it never comes from the side. At the edge, two squares above are left."
+  },
+  {
+   "before": "The smallest total in the last row",
+   "ask": "The last row of totals is 13, 13, 14. What's the answer?",
+   "right": "13, the smallest of them",
+   "wrong": [
+    "14, the one in the corner",
+    "40, all of them together"
+   ],
+   "why": "The path may end in any column, so the cheapest end counts."
+  }
+ ],
  "946": [
   {
    "before": "The 4 is on top, and it's the next one",
@@ -2143,6 +2315,28 @@
     "It's fine, the 7 has a parent"
    ],
    "why": "The last level may only have gaps at its right end. This one is in front of a node."
+  }
+ ],
+ "983": [
+  {
+   "before": "Day 7: we'd have paid",
+   "ask": "Say a 7-day pass ends on day 7. Which cost do we add its price to?",
+   "right": "The one of day 0, 7 days back",
+   "wrong": [
+    "The one of day 6, yesterday",
+    "The one of day 1, its first day"
+   ],
+   "why": "The pass covers days 1 to 7. So only what comes before day 1 has to be paid already."
+  },
+  {
+   "before": "Day 8: we'd have paid",
+   "ask": "Up to day 7, we've paid 7 for a week. Up to day 1, we'd paid 2. What does it cost to cover day 8 as well?",
+   "right": "9, one more 2 is enough",
+   "wrong": [
+    "7, the week is still valid",
+    "14, we need a second week"
+   ],
+   "why": "The week was valid from day 1 to day 7. A 1-day pass makes 7 plus 2. A week that ends today makes 2 plus 7, that's 9 too."
   }
  ],
  "986": [
@@ -2251,6 +2445,38 @@
     "Just the first number, whatever it is"
    ],
    "why": "Only one zero has to go. The ones in front of it have to leave with it."
+  }
+ ],
+ "1014": [
+  {
+   "before": "As a left spot, position 1",
+   "ask": "When we take one step to the right, every spot behind us is one step further away. What happens to their order?",
+   "right": "It stays the same, all lose 1",
+   "wrong": [
+    "The nearest one becomes the best",
+    "We have to compare them all again"
+   ],
+   "why": "Each of them loses the same amount. So only the spot we've just passed can take the lead."
+  },
+  {
+   "before": "Position 2 as the right spot",
+   "ask": "The 5 is two steps from the 8. What does this pair score?",
+   "right": "11, it's 8 + 5 - 2",
+   "wrong": [
+    "13, it's 8 + 5",
+    "12, it's 8 + 5 - 1"
+   ],
+   "why": "Both values count, and each step between them costs 1."
+  },
+  {
+   "before": "Position 4 as the right spot",
+   "ask": "The best score is 11, from the 8 and the 5. Now comes a 6. Does it make a better pair with the 8?",
+   "right": "No, it's too far away",
+   "wrong": [
+    "Yes, 6 is more than 5",
+    "Yes, it makes the same score"
+   ],
+   "why": "The 6 is worth 1 more than the 5, but it's two steps further away. So it scores 10."
   }
  ],
  "1026": [

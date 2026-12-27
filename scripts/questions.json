@@ -3753,6 +3753,134 @@
    "why": "The 2 only became the middle number because a larger one stands before it."
   }
  ],
+ "457": [
+  {
+   "before": "The walk gets to 1, and that one goes backward",
+   "ask": "Index 0 jumps forward to 1, and index 1 jumps backward to 0. Is that a loop we can return?",
+   "right": "No, the direction changes",
+   "wrong": [
+    "Yes, it goes round forever",
+    "No, it's too short"
+   ],
+   "why": "All jumps in a loop must go the same way. Two indices would be long enough."
+  },
+  {
+   "before": "Index 2 jumps 5 forward and lands on itself",
+   "ask": "Index 2 jumps 5 forward, and the ring has 5 indices. What happens?",
+   "right": "It lands on itself, the walk is over",
+   "wrong": [
+    "It lands on itself, that's a loop",
+    "It leaves the array, the walk ends"
+   ],
+   "why": "Five steps are one full lap. And a loop needs more than one index."
+  },
+  {
+   "before": "Both walkers are on 3",
+   "ask": "slow and fast are both on index 3. What does that tell us?",
+   "right": "They're in a valid loop",
+   "wrong": [
+    "Only that they started together",
+    "Index 3 jumps onto itself"
+   ],
+   "why": "They've both jumped since the start, and every jump was checked. They can only meet again if the path goes round."
+  }
+ ],
+ "458": [
+  {
+   "before": "One pig can die in any of the two rounds",
+   "ask": "We have two rounds. How many different results can one pig give us?",
+   "right": "Three: round 1, round 2, survives",
+   "wrong": [
+    "Two: it's dead or alive",
+    "Four: two results per round"
+   ],
+   "why": "We also see when it dies. And once it's dead, there's no second result."
+  },
+  {
+   "before": "Pig 2 never drinks from buckets 1, 2 and 3",
+   "ask": "One pig makes 3 groups. How many do two pigs make together?",
+   "right": "9, because 3 times 3",
+   "wrong": [
+    "6, because 3 plus 3",
+    "4, because 2 times 2"
+   ],
+   "why": "The second pig splits every group of the first one again. So the numbers are multiplied."
+  },
+  {
+   "before": "9 groups are enough for 9 buckets",
+   "ask": "There are 9 groups for 9 buckets. Do we need a third pig?",
+   "right": "No, 9 is just enough",
+   "wrong": [
+    "Yes, one group must stay free",
+    "Yes, in case both pigs die"
+   ],
+   "why": "Each bucket has its own group already. And if both pigs die, that's one of the 9 results."
+  }
+ ],
+ "462": [
+  {
+   "before": "Say they meet at 3",
+   "ask": "1 and 10 are a pair. Where should they meet to need the fewest moves together?",
+   "right": "Anywhere between them",
+   "wrong": [
+    "Exactly halfway, at 5 or 6",
+    "At 1 or at 10"
+   ],
+   "why": "If one walks a step less, the other one walks a step more. The sum is always 9."
+  },
+  {
+   "before": "2 and 9 are a pair",
+   "ask": "Next come 2 and 9. If they choose a place between them, what does that change for 1 and 10?",
+   "right": "Nothing, they still need 9",
+   "wrong": [
+    "They need more than 9",
+    "They need less than 9"
+   ],
+   "why": "Every place between 2 and 9 also lies between 1 and 10."
+  },
+  {
+   "before": "The pointers have passed each other",
+   "ask": "Both pairs are counted. Which targets are the best for all four numbers?",
+   "right": "Every number from 2 to 9",
+   "wrong": [
+    "Only the average, 5.5",
+    "Only 2 and 9"
+   ],
+   "why": "Each target in that range lies between both pairs, so the total is 16 every time."
+  }
+ ],
+ "464": [
+  {
+   "before": "Ann has tried 2 and 3, and Ben wins",
+   "ask": "2 and 3 are free, with 4 to go. Ann loses with either pick. What do we write down?",
+   "right": "Whoever's turn it is loses",
+   "wrong": [
+    "Ann loses, Ben wins",
+    "The first player loses"
+   ],
+   "why": "The rules are the same for both. If Ben had to pick from 2 and 3 now, he'd lose just the same."
+  },
+  {
+   "before": "Taking 1 leaves Ann lost. So with 1, 2 and 3",
+   "ask": "Ben's picks 3 and 2 lose, but his pick 1 leaves Ann lost. Who wins from here?",
+   "right": "Ben, one good pick is enough",
+   "wrong": [
+    "Ann, she wins two of three",
+    "It depends on Ben's luck"
+   ],
+   "why": "Ben plays perfectly. So he takes the 1."
+  },
+  {
+   "before": "Ben takes 4. 1 and 2 are free, and we've written",
+   "ask": "Before, Ann took 4 and Ben took 3. Now Ann took 3, and Ben takes 4. Do we play on?",
+   "right": "No, the same numbers are free",
+   "wrong": [
+    "Yes, the order was different",
+    "Yes, each has another number"
+   ],
+   "why": "Only the free numbers count. The amount that's left is the same, too, and we know the result."
+  }
+ ],
  "465": [
   {
    "before": "Everybody who isn't at 0",
@@ -3783,6 +3911,134 @@
     "1, one for each group"
    ],
    "why": "Everyone passes on what's left to the next one. The last person is even without paying."
+  }
+ ],
+ "466": [
+  {
+   "before": "Block 1 is done. We're waiting at position 1",
+   "ask": "Block 1 is done. What do we have to remember to know how it goes on from here?",
+   "right": "Only the position in s2",
+   "wrong": [
+    "All letters taken so far",
+    "The position in the long string"
+   ],
+   "why": "The next block is s1 again, always the same. So only the letter we're waiting for makes a difference."
+  },
+  {
+   "before": "Each round takes 2 blocks and gives 1 copy",
+   "ask": "2 of 7 blocks are used, with 1 copy. A round has 2 blocks. How many more rounds fit?",
+   "right": "2, and one block is left over",
+   "wrong": [
+    "3, one for each pair of blocks",
+    "5, one for each block"
+   ],
+   "why": "5 blocks are left. That's 2 full rounds, and the last block has to be walked through."
+  },
+  {
+   "before": "3 copies of s2, in groups of 2",
+   "ask": "We found 3 copies of s2, and n2 is 2. What's the answer?",
+   "right": "1, rounded down",
+   "wrong": [
+    "3, the number of copies",
+    "2, rounded up"
+   ],
+   "why": "The question asks for groups of n2 copies, and only full groups count."
+  }
+ ],
+ "467": [
+  {
+   "before": "The a comes right after the z",
+   "ask": "The letter before was a z, and now comes an a. What happens to the run?",
+   "right": "It grows to 2",
+   "wrong": [
+    "It starts again at 1",
+    "It stays at 1"
+   ],
+   "why": "The alphabet is written in a loop, so an a follows each z."
+  },
+  {
+   "before": "For b, we have a run of 3 already",
+   "ask": "The b has a 3 from the run zab. Now a single b comes along, with a run of 1. What do we store?",
+   "right": "3, the longest run",
+   "wrong": [
+    "1, the latest run",
+    "4, both added up"
+   ],
+   "why": "The piece b is already one of the 3. A shorter run never brings a new piece."
+  },
+  {
+   "before": "For a, 3 is the longest so far",
+   "ask": "For a, we had a 2, and now the run yza has length 3. How many new pieces is that?",
+   "right": "One: yza",
+   "wrong": [
+    "Three: a, za and yza",
+    "Two: za and yza"
+   ],
+   "why": "a and za were in the first run already. So the count for a goes from 2 to 3."
+  }
+ ],
+ "468": [
+  {
+   "before": "Are there only digits in 0? Yes",
+   "ask": "Part 2 is a single 0. IPv4 forbids zeros in front. Is this part allowed?",
+   "right": "Yes, a 0 alone is fine",
+   "wrong": [
+    "No, it begins with a zero",
+    "Only if it's the last part"
+   ],
+   "why": "The zero is the whole number here, and not something in front of it. 00 and 05 are forbidden."
+  },
+  {
+   "before": "256 has no zero in front",
+   "ask": "Part 4 is 256. It has 3 digits and no zero in front. Does it pass?",
+   "right": "No, it's larger than 255",
+   "wrong": [
+    "Yes, it has 3 digits",
+    "Yes, 256 is the limit"
+   ],
+   "why": "255 is the largest number allowed. 3 digits aren't enough to be sure."
+  },
+  {
+   "before": "Cut the string at the colons",
+   "ask": "It isn't IPv4. There's no colon in the string. How many parts do we get if we cut at the colons?",
+   "right": "1, the whole string",
+   "wrong": [
+    "0, there's nothing to cut",
+    "4, the same parts as before"
+   ],
+   "why": "Without a cut, everything stays in one piece. IPv6 needs 8 parts, so it's Neither."
+  }
+ ],
+ "469": [
+  {
+   "before": "From 0 to 1, and on to 2",
+   "ask": "We walk up from point 0 to point 1, and then to the right, to point 2. Which way do we turn?",
+   "right": "Right, the cross product is below 0",
+   "wrong": [
+    "Left, the cross product is above 0",
+    "Straight on, the cross product is 0"
+   ],
+   "why": "Going up and then to the right is a right turn. The cross product is -100."
+  },
+  {
+   "before": "From 2 to 3, and on to 4",
+   "ask": "At point 3, we come from above and go back up to the left. The turn is very sharp. Is it a dent?",
+   "right": "No, it's still a right turn",
+   "wrong": [
+    "Yes, it's too sharp",
+    "Yes, we're going back up"
+   ],
+   "why": "Only the direction matters. All turns so far go right, no matter how sharp they are."
+  },
+  {
+   "before": "From 3 to 4, and on to 0",
+   "ask": "At point 4, we have to turn left. All turns before went right. What does that tell us?",
+   "right": "There's a dent, so return false",
+   "wrong": [
+    "Nothing, check corner 0 first",
+    "Skip it and keep going"
+   ],
+   "why": "One turn in the other direction is enough. The polygon can't become convex again."
   }
  ],
  "472": [

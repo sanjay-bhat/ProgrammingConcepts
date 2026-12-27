@@ -816,7 +816,7 @@
 | 812 | [Largest Triangle Area](https://leetcode.com/problems/largest-triangle-area/) | Geometry, Math | Time: O(1), Space: O(1) | Easy |
 | 813 | [Largest Sum of Averages](https://leetcode.com/problems/largest-sum-of-averages/) | Dynamic Programming, DP Table | Time: O(n²), Space: O(n²) | Medium |
 | 814 | [Binary Tree Pruning](https://leetcode.com/problems/binary-tree-pruning/) | Tree, DFS | Time: O(n), Space: O(n) | Medium |
-| 815 | [Bus Routes](https://leetcode.com/problems/bus-routes/) | Graph, BFS | Time: O(n), Space: O(n) | Hard |
+| 815 | [📓 Bus Routes](../leetcode/0815.ipynb) | <span title="One ride reaches every stop of a line at once, so the first round in which the target shows up is the smallest number of buses.">Search in Rounds of Rides</span> | Time: O(n), Space: O(n) | Hard |
 | 816 | [Ambiguous Coordinates](https://leetcode.com/problems/ambiguous-coordinates/) | String | Time: O(n³), Space: O(n³) | Medium |
 | 817 | [Linked List Components](https://leetcode.com/problems/linked-list-components/) | Linked List, Hash Set | Time: O(n), Space: O(n) | Medium |
 | 818 | [Race Car](https://leetcode.com/problems/race-car/) | Dynamic Programming | Time: O(n), Space: O(n) | Hard |
@@ -910,7 +910,7 @@
 | 906 | [Super Palindromes](https://leetcode.com/problems/super-palindromes/) | Math | Time: O(n), Space: O(1) | Hard |
 | 907 | [📓 Sum of Subarray Minimums](../leetcode/0907.ipynb) | <span title="Every piece ends in one place, and a stack of groups keeps the sum of their minimums up to date.">Running Sum with Grouped Minimums</span> | Time: O(n), Space: O(n) | Medium |
 | 908 | [Smallest Range I](https://leetcode.com/problems/smallest-range-i/) | Math | Time: O(n), Space: O(1) | Easy |
-| 909 | [Snakes and Ladders](https://leetcode.com/problems/snakes-and-ladders/) | BFS | Time: O(n²), Space: O(n) | Medium |
+| 909 | [📓 Snakes and Ladders](../leetcode/0909.ipynb) | <span title="All rolls cost the same, so if you first list what 1 roll reaches, then 2, the last square turns up with the fewest rolls.">Squares Listed Roll by Roll</span> | Time: O(n²), Space: O(n²) | Medium |
 | 910 | [Smallest Range II](https://leetcode.com/problems/smallest-range-ii/) | Math | Time: O(n log n), Space: O(1) | Medium |
 | 911 | [Online Election](https://leetcode.com/problems/online-election/) | Array, Hash Map | Time: O(1), Space: O(n) | Medium |
 | 912 | [Sort an Array](https://leetcode.com/problems/sort-an-array/) | Sorting, Quick Sort | Time: O(n log n), Space: O(1) | Medium |
@@ -935,7 +935,7 @@
 | 931 | [📓 Minimum Falling Path Sum](../leetcode/0931.ipynb) | <span title="A path can only reach a square from three squares above, so the cheapest of their totals plus its own number is enough.">Cheapest Total per Square</span> | Time: O(n²), Space: O(n) | Medium |
 | 932 | [Beautiful Array](https://leetcode.com/problems/beautiful-array/) | Divide and Conquer | Time: O(n log n), Space: O(n) | Medium |
 | 933 | [Number of Recent Calls](https://leetcode.com/problems/number-of-recent-calls/) | Queue | Time: O(1), Space: O(n) | Easy |
-| 934 | [Shortest Bridge](https://leetcode.com/problems/shortest-bridge/) | BFS, DFS | Time: O(n²), Space: O(n) | Medium |
+| 934 | [📓 Shortest Bridge](../leetcode/0934.ipynb) | <span title="If all squares of one island grow into the water together, the closest one arrives first, and the number of full rings is the length of the bridge.">Let One Island Grow</span> | Time: O(n²), Space: O(n²) | Medium |
 | 935 | [Knight Dialer](https://leetcode.com/problems/knight-dialer/) | Dynamic Programming | Time: O(n), Space: O(1) | Medium |
 | 936 | [Stamping The Sequence](https://leetcode.com/problems/stamping-the-sequence/) | DFS | Time: O(n²), Space: O(n) | Hard |
 | 937 | [Reorder Data in Log Files](https://leetcode.com/problems/reorder-data-in-log-files/) | Sorting, String | Time: O(n log n), Space: O(1) | Medium |
@@ -948,7 +948,7 @@
 | 944 | [Delete Columns to Make Sorted](https://leetcode.com/problems/delete-columns-to-make-sorted/) | Array | Time: O(n), Space: O(1) | Easy |
 | 945 | [Minimum Increment to Make Array Unique](https://leetcode.com/problems/minimum-increment-to-make-array-unique/) | Array, Hash Set | Time: O(n log n), Space: O(n) | Medium |
 | 946 | [📓 Validate Stack Sequences](../leetcode/0946.ipynb) | <span title="If the next number is on top, it has to come off now, so there&#x27;s only one possible move at any moment.">Replay on a Real Stack</span> | Time: O(n), Space: O(n) | Medium |
-| 947 | [Most Stones Removed with Same Row or Column](https://leetcode.com/problems/most-stones-removed-with-same-row-or-column/) | Graph, DFS | Time: O(n), Space: O(n) | Medium |
+| 947 | [📓 Most Stones Removed with Same Row or Column](../leetcode/0947.ipynb) | <span title="Each stone ties its row to its column, and in every connected group all stones can go except the last one.">Connect Rows with Columns</span> | Time: O(n log n), Space: O(n) | Medium |
 | 948 | [Bag of Tokens](https://leetcode.com/problems/bag-of-tokens/) | Greedy | Time: O(n log n), Space: O(1) | Medium |
 | 949 | [Largest Time for Given Digits](https://leetcode.com/problems/largest-time-for-given-digits/) | Math | Time: O(1), Space: O(1) | Medium |
 | 950 | [Reveal Cards In Increasing Order](https://leetcode.com/problems/reveal-cards-in-increasing-order/) | Queue | Time: O(n log n), Space: O(n) | Medium |
@@ -991,7 +991,7 @@
 | 987 | [Vertical Order Traversal of a Binary Tree](https://leetcode.com/problems/vertical-order-traversal-of-a-binary-tree/) | Tree, BFS | Time: O(n log n), Space: O(n) | Hard |
 | 988 | [Smallest String Starting From Leaf](https://leetcode.com/problems/smallest-string-starting-from-leaf/) | Tree, DFS | Time: O(n), Space: O(n) | Medium |
 | 989 | [Add to Array-Form of Integer](https://leetcode.com/problems/add-to-array-form-of-integer/) | Array | Time: O(n), Space: O(1) | Easy |
-| 990 | [Satisfiability of Equality Equations](https://leetcode.com/problems/satisfiability-of-equality-equations/) | Union Find, Graph | Time: O(n), Space: O(n) | Medium |
+| 990 | [📓 Satisfiability of Equality Equations](../leetcode/0990.ipynb) | <span title="Once all the == equations have filled the bags, a != fails exactly if both of its letters are in the same bag.">Equal First, Unequal Later</span> | Time: O(n), Space: O(1) | Medium |
 | 991 | [Broken Calculator](https://leetcode.com/problems/broken-calculator/) | Math | Time: O(log n), Space: O(1) | Medium |
 | 992 | [📓 Subarrays with K Different Integers](../leetcode/0992.ipynb) | <span title="The starts with exactly k kinds lie between the left edges of two windows, one with at most k kinds and one with fewer than k.">One Pass, Two Left Edges</span> | Time: O(n), Space: O(n) | Hard |
 | 993 | [Cousins in Binary Tree](https://leetcode.com/problems/cousins-in-binary-tree/) | Tree, BFS, DFS | Time: O(n), Space: O(n) | Easy |
@@ -1163,7 +1163,7 @@
 | 1159 | [Market Analysis II](https://leetcode.com/problems/market-analysis-ii/) | SQL | Time: O(n), Space: O(n) | Hard |
 | 1160 | [Find Words That Can Be Formed by Characters](https://leetcode.com/problems/find-words-that-can-be-formed-by-characters/) | HashMap, Set | Time: O(n), Space: O(n) | Easy |
 | 1161 | [📓 Maximum Level Sum of a Binary Tree](../leetcode/1161.ipynb) | <span title="Queue-based BFS; collect all nodes at each depth before advancing to the next level.">BFS Level Order</span> | Time: O(n), Space: O(n) | Medium |
-| 1162 | [As Far from Land as Possible](https://leetcode.com/problems/as-far-from-land-as-possible/) | Matrix, BFS | Time: O(n), Space: O(n) | Medium |
+| 1162 | [📓 As Far from Land as Possible](../leetcode/1162.ipynb) | <span title="If all the land spreads at the same time, every water square is first reached from its nearest land, and the last square reached is the farthest.">One Wave from All Land</span> | Time: O(n²), Space: O(n²) | Medium |
 | 1163 | [Last Substring in Lexicographical Order](https://leetcode.com/problems/last-substring-in-lexicographical-order/) | String, Stack | Time: O(n), Space: O(n) | Hard |
 | 1164 | [Product Price at a Given Date](https://leetcode.com/problems/product-price-at-a-given-date/) | SQL | Time: O(n), Space: O(n) | Medium |
 | 1165 | [Single-Row Keyboard](https://leetcode.com/problems/single-row-keyboard/) | String, HashMap | Time: O(n), Space: O(n) | Easy |
@@ -1203,7 +1203,7 @@
 | 1199 | [📓 Minimum Time to Build Blocks](../leetcode/1199.ipynb) | <span title="Repeatedly merge the two cheapest build-times via a min-heap; the last element is the minimum bottleneck time.">Huffman Greedy (Min-Heap)</span> | Time: O(n log n), Space: O(n) | Hard |
 | 1200 | [Minimum Absolute Difference](https://leetcode.com/problems/minimum-absolute-difference/) | Sorting, Array | Time: O(n), Space: O(n) | Easy |
 | 1201 | [Ugly Number III](https://leetcode.com/problems/ugly-number-iii/) | Math, Priority Queue | Time: O(n), Space: O(n) | Medium |
-| 1202 | [Smallest String With Swaps](https://leetcode.com/problems/smallest-string-with-swaps/) | Union-Find, Graph | Time: O(n), Space: O(n) | Medium |
+| 1202 | [📓 Smallest String With Swaps](../leetcode/1202.ipynb) | <span title="Linked positions can put their letters into any order, so each group just hands out its letters from the smallest to the largest.">Group Positions, Sort Each Group</span> | Time: O(n log n), Space: O(n) | Medium |
 | 1203 | [📓 Sort Items by Groups Respecting Dependencies](../leetcode/1203.ipynb) | <span title="Two independent Kahn&#x27;s sorts — one for group ordering, one for item ordering — then emit items group by group.">Two-Level Topological Sort</span> | Time: O(n + m + e), Space: O(n + m + e) | Hard |
 | 1204 | [Last Person to Fit in the Bus](https://leetcode.com/problems/last-person-to-fit-in-the-bus/) | SQL | – | Medium |
 | 1205 | [Monthly Transactions II](https://leetcode.com/problems/monthly-transactions-ii/) | SQL | – | Medium |
@@ -1320,7 +1320,7 @@
 | 1316 | [Distinct Echo Substrings](https://leetcode.com/problems/distinct-echo-substrings/) | Trie, String, Suffix Array | – | Hard |
 | 1317 | [Convert Integer to the Sum of Two No-Zero Integers](https://leetcode.com/problems/convert-integer-to-the-sum-of-two-no-zero-integers/) | Math | Time: O(n), Space: O(n) | Easy |
 | 1318 | [Minimum Flips to Make a OR b Equal to c](https://leetcode.com/problems/minimum-flips-to-make-a-or-b-equal-to-c/) | Bit Manipulation | – | Medium |
-| 1319 | [Number of Operations to Make Network Connected](https://leetcode.com/problems/number-of-operations-to-make-network-connected/) | Graph, Union-Find | Time: O(n), Space: O(n) | Medium |
+| 1319 | [📓 Number of Operations to Make Network Connected](../leetcode/1319.ipynb) | <span title="With at least n - 1 cables there are always enough spare ones, and each move joins two networks, so the answer is the number of networks minus 1.">Count Networks, Don't Rewire</span> | Time: O(n), Space: O(n) | Medium |
 | 1320 | [Minimum Distance to Type a Word Using Two Fingers](https://leetcode.com/problems/minimum-distance-to-type-a-word-using-two-fingers/) | String, Dynamic Programming | – | Hard |
 | 1321 | [Restaurant Growth](https://leetcode.com/problems/restaurant-growth/) | SQL | Time: O(n), Space: O(n) | Medium |
 | 1322 | [Ads Performance](https://leetcode.com/problems/ads-performance/) | SQL | – | Easy |

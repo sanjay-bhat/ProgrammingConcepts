@@ -147,11 +147,12 @@
 | 675 | [Cut Off Trees for Golf Event](https://leetcode.com/problems/cut-off-trees-for-golf-event/) | BFS, Graph, Priority Queue | Time: O(n log n), Space: O(n) | Hard |
 | 752 | [📓 Open the Lock](../leetcode/0752.ipynb) | <span title="Breadth-first search with a queue; visit all neighbors level by level.">BFS (Queue)</span> | Time: O(N + D), Space: O(N + D) | Medium |
 | 773 | [Sliding Puzzle](https://leetcode.com/problems/sliding-puzzle/) | BFS | Time: O(n²), Space: O(n²) | Hard |
+| 815 | [📓 Bus Routes](../leetcode/0815.ipynb) | <span title="One ride reaches every stop of a line at once, so the first round in which the target shows up is the smallest number of buses.">Search in Rounds of Rides</span> | Time: O(n), Space: O(n) | Hard |
 | 854 | [K-Similar Strings](https://leetcode.com/problems/k-similar-strings/) | BFS | Time: O(2^n), Space: O(2^n) | Hard |
 | 863 | [📓 All Nodes Distance K in Binary Tree](../leetcode/0863.ipynb) | <span title="Once each node knows its parent as a neighbour, spreading out k steps from the target finds every node at distance k.">Neighbour Map, Then Rings</span> | Time: O(n), Space: O(n) | Medium |
 | 864 | [Shortest Path to Get All Keys](https://leetcode.com/problems/shortest-path-to-get-all-keys/) | BFS, Bitmask | Time: O(n), Space: O(n) | Hard |
-| 909 | [Snakes and Ladders](https://leetcode.com/problems/snakes-and-ladders/) | BFS | Time: O(n²), Space: O(n) | Medium |
-| 934 | [Shortest Bridge](https://leetcode.com/problems/shortest-bridge/) | BFS, DFS | Time: O(n²), Space: O(n) | Medium |
+| 909 | [📓 Snakes and Ladders](../leetcode/0909.ipynb) | <span title="All rolls cost the same, so if you first list what 1 roll reaches, then 2, the last square turns up with the fewest rolls.">Squares Listed Roll by Roll</span> | Time: O(n²), Space: O(n²) | Medium |
+| 934 | [📓 Shortest Bridge](../leetcode/0934.ipynb) | <span title="If all squares of one island grow into the water together, the closest one arrives first, and the number of full rings is the length of the bridge.">Let One Island Grow</span> | Time: O(n²), Space: O(n²) | Medium |
 | 958 | [📓 Check Completeness of a Binary Tree](../leetcode/0958.ipynb) | <span title="Read line by line with the empty places included, a complete tree has all its nodes before the first gap.">No Node After the First Gap</span> | Time: O(n), Space: O(n) | Medium |
 | 994 | [📓 Rotting Oranges](../leetcode/0994.ipynb) | <span title="Put every rotten orange into one queue, spread one round per minute, and return -1 if a fresh orange is left.">BFS from All Rotten Oranges</span> | Time: O(m·n), Space: O(m·n) | Medium |
 | 1030 | [📓 Matrix Cells in Distance Order](../leetcode/1030.ipynb) | <span title="BFS from the center cell naturally yields cells in non-decreasing Manhattan-distance order with no sorting needed.">BFS</span> | Time: O(R·C), Space: O(R·C) | Easy |
@@ -159,7 +160,7 @@
 | 1036 | [📓 Escape a Large Maze](../leetcode/1036.ipynb) | <span title="BFS from source and target each capped at b^2 visits; exceeding the cap proves the start cannot be enclosed by b blocked cells.">Bounded BFS</span> | Time: O(b²), Space: O(b²) | Hard |
 | 1091 | [📓 Shortest Path in Binary Matrix](../leetcode/1091.ipynb) | <span title="Breadth-first search with a queue; visit all neighbors level by level.">BFS (Queue)</span> | Time: O(n²), Space: O(n²) | Medium |
 | 1129 | [📓 Shortest Path with Alternating Colors](../leetcode/1129.ipynb) | <span title="BFS over (node, last-color) states to find the shortest alternating-color path from node 0.">BFS (Color State)</span> | Time: O(n + e), Space: O(n + e) | Medium |
-| 1162 | [As Far from Land as Possible](https://leetcode.com/problems/as-far-from-land-as-possible/) | Matrix, BFS | Time: O(n), Space: O(n) | Medium |
+| 1162 | [📓 As Far from Land as Possible](../leetcode/1162.ipynb) | <span title="If all the land spreads at the same time, every water square is first reached from its nearest land, and the last square reached is the farthest.">One Wave from All Land</span> | Time: O(n²), Space: O(n²) | Medium |
 | 1197 | [📓 Minimum Knight Moves](../leetcode/1197.ipynb) | <span title="BFS from origin in the symmetry-reduced first quadrant; shortest path = minimum knight moves.">BFS, Queue</span> | Time: O(d²), Space: O(d²) | Medium |
 | 1210 | [📓 Minimum Moves to Reach Target with Rotations](../leetcode/1210.ipynb) | <span title="BFS on (tail_row, tail_col, orientation) state space; first hit guarantees minimum moves.">BFS, Queue</span> | Time: O(n²), Space: O(n²) | Hard |
 | 1215 | [📓 Stepping Numbers](../leetcode/1215.ipynb) | <span title="Seed BFS with digits 1-9 and expand each number by appending last_digit ± 1; collect those within [low, high].">BFS Digit Expansion</span> | Time: O(k), Space: O(k) | Medium |
@@ -564,7 +565,6 @@
 | 785 | [📓 Is Graph Bipartite](../leetcode/0785.ipynb) | <span title="After the first node of each part, every line forces the next side, so a contradiction means there&#x27;s no split.">Two-colouring with a search</span> | Time: O(V + E), Space: O(V) | Medium |
 | 787 | [📓 Cheapest Flights Within K Stops](../leetcode/0787.ipynb) | <span title="Each round allows one more flight and reads from a copy of the last round&#x27;s prices.">Bellman-Ford, k + 1 Rounds</span> | Time: O(k·E), Space: O(n) | Medium |
 | 802 | [📓 Find Eventual Safe States](../leetcode/0802.ipynb) | <span title="A node is safe once all of its arrows lead to safe nodes, and nodes in a loop never get there.">Work backwards from the dead ends</span> | Time: O(V + E), Space: O(V + E) | Medium |
-| 815 | [Bus Routes](https://leetcode.com/problems/bus-routes/) | Graph, BFS | Time: O(n), Space: O(n) | Hard |
 | 841 | [📓 Keys and Rooms](../leetcode/0841.ipynb) | <span title="Keys only count once you can get to them, so follow them from room 0 and count the rooms that open.">Search from room 0</span> | Time: O(n + k), Space: O(n) | Medium |
 | 847 | [Shortest Path Visiting All Nodes](https://leetcode.com/problems/shortest-path-visiting-all-nodes/) | Graph, BFS | Time: O(n²), Space: O(n²) | Hard |
 | 851 | [Loud and Rich](https://leetcode.com/problems/loud-and-rich/) | Graph, Topological Sort | Time: O(n), Space: O(n) | Medium |
@@ -572,7 +572,6 @@
 | 913 | [Cat and Mouse](https://leetcode.com/problems/cat-and-mouse/) | Dynamic Programming | Time: O(n³), Space: O(n²) | Hard |
 | 924 | [Minimize Malware Spread](https://leetcode.com/problems/minimize-malware-spread/) | Graph, DFS | Time: O(n²), Space: O(n) | Hard |
 | 928 | [Minimize Malware Spread II](https://leetcode.com/problems/minimize-malware-spread-ii/) | Graph, DFS, Simulation | Time: O(n²), Space: O(n) | Hard |
-| 947 | [Most Stones Removed with Same Row or Column](https://leetcode.com/problems/most-stones-removed-with-same-row-or-column/) | Graph, DFS | Time: O(n), Space: O(n) | Medium |
 | 997 | [Find the Town Judge](https://leetcode.com/problems/find-the-town-judge/) | Graph, DFS, In-degree | Time: O(n), Space: O(n) | Easy |
 | 1042 | [Flower Planting With No Adjacent](https://leetcode.com/problems/flower-planting-with-no-adjacent/) | Depth-First Search, Breadth-First Search, Graph | – | Medium |
 | 1059 | [All Paths from Source Lead to Destination](https://leetcode.com/problems/all-paths-from-source-lead-to-destination/) | Graph, Topological Sort, Kosaraju | – | Medium |
@@ -582,7 +581,6 @@
 | 1192 | [📓 Critical Connections in a Network](../leetcode/1192.ipynb) | <span title="One DFS pass assigns discovery and low-link times; an edge u-v is a bridge when low[v] &gt; disc[u].">Tarjan's Bridge Finding</span> | Time: O(V + E), Space: O(V + E) | Hard |
 | 1203 | [📓 Sort Items by Groups Respecting Dependencies](../leetcode/1203.ipynb) | <span title="Two independent Kahn&#x27;s sorts — one for group ordering, one for item ordering — then emit items group by group.">Two-Level Topological Sort</span> | Time: O(n + m + e), Space: O(n + m + e) | Hard |
 | 1257 | [Smallest Common Region](https://leetcode.com/problems/smallest-common-region/) | Graph, Tree | Time: O(n), Space: O(n) | Medium |
-| 1319 | [Number of Operations to Make Network Connected](https://leetcode.com/problems/number-of-operations-to-make-network-connected/) | Graph, Union-Find | Time: O(n), Space: O(n) | Medium |
 | 1334 | [📓 Find the City With the Smallest Number of Neighbors at a Threshold Distance](../leetcode/1334.ipynb) | <span title="Floyd-Warshall computes all-pairs shortest paths in O(n^3); count cities reachable within the threshold per node.">Floyd-Warshall</span> | Time: O(n³), Space: O(n²) | Medium |
 | 1368 | [📓 Minimum Cost to Make at Least One Valid Path in a Grid](../leetcode/1368.ipynb) | <span title="0-1 BFS uses a deque: free moves (existing arrow) push front, direction-change moves push back, achieving O(nm) without a heap.">0-1 BFS (Deque)</span> | Time: O(mn), Space: O(mn) | Hard |
 | 1377 | [📓 Frog Position After T Seconds](../leetcode/1377.ipynb) | <span title="BFS tracks probability at each node, splitting evenly among unvisited children; probability stays if the frog has nowhere new to jump.">BFS Probability Propagation</span> | Time: O(n), Space: O(n) | Hard |
@@ -1618,12 +1616,14 @@
 | 827 | [Making A Large Island](https://leetcode.com/problems/making-a-large-island/) | Union-Find, DFS | Time: O(n²), Space: O(n²) | Hard |
 | 839 | [Similar String Groups](https://leetcode.com/problems/similar-string-groups/) | Union-Find | Time: O(n²), Space: O(n) | Hard |
 | 886 | [📓 Possible Bipartition](../leetcode/0886.ipynb) | <span title="With only two groups, everybody that one person can&#x27;t be with has to be in the same one.">Join the enemies of each person</span> | Time: O(n + E log n), Space: O(n) | Medium |
+| 947 | [📓 Most Stones Removed with Same Row or Column](../leetcode/0947.ipynb) | <span title="Each stone ties its row to its column, and in every connected group all stones can go except the last one.">Connect Rows with Columns</span> | Time: O(n log n), Space: O(n) | Medium |
 | 952 | [Largest Component Size by Common Factor](https://leetcode.com/problems/largest-component-size-by-common-factor/) | Union Find | Time: O(n log n), Space: O(n) | Hard |
-| 990 | [Satisfiability of Equality Equations](https://leetcode.com/problems/satisfiability-of-equality-equations/) | Union Find, Graph | Time: O(n), Space: O(n) | Medium |
+| 990 | [📓 Satisfiability of Equality Equations](../leetcode/0990.ipynb) | <span title="Once all the == equations have filled the bags, a != fails exactly if both of its letters are in the same bag.">Equal First, Unequal Later</span> | Time: O(n), Space: O(1) | Medium |
 | 1061 | [Lexicographically Smallest Equivalent String](https://leetcode.com/problems/lexicographically-smallest-equivalent-string/) | Union Find | Time: O(n), Space: O(n) | Medium |
 | 1101 | [The Earliest Moment When Everyone Become Friends](https://leetcode.com/problems/the-earliest-moment-when-everyone-become-friends/) | Union Find, Array, Sorting | – | Medium |
 | 1135 | [📓 Connecting Cities With Minimum Cost](../leetcode/1135.ipynb) | <span title="Sort edges by cost and greedily union components; stop as soon as n-1 edges span all cities or declare disconnected.">Kruskal's MST (Union-Find)</span> | Time: O(m log m), Space: O(n) | Medium |
 | 1168 | [Optimize Water Distribution in a Village](https://leetcode.com/problems/optimize-water-distribution-in-a-village/) | Union-Find, Graph | Time: O(n), Space: O(n) | Hard |
-| 1202 | [Smallest String With Swaps](https://leetcode.com/problems/smallest-string-with-swaps/) | Union-Find, Graph | Time: O(n), Space: O(n) | Medium |
+| 1202 | [📓 Smallest String With Swaps](../leetcode/1202.ipynb) | <span title="Linked positions can put their letters into any order, so each group just hands out its letters from the smallest to the largest.">Group Positions, Sort Each Group</span> | Time: O(n log n), Space: O(n) | Medium |
+| 1319 | [📓 Number of Operations to Make Network Connected](../leetcode/1319.ipynb) | <span title="With at least n - 1 cables there are always enough spare ones, and each move joins two networks, so the answer is the number of networks minus 1.">Count Networks, Don't Rewire</span> | Time: O(n), Space: O(n) | Medium |
 | 1361 | [Validate Binary Tree Nodes](https://leetcode.com/problems/validate-binary-tree-nodes/) | Union-Find, Graph | Time: O(n), Space: O(n) | Medium |
 | 1489 | [Find Critical and Pseudo-Critical Edges in Minimum Spanning Tree](https://leetcode.com/problems/find-critical-and-pseudo-critical-edges-in-minimum-spanning-tree/) | Union Find, Graph, Kruskal | – | Hard |

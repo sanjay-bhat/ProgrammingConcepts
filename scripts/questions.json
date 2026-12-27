@@ -2461,6 +2461,28 @@
    "why": "Each of them waits for the next one in the circle, so nobody ever gets to 0."
   }
  ],
+ "815": [
+  {
+   "before": "Stop 1: get on bus 0",
+   "ask": "Bus 0 drives from 1 to 2 to 7 and back. How many rides do we need to get to stop 7?",
+   "right": "1, we stay on the bus",
+   "wrong": [
+    "2, it's two stops away",
+    "3, the line has three stops"
+   ],
+   "why": "We count buses, not stops. One ride is enough for every stop on the line."
+  },
+  {
+   "before": "Stop 2: bus 0 stops here",
+   "ask": "Stop 2 is first in the queue. The only bus there is bus 0. What do we do with it?",
+   "right": "Skip it, bus 0 was taken",
+   "wrong": [
+    "Ride bus 0 one more time",
+    "Stop, there's no way on"
+   ],
+   "why": "Everything on bus 0 is known already. Reading its line again for each of its stops is what makes the search slow."
+  }
+ ],
  "841": [
   {
    "before": "The key to room 1 is new",
@@ -2751,6 +2773,38 @@
    "why": "Four pieces end at the 4, one for each start. The group with the 1 stands for two of them."
   }
  ],
+ "909": [
+  {
+   "before": "From 1, a 1 takes us to 2.",
+   "ask": "We roll a 1 and land on 2, where a ladder goes up to 15. Which square goes into the queue?",
+   "right": "15, where we end up",
+   "wrong": [
+    "2, where the die took us",
+    "Both 2 and 15"
+   ],
+   "why": "We never stay on 2. The next roll starts from 15."
+  },
+  {
+   "before": "From 15, a 2 takes us to 17.",
+   "ask": "From 15, a 2 takes us to 17, where a snake goes back to 13. Is that worth writing down?",
+   "right": "Yes, 13 is a new square",
+   "wrong": [
+    "No, we'd be going backwards",
+    "No, 13 is behind square 15"
+   ],
+   "why": "We've never been on 13. And right behind it, there's a good ladder on 14."
+  },
+  {
+   "before": "From 13, a 1 takes us to 14.",
+   "ask": "We're on 13, after 2 rolls. How many rolls until we're on 35?",
+   "right": "3, by the ladder on 14",
+   "wrong": [
+    "4, 14 and 35 both count",
+    "6, it's 22 squares away"
+   ],
+   "why": "The roll to 14 costs 1, and the ladder is free."
+  }
+ ],
  "918": [
   {
    "before": "The largest piece goes on: 2",
@@ -2827,6 +2881,28 @@
    "why": "The path may end in any column, so the cheapest end counts."
   }
  ],
+ "934": [
+  {
+   "before": "The whole island is marked.",
+   "ask": "Our island is collected. Which of its squares should start the search for the other island?",
+   "right": "All of them at once",
+   "wrong": [
+    "The first one we found",
+    "The one we visited last"
+   ],
+   "why": "We don't know where the best bridge begins. If they all start together, the closest one gets there first."
+  },
+  {
+   "before": "The round is over. 1 full ring",
+   "ask": "Every square of our island has had its turn. How many squares long is any bridge that we've built so far?",
+   "right": "1, we've filled one ring",
+   "wrong": [
+    "8, we've filled eight squares",
+    "0, we haven't arrived yet"
+   ],
+   "why": "Each filled square is one step from our island. A bridge only needs one of them, not the whole ring."
+  }
+ ],
  "946": [
   {
    "before": "The 4 is on top, and it's the next one",
@@ -2857,6 +2933,38 @@
     "No: first we have to push again"
    ],
    "why": "Any number of them can come off in a row. That's why it's a `while`, not an `if`."
+  }
+ ],
+ "947": [
+  {
+   "before": "The stone at (1,1) ties row 1",
+   "ask": "Next is the stone at (1,1). The group so far has row 0, column 0 and column 2. Does the stone belong to it?",
+   "right": "No, row 1 and column 1 are new",
+   "wrong": [
+    "Yes, it's between the others",
+    "Yes, it's next to (0,0)"
+   ],
+   "why": "Only the same row or the same column counts. Being close doesn't."
+  },
+  {
+   "before": "The stone at (2,2) ties row 2",
+   "ask": "Now the stone at (2,2) comes. Row 2 and column 2 are both in the first group. How does the number of groups change?",
+   "right": "It stays at 2",
+   "wrong": [
+    "It goes down to 1",
+    "It goes up to 3"
+   ],
+   "why": "Both ends are in the same group already, so nothing gets joined."
+  },
+  {
+   "before": "All but one in each group",
+   "ask": "There are five stones and two groups. How many stones can we take away?",
+   "right": "3, one per group stays",
+   "wrong": [
+    "4, only one stone stays",
+    "2, one from each group"
+   ],
+   "why": "Within a group, you can take the stones from the outside in. The last one of each group is alone."
   }
  ],
  "951": [
@@ -2955,6 +3063,28 @@
     "Both, there's a gap"
    ],
    "why": "It's the same rule with and without an overlap: the one that ends first can't meet anything else."
+  }
+ ],
+ "990": [
+  {
+   "before": "c and a should be different. That",
+   "ask": "The next equation is c!=a. What do we do with it now?",
+   "right": "Skip it until the second pass",
+   "wrong": [
+    "Check it, they're in different bags",
+    "Put c and a into one bag"
+   ],
+   "why": "The rest of the list could still make c and a equal. So a check at this point proves nothing."
+  },
+  {
+   "before": "e and d should be different. They're",
+   "ask": "The bags are a, b, e and c, d. Can e and d be different?",
+   "right": "Yes, their bags are different",
+   "wrong": [
+    "No, both are linked to a",
+    "We can't tell without the numbers"
+   ],
+   "why": "Nothing forces e and d to be equal. Each bag can get its own number."
   }
  ],
  "992": [
@@ -3117,6 +3247,50 @@
     "Yes, if no letter comes twice"
    ],
    "why": "The letters have to come in the same order."
+  }
+ ],
+ "1162": [
+  {
+   "before": "(1,0) is at distance 1.",
+   "ask": "All four corners have had their turn. Which distance will the square in the middle get?",
+   "right": "2, one more than (1,0)",
+   "wrong": [
+    "1, it touches four corners",
+    "4, one for each corner"
+   ],
+   "why": "The middle is reached from a square at distance 1. Touching land at a corner doesn't count as a step."
+  },
+  {
+   "before": "The queue is empty.",
+   "ask": "The queue has run out. Do we still have to look for the largest distance in the grid?",
+   "right": "No, the last square has it",
+   "wrong": [
+    "Yes, in all nine squares",
+    "Yes, but only in the water"
+   ],
+   "why": "Squares leave the queue in the order of their distance. So nothing that came earlier can be farther away."
+  }
+ ],
+ "1202": [
+  {
+   "before": "The pair 0, 2 joins two groups.",
+   "ask": "The next pair is 0, 2. How many positions can trade letters with each other after that?",
+   "right": "All 4, both groups become one",
+   "wrong": [
+    "Only 2, positions 0 and 2",
+    "3, positions 0, 2 and 3"
+   ],
+   "why": "0 brings 3 with it, and 2 brings 1. Everybody can reach everybody now, some of them by a detour."
+  },
+  {
+   "before": "Position 0 takes the smallest",
+   "ask": "No pair links positions 0 and 1 directly. Which letter does position 0 get?",
+   "right": "a, the smallest of the group",
+   "wrong": [
+    "b, from its partner 3",
+    "d, it keeps its own"
+   ],
+   "why": "In a linked group, every order can be reached. So the leftmost position gets the smallest letter."
   }
  ],
  "1209": [
@@ -3289,6 +3463,28 @@
     "Yes, we have to try them all"
    ],
    "why": "The queue is in order of steps, so the first arrival is the shortest."
+  }
+ ],
+ "1319": [
+  {
+   "before": "The cable 1-2 is a spare one",
+   "ask": "The next cable is 1-2. Both computers are connected to 0 already. What happens to the counter?",
+   "right": "Nothing, it stays at 3",
+   "wrong": [
+    "It goes down to 2",
+    "It goes up to 4"
+   ],
+   "why": "1 and 2 are in the same network. A cable inside a network doesn't join anything."
+  },
+  {
+   "before": "3 networks are left.",
+   "ask": "All cables have been read, and the counter says 3. How many moves do we need?",
+   "right": "2, each joins two networks",
+   "wrong": [
+    "3, one for each network",
+    "1, both lonely ones at once"
+   ],
+   "why": "The first move leaves 2 networks, the second one leaves 1. Then everybody is connected."
   }
  ],
  "1372": [

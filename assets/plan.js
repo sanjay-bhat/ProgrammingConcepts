@@ -1,14 +1,7 @@
 // The study plans. plans.json says which problems belong to which week, problems.json what each one is.
 const $ = id => document.getElementById(id);
-const DONE = 'lc_done';   // problem.js uses the same list
 const chosen = new URLSearchParams(location.search).get('weeks') === '8' ? '8' : '4';
 
-function loadDone() {
-  try { return new Set(JSON.parse(localStorage.getItem(DONE)) || []); } catch { return new Set(); }
-}
-function saveDone(done) {
-  try { localStorage.setItem(DONE, JSON.stringify([...done])); } catch { /* private window: just not remembered */ }
-}
 const make = (tag, props = {}, ...children) => {
   const node = Object.assign(document.createElement(tag), props);
   node.append(...children);
@@ -30,7 +23,7 @@ async function load() {
   const counts = [];
 
   function count() {
-    const done = loadDone();
+    const done = Progress.done();
     weeks.forEach((w, i) => { counts[i].textContent = `${w.p.filter(n => done.has(n)).length} of ${w.p.length}`; });
     const next = all.find(n => !done.has(n));
     $('count').textContent = `${all.filter(n => done.has(n)).length} of ${all.length} done`;
@@ -41,7 +34,7 @@ async function load() {
     }
   }
 
-  const done = loadDone();
+  const done = Progress.done();
   $('weeks').replaceChildren(...weeks.map((w, i) => {
     counts[i] = make('span', { className: 'count' });
     const rows = w.p.map(n => {
@@ -49,9 +42,7 @@ async function load() {
       const tick = make('input', { type: 'checkbox', checked: done.has(n), ariaLabel: `Done: ${f.t}` });
       tick.dataset.n = n;
       tick.onchange = () => {
-        const now = loadDone();
-        if (tick.checked) now.add(n); else now.delete(n);
-        saveDone(now);
+        Progress.setDone(n, tick.checked);
         count();
       };
       return make('li', {},
@@ -70,7 +61,7 @@ async function load() {
 
   // Ticks made on a problem page or in another tab
   const refresh = () => {
-    const now = loadDone();
+    const now = Progress.done();
     for (const tick of document.querySelectorAll('#weeks input')) tick.checked = now.has(+tick.dataset.n);
     count();
   };

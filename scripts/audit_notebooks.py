@@ -7,6 +7,7 @@ this cannot.
     python3 scripts/audit_notebooks.py              # summary
     python3 scripts/audit_notebooks.py --list       # summary + the numbers
     python3 scripts/audit_notebooks.py --list empty_infographic
+    python3 scripts/audit_notebooks.py --since origin/main   # fail if a notebook changed since then got worse (CI)
 
 Checks, and why each exists:
 
@@ -60,9 +61,12 @@ import glob
 import multiprocessing
 import os
 import re
+import subprocess
 import sys
+import tempfile
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, 'scripts'))
 import nbcells  # noqa: E402
 import infographic_lib  # noqa: E402
 from anim_lib import MAX_KB  # noqa: E402
@@ -139,8 +143,8 @@ def is_blank(png):
     return min(Image.open(io.BytesIO(png)).size) < 100
 
 
-def inspect(path):
-    """Return the set of failed check names for one notebook."""
+def inspect(path, root=None):
+    """Return the set of failed check names for one notebook. `root` is the repo, if the file is a copy elsewhere."""
     bad = set()
     nb = nbcells.load(path)
     cells = nb['cells']
@@ -177,7 +181,7 @@ def inspect(path):
     if len(nbcells.code_cells(nb)) < 4:
         bad.add('few_code_cells')
 
-    root = os.path.dirname(os.path.dirname(os.path.abspath(path)))
+    root = root or os.path.dirname(os.path.dirname(os.path.abspath(path)))
     num = int(os.path.basename(path)[:4])
     if not_callable(num, [src for _, src in nbcells.code_cells(nb)]):
         bad.add('not_callable')
@@ -202,24 +206,51 @@ def inspect(path):
     return bad
 
 
-def inspect_safely(path):
+def inspect_safely(path, root=None):
     """(number, failed checks, error) so one unreadable notebook can't stop the run."""
     num = int(os.path.basename(path)[:4])
     try:
-        return num, inspect(path), None
+        return num, inspect(path, root), None
     except Exception as e:                          # noqa: BLE001
         return num, set(), str(e)[:50]
+
+
+def git(*args):
+    return subprocess.run(['git', '-C', ROOT, *args], capture_output=True, check=True).stdout
+
+
+def check_since(ref):
+    """Number of notebooks added or changed since `ref` that fail a check they passed before. Old faults don't count."""
+    changed = git('diff', '--name-status', '--no-renames', '--diff-filter=AM', ref, '--', 'leetcode/????.ipynb').decode()
+    worse = 0
+    for line in changed.splitlines():
+        status, path = line.split('\t')
+        num, bad, error = inspect_safely(os.path.join(ROOT, path))
+        before = set()
+        if status == 'M' and bad:
+            with tempfile.TemporaryDirectory() as folder:
+                old = os.path.join(folder, os.path.basename(path))
+                with open(old, 'wb') as f:
+                    f.write(git('show', f'{ref}:{path}'))
+                before = inspect_safely(old, ROOT)[1]
+        new = sorted(bad - before) + ([f'unreadable ({error})'] if error else [])
+        if new:
+            worse += 1
+            print(f"{'::error file=' + path + '::' if os.environ.get('GITHUB_ACTIONS') else path + ': '}{', '.join(new)}")
+    print(f'{len(changed.splitlines())} notebooks added or changed since {ref}: {worse or "no"} fault(s)')
+    return worse
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--list', nargs='?', const='all', default=None,
                     help='print the failing notebook numbers (optionally for one check)')
-    ap.add_argument('--root', default=os.path.join(
-        os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'leetcode'))
+    ap.add_argument('--root', default=os.path.join(ROOT, 'leetcode'))
     ap.add_argument('--jobs', type=int, default=4, help='notebooks checked at once (default 4)')
-    ap.add_argument('--strict', action='store_true', help='exit with 1 if any notebook fails a check')
+    ap.add_argument('--since', metavar='REF', help='check only the notebooks changed since this commit; exit with 1 if one got worse')
     args = ap.parse_args()
+    if args.since:
+        sys.exit(1 if check_since(args.since) else 0)
 
     failures = {k: [] for k in CHECKS}
     total = 0

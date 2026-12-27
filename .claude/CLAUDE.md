@@ -32,6 +32,8 @@ python3 scripts/audit_notebooks.py            # summary of what's outstanding
 python3 scripts/audit_notebooks.py --list     # with the notebook numbers
 ```
 
+On a pull request, GitHub runs it on the notebooks that changed (`--since`) and fails if one got worse; old faults don't count.
+
 This is the source of truth for remaining work — don't keep a hand-written
 backlog, it goes stale.
 
@@ -82,6 +84,9 @@ the headings `### What the question is actually asking` and `### The one idea yo
 don't put the idea into the question's part. Its script is `assets/problem.js`; `problems.json` is generated.
 
 `plan.html` shows the 4- and 8-week study plans. Their problems are chosen by hand in `plans.json`; every one must be solved.
+
+`review.html` lists what a reader marked on the problem pages, and when to try it again. The schedule and the saved copies
+are in `assets/progress.js`, tested by `node scripts/check_progress.cjs`. All of it stays in the reader's browser.
 
 GitHub runs these for every notebook on each pull request, plus `scripts/check_compile.py` for C# and Go.
 

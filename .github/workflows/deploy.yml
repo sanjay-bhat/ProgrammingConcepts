@@ -9,7 +9,10 @@ on:
       - problems.json
       - plan.html
       - plans.json
+      - review.html
       - assets/problem.js
+      - assets/progress.js
+      - assets/review.js
       - assets/plan.js
       - assets/share.png
       - walkthroughs/**
@@ -44,10 +47,10 @@ jobs:
           cp tracker.html _site/index.html
           cp tracker.html _site/tracker.html
 
-          # The page of one problem, the study plans, and the picture shown with shared links
-          cp problem.html problems.json plan.html plans.json _site/
+          # The page of one problem, the study plans, the reader's own marks, and the picture shown with shared links
+          cp problem.html problems.json plan.html plans.json review.html _site/
           mkdir -p _site/assets
-          cp assets/problem.js assets/plan.js assets/share.png _site/assets/
+          cp assets/problem.js assets/plan.js assets/progress.js assets/review.js assets/share.png _site/assets/
 
           # Interactive walkthrough pages (scripts/motion_build.py)
           cp -R walkthroughs _site/walkthroughs

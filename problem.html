@@ -109,9 +109,14 @@ td .math { white-space: nowrap; }
   [role="tab"] { padding-inline: 9px; }
   pre { font-size: 13px; }
 }
+.marks { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 12px; }
+.marks button { appearance: none; flex: 1 1 110px; min-height: 46px; padding: 9px 16px; border: 2px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); font: 600 16px var(--body); cursor: pointer; }
+.marks button:hover { border-color: var(--ink); }
+.marks button[aria-pressed="true"] { color: var(--paper); border-color: transparent; }
+.marks .got[aria-pressed="true"] { background: var(--easy); } .marks .shaky[aria-pressed="true"] { background: var(--medium); } .marks .not[aria-pressed="true"] { background: var(--hard); }
 .step { appearance: none; border: 0; padding: 12px 18px; border-radius: 10px; background: var(--ink); color: var(--paper); font: 600 16px/1.35 var(--body); text-align: left; cursor: pointer; }
 .step:hover { text-decoration: underline; }
-@media print { #plan, [role="tablist"], .hint, .quiet, .go, .back, .langs { display: none !important; } }
+@media print { #plan, #review, [role="tablist"], .hint, .quiet, .go, .back, .langs { display: none !important; } }
 </style>
 </head>
 <body>
@@ -138,6 +143,11 @@ td .math { white-space: nowrap; }
     <section role="tabpanel" id="code" aria-labelledby="tab-code" hidden></section>
     <section role="tabpanel" id="examples" aria-labelledby="tab-examples" hidden></section>
     <p id="status" role="status" class="note">Loading the explanation…</p>
+    <section class="done" id="review" aria-labelledby="review-title" hidden>
+      <h2 id="review-title">How did it go?</h2>
+      <div class="marks" id="marks" role="group" aria-labelledby="review-title"></div>
+      <p class="note" id="mark-note" role="status"></p>
+    </section>
     <nav class="done" id="plan" aria-label="Study plan" hidden></nav>
     <noscript>This page needs JavaScript. The notebooks are also on GitHub.</noscript>
   </main>
@@ -150,6 +160,7 @@ td .math { white-space: nowrap; }
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js" integrity="sha384-WJdEkJKrbsqw0evQ4GB6mlsKe5cGTxBOw4KAEIa52ZLB7DDpliGkwdme/HMa5n1m" crossorigin="anonymous"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-go.min.js" integrity="sha384-YxCco6ByOY5rJ3jD18514fa8w5so07zigIyV6tZa3CWSE5vYrbDSuFkZ5zOknnZ6" crossorigin="anonymous"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-rust.min.js" integrity="sha384-JyDgFjMbyrE/TGiEUSXW3CLjQOySrsoiUNAlXTFdIsr/XUfaB7E+eYlR+tGQ9bCO" crossorigin="anonymous"></script>
+<script defer src="assets/progress.js"></script>
 <script defer src="assets/problem.js"></script>
 </body>
 </html>

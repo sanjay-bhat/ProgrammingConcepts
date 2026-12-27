@@ -729,6 +729,38 @@
    "why": "It holds the best ending for each length, and those can come from different chains."
   }
  ],
+ "316": [
+  {
+   "before": "c is larger than b, and another c",
+   "ask": "We've written down c, and now a b comes. There are more c's later. What do we do with the c?",
+   "right": "Cross it out: it comes again",
+   "wrong": [
+    "Keep it: it came first",
+    "Keep it, and skip the b"
+   ],
+   "why": "b before c is better, and we can write down a later c. So nothing gets lost."
+  },
+  {
+   "before": "We already have c, so we skip",
+   "ask": "We have a, c, d. Another c comes, and it's smaller than d. What now?",
+   "right": "Skip it: the c is there already",
+   "wrong": [
+    "Cross out d, then skip the c",
+    "Move the c behind the d"
+   ],
+   "why": "The c already stands further to the front. A letter that needs no room shouldn't push anyone out."
+  },
+  {
+   "before": "d is larger than b, but there's no other d",
+   "ask": "We have a, c, d, and a b comes. The d at position 4 was the last one. Where does the b go?",
+   "right": "Behind the d",
+   "wrong": [
+    "In front of the d, in its place",
+    "Between a and c"
+   ],
+   "why": "If the d goes, it's missing in the result. And nothing can move past a letter that has to stay."
+  }
+ ],
  "322": [
   {
    "before": "Amount 5, last coin 5",
@@ -855,6 +887,38 @@
     "13, both together"
    ],
    "why": "The robber is free to choose, so the larger number wins."
+  }
+ ],
+ "402": [
+  {
+   "before": "The 4 is larger than 3",
+   "ask": "We've kept 1 and 4, and now a 3 comes. What do we do?",
+   "right": "Remove the 4, then keep the 3",
+   "wrong": [
+    "Keep the 3 behind the 4",
+    "Skip the 3, and keep the 4"
+   ],
+   "why": "All results have the same length, so a smaller digit further to the front always wins."
+  },
+  {
+   "before": "The 2 before it is equal",
+   "ask": "A 2 comes, and the last digit we've kept is a 2 as well. One removal is left. What now?",
+   "right": "Keep both of them",
+   "wrong": [
+    "Remove the first 2",
+    "Remove the new 2"
+   ],
+   "why": "Removing an equal digit doesn't make the front smaller. It only costs a removal."
+  },
+  {
+   "before": "The 2 is larger than 1",
+   "ask": "A 1 comes. We've kept 1, 2 and 2, and one removal is left. Which digit goes?",
+   "right": "Only the second 2",
+   "wrong": [
+    "Both of the 2s",
+    "The first 2, further to the front"
+   ],
+   "why": "The last one we've kept goes first. Then the removals are used up, so the other 2 has to stay."
   }
  ],
  "424": [
@@ -1049,6 +1113,70 @@
     "At 8, where [2, 8] ends"
    ],
    "why": "At 12, it also catches [10, 16]. At 7 or 8, it wouldn't."
+  }
+ ],
+ "456": [
+  {
+   "before": "2 is larger than 0, and stands before it",
+   "ask": "The 0 is on the stack, and we read a 2. What do we know about the 0 now?",
+   "right": "It can be the middle number",
+   "wrong": [
+    "It can be the large number",
+    "It can't be in any pattern"
+   ],
+   "why": "There's a larger number before it. Only a small one in front of both is missing."
+  },
+  {
+   "before": "3 is larger than 2, and stands before it",
+   "ask": "The best middle number is 0. We read a 3, and a 2 is on the stack. What's the best one after this?",
+   "right": "2: it's easier to be below it",
+   "wrong": [
+    "0: smaller is better",
+    "3: it's the largest"
+   ],
+   "why": "The 3 stands before the 2, so 2 can be the middle now. More numbers are less than 2 than less than 0."
+  },
+  {
+   "before": "-1 is less than 2. So we have",
+   "ask": "We read -1, and the best middle number is 2. Do we have to look for the large one?",
+   "right": "No: we know that it's there",
+   "wrong": [
+    "Yes: search between the two",
+    "Yes: search the stack for it"
+   ],
+   "why": "The 2 only became the middle number because a larger one stands before it."
+  }
+ ],
+ "503": [
+  {
+   "before": "2 is larger, so it's the answer",
+   "ask": "The 1 is waiting, and we come to a 2. What happens?",
+   "right": "The 1 gets its answer and leaves",
+   "wrong": [
+    "The 2 waits on top of the 1",
+    "The 1 waits for the largest number"
+   ],
+   "why": "The first larger number counts, so the 1 is done as soon as it meets the 2."
+  },
+  {
+   "before": "That's the end of the first lap",
+   "ask": "The list is over, and the last 3 has no answer yet. What now?",
+   "right": "Walk around the circle once more",
+   "wrong": [
+    "Stop: nothing comes after it",
+    "Compare it with the first number only"
+   ],
+   "why": "After the last number comes the first one again, so its answer may stand at the start."
+  },
+  {
+   "before": "The 4 meets itself",
+   "ask": "In the second lap, the 4 on the stack meets the 4 in the list. Does it get an answer?",
+   "right": "No: it isn't larger than itself",
+   "wrong": [
+    "Yes: 4 is the largest number",
+    "Yes: equal is good enough"
+   ],
+   "why": "It has to be strictly larger. That's why the largest number ends up with -1."
   }
  ],
  "542": [
@@ -1491,6 +1619,38 @@
    "why": "Everybody in a group was forced into it, so such a pair can't be pulled apart."
   }
  ],
+ "901": [
+  {
+   "before": "60 isn't higher than 70",
+   "ask": "Day 4 has a price of 70, and the last entry is 60. What happens to that entry?",
+   "right": "70 swallows it and adds its span",
+   "wrong": [
+    "It stays below the 70",
+    "It stops the 70"
+   ],
+   "why": "The 60 isn't higher, so its day counts. And later prices will always meet the 70 first."
+  },
+  {
+   "before": "70 isn't higher than 75",
+   "ask": "75 has swallowed one day so far. Next is the 70, which covers 2 days. How much does it add?",
+   "right": "2: its whole span",
+   "wrong": [
+    "1: it's one entry",
+    "0: it was counted before"
+   ],
+   "why": "An entry stands for all the days it covers, not only for its own day."
+  },
+  {
+   "before": "The 100 is higher, and stops us. The span of day 7",
+   "ask": "On day 7, the 85 has swallowed the 75 and the 80. What stops it?",
+   "right": "The 100, because it's higher",
+   "wrong": [
+    "The end of the list",
+    "Nothing: all days count"
+   ],
+   "why": "Only a higher price ends the row of days. So day 1 doesn't count, and the span is 6."
+  }
+ ],
  "904": [
   {
    "before": "A tree of kind 1 leaves",
@@ -1511,6 +1671,70 @@
     "The answer is 2: one tree per basket"
    ],
    "why": "You have two baskets, but you don't have to use both. At most two kinds are allowed."
+  }
+ ],
+ "907": [
+  {
+   "before": "The smallest number 3, with 1 start",
+   "ask": "The piece 3 gets longer: it's 3, 1 now. What's its smallest number?",
+   "right": "It drops from 3 to 1",
+   "wrong": [
+    "It stays 3: it starts there",
+    "It's 4: we add them up"
+   ],
+   "why": "The new number is part of the piece now, and it's smaller than everything before it."
+  },
+  {
+   "before": "The 1 is smaller than 2",
+   "ask": "Now a 2 comes in. What changes for the two pieces with a smallest number of 1?",
+   "right": "Nothing: 1 is still smaller",
+   "wrong": [
+    "Both change to 2",
+    "They leave the stack"
+   ],
+   "why": "A larger number can't change a minimum. It only starts a new group of its own."
+  },
+  {
+   "before": "1 plus 1 plus 2 plus 4",
+   "ask": "The 4 has joined. Which numbers do we add to the total now?",
+   "right": "The whole row: 1, 1, 2 and 4",
+   "wrong": [
+    "Only the new 4",
+    "Each group once: 1, 2 and 4"
+   ],
+   "why": "Four pieces end at the 4, one for each start. The group with the 1 stands for two of them."
+  }
+ ],
+ "946": [
+  {
+   "before": "The 4 is on top, and it's the next one",
+   "ask": "The 4 is on top, and the 4 has to come off next. May we put on the 5 first?",
+   "right": "No: the 5 would cover the 4",
+   "wrong": [
+    "Yes: we can take the 4 later",
+    "Yes: all numbers go on first"
+   ],
+   "why": "Whatever lies on the 4 has to come off before it. But the list says that the 4 is next."
+  },
+  {
+   "before": "We need the 5, but the 3 is on top",
+   "ask": "The 4 has come off. The 3 is on top, and we need the 5. What now?",
+   "right": "Put on the next number",
+   "wrong": [
+    "Take off the 3 anyway",
+    "Give up: the answer is false"
+   ],
+   "why": "The 5 may simply not be on the stack yet. Only when nothing is left to put on is it final."
+  },
+  {
+   "before": "The 2 is on top, and it's the next one",
+   "ask": "The 5 and the 3 have come off since the last push. Can another one come off?",
+   "right": "Yes, as long as the top fits",
+   "wrong": [
+    "No: only one or two per push",
+    "No: first we have to push again"
+   ],
+   "why": "Any number of them can come off in a row. That's why it's a `while`, not an `if`."
   }
  ],
  "958": [
@@ -1663,6 +1887,38 @@
     "Yes, if no letter comes twice"
    ],
    "why": "The letters have to come in the same order."
+  }
+ ],
+ "1209": [
+  {
+   "before": "The next letter is d, the same as in the last group. That makes 2",
+   "ask": "The three e's are gone, and the next letter is a d. What happens?",
+   "right": "It joins the first d: 2 in a row",
+   "wrong": [
+    "It starts a new group with 1",
+    "We go back to the start"
+   ],
+   "why": "With the e's gone, the two d's are side by side. The first one is still on the stack with its count."
+  },
+  {
+   "before": "3 in a row, so the group with the letter c vanishes",
+   "ask": "The third c has come. The groups are d 2, b 2, c 3. What's on top after this?",
+   "right": "The b's, with a count of 2",
+   "wrong": [
+    "The b's, counted from 0 again",
+    "Nothing: the stack gets emptied"
+   ],
+   "why": "Only the full group goes. The one below keeps its count."
+  },
+  {
+   "before": "3 in a row, so the group with the letter d vanishes",
+   "ask": "The third d completes its group. The d's were far apart in the string. Do they vanish?",
+   "right": "Yes: they're side by side by now",
+   "wrong": [
+    "No: they weren't neighbours at first",
+    "No: only two of them can meet"
+   ],
+   "why": "Everything that stood between them has vanished, so they've slid together."
   }
  ],
  "1248": [

@@ -1236,7 +1236,7 @@
 | 255 | [Verify Preorder Sequence in Binary Search Tree](https://leetcode.com/problems/verify-preorder-sequence-in-binary-search-tree/) | Stack, Binary Search Tree | Time: O(n), Space: O(1) | Medium |
 | 281 | [Zigzag Iterator](https://leetcode.com/problems/zigzag-iterator/) | Iterator | Time: O(1), Space: O(n) | Medium |
 | 284 | [Peeking Iterator](https://leetcode.com/problems/peeking-iterator/) | Iterator | Time: O(1), Space: O(1) | Medium |
-| 316 | [Remove Duplicate Letters](https://leetcode.com/problems/remove-duplicate-letters/) | Stack, Greedy | Time: O(n), Space: O(n) | Medium |
+| 316 | [📓 Remove Duplicate Letters](../leetcode/0316.ipynb) | <span title="A larger letter can leave the stack for a smaller one, but only if it comes again later.">Stack with Last Positions</span> | Time: O(n), Space: O(1) | Medium |
 | 341 | [Flatten Nested List Iterator](https://leetcode.com/problems/flatten-nested-list-iterator/) | Stack, Recursion | Time: O(n), Space: O(n) | Medium |
 | 346 | [Moving Average from Data Stream](https://leetcode.com/problems/moving-average-from-data-stream/) | Queue | Time: O(1), Space: O(n) | Easy |
 | 353 | [Design Snake Game](https://leetcode.com/problems/design-snake-game/) | Queue | Time: O(1), Space: O(n) | Medium |
@@ -1244,11 +1244,11 @@
 | 385 | [Mini Parser](https://leetcode.com/problems/mini-parser/) | Stack | Time: O(n), Space: O(n) | Medium |
 | 388 | [Longest Absolute File Path](https://leetcode.com/problems/longest-absolute-file-path/) | Stack | Time: O(n), Space: O(n) | Medium |
 | 394 | [📓 Decode String](../leetcode/0394.ipynb) | Stack | Time: O(M), Space: O(M) | Medium |
-| 402 | [Remove K Digits](https://leetcode.com/problems/remove-k-digits/) | Stack | Time: O(n), Space: O(n) | Medium |
+| 402 | [📓 Remove K Digits](../leetcode/0402.ipynb) | <span title="The front digits decide, so each new digit pushes out the larger ones right before it.">Greedy Monotonic Stack</span> | Time: O(n), Space: O(n) | Medium |
 | 439 | [Ternary Expression Parser](https://leetcode.com/problems/ternary-expression-parser/) | Stack | Time: O(n), Space: O(n) | Medium |
-| 456 | [132 Pattern](https://leetcode.com/problems/132-pattern/) | Stack | Time: O(n), Space: O(n) | Medium |
+| 456 | [📓 132 Pattern](../leetcode/0456.ipynb) | <span title="Read from the right, the small number comes last, and it only has to be less than the best middle one.">Monotonic Stack from the Right</span> | Time: O(n), Space: O(n) | Medium |
 | 496 | [Next Greater Element I](https://leetcode.com/problems/next-greater-element-i/) | Stack | Time: O(n), Space: O(n) | Easy |
-| 503 | [Next Greater Element II](https://leetcode.com/problems/next-greater-element-ii/) | Stack | Time: O(n), Space: O(n) | Medium |
+| 503 | [📓 Next Greater Element II](../leetcode/0503.ipynb) | <span title="After two laps around the circle, every waiting number has had a full round ahead of it.">Monotonic Stack over Two Laps</span> | Time: O(n), Space: O(n) | Medium |
 | 591 | [Tag Validator](https://leetcode.com/problems/tag-validator/) | Stack | Time: O(n), Space: O(n) | Hard |
 | 622 | [Design Circular Queue](https://leetcode.com/problems/design-circular-queue/) | Array, Queue | Time: O(1), Space: O(n) | Medium |
 | 636 | [Exclusive Time of Functions](https://leetcode.com/problems/exclusive-time-of-functions/) | Stack | Time: O(n), Space: O(n) | Medium |
@@ -1266,11 +1266,11 @@
 | 856 | [Score of Parentheses](https://leetcode.com/problems/score-of-parentheses/) | Stack | Time: O(n), Space: O(n) | Medium |
 | 862 | [Shortest Subarray with Sum at Least K](https://leetcode.com/problems/shortest-subarray-with-sum-at-least-k/) | Deque, Sliding Window | Time: O(n), Space: O(n) | Hard |
 | 895 | [Maximum Frequency Stack](https://leetcode.com/problems/maximum-frequency-stack/) | Stack, Hash Map | Time: O(1), Space: O(n) | Hard |
-| 901 | [Online Stock Span](https://leetcode.com/problems/online-stock-span/) | Stack | Time: O(1), Space: O(n) | Medium |
-| 907 | [Sum of Subarray Minimums](https://leetcode.com/problems/sum-of-subarray-minimums/) | Stack, DP | Time: O(n), Space: O(n) | Medium |
+| 901 | [📓 Online Stock Span](../leetcode/0901.ipynb) | <span title="Today&#x27;s price swallows the earlier ones that aren&#x27;t higher, together with all the days they cover.">Stack of Prices with Spans</span> | Time: O(1), Space: O(n) | Medium |
+| 907 | [📓 Sum of Subarray Minimums](../leetcode/0907.ipynb) | <span title="Every piece ends in one place, and a stack of groups keeps the sum of their minimums up to date.">Running Sum with Grouped Minimums</span> | Time: O(n), Space: O(n) | Medium |
 | 921 | [Minimum Add to Make Parentheses Valid](https://leetcode.com/problems/minimum-add-to-make-parentheses-valid/) | Stack, String | Time: O(n), Space: O(1) | Medium |
 | 933 | [Number of Recent Calls](https://leetcode.com/problems/number-of-recent-calls/) | Queue | Time: O(1), Space: O(n) | Easy |
-| 946 | [Validate Stack Sequences](https://leetcode.com/problems/validate-stack-sequences/) | Stack | Time: O(n), Space: O(n) | Medium |
+| 946 | [📓 Validate Stack Sequences](../leetcode/0946.ipynb) | <span title="If the next number is on top, it has to come off now, so there&#x27;s only one possible move at any moment.">Replay on a Real Stack</span> | Time: O(n), Space: O(n) | Medium |
 | 950 | [Reveal Cards In Increasing Order](https://leetcode.com/problems/reveal-cards-in-increasing-order/) | Queue | Time: O(n log n), Space: O(n) | Medium |
 | 962 | [Maximum Width Ramp](https://leetcode.com/problems/maximum-width-ramp/) | Stack | Time: O(n), Space: O(n) | Medium |
 | 1003 | [Check If Word Is Valid After Substitutions](https://leetcode.com/problems/check-if-word-is-valid-after-substitutions/) | Stack | Time: O(n), Space: O(n) | Medium |
@@ -1283,7 +1283,7 @@
 | 1130 | [📓 Minimum Cost Tree From Leaf Values](../leetcode/1130.ipynb) | <span title="Keep a decreasing stack; pair each local-minimum leaf with its smaller neighbour to minimise the parent node cost">Monotonic Stack</span> | Time: O(n), Space: O(n) | Medium |
 | 1172 | [Dinner Plate Stacks](https://leetcode.com/problems/dinner-plate-stacks/) | Stack, Priority Queue | Time: O(n), Space: O(n) | Hard |
 | 1190 | [Reverse Substrings Between Each Pair of Parentheses](https://leetcode.com/problems/reverse-substrings-between-each-pair-of-parentheses/) | Stack, String | Time: O(n), Space: O(n) | Medium |
-| 1209 | [Remove All Adjacent Duplicates in String II](https://leetcode.com/problems/remove-all-adjacent-duplicates-in-string-ii/) | Stack, String | Time: O(n), Space: O(n) | Medium |
+| 1209 | [📓 Remove All Adjacent Duplicates in String II](../leetcode/1209.ipynb) | <span title="When a full group vanishes, the one before it is on top again and still knows its count.">Stack of Letters with Counts</span> | Time: O(n), Space: O(n) | Medium |
 | 1249 | [📓 Minimum Remove to Make Valid Parentheses](../leetcode/1249.ipynb) | <span title="Keep the positions of the open brackets on a stack, and remove exactly the brackets that never find a partner.">Stack of Open Brackets</span> | Time: O(n), Space: O(n) | Medium |
 | 1265 | [Print Immutable Linked List in Reverse](https://leetcode.com/problems/print-immutable-linked-list-in-reverse/) | Stack, Linked List | Time: O(n), Space: O(n) | Medium |
 | 1357 | [Apply Discount Every n Orders](https://leetcode.com/problems/apply-discount-every-n-orders/) | Queue, Array | Time: O(n), Space: O(n) | Medium |

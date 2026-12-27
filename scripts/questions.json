@@ -1,152 +1,1102 @@
 {
-"49": [
-  {"before": "\"tea\": counts", "ask": "\"tea\" is next, and \"eat\" is already filed under a1 e1 t1. What happens?", "right": "It joins \"eat\": the counts are the same", "wrong": ["It gets a bucket of its own: it's another word", "It's skipped as a copy of \"eat\""], "why": "The key is the letter counts, not the word."},
-  {"before": "Done: 3 groups", "ask": "What if the list also held an empty string?", "right": "It gets a bucket of its own, with all counts at 0", "wrong": ["It's dropped, because it has no letters", "It joins the first bucket"], "why": "An empty string is a real word whose counts are all 0."}
-],
-"238": [
-  {"before": "Left of position 2", "ask": "Position 2 comes next. What goes into its box on this first walk?", "right": "1 × 2 = 2: only the numbers to its left", "wrong": ["1 × 2 × 3 = 6: its own number too", "4: the number to its right"], "why": "The first walk collects only what lies to the left."},
-  {"before": "Only now does the 4", "ask": "Position 3 has its answer. When may the 4 join the right product?", "right": "Now, after position 3 was answered", "wrong": ["It should have joined before position 3 was answered", "Never: the 4 is the last number"], "why": "Any earlier, and position 3 would be multiplied by its own number."},
-  {"before": "Finished", "ask": "What would change if one of the numbers were 0?", "right": "Nothing: the same two walks still work", "wrong": ["The code would need a special case", "Every answer would be 0"], "why": "Only the 0's own position gets a product without the 0 in it, and left times right finds it."}
-],
-"11": [
-  {"before": "Walls 1 and 8", "ask": "Walls 1 and 8 are next. They're 8 and 7 high, and 7 apart. How much water do they hold?", "right": "49: 7 high and 7 wide", "wrong": ["56: 8 high and 7 wide", "56: 7 high and 8 wide"], "why": "Water spills over the shorter wall, and walls 7 apart hold a width of 7."},
-  {"before": "Walls 1 and 6", "ask": "Walls 1 and 6 are both 8 high. Which one may you drop?", "right": "Either one", "wrong": ["Neither: a tie means stop", "Only the left one"], "why": "Any other bucket with one of them is narrower and no higher."},
-  {"before": "The pointers meet", "ask": "Why was it always safe to drop the shorter wall?", "right": "Its other buckets would be narrower and no higher", "wrong": ["A short wall can't hold any water", "It keeps the pointers equally far from the middle"], "why": "The shorter wall sets the level, so it has already had its best width."}
-],
-"15": [
-  {"before": "-1 + 0 + 1 = 0", "ask": "A match was just recorded. Why do both pointers move, not just one?", "right": "With one number fixed, only its old partner fits", "wrong": ["It's faster, though it may miss a triplet", "Because the list is sorted"], "why": "If only one pointer moved past its value, the sum couldn't be 0 again."},
-  {"before": "The anchor at index 2", "ask": "The next anchor is -1 again, the same as the last one. What now?", "right": "Skip it", "wrong": ["Use it: another position gives other triplets", "Stop: everything from here on is a repeat"], "why": "The first -1 already found every triplet this one could."},
-  {"before": "Done. Triplets", "ask": "Could you skip an anchor when it equals the next number, instead of the one before?", "right": "No: you'd lose [-1,-1,2]", "wrong": ["Yes: it's the same test the other way round", "Yes, but only in a sorted list"], "why": "The first -1 needs the second one as its partner. Skipping it throws that triplet away."}
-],
-"3": [
-  {"before": "'a' at 3", "ask": "The next letter is 'a', and the window \"abc\" already has one at index 0. Where does the left edge go?", "right": "To 1, just past the old 'a'", "wrong": ["To 3, where the new 'a' is", "Nowhere: the new 'a' is left out"], "why": "\"bca\" has no repeat, so there's no reason to drop more."},
-  {"before": "Done. The longest", "ask": "Suppose a letter was last seen before the window even starts. What should the left edge do?", "right": "Stay where it is", "wrong": ["Jump to just past that old copy", "Go back to the start"], "why": "That copy isn't in the window. Jumping would move the edge backwards, as \"abba\" shows."}
-],
-"424": [
-  {"before": "B comes in. 5 letters", "ask": "The window is AABA, and a B comes in. One change is allowed. Is AABAB fine?", "right": "No: it needs 2 changes", "wrong": ["Yes: only the new B has to change", "Yes: change the A's instead"], "why": "5 letters, and 3 of them are A. The other 2 would have to change."},
-  {"before": "So the first letter", "ask": "Too many changes. How much of the window has to go?", "right": "Only the first letter", "wrong": ["Everything: start again at the new B", "Every letter up to the first B"], "why": "The window slides on at the same length. Only a longer one would be news."}
-],
-"560": [
-  {"before": "Look for 2 - 2 = 0", "ask": "The total is 2 now, and k is 2. Which earlier total makes a stretch that adds up to 2?", "right": "0", "wrong": ["2", "4"], "why": "The stretch is the total now minus the total before it: 2 - 0 = 2."},
-  {"before": "Finished. 2", "ask": "Why not use a sliding window here?", "right": "With negative numbers, a longer stretch can have a smaller sum", "wrong": ["A window can't be longer than k", "It works just as well, only slower"], "why": "A window needs \"longer means more\". Negative numbers break that."}
-],
-"76": [
-  {"before": "s[0..5] covers t", "ask": "The window ADOBEC covers t. What comes first?", "right": "Write it down, then drop letters from the left", "wrong": ["Drop letters from the left, then write it down", "Go on stretching to the right"], "why": "After a drop, the window may not cover t any more."},
-  {"before": "s[3..10] covers t", "ask": "The window begins with a B, and holds another B further on. What if the first one goes?", "right": "It still covers t", "wrong": ["It no longer covers t", "You may never drop a letter that's in t"], "why": "t needs one B, and there's a spare."},
-  {"before": "r has reached the end", "ask": "What if t were \"AA\", and s had only one A?", "right": "There's no such window: the answer is empty", "wrong": ["\"A\": that letter is covered", "The whole of s"], "why": "t isn't a set of letters. Two A's mean two A's."}
-],
-"739": [
-  {"before": "The 71 below it", "ask": "Day 4 has 69 degrees. The day on top of the stack has 71. What happens?", "right": "Day 4 goes on top, and both wait", "wrong": ["The day with 71 gets its answer", "Day 4 is thrown away: it's colder"], "why": "69 doesn't answer 71, and now 69 waits for a warmer day, too."},
-  {"before": "Yes, 72 is warmer", "ask": "72 has already answered one day. The next one on the stack has 71. What now?", "right": "72 answers that one, too", "wrong": ["Nothing: one day answers one other day", "71 has to wait for a day after this one"], "why": "One warm day can end many waits. That's why it's a `while`, not an `if`."},
-  {"before": "All the days are done", "ask": "Two days are still on the stack. What's their answer?", "right": "0", "wrong": ["The number of days until the end", "1"], "why": "It never got warmer for them."}
-],
-"33": [
-  {"before": "nums[lo] = 4", "ask": "The range starts with a 4, and the middle is 7. What do you know about the left half?", "right": "It's in order: there's no drop in it", "wrong": ["The drop is in it", "Nothing, until you've found the drop"], "why": "If the drop were in there, the middle would be smaller than the start."},
-  {"before": "0 isn't inside 4..7", "ask": "The left half runs from 4 up to 7. You're looking for 0. Where is it?", "right": "In the right half, if it's there at all", "wrong": ["In the left half", "It could be in either half"], "why": "A half that's in order tells you exactly what it can hold."},
-  {"before": "The middle is index 4", "ask": "What if only two numbers were left, so that lo and the middle are the same position?", "right": "The left half is one number, and that's in order", "wrong": ["Then neither half is in order", "Then the target isn't there"], "why": "That's why the test is ≤ and not <. With <, [3, 1] loses its 1."}
-],
-"875": [
-  {"before": "Pile 3: 3 bananas", "ask": "Koko eats 6 bananas an hour. How long does a pile of 3 take?", "right": "One whole hour", "wrong": ["Half an hour", "No time: she eats it with the next pile"], "why": "She doesn't start another pile in the same hour, so always round up."},
-  {"before": "6 hours ≤ 8", "ask": "Speed 6 takes 6 hours, and 8 are allowed. Where does the search go on?", "right": "Up to 6, with 6 still in", "wrong": ["Up to 5: 6 has been checked", "Above 6: look for something faster"], "why": "6 works, so it might be the answer. Only what's above it can go."},
-  {"before": "10 hours > 8", "ask": "Speed 3 takes 10 hours. What can you rule out?", "right": "Speed 3 and everything slower", "wrong": ["Only speed 3", "Speed 3 and everything faster"], "why": "Eating slower never takes less time."}
-],
-"143": [
-  {"before": "Cut: 3.next", "ask": "What goes wrong if you never cut the list after the 3?", "right": "The finished list loops forever", "wrong": ["The 3 gets lost", "Nothing"], "why": "The order looks right, but the 3 still points at the 4 behind it."},
-  {"before": "Reverse the second half", "ask": "The arrow of the 4 is about to turn around. What must you save first?", "right": "Where it points now: the 5", "wrong": ["The value of the 4", "The head of the list"], "why": "Once the arrow has turned, nothing leads to the 5 any more."},
-  {"before": "Two lists now", "ask": "Why was the second half turned around?", "right": "Now the back of the list can be taken from the front", "wrong": ["To make both halves equally long", "So that the list ends in null"], "why": "You can't walk backwards in a list like this one, so you turn it around."}
-],
-"19": [
-  {"before": "fast is now 2 + 1", "ask": "n is 2. How far ahead of slow must fast be?", "right": "3 nodes", "wrong": ["2 nodes, the same as n", "1 node"], "why": "To unlink a node, you have to stand on the one before it."},
-  {"before": "fast has fallen off", "ask": "Why does slow start on an extra node in front of the list?", "right": "So the head can be removed like any other node", "wrong": ["So the gap gets one smaller", "So slow and fast never meet"], "why": "The head has no node before it, unless you add one."},
-  {"before": "Unlink", "ask": "slow is on the 3. How does the 4 disappear?", "right": "The 3 now points at the 5", "wrong": ["The 4 stops pointing at the 5", "The 4 becomes null"], "why": "Whatever no arrow leads to isn't in the list any more."}
-],
-"84": [
-  {"before": "Pop bar 0", "ask": "Bar 0 is 2 high, and the next bar is 1. What does that mean for bar 0?", "right": "Its rectangle ends here", "wrong": ["Its rectangle goes on, one lower", "Nothing yet: it waits for a taller bar"], "why": "A rectangle 2 high can't go on under a bar of 1."},
-  {"before": "Pop bar 2", "ask": "Bar 2 is 5 high, and the bar of 6 next to it has just left. How wide is bar 2's rectangle?", "right": "2 bars", "wrong": ["1 bar: only itself", "4 bars: all the way to the end"], "why": "The 6 is tall enough to be part of it. The 2 after it isn't."},
-  {"before": "Pop bar 5", "ask": "Every bar has been read, but some are still on the stack. What now?", "right": "Measure them, too: they reach the end", "wrong": ["Forget them: they never ended", "Start again from the right"], "why": "No lower bar came for them. A bar of height 0 at the end makes them all leave."}
-],
-"23": [
-  {"before": "Append 1, then push", "ask": "The 1 from L0 leaves the heap. What goes in?", "right": "The next node of L0", "wrong": ["The next node of every list", "Nothing: the other two are enough"], "why": "Only L0 has a new head. The others are still in the heap."},
-  {"before": "Append 4. L1 has", "ask": "L1 has just given its last node. What goes into the heap now?", "right": "Nothing: it gets smaller", "wrong": ["A 0, to keep its place", "The next node of L2"], "why": "L2 is already there with its head. The heap holds one node per list that still has any."},
-  {"before": "Heap empty", "ask": "How many nodes were in the heap at the busiest moment?", "right": "3", "wrong": ["8", "2"], "why": "One per list, never all 8. That's why each step costs log k and not log n."}
-],
-"102": [
-  {"before": "Round 2", "ask": "The queue holds 9 and 20. How do you know where this row ends?", "right": "Count the queue first, and take out exactly that many", "wrong": ["Stop when the queue is empty", "Stop at the first node without children"], "why": "Their children join the same queue while you work. The count keeps the rows apart."},
-  {"before": "Take out 20", "ask": "20 has the children 15 and 7. Where do they go?", "right": "To the back of the queue, for the next row", "wrong": ["Into the row being built", "To the front of the queue"], "why": "First in, first out: they wait until this row is done."}
-],
-"98": [
-  {"before": "15 is inside", "ask": "15 is on the right of 10, and it has a left child. What must that child be?", "right": "Between 10 and 15", "wrong": ["Less than 15, and that's all", "Less than 10"], "why": "It's in the right branch of the 10, so the rule of the 10 still counts."},
-  {"before": "isValidBST returns", "ask": "What if the 6 were a 10?", "right": "Still not valid", "wrong": ["Valid: 10 is the lowest it may be", "Valid: 10 is less than 15"], "why": "It has to be more than the 10 above. Equal isn't enough."}
-],
-"236": [
-  {"before": "5 is p.", "ask": "The search comes to 5, and that's p. Does it go on below the 5?", "right": "No: it sends the 5 up at once", "wrong": ["Yes: the 4 has to be found, too", "Yes, but only on the left"], "why": "If the 4 is below it, then 5 is the answer. If not, the other side will report it."},
-  {"before": "Only the left side of 3", "ask": "The right side of 3 found nothing. So where's the 4?", "right": "Below the 5", "wrong": ["Nowhere: it isn't in the tree", "No idea: the search has to go back and look"], "why": "The question promises that it's in the tree, and there's no other place left."},
-  {"before": "The answer is 5", "ask": "What if both sides of a node had found something?", "right": "Then that node would be the answer", "wrong": ["Then the root would be the answer", "Then the deeper of the two would be the answer"], "why": "One is on its left, the other on its right. That's where their paths meet."}
-],
-"200": [
-  {"before": "(0,1) was land", "ask": "The sweep comes to (0,1). It was land at the start. What happens?", "right": "Nothing: it was sunk with island 1", "wrong": ["It's counted, because it was land", "It's sunk a second time"], "why": "Sinking the whole island at once is what stops the double counting."},
-  {"before": "(2,2) is land", "ask": "(2,2) is land, and touches island 1 only at a corner. What is it?", "right": "A new island", "wrong": ["Part of island 1", "Water, because island 1 was sunk"], "why": "Only up, down, left and right connect."},
-  {"before": "Sweep finished", "ask": "What if a square were marked only after its neighbours had been visited?", "right": "Two neighbours would call each other forever", "wrong": ["Nothing: the count stays the same", "Every island would be counted twice"], "why": "Mark first, then go on. It's the one order that works."}
-],
-"994": [
-  {"before": "(0,0) infects (1,0)", "ask": "When does an infected orange have to be marked as rotten?", "right": "Right away", "wrong": ["When it comes out of the queue", "When the minute is over"], "why": "Otherwise a second neighbour infects it again, and it stands in the queue twice."},
-  {"before": "Minute 2.", "ask": "The queue holds 2 oranges. Who gets a turn in minute 2?", "right": "Only these 2", "wrong": ["Everybody who joins during the minute, too", "Only the first one"], "why": "Whoever goes bad in this minute can infect others in the next one."},
-  {"before": "Nothing is fresh", "ask": "There's still an orange in the queue, but nothing is fresh. Go on?", "right": "No: the time is final", "wrong": ["Yes: the queue has to be empty first", "Yes: it may still infect something"], "why": "You'd count a minute in which nothing happens."}
-],
-"207": [
-  {"before": "Take course 0", "ask": "Only course 0 needs nothing. What changes when you take it?", "right": "Each course that needs it waits for one less", "wrong": ["Every course can be taken now", "The courses that need it are crossed out"], "why": "That's all a finished course does: it takes one off the counts."},
-  {"before": "Course 3 drops to 1", "ask": "Course 3 needs 1, 2 and 5. Now 1 and 2 are done. Can you take it?", "right": "No: it still waits for 5", "wrong": ["Yes: most of what it needs is done", "Yes: it may go in each time its count drops"], "why": "Only a count of 0 puts a course into the queue."},
-  {"before": "Queue empty after 3", "ask": "The queue is empty, but only 3 of 6 courses are done. Why?", "right": "The others wait for each other in a circle", "wrong": ["The others need nothing", "They were taken twice"], "why": "None of them can be the first, so none of them ever reaches 0."}
-],
-"743": [
-  {"before": "Time 1. The next signal", "ask": "Several signals are on their way. Why is the one that arrives first already final?", "right": "All others arrive later, or at the same moment", "wrong": ["It crosses the fewest lines", "Each computer gets only one signal"], "why": "A detour through a later one can only take longer."},
-  {"before": "That was the last", "ask": "What did each new signal bring into the heap?", "right": "The time so far, plus the time of its line", "wrong": ["Only the time of its line", "The number of lines so far"], "why": "With the line alone, you'd get the shortest next line, not the signal that arrives next."}
-],
-"295": [
-  {"before": "Now the upper heap has more (1 vs 0)", "ask": "The upper heap holds one number, the lower one none. What now?", "right": "Move it down to the lower heap", "wrong": ["Leave it: one number is the median anyway", "Wait for the next number"], "why": "The rule here: the lower heap has as many as the upper one, or one more."},
-  {"before": "findMedian(): even", "ask": "The lower heap has a 1 on top, the upper one a 2. What's the median?", "right": "1.5", "wrong": ["1", "2"], "why": "With an even count, it's halfway between the two in the middle."},
-  {"before": "findMedian(): odd", "ask": "Three numbers now. Where's the median?", "right": "On top of the lower heap", "wrong": ["On top of the upper heap", "Somewhere inside the larger heap"], "why": "The lower heap holds the extra one, and its largest is on top."}
-],
-"78": [
-  {"before": "Back from [1,2,3]", "ask": "[1,2,3] is recorded, and there's nothing left to add. What now?", "right": "Take the 3 out again", "wrong": ["Empty the list, and start with [2]", "Stop: every number has been used"], "why": "One step back, and the call above can try something else in that place."},
-  {"before": "Record a copy: [2]", "ask": "The list starts with 2 now. Will [2,1] ever be built?", "right": "No", "wrong": ["Yes, right after [2]", "Yes, but it's removed later"], "why": "Only numbers after the 2 are tried. [1,2] was there before."},
-  {"before": "All 8 subsets", "ask": "Why is a copy recorded, and not the list itself?", "right": "The list goes on changing", "wrong": ["A copy is faster", "So that the subsets come out sorted"], "why": "Without copies, you'd have the same list 8 times, and it's empty at the end."}
-],
-"39": [
-  {"before": "2 is bigger than the 1", "ask": "1 is still missing, and the next number is 2. What about 3, 6 and 7?", "right": "Skip them all", "wrong": ["Try each one: it may fit", "Skip only the 2"], "why": "The list is sorted, so the rest is even bigger."},
-  {"before": "Add 3: 4 still missing", "ask": "The list starts with a 3, and 4 is missing. Does the search try a 2 next?", "right": "No, never after a 3", "wrong": ["Yes: 3 + 2 + 2 is 7", "Yes, but only once"], "why": "[2,2,3] has been found already. Going back to the 2 would find it again as [3,2,2]."},
-  {"before": "Done: [[2,2,3]", "ask": "What if the numbers were [3, 2], unsorted, and the target 5?", "right": "It would miss [2, 3]", "wrong": ["Nothing would change", "It would find [2, 3] twice"], "why": "After the 3, the loop meets the 3 again, finds it too big, and stops before the 2."}
-],
-"55": [
-  {"before": "i = 3 ≤ max_reach", "ask": "Index 3 holds a 0, and the furthest reach is 3. What does the 0 change?", "right": "Nothing: the reach stays 3", "wrong": ["The reach drops to 0", "The answer is false at once"], "why": "A 0 adds nothing, but it takes nothing away either."},
-  {"before": "i = 4 is past", "ask": "Index 4 holds a 4, and the furthest reach is still 3. What now?", "right": "Stop: nobody gets to index 4", "wrong": ["The reach grows to 8", "Go back, and jump less far"], "why": "Check first, then stretch the reach. A square you can't stand on can't help."}
-],
-"56": [
-  {"before": "[2,6] starts at 2", "ask": "The block is [1,3], and [2,6] comes next. Where does the block end now?", "right": "At 6, the larger of the two ends", "wrong": ["At 3: the block keeps its end", "At 6: it's always the newcomer's end"], "why": "Always the larger one. With [2,3] after [1,10], the newcomer's end would shrink the block."},
-  {"before": "Done: [1,6]", "ask": "Why is it enough to compare with the last block?", "right": "The starts are sorted, so earlier blocks are out of reach", "wrong": ["It isn't: rare cases are missed", "The last block is always the longest"], "why": "An earlier block ended before the last one began."}
-],
-"198": [
-  {"before": "House 2: walk past", "ask": "House 2 holds 9. The best so far is 7, and it was 2 before that. What's the best now?", "right": "11: the 9 and the 2", "wrong": ["16: the 9 and the 7", "9: only this house"], "why": "The 7 is next door. The 2 is the best you can build on."},
-  {"before": "House 3: walk past", "ask": "House 3 holds 3. The best so far is 11, and it was 7 before that. What now?", "right": "Walk past, and keep 11", "wrong": ["Take it: that makes 14", "Take it: that makes 10"], "why": "7 plus 3 is only 10, and 11 plus 3 would rob two neighbours."},
-  {"before": "The most we can", "ask": "Would it be enough to add up every other house, and take the better of the two sums?", "right": "No: [2, 1, 1, 2] gives 3 instead of 4", "wrong": ["Yes: neighbours are never both robbed", "Yes, if all numbers are positive"], "why": "Sometimes it pays to walk past two houses in a row."}
-],
-"322": [
-  {"before": "Amount 5, last coin 5", "ask": "The amount is 5, and the last coin is a 5. How many coins is that?", "right": "1", "wrong": ["5", "3"], "why": "Nothing is left to pay, and paying 0 takes 0 coins."},
-  {"before": "Amount 11, last coin 1", "ask": "The amount is 11, and the last coin is a 1. What do you look up?", "right": "The fewest coins for 10", "wrong": ["The fewest coins for 11", "How many 1s fit into 11"], "why": "Then add one, for the last coin."},
-  {"before": "The answer is 3", "ask": "Why not simply take the biggest coin first?", "right": "With coins 1, 5 and 6, that pays 10 with five coins", "wrong": ["It gives the right answer, only slower", "It fails only if there's no coin of 1"], "why": "6 and four 1s are five coins. Two 5s are enough."}
-],
-"139": [
-  {"before": "dp[0] is T and \"cat\"", "ask": "\"cat\" is a word. What else must be true, so that the first 3 letters can be split?", "right": "What comes before it can be split, too", "wrong": ["The rest of the string can be split", "Nothing: being a word is enough"], "why": "Here nothing comes before it, and that counts as split. That's why dp[0] is T."},
-  {"before": "dp[7] is T, but \"og\"", "ask": "The first 7 letters can be split, and \"og\" is left. Is the answer true?", "right": "No: \"og\" isn't a word", "wrong": ["Yes: 7 of 9 is far enough", "Yes: \"dog\" is a word"], "why": "\"dog\" is one. But then \"catsan\" would have to be split, and it can't."}
-],
-"300": [
-  {"before": "3 replaces 5", "ask": "The endings are 2 and 5, and now comes a 3. What happens?", "right": "3 takes the place of the 5", "wrong": ["3 goes on the end", "3 is ignored: it's less than 5"], "why": "A chain of 2 can now end in 3, and that leaves more room for the next number."},
-  {"before": "18 replaces 101", "ask": "The endings are 2, 3, 7 and 101, and now comes an 18. Is there a longer chain?", "right": "No, but a chain of 4 can end in 18 now", "wrong": ["Yes: the 18 makes it 5", "No, and nothing changes"], "why": "18 can't come after 101. But it's the better ending for whatever follows."},
-  {"before": "The list has 4", "ask": "Is the list of endings always a real chain from the input?", "right": "No: only its length is right", "wrong": ["Yes: it's the longest chain", "Yes, but in another order"], "why": "It holds the best ending for each length, and those can come from different chains."}
-],
-"1143": [
-  {"before": "'a' ≠ 'c'", "ask": "'a' and 'c' differ. What goes into the box?", "right": "The larger of the box above and the box to the left", "wrong": ["0: there's no match", "The box up-left"], "why": "Leave out one of the two letters, and keep the better result."},
-  {"before": "'e' = 'e'", "ask": "Both letters are 'e'. What goes into the box?", "right": "The box up-left, plus 1", "wrong": ["The box above, plus 1", "The larger neighbour, plus 1"], "why": "The box above may have used this 'e' already. Then it would count twice."},
-  {"before": "Returns dp", "ask": "Would it be enough to count the letters that both strings share?", "right": "No: for \"ab\" and \"ba\" that says 2, and it's 1", "wrong": ["Yes: that's what the table counts", "Yes, if no letter comes twice"], "why": "The letters have to come in the same order."}
-]
+ "3": [
+  {
+   "before": "'a' at 3",
+   "ask": "The next letter is 'a', and the window \"abc\" already has one at index 0. Where does the left edge go?",
+   "right": "To 1, just past the old 'a'",
+   "wrong": [
+    "To 3, where the new 'a' is",
+    "Nowhere: the new 'a' is left out"
+   ],
+   "why": "\"bca\" has no repeat, so there's no reason to drop more."
+  },
+  {
+   "before": "Done. The longest",
+   "ask": "Suppose a letter was last seen before the window even starts. What should the left edge do?",
+   "right": "Stay where it is",
+   "wrong": [
+    "Jump to just past that old copy",
+    "Go back to the start"
+   ],
+   "why": "That copy isn't in the window. Jumping would move the edge backwards, as \"abba\" shows."
+  }
+ ],
+ "11": [
+  {
+   "before": "Walls 1 and 8",
+   "ask": "Walls 1 and 8 are next. They're 8 and 7 high, and 7 apart. How much water do they hold?",
+   "right": "49: 7 high and 7 wide",
+   "wrong": [
+    "56: 8 high and 7 wide",
+    "56: 7 high and 8 wide"
+   ],
+   "why": "Water spills over the shorter wall, and walls 7 apart hold a width of 7."
+  },
+  {
+   "before": "Walls 1 and 6",
+   "ask": "Walls 1 and 6 are both 8 high. Which one may you drop?",
+   "right": "Either one",
+   "wrong": [
+    "Neither: a tie means stop",
+    "Only the left one"
+   ],
+   "why": "Any other bucket with one of them is narrower and no higher."
+  },
+  {
+   "before": "The pointers meet",
+   "ask": "Why was it always safe to drop the shorter wall?",
+   "right": "Its other buckets would be narrower and no higher",
+   "wrong": [
+    "A short wall can't hold any water",
+    "It keeps the pointers equally far from the middle"
+   ],
+   "why": "The shorter wall sets the level, so it has already had its best width."
+  }
+ ],
+ "15": [
+  {
+   "before": "-1 + 0 + 1 = 0",
+   "ask": "A match was just recorded. Why do both pointers move, not just one?",
+   "right": "With one number fixed, only its old partner fits",
+   "wrong": [
+    "It's faster, though it may miss a triplet",
+    "Because the list is sorted"
+   ],
+   "why": "If only one pointer moved past its value, the sum couldn't be 0 again."
+  },
+  {
+   "before": "The anchor at index 2",
+   "ask": "The next anchor is -1 again, the same as the last one. What now?",
+   "right": "Skip it",
+   "wrong": [
+    "Use it: another position gives other triplets",
+    "Stop: everything from here on is a repeat"
+   ],
+   "why": "The first -1 already found every triplet this one could."
+  },
+  {
+   "before": "Done. Triplets",
+   "ask": "Could you skip an anchor when it equals the next number, instead of the one before?",
+   "right": "No: you'd lose [-1,-1,2]",
+   "wrong": [
+    "Yes: it's the same test the other way round",
+    "Yes, but only in a sorted list"
+   ],
+   "why": "The first -1 needs the second one as its partner. Skipping it throws that triplet away."
+  }
+ ],
+ "19": [
+  {
+   "before": "fast is now 2 + 1",
+   "ask": "n is 2. How far ahead of slow must fast be?",
+   "right": "3 nodes",
+   "wrong": [
+    "2 nodes, the same as n",
+    "1 node"
+   ],
+   "why": "To unlink a node, you have to stand on the one before it."
+  },
+  {
+   "before": "fast has fallen off",
+   "ask": "Why does slow start on an extra node in front of the list?",
+   "right": "So the head can be removed like any other node",
+   "wrong": [
+    "So the gap gets one smaller",
+    "So slow and fast never meet"
+   ],
+   "why": "The head has no node before it, unless you add one."
+  },
+  {
+   "before": "Unlink",
+   "ask": "slow is on the 3. How does the 4 disappear?",
+   "right": "The 3 now points at the 5",
+   "wrong": [
+    "The 4 stops pointing at the 5",
+    "The 4 becomes null"
+   ],
+   "why": "Whatever no arrow leads to isn't in the list any more."
+  }
+ ],
+ "23": [
+  {
+   "before": "Append 1, then push",
+   "ask": "The 1 from L0 leaves the heap. What goes in?",
+   "right": "The next node of L0",
+   "wrong": [
+    "The next node of every list",
+    "Nothing: the other two are enough"
+   ],
+   "why": "Only L0 has a new head. The others are still in the heap."
+  },
+  {
+   "before": "Append 4. L1 has",
+   "ask": "L1 has just given its last node. What goes into the heap now?",
+   "right": "Nothing: it gets smaller",
+   "wrong": [
+    "A 0, to keep its place",
+    "The next node of L2"
+   ],
+   "why": "L2 is already there with its head. The heap holds one node per list that still has any."
+  },
+  {
+   "before": "Heap empty",
+   "ask": "How many nodes were in the heap at the busiest moment?",
+   "right": "3",
+   "wrong": [
+    "8",
+    "2"
+   ],
+   "why": "One per list, never all 8. That's why each step costs log k and not log n."
+  }
+ ],
+ "33": [
+  {
+   "before": "nums[lo] = 4",
+   "ask": "The range starts with a 4, and the middle is 7. What do you know about the left half?",
+   "right": "It's in order: there's no drop in it",
+   "wrong": [
+    "The drop is in it",
+    "Nothing, until you've found the drop"
+   ],
+   "why": "If the drop were in there, the middle would be smaller than the start."
+  },
+  {
+   "before": "0 isn't inside 4..7",
+   "ask": "The left half runs from 4 up to 7. You're looking for 0. Where is it?",
+   "right": "In the right half, if it's there at all",
+   "wrong": [
+    "In the left half",
+    "It could be in either half"
+   ],
+   "why": "A half that's in order tells you exactly what it can hold."
+  },
+  {
+   "before": "The middle is index 4",
+   "ask": "What if only two numbers were left, so that lo and the middle are the same position?",
+   "right": "The left half is one number, and that's in order",
+   "wrong": [
+    "Then neither half is in order",
+    "Then the target isn't there"
+   ],
+   "why": "That's why the test is ≤ and not <. With <, [3, 1] loses its 1."
+  }
+ ],
+ "39": [
+  {
+   "before": "2 is bigger than the 1",
+   "ask": "1 is still missing, and the next number is 2. What about 3, 6 and 7?",
+   "right": "Skip them all",
+   "wrong": [
+    "Try each one: it may fit",
+    "Skip only the 2"
+   ],
+   "why": "The list is sorted, so the rest is even bigger."
+  },
+  {
+   "before": "Add 3: 4 still missing",
+   "ask": "The list starts with a 3, and 4 is missing. Does the search try a 2 next?",
+   "right": "No, never after a 3",
+   "wrong": [
+    "Yes: 3 + 2 + 2 is 7",
+    "Yes, but only once"
+   ],
+   "why": "[2,2,3] has been found already. Going back to the 2 would find it again as [3,2,2]."
+  },
+  {
+   "before": "Done: [[2,2,3]",
+   "ask": "What if the numbers were [3, 2], unsorted, and the target 5?",
+   "right": "It would miss [2, 3]",
+   "wrong": [
+    "Nothing would change",
+    "It would find [2, 3] twice"
+   ],
+   "why": "After the 3, the loop meets the 3 again, finds it too big, and stops before the 2."
+  }
+ ],
+ "49": [
+  {
+   "before": "\"tea\": counts",
+   "ask": "\"tea\" is next, and \"eat\" is already filed under a1 e1 t1. What happens?",
+   "right": "It joins \"eat\": the counts are the same",
+   "wrong": [
+    "It gets a bucket of its own: it's another word",
+    "It's skipped as a copy of \"eat\""
+   ],
+   "why": "The key is the letter counts, not the word."
+  },
+  {
+   "before": "Done: 3 groups",
+   "ask": "What if the list also held an empty string?",
+   "right": "It gets a bucket of its own, with all counts at 0",
+   "wrong": [
+    "It's dropped, because it has no letters",
+    "It joins the first bucket"
+   ],
+   "why": "An empty string is a real word whose counts are all 0."
+  }
+ ],
+ "55": [
+  {
+   "before": "i = 3 ≤ max_reach",
+   "ask": "Index 3 holds a 0, and the furthest reach is 3. What does the 0 change?",
+   "right": "Nothing: the reach stays 3",
+   "wrong": [
+    "The reach drops to 0",
+    "The answer is false at once"
+   ],
+   "why": "A 0 adds nothing, but it takes nothing away either."
+  },
+  {
+   "before": "i = 4 is past",
+   "ask": "Index 4 holds a 4, and the furthest reach is still 3. What now?",
+   "right": "Stop: nobody gets to index 4",
+   "wrong": [
+    "The reach grows to 8",
+    "Go back, and jump less far"
+   ],
+   "why": "Check first, then stretch the reach. A square you can't stand on can't help."
+  }
+ ],
+ "56": [
+  {
+   "before": "[2,6] starts at 2",
+   "ask": "The block is [1,3], and [2,6] comes next. Where does the block end now?",
+   "right": "At 6, the larger of the two ends",
+   "wrong": [
+    "At 3: the block keeps its end",
+    "At 6: it's always the newcomer's end"
+   ],
+   "why": "Always the larger one. With [2,3] after [1,10], the newcomer's end would shrink the block."
+  },
+  {
+   "before": "Done: [1,6]",
+   "ask": "Why is it enough to compare with the last block?",
+   "right": "The starts are sorted, so earlier blocks are out of reach",
+   "wrong": [
+    "It isn't: rare cases are missed",
+    "The last block is always the longest"
+   ],
+   "why": "An earlier block ended before the last one began."
+  }
+ ],
+ "76": [
+  {
+   "before": "s[0..5] covers t",
+   "ask": "The window ADOBEC covers t. What comes first?",
+   "right": "Write it down, then drop letters from the left",
+   "wrong": [
+    "Drop letters from the left, then write it down",
+    "Go on stretching to the right"
+   ],
+   "why": "After a drop, the window may not cover t any more."
+  },
+  {
+   "before": "s[3..10] covers t",
+   "ask": "The window begins with a B, and holds another B further on. What if the first one goes?",
+   "right": "It still covers t",
+   "wrong": [
+    "It no longer covers t",
+    "You may never drop a letter that's in t"
+   ],
+   "why": "t needs one B, and there's a spare."
+  },
+  {
+   "before": "r has reached the end",
+   "ask": "What if t were \"AA\", and s had only one A?",
+   "right": "There's no such window: the answer is empty",
+   "wrong": [
+    "\"A\": that letter is covered",
+    "The whole of s"
+   ],
+   "why": "t isn't a set of letters. Two A's mean two A's."
+  }
+ ],
+ "78": [
+  {
+   "before": "Back from [1,2,3]",
+   "ask": "[1,2,3] is recorded, and there's nothing left to add. What now?",
+   "right": "Take the 3 out again",
+   "wrong": [
+    "Empty the list, and start with [2]",
+    "Stop: every number has been used"
+   ],
+   "why": "One step back, and the call above can try something else in that place."
+  },
+  {
+   "before": "Record a copy: [2]",
+   "ask": "The list starts with 2 now. Will [2,1] ever be built?",
+   "right": "No",
+   "wrong": [
+    "Yes, right after [2]",
+    "Yes, but it's removed later"
+   ],
+   "why": "Only numbers after the 2 are tried. [1,2] was there before."
+  },
+  {
+   "before": "All 8 subsets",
+   "ask": "Why is a copy recorded, and not the list itself?",
+   "right": "The list goes on changing",
+   "wrong": [
+    "A copy is faster",
+    "So that the subsets come out sorted"
+   ],
+   "why": "Without copies, you'd have the same list 8 times, and it's empty at the end."
+  }
+ ],
+ "84": [
+  {
+   "before": "Pop bar 0",
+   "ask": "Bar 0 is 2 high, and the next bar is 1. What does that mean for bar 0?",
+   "right": "Its rectangle ends here",
+   "wrong": [
+    "Its rectangle goes on, one lower",
+    "Nothing yet: it waits for a taller bar"
+   ],
+   "why": "A rectangle 2 high can't go on under a bar of 1."
+  },
+  {
+   "before": "Pop bar 2",
+   "ask": "Bar 2 is 5 high, and the bar of 6 next to it has just left. How wide is bar 2's rectangle?",
+   "right": "2 bars",
+   "wrong": [
+    "1 bar: only itself",
+    "4 bars: all the way to the end"
+   ],
+   "why": "The 6 is tall enough to be part of it. The 2 after it isn't."
+  },
+  {
+   "before": "Pop bar 5",
+   "ask": "Every bar has been read, but some are still on the stack. What now?",
+   "right": "Measure them, too: they reach the end",
+   "wrong": [
+    "Forget them: they never ended",
+    "Start again from the right"
+   ],
+   "why": "No lower bar came for them. A bar of height 0 at the end makes them all leave."
+  }
+ ],
+ "98": [
+  {
+   "before": "15 is inside",
+   "ask": "15 is on the right of 10, and it has a left child. What must that child be?",
+   "right": "Between 10 and 15",
+   "wrong": [
+    "Less than 15, and that's all",
+    "Less than 10"
+   ],
+   "why": "It's in the right branch of the 10, so the rule of the 10 still counts."
+  },
+  {
+   "before": "isValidBST returns",
+   "ask": "What if the 6 were a 10?",
+   "right": "Still not valid",
+   "wrong": [
+    "Valid: 10 is the lowest it may be",
+    "Valid: 10 is less than 15"
+   ],
+   "why": "It has to be more than the 10 above. Equal isn't enough."
+  }
+ ],
+ "102": [
+  {
+   "before": "Round 2",
+   "ask": "The queue holds 9 and 20. How do you know where this row ends?",
+   "right": "Count the queue first, and take out exactly that many",
+   "wrong": [
+    "Stop when the queue is empty",
+    "Stop at the first node without children"
+   ],
+   "why": "Their children join the same queue while you work. The count keeps the rows apart."
+  },
+  {
+   "before": "Take out 20",
+   "ask": "20 has the children 15 and 7. Where do they go?",
+   "right": "To the back of the queue, for the next row",
+   "wrong": [
+    "Into the row being built",
+    "To the front of the queue"
+   ],
+   "why": "First in, first out: they wait until this row is done."
+  }
+ ],
+ "139": [
+  {
+   "before": "dp[0] is T and \"cat\"",
+   "ask": "\"cat\" is a word. What else must be true, so that the first 3 letters can be split?",
+   "right": "What comes before it can be split, too",
+   "wrong": [
+    "The rest of the string can be split",
+    "Nothing: being a word is enough"
+   ],
+   "why": "Here nothing comes before it, and that counts as split. That's why dp[0] is T."
+  },
+  {
+   "before": "dp[7] is T, but \"og\"",
+   "ask": "The first 7 letters can be split, and \"og\" is left. Is the answer true?",
+   "right": "No: \"og\" isn't a word",
+   "wrong": [
+    "Yes: 7 of 9 is far enough",
+    "Yes: \"dog\" is a word"
+   ],
+   "why": "\"dog\" is one. But then \"catsan\" would have to be split, and it can't."
+  }
+ ],
+ "143": [
+  {
+   "before": "Cut: 3.next",
+   "ask": "What goes wrong if you never cut the list after the 3?",
+   "right": "The finished list loops forever",
+   "wrong": [
+    "The 3 gets lost",
+    "Nothing"
+   ],
+   "why": "The order looks right, but the 3 still points at the 4 behind it."
+  },
+  {
+   "before": "Reverse the second half",
+   "ask": "The arrow of the 4 is about to turn around. What must you save first?",
+   "right": "Where it points now: the 5",
+   "wrong": [
+    "The value of the 4",
+    "The head of the list"
+   ],
+   "why": "Once the arrow has turned, nothing leads to the 5 any more."
+  },
+  {
+   "before": "Two lists now",
+   "ask": "Why was the second half turned around?",
+   "right": "Now the back of the list can be taken from the front",
+   "wrong": [
+    "To make both halves equally long",
+    "So that the list ends in null"
+   ],
+   "why": "You can't walk backwards in a list like this one, so you turn it around."
+  }
+ ],
+ "198": [
+  {
+   "before": "House 2: walk past",
+   "ask": "House 2 holds 9. The best so far is 7, and it was 2 before that. What's the best now?",
+   "right": "11: the 9 and the 2",
+   "wrong": [
+    "16: the 9 and the 7",
+    "9: only this house"
+   ],
+   "why": "The 7 is next door. The 2 is the best you can build on."
+  },
+  {
+   "before": "House 3: walk past",
+   "ask": "House 3 holds 3. The best so far is 11, and it was 7 before that. What now?",
+   "right": "Walk past, and keep 11",
+   "wrong": [
+    "Take it: that makes 14",
+    "Take it: that makes 10"
+   ],
+   "why": "7 plus 3 is only 10, and 11 plus 3 would rob two neighbours."
+  },
+  {
+   "before": "The most we can",
+   "ask": "Would it be enough to add up every other house, and take the better of the two sums?",
+   "right": "No: [2, 1, 1, 2] gives 3 instead of 4",
+   "wrong": [
+    "Yes: neighbours are never both robbed",
+    "Yes, if all numbers are positive"
+   ],
+   "why": "Sometimes it pays to walk past two houses in a row."
+  }
+ ],
+ "200": [
+  {
+   "before": "(0,1) was land",
+   "ask": "The sweep comes to (0,1). It was land at the start. What happens?",
+   "right": "Nothing: it was sunk with island 1",
+   "wrong": [
+    "It's counted, because it was land",
+    "It's sunk a second time"
+   ],
+   "why": "Sinking the whole island at once is what stops the double counting."
+  },
+  {
+   "before": "(2,2) is land",
+   "ask": "(2,2) is land, and touches island 1 only at a corner. What is it?",
+   "right": "A new island",
+   "wrong": [
+    "Part of island 1",
+    "Water, because island 1 was sunk"
+   ],
+   "why": "Only up, down, left and right connect."
+  },
+  {
+   "before": "Sweep finished",
+   "ask": "What if a square were marked only after its neighbours had been visited?",
+   "right": "Two neighbours would call each other forever",
+   "wrong": [
+    "Nothing: the count stays the same",
+    "Every island would be counted twice"
+   ],
+   "why": "Mark first, then go on. It's the one order that works."
+  }
+ ],
+ "207": [
+  {
+   "before": "Take course 0",
+   "ask": "Only course 0 needs nothing. What changes when you take it?",
+   "right": "Each course that needs it waits for one less",
+   "wrong": [
+    "Every course can be taken now",
+    "The courses that need it are crossed out"
+   ],
+   "why": "That's all a finished course does: it takes one off the counts."
+  },
+  {
+   "before": "Course 3 drops to 1",
+   "ask": "Course 3 needs 1, 2 and 5. Now 1 and 2 are done. Can you take it?",
+   "right": "No: it still waits for 5",
+   "wrong": [
+    "Yes: most of what it needs is done",
+    "Yes: it may go in each time its count drops"
+   ],
+   "why": "Only a count of 0 puts a course into the queue."
+  },
+  {
+   "before": "Queue empty after 3",
+   "ask": "The queue is empty, but only 3 of 6 courses are done. Why?",
+   "right": "The others wait for each other in a circle",
+   "wrong": [
+    "The others need nothing",
+    "They were taken twice"
+   ],
+   "why": "None of them can be the first, so none of them ever reaches 0."
+  }
+ ],
+ "236": [
+  {
+   "before": "5 is p.",
+   "ask": "The search comes to 5, and that's p. Does it go on below the 5?",
+   "right": "No: it sends the 5 up at once",
+   "wrong": [
+    "Yes: the 4 has to be found, too",
+    "Yes, but only on the left"
+   ],
+   "why": "If the 4 is below it, then 5 is the answer. If not, the other side will report it."
+  },
+  {
+   "before": "Only the left side of 3",
+   "ask": "The right side of 3 found nothing. So where's the 4?",
+   "right": "Below the 5",
+   "wrong": [
+    "Nowhere: it isn't in the tree",
+    "No idea: the search has to go back and look"
+   ],
+   "why": "The question promises that it's in the tree, and there's no other place left."
+  },
+  {
+   "before": "The answer is 5",
+   "ask": "What if both sides of a node had found something?",
+   "right": "Then that node would be the answer",
+   "wrong": [
+    "Then the root would be the answer",
+    "Then the deeper of the two would be the answer"
+   ],
+   "why": "One is on its left, the other on its right. That's where their paths meet."
+  }
+ ],
+ "238": [
+  {
+   "before": "Left of position 2",
+   "ask": "Position 2 comes next. What goes into its box on this first walk?",
+   "right": "1 × 2 = 2: only the numbers to its left",
+   "wrong": [
+    "1 × 2 × 3 = 6: its own number too",
+    "4: the number to its right"
+   ],
+   "why": "The first walk collects only what lies to the left."
+  },
+  {
+   "before": "Only now does the 4",
+   "ask": "Position 3 has its answer. When may the 4 join the right product?",
+   "right": "Now, after position 3 was answered",
+   "wrong": [
+    "It should have joined before position 3 was answered",
+    "Never: the 4 is the last number"
+   ],
+   "why": "Any earlier, and position 3 would be multiplied by its own number."
+  },
+  {
+   "before": "Finished",
+   "ask": "What would change if one of the numbers were 0?",
+   "right": "Nothing: the same two walks still work",
+   "wrong": [
+    "The code would need a special case",
+    "Every answer would be 0"
+   ],
+   "why": "Only the 0's own position gets a product without the 0 in it, and left times right finds it."
+  }
+ ],
+ "295": [
+  {
+   "before": "Now the upper heap has more (1 vs 0)",
+   "ask": "The upper heap holds one number, the lower one none. What now?",
+   "right": "Move it down to the lower heap",
+   "wrong": [
+    "Leave it: one number is the median anyway",
+    "Wait for the next number"
+   ],
+   "why": "The rule here: the lower heap has as many as the upper one, or one more."
+  },
+  {
+   "before": "findMedian(): even",
+   "ask": "The lower heap has a 1 on top, the upper one a 2. What's the median?",
+   "right": "1.5",
+   "wrong": [
+    "1",
+    "2"
+   ],
+   "why": "With an even count, it's halfway between the two in the middle."
+  },
+  {
+   "before": "findMedian(): odd",
+   "ask": "Three numbers now. Where's the median?",
+   "right": "On top of the lower heap",
+   "wrong": [
+    "On top of the upper heap",
+    "Somewhere inside the larger heap"
+   ],
+   "why": "The lower heap holds the extra one, and its largest is on top."
+  }
+ ],
+ "300": [
+  {
+   "before": "3 replaces 5",
+   "ask": "The endings are 2 and 5, and now comes a 3. What happens?",
+   "right": "3 takes the place of the 5",
+   "wrong": [
+    "3 goes on the end",
+    "3 is ignored: it's less than 5"
+   ],
+   "why": "A chain of 2 can now end in 3, and that leaves more room for the next number."
+  },
+  {
+   "before": "18 replaces 101",
+   "ask": "The endings are 2, 3, 7 and 101, and now comes an 18. Is there a longer chain?",
+   "right": "No, but a chain of 4 can end in 18 now",
+   "wrong": [
+    "Yes: the 18 makes it 5",
+    "No, and nothing changes"
+   ],
+   "why": "18 can't come after 101. But it's the better ending for whatever follows."
+  },
+  {
+   "before": "The list has 4",
+   "ask": "Is the list of endings always a real chain from the input?",
+   "right": "No: only its length is right",
+   "wrong": [
+    "Yes: it's the longest chain",
+    "Yes, but in another order"
+   ],
+   "why": "It holds the best ending for each length, and those can come from different chains."
+  }
+ ],
+ "322": [
+  {
+   "before": "Amount 5, last coin 5",
+   "ask": "The amount is 5, and the last coin is a 5. How many coins is that?",
+   "right": "1",
+   "wrong": [
+    "5",
+    "3"
+   ],
+   "why": "Nothing is left to pay, and paying 0 takes 0 coins."
+  },
+  {
+   "before": "Amount 11, last coin 1",
+   "ask": "The amount is 11, and the last coin is a 1. What do you look up?",
+   "right": "The fewest coins for 10",
+   "wrong": [
+    "The fewest coins for 11",
+    "How many 1s fit into 11"
+   ],
+   "why": "Then add one, for the last coin."
+  },
+  {
+   "before": "The answer is 3",
+   "ask": "Why not simply take the biggest coin first?",
+   "right": "With coins 1, 5 and 6, that pays 10 with five coins",
+   "wrong": [
+    "It gives the right answer, only slower",
+    "It fails only if there's no coin of 1"
+   ],
+   "why": "6 and four 1s are five coins. Two 5s are enough."
+  }
+ ],
+ "424": [
+  {
+   "before": "B comes in. 5 letters",
+   "ask": "The window is AABA, and a B comes in. One change is allowed. Is AABAB fine?",
+   "right": "No: it needs 2 changes",
+   "wrong": [
+    "Yes: only the new B has to change",
+    "Yes: change the A's instead"
+   ],
+   "why": "5 letters, and 3 of them are A. The other 2 would have to change."
+  },
+  {
+   "before": "So the first letter",
+   "ask": "Too many changes. How much of the window has to go?",
+   "right": "Only the first letter",
+   "wrong": [
+    "Everything: start again at the new B",
+    "Every letter up to the first B"
+   ],
+   "why": "The window slides on at the same length. Only a longer one would be news."
+  }
+ ],
+ "438": [
+  {
+   "before": "cba has exactly",
+   "ask": "Nothing is missing any more. Could the window still hold a letter too many?",
+   "right": "No: it only has three places",
+   "wrong": [
+    "Yes: count the extras first",
+    "Yes: if p has a letter twice"
+   ],
+   "why": "p has three letters, and all three are in the window. So every place is taken."
+  },
+  {
+   "before": "The window is one too long, so the oldest letter leaves. We needed that c",
+   "ask": "The e doesn't fit, and the window is one too long. What has to go?",
+   "right": "Only the oldest letter, c",
+   "wrong": [
+    "Everything: start again after the e",
+    "The e, because it's not needed"
+   ],
+   "why": "The window slides on by one letter. The others may still belong to the next anagram."
+  }
+ ],
+ "560": [
+  {
+   "before": "Look for 2 - 2 = 0",
+   "ask": "The total is 2 now, and k is 2. Which earlier total makes a stretch that adds up to 2?",
+   "right": "0",
+   "wrong": [
+    "2",
+    "4"
+   ],
+   "why": "The stretch is the total now minus the total before it: 2 - 0 = 2."
+  },
+  {
+   "before": "Finished. 2",
+   "ask": "Why not use a sliding window here?",
+   "right": "With negative numbers, a longer stretch can have a smaller sum",
+   "wrong": [
+    "A window can't be longer than k",
+    "It works just as well, only slower"
+   ],
+   "why": "A window needs \"longer means more\". Negative numbers break that."
+  }
+ ],
+ "713": [
+  {
+   "before": "The window has 2 numbers, so 2",
+   "ask": "The window is 10, 5, and its product is below k. How many good pieces end at the 5?",
+   "right": "2: with the 10 and without it",
+   "wrong": [
+    "1: the window itself",
+    "3: all pieces in the window"
+   ],
+   "why": "The 5 alone is below k, too. The 10 alone was counted before, because it ends earlier."
+  },
+  {
+   "before": "2 comes in",
+   "ask": "A 2 is next. 10 times 5 times 2 is exactly 100, and k is 100. Does that count?",
+   "right": "No: it has to be less",
+   "wrong": [
+    "Yes: it isn't more than k",
+    "Only if nothing else fits"
+   ],
+   "why": "The question asks for products strictly below k. So a number has to leave."
+  }
+ ],
+ "739": [
+  {
+   "before": "The 71 below it",
+   "ask": "Day 4 has 69 degrees. The day on top of the stack has 71. What happens?",
+   "right": "Day 4 goes on top, and both wait",
+   "wrong": [
+    "The day with 71 gets its answer",
+    "Day 4 is thrown away: it's colder"
+   ],
+   "why": "69 doesn't answer 71, and now 69 waits for a warmer day, too."
+  },
+  {
+   "before": "Yes, 72 is warmer",
+   "ask": "72 has already answered one day. The next one on the stack has 71. What now?",
+   "right": "72 answers that one, too",
+   "wrong": [
+    "Nothing: one day answers one other day",
+    "71 has to wait for a day after this one"
+   ],
+   "why": "One warm day can end many waits. That's why it's a `while`, not an `if`."
+  },
+  {
+   "before": "All the days are done",
+   "ask": "Two days are still on the stack. What's their answer?",
+   "right": "0",
+   "wrong": [
+    "The number of days until the end",
+    "1"
+   ],
+   "why": "It never got warmer for them."
+  }
+ ],
+ "743": [
+  {
+   "before": "Time 1. The next signal",
+   "ask": "Several signals are on their way. Why is the one that arrives first already final?",
+   "right": "All others arrive later, or at the same moment",
+   "wrong": [
+    "It crosses the fewest lines",
+    "Each computer gets only one signal"
+   ],
+   "why": "A detour through a later one can only take longer."
+  },
+  {
+   "before": "That was the last",
+   "ask": "What did each new signal bring into the heap?",
+   "right": "The time so far, plus the time of its line",
+   "wrong": [
+    "Only the time of its line",
+    "The number of lines so far"
+   ],
+   "why": "With the line alone, you'd get the shortest next line, not the signal that arrives next."
+  }
+ ],
+ "875": [
+  {
+   "before": "Pile 3: 3 bananas",
+   "ask": "Koko eats 6 bananas an hour. How long does a pile of 3 take?",
+   "right": "One whole hour",
+   "wrong": [
+    "Half an hour",
+    "No time: she eats it with the next pile"
+   ],
+   "why": "She doesn't start another pile in the same hour, so always round up."
+  },
+  {
+   "before": "6 hours ≤ 8",
+   "ask": "Speed 6 takes 6 hours, and 8 are allowed. Where does the search go on?",
+   "right": "Up to 6, with 6 still in",
+   "wrong": [
+    "Up to 5: 6 has been checked",
+    "Above 6: look for something faster"
+   ],
+   "why": "6 works, so it might be the answer. Only what's above it can go."
+  },
+  {
+   "before": "10 hours > 8",
+   "ask": "Speed 3 takes 10 hours. What can you rule out?",
+   "right": "Speed 3 and everything slower",
+   "wrong": [
+    "Only speed 3",
+    "Speed 3 and everything faster"
+   ],
+   "why": "Eating slower never takes less time."
+  }
+ ],
+ "904": [
+  {
+   "before": "A tree of kind 1 leaves",
+   "ask": "The window is 1, 2, 3, and that's one kind too many. What do we do?",
+   "right": "Drop from the left until a kind is gone",
+   "wrong": [
+    "Start again at the 3",
+    "Drop the 3 and walk on"
+   ],
+   "why": "The 2 in the middle can stay. And you can't skip a tree, so the 3 has to be in."
+  },
+  {
+   "before": "That's the whole row",
+   "ask": "What if the row were 4, 4, 4, with only one kind?",
+   "right": "The answer is 3: one basket stays empty",
+   "wrong": [
+    "The answer is 0: two kinds are needed",
+    "The answer is 2: one tree per basket"
+   ],
+   "why": "You have two baskets, but you don't have to use both. At most two kinds are allowed."
+  }
+ ],
+ "992": [
+  {
+   "before": "There are 2 starts between",
+   "ask": "1, 2, 1 so far, and k is 2. How many pieces that end at the last 1 have exactly two kinds?",
+   "right": "2: from the first 1 and from the 2",
+   "wrong": [
+    "1: only the whole window",
+    "3: one for each number"
+   ],
+   "why": "1 2 1 has two kinds, and so has 2 1. The last 1 alone has just one."
+  },
+  {
+   "before": "The wide window drops a 1. There's another",
+   "ask": "The 3 is a third kind. The first 1 leaves. Is that enough?",
+   "right": "No: there's another 1 in the window",
+   "wrong": [
+    "Yes: 1 isn't a kind any more",
+    "Yes: one kind in, one number out"
+   ],
+   "why": "A kind is only gone when its last number has left. That's why we need counts, not a set."
+  }
+ ],
+ "994": [
+  {
+   "before": "(0,0) infects (1,0)",
+   "ask": "When does an infected orange have to be marked as rotten?",
+   "right": "Right away",
+   "wrong": [
+    "When it comes out of the queue",
+    "When the minute is over"
+   ],
+   "why": "Otherwise a second neighbour infects it again, and it stands in the queue twice."
+  },
+  {
+   "before": "Minute 2.",
+   "ask": "The queue holds 2 oranges. Who gets a turn in minute 2?",
+   "right": "Only these 2",
+   "wrong": [
+    "Everybody who joins during the minute, too",
+    "Only the first one"
+   ],
+   "why": "Whoever goes bad in this minute can infect others in the next one."
+  },
+  {
+   "before": "Nothing is fresh",
+   "ask": "There's still an orange in the queue, but nothing is fresh. Go on?",
+   "right": "No: the time is final",
+   "wrong": [
+    "Yes: the queue has to be empty first",
+    "Yes: it may still infect something"
+   ],
+   "why": "You'd count a minute in which nothing happens."
+  }
+ ],
+ "1004": [
+  {
+   "before": "A 0 comes in, and now the window has 3",
+   "ask": "The window has two zeros, and k is 2. What if a third zero comes in?",
+   "right": "It's one zero too many",
+   "wrong": [
+    "We flip it, too",
+    "It ends the search"
+   ],
+   "why": "A piece can only be made all ones if it has at most k zeros."
+  },
+  {
+   "before": "A 1 leaves on the left",
+   "ask": "There's one zero too many. What has to leave?",
+   "right": "Numbers from the left, until a zero goes",
+   "wrong": [
+    "Everything: begin again at this zero",
+    "Just the first number, whatever it is"
+   ],
+   "why": "Only one zero has to go. The ones in front of it have to leave with it."
+  }
+ ],
+ "1143": [
+  {
+   "before": "'a' ≠ 'c'",
+   "ask": "'a' and 'c' differ. What goes into the box?",
+   "right": "The larger of the box above and the box to the left",
+   "wrong": [
+    "0: there's no match",
+    "The box up-left"
+   ],
+   "why": "Leave out one of the two letters, and keep the better result."
+  },
+  {
+   "before": "'e' = 'e'",
+   "ask": "Both letters are 'e'. What goes into the box?",
+   "right": "The box up-left, plus 1",
+   "wrong": [
+    "The box above, plus 1",
+    "The larger neighbour, plus 1"
+   ],
+   "why": "The box above may have used this 'e' already. Then it would count twice."
+  },
+  {
+   "before": "Returns dp",
+   "ask": "Would it be enough to count the letters that both strings share?",
+   "right": "No: for \"ab\" and \"ba\" that says 2, and it's 1",
+   "wrong": [
+    "Yes: that's what the table counts",
+    "Yes, if no letter comes twice"
+   ],
+   "why": "The letters have to come in the same order."
+  }
+ ],
+ "1248": [
+  {
+   "before": "Position 0 is a good start",
+   "ask": "The second odd number is in. How many nice pieces end right here?",
+   "right": "4: begin at any 2 or at the 1",
+   "wrong": [
+    "1: only the whole window",
+    "2: with and without the first number"
+   ],
+   "why": "The three 2s in front may be in or not. The 1 has to be in. That makes four starts."
+  },
+  {
+   "before": "2 comes in, and it's even. The starts stay",
+   "ask": "4 pieces end at the second 1. How many end at the 2 behind it?",
+   "right": "4 again: the same starts",
+   "wrong": [
+    "None: a 2 isn't odd",
+    "1: only the longest one"
+   ],
+   "why": "An even number doesn't change how many odd ones there are. So every old start is still good."
+  }
+ ],
+ "1438": [
+  {
+   "before": "2 comes in. In the line for the largest",
+   "ask": "The window has a 1, and a 2 comes in behind it. Can the 1 ever be the largest again?",
+   "right": "No: the 2 is larger and stays longer",
+   "wrong": [
+    "Yes: when the 2 has left",
+    "Yes: if the next number is a 0"
+   ],
+   "why": "The 1 came first, so it leaves first. As long as it's there, the 2 is there as well."
+  },
+  {
+   "before": "The largest is 7 and the smallest",
+   "ask": "1, 2, 4 are in, and a 7 comes. The limit is 5, and 7 is only 3 away from 4. Is that fine?",
+   "right": "No: the 7 is too far from the 1",
+   "wrong": [
+    "Yes: only neighbours count",
+    "No: 7 is larger than the limit"
+   ],
+   "why": "Every pair counts, and 7 minus 1 is 6. The largest and the smallest decide."
+  }
+ ],
+ "1456": [
+  {
+   "before": "The window is one too long, so the first letter leaves. a was",
+   "ask": "The window is abci now, and k is 3. Which letter has to leave?",
+   "right": "The a, because it came first",
+   "wrong": [
+    "The b, two places back",
+    "The c, just before the new letter"
+   ],
+   "why": "The window has to be the last three letters. The a, three places back, is outside now."
+  },
+  {
+   "before": "d comes in",
+   "ask": "The window is iii. What if a d comes in now?",
+   "right": "Correct the count for d and the first i",
+   "wrong": [
+    "Count all three letters again",
+    "Begin again after the d"
+   ],
+   "why": "The two letters in the middle stay, and so does their share of the count."
+  }
+ ]
 }

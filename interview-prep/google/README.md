@@ -91,7 +91,7 @@ Compiled from the [2024 Google Interview Questions thread](https://leetcode.com/
 | 388 | Longest Absolute File Path | Medium | ❌ |
 | 408 | Valid Word Abbreviation | Easy | ❌ |
 | 424 | Longest Repeating Character Replacement | Medium | ✅ |
-| 438 | Find All Anagrams in a String | Medium | ❌ |
+| 438 | Find All Anagrams in a String | Medium | ✅ |
 | 451 | Sort Characters by Frequency | Medium | ❌ |
 | 567 | Permutation in String | Medium | ✅ |
 | 647 | Palindromic Substrings | Medium | ✅ |
@@ -420,7 +420,7 @@ Compiled from the [2024 Google Interview Questions thread](https://leetcode.com/
 | Category | Total | Solved |
 |----------|-------|--------|
 | Arrays & Two Pointers | 47 | 41 |
-| Strings | 33 | 27 |
+| Strings | 33 | 28 |
 | Linked Lists | 21 | 20 |
 | Trees & BSTs | 43 | 19 |
 | Dynamic Programming | 32 | 24 |

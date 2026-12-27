@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Two pointers: how to spot it and use it</title>
+<meta name="description" content="Walk two markers through a list, so each step rules out many pairs at once. How to recognise it, a skeleton in Python, common mistakes, and 8 LeetCode problems in order.">
+<link rel="canonical" href="https://sanjay-bhat.github.io/ProgrammingConcepts/patterns/two-pointers.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DS+Algo">
+<meta property="og:title" content="Two pointers: how to spot it and use it">
+<meta property="og:description" content="Walk two markers through a list, so each step rules out many pairs at once. How to recognise it, a skeleton in Python, common mistakes, and 8 LeetCode problems in order.">
+<meta property="og:image" content="https://sanjay-bhat.github.io/ProgrammingConcepts/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A grid with three islands, being counted one square at a time">
+<meta name="twitter:card" content="summary_large_image">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; base-uri 'none'; form-action 'none'; upgrade-insecure-requests;">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,750&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+/* Same look as problem.html and the walkthroughs */
+:root {
+  --paper: #edf2f5; --surface: #ffffff; --ink: #13212b; --muted: #566875; --line: #cfd9e1;
+  --accent: #df5a12; --link: #1d5fa8; --soft: #e1eaf0; --say: #fff7e3; --say-edge: #e0c27a;
+  --kw: #7a2ee6; --str: #1f7a4d; --num: #a8480a; --fn: #1d5fa8;
+  --easy: #15803d; --medium: #9a4a08; --hard: #b91c1c;
+  --display: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --body: "IBM Plex Sans", "Helvetica Neue", system-ui, sans-serif;
+  --mono: "JetBrains Mono", "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0d1820; --surface: #13232d; --ink: #e5edf2; --muted: #93a5b2; --line: #263d4b;
+    --accent: #ff7b34; --link: #8ec5ff; --soft: #192c37; --say: #2a2416; --say-edge: #8a7340;
+    --kw: #c4a3ff; --str: #86dba9; --num: #ffb27a; --fn: #8ec5ff;
+    --easy: #4ade80; --medium: #fbbf24; --hard: #f87171;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink); font: 400 16.5px/1.65 var(--body);
+  padding: 18px max(16px, env(safe-area-inset-right, 0px)) 48px max(16px, env(safe-area-inset-left, 0px));
+}
+.wrap { max-width: 820px; margin: 0 auto; }
+a { color: var(--link); text-underline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+[tabindex="-1"]:focus { outline: none; }
+
+.back { font: 600 14px var(--body); }
+header { margin: 18px 0 8px; }
+.easy { color: var(--easy); } .medium { color: var(--medium); } .hard { color: var(--hard); }
+h1, h2 { font-family: var(--display); text-wrap: balance; }
+h1 { font-size: clamp(28px, 5vw, 42px); font-weight: 750; line-height: 1.08; letter-spacing: -.015em; margin: 0 0 12px; }
+p { margin: 0 0 12px; max-width: 68ch; }
+.lead { font-size: 19px; line-height: 1.5; }
+section { margin: 36px 0 0; }
+h2 { font-size: 24px; font-weight: 750; line-height: 1.2; margin: 0 0 10px; }
+ul, ol { margin: 0; padding-left: 22px; }
+li { max-width: 68ch; margin-bottom: 6px; }
+code { font: 500 .88em var(--mono); background: var(--soft); padding: .1em .35em; border-radius: 5px; }
+pre { margin: 0 0 12px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow-x: auto; }
+pre code { font: 500 14px/1.65 var(--mono); background: none; padding: 0; }
+pre i { font-style: normal; } .c { color: var(--muted); } .s { color: var(--str); } .n { color: var(--num); } .k { color: var(--kw); } .f { color: var(--fn); }
+dl { margin: 0; } dt { font-weight: 600; } dd { margin: 2px 0 16px; max-width: 68ch; }
+main ol li { margin: 0 0 14px; padding-left: 4px; }
+main ol li::marker { font: 500 14px var(--mono); color: var(--muted); }
+main ol p { margin: 0; color: var(--muted); }
+.t { color: var(--ink); font-weight: 600; } .d { font: 500 13px var(--mono); margin: 0 10px 0 6px; } .w { font-size: 14.5px; white-space: nowrap; }
+.around { display: flex; flex-wrap: wrap; gap: 10px; margin: 40px 0 0; }
+.around a, .all a { display: block; padding: 14px 18px; border: 2px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); text-decoration: none; }
+.around a { flex: 1 1 220px; font: 600 18px/1.35 var(--display); } .around span { display: block; font: 500 14px var(--body); color: var(--muted); }
+.around a:hover, .all a:hover { border-color: var(--accent); }
+.all { list-style: none; padding: 0; margin: 26px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 10px; }
+.all li { margin: 0; max-width: none; } .all a { height: 100%; } .all b { display: block; font: 600 20px/1.3 var(--display); } .all span { color: var(--muted); font-size: 15.5px; line-height: 1.5; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="./">← All patterns</a>
+<header><h1>Two pointers</h1><p class="lead">Walk two markers through a list, so each step rules out many pairs at once.</p></header>
+<main>
+<section><h2>How to spot it</h2><ul><li>The list is sorted, or you may sort it.</li><li>You look for a pair or a triple: a sum, a widest container, a match from both ends.</li><li>You have to change a list in place, without a second list.</li></ul></section>
+<section><h2>The idea</h2><p>Trying every pair of 10,000 numbers means about 50 million pairs. In a sorted list you can do better. Put one marker on the smallest number and one on the largest. If their sum is too small, the smallest number is finished: even with the largest partner it wasn't enough. So move the left marker. If the sum is too big, the largest number is finished, so move the right one.</p><p>Every step throws away one number together with all its pairs. After at most one step per number you are done.</p><p>The second form has both markers start on the left. One reads every item, the other marks where the next kept item goes. That is how you remove things from a list in place.</p></section>
+<section><h2>A skeleton to start from</h2><pre tabindex="0"><code><i class="k">def</i> <i class="f">pair_with_sum</i>(nums, target):      <i class="c"># nums is sorted</i>
+    left, right = <i class="n">0</i>, len(nums) - <i class="n">1</i>
+    <i class="k">while</i> left &lt; right:
+        total = nums[left] + nums[right]
+        <i class="k">if</i> total == target:
+            <i class="k">return</i> [left, right]
+        <i class="k">if</i> total &lt; target:
+            left += <i class="n">1</i>                 <i class="c"># nums[left] is too small for every partner</i>
+        <i class="k">else</i>:
+            right -= <i class="n">1</i>                <i class="c"># nums[right] is too big for every partner</i>
+    <i class="k">return</i> []
+
+
+<i class="k">def</i> <i class="f">keep</i>(nums, wanted):               <i class="c"># in place; returns how many were kept</i>
+    write = <i class="n">0</i>
+    <i class="k">for</i> x <i class="k">in</i> nums:
+        <i class="k">if</i> wanted(x):
+            nums[write] = x
+            write += <i class="n">1</i>
+    <i class="k">return</i> write</code></pre><p class="cost"><b>Cost:</b> O(n) steps and O(1) extra memory, plus O(n log n) if you have to sort first.</p></section>
+<section><h2>Where people slip</h2><dl><dt>Forgetting to sort</dt><dd>Moving a marker is only safe because everything on one side is smaller. In an unsorted list you would skip right answers.</dd><dt>Giving the same triple twice</dt><dd>In 3Sum, equal neighbours lead to equal answers. After using a number, skip its copies.</dd><dt>Using <code>left &lt;= right</code> for pairs</dt><dd>Then an item can be paired with itself. Use <code>&lt;</code> when you need two different items.</dd></dl></section>
+<section><h2>Solve these, in this order</h2><ol><li><a class="t" href="../problems/valid-palindrome.html">Valid Palindrome</a> <span class="d easy">Easy</span><p>Compare from both ends and skip what doesn't count.</p></li><li><a class="t" href="../problems/two-sum-ii-input-array-is-sorted.html">Two Sum II - Input Array Is Sorted</a> <span class="d medium">Medium</span><a class="w" href="../walkthroughs/0167.html" aria-label="Step through Two Sum II - Input Array Is Sorted">Step through</a><p>The pattern in its purest form.</p></li><li><a class="t" href="../problems/move-zeroes.html">Move Zeroes</a> <span class="d easy">Easy</span><p>The read-and-write form: one marker reads, one writes.</p></li><li><a class="t" href="../problems/container-with-most-water.html">Container With Most Water</a> <span class="d medium">Medium</span><a class="w" href="../walkthroughs/0011.html" aria-label="Step through Container With Most Water">Step through</a><p>There is no sum here. Work out for yourself why the shorter line is the one to move.</p></li><li><a class="t" href="../problems/3sum.html">3Sum</a> <span class="d medium">Medium</span><a class="w" href="../walkthroughs/0015.html" aria-label="Step through 3Sum">Step through</a><p>Fix one number, then find the pair. Skipping copies is the hard part.</p></li><li><a class="t" href="../problems/sort-colors.html">Sort Colors</a> <span class="d medium">Medium</span><a class="w" href="../walkthroughs/0075.html" aria-label="Step through Sort Colors">Step through</a><p>Three groups in one walk, with three markers.</p></li><li><a class="t" href="../problems/4sum.html">4Sum</a> <span class="d medium">Medium</span><a class="w" href="../walkthroughs/0018.html" aria-label="Step through 4Sum">Step through</a><p>One more loop around 3Sum, and numbers that can overflow.</p></li><li><a class="t" href="../problems/trapping-rain-water.html">Trapping Rain Water</a> <span class="d hard">Hard</span><a class="w" href="../walkthroughs/0042.html" aria-label="Step through Trapping Rain Water">Step through</a><p>The marker on the lower side always knows its water level.</p></li></ol></section>
+<nav class="around" aria-label="Other patterns"><a href="sliding-window.html"><span>Next</span>Sliding window</a></nav>
+</main>
+</div>
+</body>
+</html>

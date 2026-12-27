@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Patterns behind LeetCode problems</title>
+<meta name="description" content="17 short guides to the ideas behind most coding interview problems: how to spot each one, a skeleton, common mistakes, and problems in order.">
+<link rel="canonical" href="https://sanjay-bhat.github.io/ProgrammingConcepts/patterns/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DS+Algo">
+<meta property="og:title" content="Patterns behind LeetCode problems">
+<meta property="og:description" content="17 short guides to the ideas behind most coding interview problems: how to spot each one, a skeleton, common mistakes, and problems in order.">
+<meta property="og:image" content="https://sanjay-bhat.github.io/ProgrammingConcepts/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A grid with three islands, being counted one square at a time">
+<meta name="twitter:card" content="summary_large_image">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; base-uri 'none'; form-action 'none'; upgrade-insecure-requests;">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,750&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+/* Same look as problem.html and the walkthroughs */
+:root {
+  --paper: #edf2f5; --surface: #ffffff; --ink: #13212b; --muted: #566875; --line: #cfd9e1;
+  --accent: #df5a12; --link: #1d5fa8; --soft: #e1eaf0; --say: #fff7e3; --say-edge: #e0c27a;
+  --kw: #7a2ee6; --str: #1f7a4d; --num: #a8480a; --fn: #1d5fa8;
+  --easy: #15803d; --medium: #9a4a08; --hard: #b91c1c;
+  --display: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --body: "IBM Plex Sans", "Helvetica Neue", system-ui, sans-serif;
+  --mono: "JetBrains Mono", "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0d1820; --surface: #13232d; --ink: #e5edf2; --muted: #93a5b2; --line: #263d4b;
+    --accent: #ff7b34; --link: #8ec5ff; --soft: #192c37; --say: #2a2416; --say-edge: #8a7340;
+    --kw: #c4a3ff; --str: #86dba9; --num: #ffb27a; --fn: #8ec5ff;
+    --easy: #4ade80; --medium: #fbbf24; --hard: #f87171;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink); font: 400 16.5px/1.65 var(--body);
+  padding: 18px max(16px, env(safe-area-inset-right, 0px)) 48px max(16px, env(safe-area-inset-left, 0px));
+}
+.wrap { max-width: 820px; margin: 0 auto; }
+a { color: var(--link); text-underline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+[tabindex="-1"]:focus { outline: none; }
+
+.back { font: 600 14px var(--body); }
+header { margin: 18px 0 8px; }
+.easy { color: var(--easy); } .medium { color: var(--medium); } .hard { color: var(--hard); }
+h1, h2 { font-family: var(--display); text-wrap: balance; }
+h1 { font-size: clamp(28px, 5vw, 42px); font-weight: 750; line-height: 1.08; letter-spacing: -.015em; margin: 0 0 12px; }
+p { margin: 0 0 12px; max-width: 68ch; }
+.lead { font-size: 19px; line-height: 1.5; }
+section { margin: 36px 0 0; }
+h2 { font-size: 24px; font-weight: 750; line-height: 1.2; margin: 0 0 10px; }
+ul, ol { margin: 0; padding-left: 22px; }
+li { max-width: 68ch; margin-bottom: 6px; }
+code { font: 500 .88em var(--mono); background: var(--soft); padding: .1em .35em; border-radius: 5px; }
+pre { margin: 0 0 12px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow-x: auto; }
+pre code { font: 500 14px/1.65 var(--mono); background: none; padding: 0; }
+pre i { font-style: normal; } .c { color: var(--muted); } .s { color: var(--str); } .n { color: var(--num); } .k { color: var(--kw); } .f { color: var(--fn); }
+dl { margin: 0; } dt { font-weight: 600; } dd { margin: 2px 0 16px; max-width: 68ch; }
+main ol li { margin: 0 0 14px; padding-left: 4px; }
+main ol li::marker { font: 500 14px var(--mono); color: var(--muted); }
+main ol p { margin: 0; color: var(--muted); }
+.t { color: var(--ink); font-weight: 600; } .d { font: 500 13px var(--mono); margin: 0 10px 0 6px; } .w { font-size: 14.5px; white-space: nowrap; }
+.around { display: flex; flex-wrap: wrap; gap: 10px; margin: 40px 0 0; }
+.around a, .all a { display: block; padding: 14px 18px; border: 2px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); text-decoration: none; }
+.around a { flex: 1 1 220px; font: 600 18px/1.35 var(--display); } .around span { display: block; font: 500 14px var(--body); color: var(--muted); }
+.around a:hover, .all a:hover { border-color: var(--accent); }
+.all { list-style: none; padding: 0; margin: 26px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 10px; }
+.all li { margin: 0; max-width: none; } .all a { height: 100%; } .all b { display: block; font: 600 20px/1.3 var(--display); } .all span { color: var(--muted); font-size: 15.5px; line-height: 1.5; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../">← All problems</a>
+<header><h1>Patterns</h1><p class="lead">Most interview problems are one of these 17 ideas in other clothes. Each guide shows how to spot the idea, a skeleton to start from, the usual mistakes, and problems in the order to solve them.</p></header>
+<main><ul class="all"><li><a href="two-pointers.html"><b>Two pointers</b><span>Walk two markers through a list, so each step rules out many pairs at once.</span></a></li><li><a href="sliding-window.html"><b>Sliding window</b><span>Keep one stretch of the list in view, and grow or shrink it instead of starting again.</span></a></li><li><a href="prefix-sum.html"><b>Prefix sums</b><span>Add everything up once, and get the sum of any stretch with a single subtraction.</span></a></li><li><a href="binary-search.html"><b>Binary search</b><span>Ask one question in the middle and throw away half of what is left.</span></a></li><li><a href="binary-search-on-the-answer.html"><b>Binary search on the answer</b><span>When checking an answer is easy and finding it is hard, guess it and halve the range.</span></a></li><li><a href="monotonic-stack.html"><b>Stacks and monotonic stacks</b><span>Keep what is still waiting for its answer, newest on top.</span></a></li><li><a href="linked-list.html"><b>Linked lists</b><span>Change the arrows between the boxes, and never lose the rest of the chain.</span></a></li><li><a href="tree-recursion.html"><b>Trees and recursion</b><span>Let each branch solve its own part, and only decide what to do with the two results.</span></a></li><li><a href="breadth-first-search.html"><b>Breadth-first search</b><span>Go outwards in rounds, and the first time you reach a place is the shortest way there.</span></a></li><li><a href="flood-fill.html"><b>Flood fill and graph search</b><span>Start somewhere, visit everything connected to it, and never go anywhere twice.</span></a></li><li><a href="topological-sort.html"><b>Topological sort</b><span>Put things in an order where everything comes after what it needs.</span></a></li><li><a href="union-find.html"><b>Union-find</b><span>Merge groups quickly, and ask at any time whether two things are in the same one.</span></a></li><li><a href="heap.html"><b>Heaps</b><span>Always have the smallest (or largest) item at hand, without keeping everything sorted.</span></a></li><li><a href="intervals.html"><b>Intervals</b><span>Sort by time first, and each interval only has to be compared with the one before it.</span></a></li><li><a href="backtracking.html"><b>Backtracking</b><span>Take a choice, go on, take it back, and try the next one.</span></a></li><li><a href="dynamic-programming-1d.html"><b>Dynamic programming on a line</b><span>Solve each small question once, write the answer down, and build the next one from it.</span></a></li><li><a href="dynamic-programming-2d.html"><b>Dynamic programming on a table</b><span>When two numbers describe where you are, fill a table instead of a line.</span></a></li></ul></main>
+</div>
+</body>
+</html>

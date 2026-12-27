@@ -2,3 +2,6 @@
 .ipynb_checkpoints/
 __pycache__/
 *.pyc
+
+# Built from the notebooks by scripts/build_pages.py
+/problems/

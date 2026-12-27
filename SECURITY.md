@@ -11,7 +11,7 @@
 
 This repository contains:
 - **`tracker.html`** — the home page, a static app served via GitHub Pages
-- **`problem.html`**, **`plan.html`**, **`review.html`**, their scripts in `assets/` and **`walkthroughs/`** — the explained problems and their interactive pages
+- **`problems/`** (built from the notebooks when the site is published), **`plan.html`**, **`review.html`**, their scripts in `assets/` and **`walkthroughs/`** — the explained problems and their interactive pages
 - **Jupyter notebooks** (`.ipynb`) — solution notebooks, C#/Python/Go/Rust
 - **GitHub Actions workflows** — CI, deployment, and release automation
 
@@ -41,12 +41,12 @@ You will receive a response within **7 days**. If the issue is confirmed, a fix 
 | Upgrade insecure requests | `upgrade-insecure-requests` in CSP |
 | External link safety | `rel="noopener"` on all `target="_blank"` links |
 
-### problem.html (one problem, explained)
+### problems/ (one page per problem)
 | Measure | Implementation |
 |---------|----------------|
 | Content Security Policy | Scripts only from the site itself and cdnjs; no inline script runs |
 | Subresource Integrity | Every CDN script and stylesheet carries an `integrity=` SHA-384 hash (Google Fonts can't) |
-| XSS hardening | Notebook text is turned into HTML by `marked` and cleaned by DOMPurify before it reaches the page |
+| XSS hardening | `scripts/markdown_lite.py` turns notebook text into HTML and escapes everything it doesn't know, raw HTML included |
 
 ### walkthroughs/ (interactive pages)
 The same Content Security Policy approach as the home page. Their one external script, Motion, carries an `integrity=` hash.
@@ -65,4 +65,4 @@ The same Content Security Policy approach as the home page. Their one external s
 
 - `'unsafe-inline'` is required in the script-src CSP directive because the tracker embeds ~2000 lines of JS inline. Moving to an external file (enabling a strict CSP hash or nonce) is a future improvement.
 - There is no clickjacking protection: browsers accept `frame-ancestors` only as an HTTP header, and GitHub Pages can't send one. The site has no accounts and nothing to steal a click for.
-- The problem page and the PDF export fetch notebooks from `raw.githubusercontent.com` over HTTPS, from this repository's own `main` branch. The problem page cleans the text; the PDF export escapes it.
+- The PDF export fetches notebooks from `raw.githubusercontent.com` over HTTPS, from this repository's own `main` branch, and escapes their text.

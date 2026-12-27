@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Linked lists: how to spot it and use it</title>
+<meta name="description" content="Change the arrows between the boxes, and never lose the rest of the chain. How to recognise it, a skeleton in Python, common mistakes, and 8 LeetCode problems in order.">
+<link rel="canonical" href="https://sanjay-bhat.github.io/ProgrammingConcepts/patterns/linked-list.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DS+Algo">
+<meta property="og:title" content="Linked lists: how to spot it and use it">
+<meta property="og:description" content="Change the arrows between the boxes, and never lose the rest of the chain. How to recognise it, a skeleton in Python, common mistakes, and 8 LeetCode problems in order.">
+<meta property="og:image" content="https://sanjay-bhat.github.io/ProgrammingConcepts/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A grid with three islands, being counted one square at a time">
+<meta name="twitter:card" content="summary_large_image">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; base-uri 'none'; form-action 'none'; upgrade-insecure-requests;">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,750&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+/* Same look as problem.html and the walkthroughs */
+:root {
+  --paper: #edf2f5; --surface: #ffffff; --ink: #13212b; --muted: #566875; --line: #cfd9e1;
+  --accent: #df5a12; --link: #1d5fa8; --soft: #e1eaf0; --say: #fff7e3; --say-edge: #e0c27a;
+  --kw: #7a2ee6; --str: #1f7a4d; --num: #a8480a; --fn: #1d5fa8;
+  --easy: #15803d; --medium: #9a4a08; --hard: #b91c1c;
+  --display: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --body: "IBM Plex Sans", "Helvetica Neue", system-ui, sans-serif;
+  --mono: "JetBrains Mono", "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0d1820; --surface: #13232d; --ink: #e5edf2; --muted: #93a5b2; --line: #263d4b;
+    --accent: #ff7b34; --link: #8ec5ff; --soft: #192c37; --say: #2a2416; --say-edge: #8a7340;
+    --kw: #c4a3ff; --str: #86dba9; --num: #ffb27a; --fn: #8ec5ff;
+    --easy: #4ade80; --medium: #fbbf24; --hard: #f87171;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink); font: 400 16.5px/1.65 var(--body);
+  padding: 18px max(16px, env(safe-area-inset-right, 0px)) 48px max(16px, env(safe-area-inset-left, 0px));
+}
+.wrap { max-width: 820px; margin: 0 auto; }
+a { color: var(--link); text-underline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+[tabindex="-1"]:focus { outline: none; }
+
+.back { font: 600 14px var(--body); }
+header { margin: 18px 0 8px; }
+.easy { color: var(--easy); } .medium { color: var(--medium); } .hard { color: var(--hard); }
+h1, h2 { font-family: var(--display); text-wrap: balance; }
+h1 { font-size: clamp(28px, 5vw, 42px); font-weight: 750; line-height: 1.08; letter-spacing: -.015em; margin: 0 0 12px; }
+p { margin: 0 0 12px; max-width: 68ch; }
+.lead { font-size: 19px; line-height: 1.5; }
+section { margin: 36px 0 0; }
+h2 { font-size: 24px; font-weight: 750; line-height: 1.2; margin: 0 0 10px; }
+ul, ol { margin: 0; padding-left: 22px; }
+li { max-width: 68ch; margin-bottom: 6px; }
+code { font: 500 .88em var(--mono); background: var(--soft); padding: .1em .35em; border-radius: 5px; }
+pre { margin: 0 0 12px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow-x: auto; }
+pre code { font: 500 14px/1.65 var(--mono); background: none; padding: 0; }
+pre i { font-style: normal; } .c { color: var(--muted); } .s { color: var(--str); } .n { color: var(--num); } .k { color: var(--kw); } .f { color: var(--fn); }
+dl { margin: 0; } dt { font-weight: 600; } dd { margin: 2px 0 16px; max-width: 68ch; }
+main ol li { margin: 0 0 14px; padding-left: 4px; }
+main ol li::marker { font: 500 14px var(--mono); color: var(--muted); }
+main ol p { margin: 0; color: var(--muted); }
+.t { color: var(--ink); font-weight: 600; } .d { font: 500 13px var(--mono); margin: 0 10px 0 6px; } .w { font-size: 14.5px; white-space: nowrap; }
+.around { display: flex; flex-wrap: wrap; gap: 10px; margin: 40px 0 0; }
+.around a, .all a { display: block; padding: 14px 18px; border: 2px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); text-decoration: none; }
+.around a { flex: 1 1 220px; font: 600 18px/1.35 var(--display); } .around span { display: block; font: 500 14px var(--body); color: var(--muted); }
+.around a:hover, .all a:hover { border-color: var(--accent); }
+.all { list-style: none; padding: 0; margin: 26px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 10px; }
+.all li { margin: 0; max-width: none; } .all a { height: 100%; } .all b { display: block; font: 600 20px/1.3 var(--display); } .all span { color: var(--muted); font-size: 15.5px; line-height: 1.5; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="./">← All patterns</a>
+<header><h1>Linked lists</h1><p class="lead">Change the arrows between the boxes, and never lose the rest of the chain.</p></header>
+<main>
+<section><h2>How to spot it</h2><ul><li>The input is a linked list, and you may not copy it to an array.</li><li>You need the middle, the end, or a loop, without knowing the length.</li></ul></section>
+<section><h2>The idea</h2><p>Three tools cover almost everything. First, before you change an arrow, save where it pointed. Second, put a dummy box in front, so the first box is no special case. Third, let two walkers go at different speeds: when the fast one reaches the end, the slow one is in the middle. If there is a loop, the fast one catches up with the slow one.</p><p>Harder problems just put these together. To reorder a list, find the middle, turn the second half around, and zip the halves.</p></section>
+<section><h2>A skeleton to start from</h2><pre tabindex="0"><code><i class="k">class</i> <i class="f">Node</i>:
+    <i class="k">def</i> <i class="f">__init__</i>(<i class="k">self</i>, val, next=<i class="k">None</i>):
+        <i class="k">self</i>.val, <i class="k">self</i>.next = val, next
+
+
+<i class="k">def</i> <i class="f">reverse</i>(head):
+    before = <i class="k">None</i>
+    <i class="k">while</i> head:
+        after = head.next             <i class="c"># save the rest first</i>
+        head.next = before            <i class="c"># turn the arrow around</i>
+        before, head = head, after
+    <i class="k">return</i> before
+
+
+<i class="k">def</i> <i class="f">middle</i>(head):
+    slow = fast = head
+    <i class="k">while</i> fast <i class="k">and</i> fast.next:
+        slow, fast = slow.next, fast.next.next
+    <i class="k">return</i> slow
+
+
+<i class="k">def</i> <i class="f">remove_all</i>(head, val):
+    dummy = Node(<i class="n">0</i>, head)             <i class="c"># so the first box is no special case</i>
+    at = dummy
+    <i class="k">while</i> at.next:
+        <i class="k">if</i> at.next.val == val:
+            at.next = at.next.next    <i class="c"># stay: the new neighbour may match too</i>
+        <i class="k">else</i>:
+            at = at.next
+    <i class="k">return</i> dummy.next</code></pre><p class="cost"><b>Cost:</b> O(n) time and O(1) extra memory.</p></section>
+<section><h2>Where people slip</h2><dl><dt>Losing the rest of the list</dt><dd>After <code>head.next = before</code> the old arrow is gone. Save it one line earlier.</dd><dt>Asking an empty box for its next</dt><dd>Before <code>fast.next.next</code>, check both <code>fast</code> and <code>fast.next</code>.</dd><dt>Leaving a loop behind</dt><dd>After cutting a list in two, set the end of the first half to <code>None</code>.</dd></dl></section>
+<section><h2>Solve these, in this order</h2><ol><li><a class="t" href="../problems/reverse-linked-list.html">Reverse Linked List</a> <span class="d easy">Easy</span><p>Turn the arrows around. You will need it again and again.</p></li><li><a class="t" href="../problems/merge-two-sorted-lists.html">Merge Two Sorted Lists</a> <span class="d easy">Easy</span><p>A dummy box, and always take the smaller one.</p></li><li><a class="t" href="../problems/linked-list-cycle.html">Linked List Cycle</a> <span class="d easy">Easy</span><p>Two walkers: does the fast one catch up?</p></li><li><a class="t" href="../problems/linked-list-cycle-ii.html">Linked List Cycle II</a> <span class="d medium">Medium</span><a class="w" href="../walkthroughs/0142.html" aria-label="Step through Linked List Cycle II">Step through</a><p>Where does the loop begin? A little arithmetic explains it.</p></li><li><a class="t" href="../problems/remove-nth-node-from-end-of-list.html">Remove Nth Node From End of List</a> <span class="d medium">Medium</span><a class="w" href="../walkthroughs/0019.html" aria-label="Step through Remove Nth Node From End of List">Step through</a><p>Two walkers with a fixed distance.</p></li><li><a class="t" href="../problems/reorder-list.html">Reorder List</a> <span class="d medium">Medium</span><a class="w" href="../walkthroughs/0143.html" aria-label="Step through Reorder List">Step through</a><p>Middle, reverse and merge, all in one.</p></li><li><a class="t" href="../problems/sort-list.html">Sort List</a> <span class="d medium">Medium</span><a class="w" href="../walkthroughs/0148.html" aria-label="Step through Sort List">Step through</a><p>Merge sort, which suits linked lists best.</p></li><li><a class="t" href="../problems/reverse-nodes-in-k-group.html">Reverse Nodes in k-Group</a> <span class="d hard">Hard</span><a class="w" href="../walkthroughs/0025.html" aria-label="Step through Reverse Nodes in k-Group">Step through</a><p>Reverse in groups, and connect the pieces.</p></li></ol></section>
+<nav class="around" aria-label="Other patterns"><a href="monotonic-stack.html"><span>Before</span>Stacks and monotonic stacks</a><a href="tree-recursion.html"><span>Next</span>Trees and recursion</a></nav>
+</main>
+</div>
+</body>
+</html>

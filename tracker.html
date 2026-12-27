@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DS+Algo: LeetCode solutions, explained</title>
 <meta name="description" content="Hundreds of Medium and Hard LeetCode problems solved in C#, Python, Go and Rust, with plain-language explanations and step-by-step interactive walkthroughs.">
+<link rel="canonical" href="https://sanjay-bhat.github.io/ProgrammingConcepts/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DS+Algo">
 <meta property="og:title" content="DS+Algo: LeetCode solutions, explained">
@@ -570,6 +571,7 @@ a.pl-open-btn { display: inline-flex; align-items: center; text-decoration: none
     <button class="pill" data-sort="random" title="Click again to reshuffle">🎲 Random</button>
   </div>
   <a class="pl-open-btn" id="plans" href="plan.html">🗓 Study plans</a>
+  <a class="pl-open-btn" id="patterns" href="patterns/">🧭 Patterns</a>
   <a class="pl-open-btn" id="review" href="review.html">🔁 My review <span id="due"></span></a>
   <button class="pl-open-btn" id="pl-open">📋 Playlists</button>
   <button class="pl-open-btn" id="petal-toggle" aria-pressed="true" title="Falling petals on or off">🌸</button>
@@ -2254,6 +2256,7 @@ const content = document.getElementById('content');
 const SITE = location.protocol === 'file:' ? 'https://sanjay-bhat.github.io/ProgrammingConcepts/' : '';
 document.getElementById('plans').href = `${SITE}plan.html`;
 document.getElementById('review').href = `${SITE}review.html`;
+document.getElementById('patterns').href = `${SITE}patterns/`;
 let selReady = false;   // set once select mode is wired up (further down)
 
 const searchText = s => s.toLowerCase().replace(/[\s-]+/g, ' ');
@@ -2302,7 +2305,7 @@ groupsFor(sortMode).forEach(([cat, probs]) => {
   det.open = cat !== ASIDE_CAT;
 
   const rows = probs.map(p => {
-    const href = p.s ? `${SITE}problem.html?n=${p.n}` : lcUrl(p.t);
+    const href = p.s ? `${SITE}problems/${lcUrl(p.t).split('/').at(-2)}.html` : lcUrl(p.t);
     const icon = p.s ? '📓 ' : '';
     const walk = WALKS.has(p.n)
       ? `<a class="walk" href="${SITE}walkthroughs/${String(p.n).padStart(4, '0')}.html" aria-label="Step through #${p.n}" title="Step through it">▶</a>` : '';

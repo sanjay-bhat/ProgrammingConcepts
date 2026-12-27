@@ -75,15 +75,22 @@ the counts in `README.md`, `leetcode/README.md`, `lists/*.md` or the ticks in `i
 python3 scripts/build_lists.py            # after editing tracker.html or scripts/approaches.json
 python3 scripts/check_rust.py 200         # the Rust cell compiles (C# and Go are compiled on GitHub)
 python3 scripts/check_site.py --offline   # pages, walkthrough index, links
-node scripts/check_reader.mjs             # problem.html finds every part of the notebook
+python3 scripts/build_pages.py            # every notebook becomes a web page (into problems/, not committed)
 ```
 
-`problem.html?n=200` shows a notebook on the site. It finds the parts by their headings and turns the
+`problems/number-of-islands.html` shows `0200.ipynb` on the site. The pages are built when the site is published;
+run `build_pages.py` first to see them locally. It finds the parts by their headings and turns the
 newbie section into hints: the question is always visible, each `###` after it is one hint. So keep
 the headings `### What the question is actually asking` and `### The one idea you need: ...`, and
-don't put the idea into the question's part. Its script is `assets/problem.js`; `problems.json` is generated.
+don't put the idea into the question's part. The first sentences of the question become the text in search results.
+The frame is `scripts/problem_page.html`, its script `assets/problem.js`; `problems.json` is generated. Notebook text
+goes through `scripts/markdown_lite.py`, which knows only the Markdown the notebooks use and shows the rest as plain text.
 
 `plan.html` shows the 4- and 8-week study plans. Their problems are chosen by hand in `plans.json`; every one must be solved.
+
+`patterns/` holds the pattern guides. They are written by hand in `scripts/patterns.py`; `python3 scripts/build_patterns.py`
+makes the pages and runs every skeleton's checks. The order of a guide's problems also makes the "What next" links on the
+problem pages, so put them from easy to hard.
 
 `review.html` lists what a reader marked on the problem pages, and when to try it again. The schedule and the saved copies
 are in `assets/progress.js`, tested by `node scripts/check_progress.cjs`. All of it stays in the reader's browser.
@@ -492,8 +499,14 @@ The page explains more than the GIF does, with no extra work per problem:
 - **Narrate** reads the captions aloud with the browser's own voice and moves on
   when it finishes. Write captions that sound right spoken: whole sentences,
   and symbols only where they carry the point.
-- **Quiz me** stops before every `KEY` step and asks what happens next, so a
-  `KEY` hold should mark something the reader could predict.
+- **Quiz me** asks the written questions in `scripts/questions.json`, if the problem has any:
+  each has the start of the caption it comes before, the right answer, two wrong ones and a reason.
+  Take the wrong answers from the notebook's "Mistakes people make", and make sure the step before
+  doesn't give the answer away. Without written questions it stops before every `KEY` step and asks
+  what happens next, so a `KEY` hold should mark something the reader could predict.
+- **Links to a step** (`0200.html#step=24`, `#example=2&step=9`): the address follows the reader.
+- **The picture in words** for screen readers: `inWords` in the player describes every view. A new
+  kind of drawing needs a line there as well.
 
 After changing a script or the player, check the highlights by eye against the
 captions on a few problems. A wrong line teaches worse than none.

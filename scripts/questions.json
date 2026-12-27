@@ -783,6 +783,38 @@
    "why": "It holds the best ending for each length, and those can come from different chains."
   }
  ],
+ "307": [
+  {
+   "before": "Now the first 2 numbers",
+   "ask": "We have the sum of the first 7 numbers, but the range starts at position 2. What now?",
+   "right": "Take away the first 2 numbers",
+   "wrong": [
+    "Take away the first 3 numbers",
+    "Add up positions 2 to 6 again"
+   ],
+   "why": "Positions 0 and 1 come before the range, and those are the first 2 numbers."
+  },
+  {
+   "before": "update(4, 8)",
+   "ask": "Now number 5 becomes an 8. It was 5 before. What do its blocks need?",
+   "right": "Plus 3, the change",
+   "wrong": [
+    "Plus 8, the new number",
+    "Minus 5, the old number"
+   ],
+   "why": "The blocks already contain the 5. Only the difference is missing."
+  },
+  {
+   "before": "Block 6 covers numbers 5 to 6, so it changes",
+   "ask": "Block 5 is repaired. Which block has to change next?",
+   "right": "Block 6, since 5 plus 1 is 6",
+   "wrong": [
+    "Block 10, since 5 doubled is 10",
+    "Block 7, the next one of size 1"
+   ],
+   "why": "Block 5 has size 1. Adding the size leads to the next larger block that contains number 5."
+  }
+ ],
  "314": [
   {
    "before": "The children of the 9",
@@ -867,6 +899,38 @@
     "It fails only if there's no coin of 1"
    ],
    "why": "6 and four 1s are five coins. Two 5s are enough."
+  }
+ ],
+ "325": [
+  {
+   "before": "The total 0 is noted already",
+   "ask": "The total is 0 again, at position 1. It's noted for the start. What do we do?",
+   "right": "Keep the start",
+   "wrong": [
+    "Change it to position 1",
+    "Delete the entry"
+   ],
+   "why": "A piece that begins earlier is longer. A later position with the same total can never win."
+  },
+  {
+   "before": "Was the total ever 3 less than now, so 0?",
+   "ask": "The total is 3 now, and k is 3. Which earlier total do we look for?",
+   "right": "0, which is 3 minus 3",
+   "wrong": [
+    "6, which is 3 plus 3",
+    "3, the same total again"
+   ],
+   "why": "The old total plus the piece makes the total now. So the old one is the total minus k."
+  },
+  {
+   "before": "The total 3 is new",
+   "ask": "We've just found a match here. Do we still store this total?",
+   "right": "Yes, a later piece may begin here",
+   "wrong": [
+    "No, a match has used it up",
+    "No, only totals without a match"
+   ],
+   "why": "The match was about an older total. The total 3 itself isn't stored yet."
   }
  ],
  "328": [
@@ -1039,6 +1103,38 @@
     "Only the 1, it's the smallest"
    ],
    "why": "If 2 divides 4 and 4 divides 8, then 2 divides 8. One check covers everything below."
+  }
+ ],
+ "370": [
+  {
+   "before": "The range stops after position 3",
+   "ask": "Positions 1 to 3 get plus 2. Where do we note the minus 2?",
+   "right": "At position 4, one place later",
+   "wrong": [
+    "At position 3, where it ends",
+    "At position 1, where it starts"
+   ],
+   "why": "Position 3 still gets the 2. The values go back down after it."
+  },
+  {
+   "before": "The range stops after position 4",
+   "ask": "This range reaches the last position. Where does its minus 3 go?",
+   "right": "Into the extra place",
+   "wrong": [
+    "At position 4, the last one",
+    "At position 0, the first one"
+   ],
+   "why": "Position 4 still belongs to the range. The extra place catches the note, and nobody reads it."
+  },
+  {
+   "before": "Position 1: the change is",
+   "ask": "The value at position 0 is minus 2, and the change at position 1 is plus 2. What's the value there?",
+   "right": "0, the running total",
+   "wrong": [
+    "2, the change itself",
+    "4, the gap between the two"
+   ],
+   "why": "A change says how far the value moves from the position before it. Minus 2 plus 2 is 0."
   }
  ],
  "373": [
@@ -2849,6 +2945,38 @@
    "why": "A node stays in front until it has two children."
   }
  ],
+ "930": [
+  {
+   "before": "The window has 3 numbers",
+   "ask": "The window has 3 numbers and two 1s. How many pieces with at most two 1s end here?",
+   "right": "3, one for each start",
+   "wrong": [
+    "1, the window itself",
+    "2, one for each 1"
+   ],
+   "why": "If the whole window is fine, each shorter piece with the same end is fine, too."
+  },
+  {
+   "before": "The first number leaves",
+   "ask": "A third 1 has come in, and only two are allowed. What has to happen?",
+   "right": "Drop numbers until a 1 is gone",
+   "wrong": [
+    "Empty the window and start again",
+    "Skip this 1 and go on"
+   ],
+   "why": "Only a 1 that leaves on the left makes room. The rest of the window can stay."
+  },
+  {
+   "before": "Walk 2",
+   "ask": "We have the pieces with at most two 1s. How do we get those with exactly two?",
+   "right": "Take away those with at most one",
+   "wrong": [
+    "Take away those with no 1s",
+    "Count only the longest ones"
+   ],
+   "why": "Whatever has at most two, but not at most one, has exactly two."
+  }
+ ],
  "931": [
   {
    "before": "Row 1, column 0",
@@ -3163,6 +3291,38 @@
    "why": "Only one zero has to go. The ones in front of it have to leave with it."
   }
  ],
+ "1010": [
+  {
+   "before": "Now this song goes into box 30. There is 1",
+   "ask": "Why did we look into box 30 before putting this song in?",
+   "right": "Or the song would find itself",
+   "wrong": [
+    "Or the box would be too full",
+    "Or the rest would be wrong"
+   ],
+   "why": "30 needs another 30. A song that's already in the box would count as its own partner."
+  },
+  {
+   "before": "It needs a song with rest 30. There is 1",
+   "ask": "This song leaves a rest of 30. Which box does it have to look into?",
+   "right": "Box 30, its own kind",
+   "wrong": [
+    "Box 0, the full minutes",
+    "Box 60, one full minute"
+   ],
+   "why": "30 and 30 make 60. So a rest of 30 needs another 30."
+  },
+  {
+   "before": "It needs a song with rest 20. There is 1",
+   "ask": "The song with 100 seconds leaves a rest of 40. What does it need?",
+   "right": "A song with rest 20",
+   "wrong": [
+    "A song of exactly 20 seconds",
+    "Another song with rest 40"
+   ],
+   "why": "40 plus 20 fills the minute. The full minutes of the other song don't matter."
+  }
+ ],
  "1014": [
   {
    "before": "As a left spot, position 1",
@@ -3249,6 +3409,38 @@
    "why": "The letters have to come in the same order."
   }
  ],
+ "1151": [
+  {
+   "before": "There are 6 ones",
+   "ask": "The list has six 1s. What do we know about the end result?",
+   "right": "They fill 6 positions in a row",
+   "wrong": [
+    "They fill the list from the left",
+    "They stay between the outer 1s"
+   ],
+   "why": "The number of 1s never changes. Side by side, six 1s take exactly 6 positions, and those can be anywhere."
+  },
+  {
+   "before": "The first window is full",
+   "ask": "The window has three 1s and three 0s. How many swaps does this place need?",
+   "right": "3, one for each 0",
+   "wrong": [
+    "6, one for each position",
+    "It depends on the distances"
+   ],
+   "why": "Each swap throws out a 0 and brings in a 1 from outside, from any distance."
+  },
+  {
+   "before": "Move on by one: a 0 comes in and a 1 leaves",
+   "ask": "The window moves on by one. What do we have to look at?",
+   "right": "The number that comes in and the one that leaves",
+   "wrong": [
+    "All 6 numbers in the new window",
+    "Only the number that comes in"
+   ],
+   "why": "The other numbers are in both windows. One plus and one minus are enough."
+  }
+ ],
  "1162": [
   {
    "before": "(1,0) is at distance 1.",
@@ -3291,6 +3483,38 @@
     "d, it keeps its own"
    ],
    "why": "In a linked group, every order can be reached. So the leftmost position gets the smallest letter."
+  }
+ ],
+ "1208": [
+  {
+   "before": "The window has 3 letters",
+   "ask": "The window costs 3, and the budget is 3. Is that still fine?",
+   "right": "Yes, at most 3 includes 3",
+   "wrong": [
+    "No, it has to cost less",
+    "No, one letter has to leave"
+   ],
+   "why": "The budget may be used up completely. Only a cost of 4 or more is too much."
+  },
+  {
+   "before": "Position 0 leaves",
+   "ask": "The window costs 5 now, and only 3 are allowed. What happens next?",
+   "right": "Letters leave on the left",
+   "wrong": [
+    "We start again with an empty window",
+    "The most expensive letter leaves"
+   ],
+   "why": "The rest of the window may still be useful, and it has to stay connected. So we only give up the beginning."
+  },
+  {
+   "before": "Position 1 leaves",
+   "ask": "One letter has left, and the window costs 4. The budget is 3. What now?",
+   "right": "Another letter has to leave",
+   "wrong": [
+    "That's enough for one step",
+    "The new letter has to leave"
+   ],
+   "why": "It has to fit again before we compare the length. That's why it's a while and not an if."
   }
  ],
  "1209": [
@@ -3539,6 +3763,38 @@
     "Yes, the last team always wins"
    ],
    "why": "18 times 2 is only 36. The team with 15 times 4 had 60, and we've remembered that."
+  }
+ ],
+ "1423": [
+  {
+   "before": "The last card we took on the left, the 3",
+   "ask": "We want one more card from the right. Which one goes back?",
+   "right": "The 3, the last one taken",
+   "wrong": [
+    "The 1, the smallest one",
+    "The 1, the first one taken"
+   ],
+   "why": "Without the 1 and the 2, nobody can reach the 3. So the 3 goes back first."
+  },
+  {
+   "before": "The last card we took on the left, the 2",
+   "ask": "The swap made it worse: 4 points after 6. Can we stop here?",
+   "right": "No, better cards may come later",
+   "wrong": [
+    "Yes, it only gets worse",
+    "Yes, the left side has won"
+   ],
+   "why": "The next card on the right is a 6. A sum can go down first and up later, so we look at every split."
+  },
+  {
+   "before": "Take the 6 from the right instead",
+   "ask": "The hand is 1 + 2 + 1. Swap the 2 for the 6. How many points is that?",
+   "right": "8, which is 4 minus 2 plus 6",
+   "wrong": [
+    "10, which is 4 plus 6",
+    "9, which is 1 + 2 + 6"
+   ],
+   "why": "One card leaves, one comes in. There's no need to add up the whole hand again."
   }
  ],
  "1438": [

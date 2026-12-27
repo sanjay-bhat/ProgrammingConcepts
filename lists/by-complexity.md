@@ -42,8 +42,7 @@
 | 478 | [📓 Generate Random Point in a Circle](../leetcode/0478.ipynb) | <span title="A random angle fixes the direction, and the square root of a random share of the area gives the distance, because there&#x27;s more room farther out.">Random Angle, Square-Root Distance</span> | Time: O(1), Space: O(1) | Medium |
 | 497 | [Random Point in Non-overlapping Rectangles](https://leetcode.com/problems/random-point-in-non-overlapping-rectangles/) | Random | Time: O(1), Space: O(n) | Medium |
 | 519 | [📓 Random Flip Matrix](../leetcode/0519.ipynb) | <span title="Shuffle a list that is never built: remember only the positions that were swapped.">Hash Map of Swaps</span> | Time: O(1), Space: O(n) | Medium |
-| 535 | [Encode and Decode TinyURL](https://leetcode.com/problems/encode-and-decode-tinyurl/) | Hash Map | Time: O(1), Space: O(n) | Medium |
-| 537 | [Complex Number Multiplication](https://leetcode.com/problems/complex-number-multiplication/) | String | Time: O(1), Space: O(1) | Medium |
+| 537 | [📓 Complex Number Multiplication](../leetcode/0537.ipynb) | <span title="There&#x27;s always exactly one plus between the two parts, so one split gives four whole numbers, and four products give the result.">Split at the Plus</span> | Time: O(1), Space: O(1) | Medium |
 | 558 | [Logical OR of Two Binary Grids Represented as Quad-Trees](https://leetcode.com/problems/logical-or-of-two-binary-grids-represented-as-quad-trees/) | Math | Time: O(1), Space: O(1) | Medium |
 | 593 | [Valid Square](https://leetcode.com/problems/valid-square/) | Geometry | Time: O(1), Space: O(1) | Medium |
 | 598 | [Range Addition II](https://leetcode.com/problems/range-addition-ii/) | Array | Time: O(1), Space: O(1) | Easy |
@@ -396,13 +395,11 @@
 | 525 | [📓 Contiguous Array](../leetcode/0525.ipynb) | <span title="Count a 1 as plus 1 and a 0 as minus 1: if the running total comes back to a value, the piece in between is even.">First Position of Each Balance</span> | Time: O(n), Space: O(n) | Medium |
 | 528 | [📓 Random Pick with Weight](../leetcode/0528.ipynb) | <span title="Add the weights up as you go, pick a random point in the total, and binary search for the weight it falls in.">Running Totals + Binary Search</span> | Time: O(n), Space: O(log n) | Medium |
 | 530 | [📓 Minimum Absolute Difference in BST](../leetcode/0530.ipynb) | <span title="Use BST ordering property to search, insert, or traverse in O(h) time.">Binary Search Tree (BST)</span> | Time: O(n), Space: O(h) | Easy |
-| 531 | [Lonely Pixel I](https://leetcode.com/problems/lonely-pixel-i/) | Array, Hash Map | Time: O(n), Space: O(n) | Medium |
-| 532 | [K-diff Pairs in an Array](https://leetcode.com/problems/k-diff-pairs-in-an-array/) | Array, Hash Map | Time: O(n), Space: O(n) | Medium |
-| 533 | [Lonely Pixel II](https://leetcode.com/problems/lonely-pixel-ii/) | Array, Hash Map | Time: O(n), Space: O(n) | Medium |
+| 532 | [📓 K-diff Pairs in an Array](../leetcode/0532.ipynb) | <span title="A value&#x27;s larger partner can only be the value plus k, so one lookup per different value finds every pair exactly once.">Count, Then Look Up Partners</span> | Time: O(n), Space: O(n) | Medium |
 | 534 | [Game Play Analysis III](https://leetcode.com/problems/game-play-analysis-iii/) | SQL | Time: O(n), Space: O(n) | Medium |
 | 536 | [📓 Construct Binary Tree from String](../leetcode/0536.ipynb) | <span title="Recursively parse a string into a tree by tracking an index through the input character by character.">Recursive Parsing</span> | Time: O(n), Space: O(h) | Medium |
 | 538 | [📓 Convert BST to Greater Tree](../leetcode/0538.ipynb) | <span title="Use BST ordering property to search, insert, or traverse in O(h) time.">Binary Search Tree (BST)</span> | Time: O(n), Space: O(h) | Medium |
-| 539 | [Minimum Time Difference](https://leetcode.com/problems/minimum-time-difference/) | Array, Hash Map | Time: O(n), Space: O(n) | Medium |
+| 539 | [📓 Minimum Time Difference](../leetcode/0539.ipynb) | <span title="A day has only 1,440 minutes, so ticking them off puts the times in order without sorting, and only neighbours on the circle can be closest.">Tick Off the Minutes</span> | Time: O(n), Space: O(1) | Medium |
 | 541 | [Reverse String II](https://leetcode.com/problems/reverse-string-ii/) | String | Time: O(n), Space: O(n) | Easy |
 | 543 | [📓 Diameter of Binary Tree](../leetcode/0543.ipynb) | <span title="Recursive DFS over a binary tree; return values up the call stack to accumulate the answer.">Binary Tree</span> | Time: O(n), Space: O(h) | Easy |
 | 545 | [📓 Boundary of Binary Tree](../leetcode/0545.ipynb) | <span title="Three separate DFS passes: left boundary top-down, all leaves, right boundary bottom-up.">DFS Three-pass Boundary</span> | Time: O(n), Space: O(h) | Medium |
@@ -915,7 +912,7 @@
 | 462 | [📓 Minimum Moves to Equal Array Elements II](../leetcode/0462.ipynb) | <span title="The smallest and the largest number need exactly their distance, wherever they meet in between, and every inner pair fits inside.">Sort and Pair Up the Ends</span> | Time: O(n log n), Space: O(n) | Medium |
 | 493 | [📓 Reverse Pairs](../leetcode/0493.ipynb) | <span title="Fenwick tree: update index i with i += i &amp; -i; prefix-query with i -= i &amp; -i. O(log n) per op.">Binary Indexed Tree</span> | Time: O(n log n), Space: O(n) | Hard |
 | 502 | [📓 IPO](../leetcode/0502.ipynb) | <span title="The capital never goes down, so affordable projects stay affordable, and the largest profit is always the best choice.">Sort by Need, Heap by Profit</span> | Time: O(n log n), Space: O(n) | Hard |
-| 544 | [Output Contest Matches](https://leetcode.com/problems/output-contest-matches/) | String | Time: O(n log n), Space: O(n) | Medium |
+| 544 | [📓 Output Contest Matches](../leetcode/0544.ipynb) | <span title="A finished match is just a longer name in the next round, and the pairs come out in order of strength, so every round does the same thing.">Fold the List</span> | Time: O(n log n), Space: O(n) | Medium |
 | 561 | [📓 Array Partition](../leetcode/0561.ipynb) | Array | Time: O(n log n), Space: O(1) | Easy |
 | 569 | [Median Employee Salary](https://leetcode.com/problems/median-employee-salary/) | SQL | Time: O(n log n), Space: O(n) | Hard |
 | 571 | [Find Median Given Frequency of Numbers](https://leetcode.com/problems/find-median-given-frequency-of-numbers/) | SQL | Time: O(n log n), Space: O(n) | Hard |
@@ -1090,7 +1087,6 @@
 | 312 | [📓 Burst Balloons](../leetcode/0312.ipynb) | <span title="For every stretch, from short to long, pick the balloon that bursts last, so its two sides are separate, already solved puzzles.">Choose the Last Balloon</span> | Time: O(n³), Space: O(n²) | Hard |
 | 375 | [📓 Guess Number Higher or Lower II](../leetcode/0375.ipynb) | <span title="A wrong guess always leaves a shorter range, so with the short ranges solved, every guess in a longer one can be priced.">Table of Ranges, Short Ones First</span> | Time: O(n³), Space: O(n²) | Medium |
 | 471 | [📓 Encode String with Shortest Length](../leetcode/0471.ipynb) | <span title="Every best form is either one repeated unit or two parts side by side, and both are made of shorter pieces that are already solved.">Best Form of Every Piece</span> | Time: O(n³), Space: O(n³) | Hard |
-| 546 | [Remove Boxes](https://leetcode.com/problems/remove-boxes/) | Dynamic Programming | Time: O(n³), Space: O(n³) | Hard |
 | 664 | [Strange Printer](https://leetcode.com/problems/strange-printer/) | Dynamic Programming | Time: O(n³), Space: O(n²) | Hard |
 | 756 | [Pyramid Transition Matrix](https://leetcode.com/problems/pyramid-transition-matrix/) | DP | Time: O(n³), Space: O(n²) | Medium |
 | 816 | [Ambiguous Coordinates](https://leetcode.com/problems/ambiguous-coordinates/) | String | Time: O(n³), Space: O(n³) | Medium |
@@ -1282,7 +1278,11 @@
 | 526 | [📓 Beautiful Arrangement](../leetcode/0526.ipynb) | <span title="What can follow depends only on which numbers are used, so equal sets are counted together and handled once.">Count the Ways per Set</span> | Time: O(2^n·n), Space: O(2^n) | Medium |
 | 527 | [📓 Word Abbreviation](../leetcode/0527.ipynb) | <span title="Only words with the same length and ends can clash, and in sorted order the most similar word is always a neighbor.">Sort Groups, Compare Neighbors</span> | Time: O(n log n·L), Space: O(n) | Hard |
 | 529 | [📓 Minesweeper](../leetcode/0529.ipynb) | <span title="Each blank square puts its hidden neighbors into a queue once, so one pass opens the whole area without deep recursion.">Spread Out With a Queue</span> | Time: O(m·n), Space: O(m·n) | Medium |
+| 531 | [📓 Lonely Pixel I](../leetcode/0531.ipynb) | <span title="A black pixel is lonely when its row and its column both hold exactly one, so two short lists of counts answer it for every pixel.">Count Rows and Columns First</span> | Time: O(m·n), Space: O(m + n) | Medium |
+| 533 | [📓 Lonely Pixel II](../leetcode/0533.ipynb) | <span title="If target equal rows fill a column that has exactly target black pixels, no different row can be black there, so nothing has to be compared.">Count Equal Rows</span> | Time: O(m·n), Space: O(m·n) | Medium |
+| 535 | [📓 Encode and Decode TinyURL](../leetcode/0535.ipynb) | <span title="A number that counts up can never be handed out twice, and with 62 signs it stays short.">Numbered Codes in Base 62</span> | Time: O(L), Space: O(n·L) | Medium |
 | 542 | [📓 01 Matrix](../leetcode/0542.ipynb) | <span title="Each square is one step further than its best neighbour, and two opposite sweeps cover all four directions.">Two sweeps over the grid</span> | Time: O(m·n), Space: O(1) | Medium |
+| 546 | [📓 Remove Boxes](../leetcode/0546.ipynb) | <span title="The first box either goes now or waits for an equal one, and the number of waiting boxes is the one thing that start and end of a piece can&#x27;t tell.">Go Now or Wait</span> | Time: O(n^4), Space: O(n³) | Hard |
 | 567 | [📓 Permutation in String](../leetcode/0567.ipynb) | <span title="A window as long as s1 moves over s2, and one number says how many letters are still missing.">Fixed Window, One Missing Number</span> | Time: O(m + n), Space: O(1) | Medium |
 | 583 | [📓 Delete Operation for Two Strings](../leetcode/0583.ipynb) | <span title="Equal last letters can both stay for free, and otherwise one of the two has to be deleted, so each box needs only three neighbours.">Table of Fewest Deletions</span> | Time: O(m·n), Space: O(m·n) | Medium |
 | 588 | [📓 Design In-Memory File System](../leetcode/0588.ipynb) | <span title="Every directory maps names to the entries inside it, so all four operations are one walk along the path and a small step at the end.">Tree of Names</span> | Time: O(m + klogk), Space: O(n) | Hard |

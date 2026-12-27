@@ -4789,6 +4789,148 @@
    "why": "Only blank squares open their neighbors, and this one has only numbers and the mine around it."
   }
  ],
+ "531": [
+  {
+   "before": "The first pass is finished",
+   "ask": "Three black pixels have been counted. Why didn't we call the first one lonely right away?",
+   "right": "Its column hadn't been read to the end",
+   "wrong": [
+    "It touches another one at a corner",
+    "Its row has to be read twice"
+   ],
+   "why": "When we were at the first row, another black pixel could still have come further down in the same column."
+  },
+  {
+   "before": "(0,2): its row says 1",
+   "ask": "Now we check (0,2). What must be true for it to be lonely?",
+   "right": "Its row and its column both say 1",
+   "wrong": [
+    "Its row says 1",
+    "None of its neighbours is black"
+   ],
+   "why": "The definition asks for both lines. The squares that touch it only at a corner don't matter."
+  }
+ ],
+ "532": [
+  {
+   "before": "The 3 looks for 3 + 2",
+   "ask": "The 3 goes first, and k is 2. Which number does it look for?",
+   "right": "Only 5, the larger partner",
+   "wrong": [
+    "1 and 5, both partners",
+    "Every number after it"
+   ],
+   "why": "The pair with the 1 will be found by the 1. Asking in both directions would count each pair twice."
+  },
+  {
+   "before": "The 1 looks for 1 + 2",
+   "ask": "The 1 is in the list twice, and there's a 3. How many pairs does that give?",
+   "right": "One, copies don't matter",
+   "wrong": [
+    "Two, one for each 1",
+    "None, the 3 is used up"
+   ],
+   "why": "Pairs are about values. The 1 has a single entry in the map, so it looks for its partner once."
+  }
+ ],
+ "533": [
+  {
+   "before": "Column 1 has 3 black pixels",
+   "ask": "Pile A has 3 equal rows, all black in column 1. The column has 3 black pixels. What follows?",
+   "right": "All of them come from pile A",
+   "wrong": [
+    "We still have to compare the rows",
+    "Only one pixel counts here"
+   ],
+   "why": "The pile alone brings 3 black pixels, and the column has no more than that. So there's no room for a different row."
+  },
+  {
+   "before": "Column 4 has 4 black pixels",
+   "ask": "Pile A is black in column 4 too. But that column has 4 black pixels, and target is 3. What now?",
+   "right": "Nothing in this column counts",
+   "wrong": [
+    "The 3 from pile A still count",
+    "All 4 pixels count"
+   ],
+   "why": "The first rule asks for exactly 3 in the column. The fourth one spoils it for all of them."
+  }
+ ],
+ "535": [
+  {
+   "before": "Write 0 as a sign",
+   "ask": "The first address gets the number 0. What's the short code?",
+   "right": "The sign 0",
+   "wrong": [
+    "Nothing, 0 has no signs",
+    "The sum of its letters"
+   ],
+   "why": "0 needs a sign like any other number. A loop that runs only while the number is above 0 would leave the code empty."
+  },
+  {
+   "before": "The address ending in design-tinyurl is known",
+   "ask": "Now the first address comes a second time. What should we do?",
+   "right": "Return its old code",
+   "wrong": [
+    "Give it number 2, without counting it",
+    "Overwrite the first entry"
+   ],
+   "why": "It's in the map already. A new code without counting it would be handed out again to the next address."
+  }
+ ],
+ "537": [
+  {
+   "before": "Cut off the i, and split 1+-1 at the plus. The parts",
+   "ask": "The text is 1+-1i. How do we find its two parts?",
+   "right": "Split at the plus",
+   "wrong": [
+    "Take the first and third characters",
+    "Split at the minus"
+   ],
+   "why": "There's always exactly one plus. A minus belongs to the number behind it, and a part can have up to three digits."
+  },
+  {
+   "before": "The two imaginary parts",
+   "ask": "Both numbers have the imaginary part -1. Their product is 1. How does it count?",
+   "right": "As -1, in the real part",
+   "wrong": [
+    "As 1, in the real part",
+    "As 1, in the imaginary part"
+   ],
+   "why": "The i comes twice, and i times i is -1. So the product changes its sign and is an ordinary number again."
+  },
+  {
+   "before": "Now crosswise",
+   "ask": "The real part is done. Which products make up the imaginary part?",
+   "right": "One part from each number, crosswise",
+   "wrong": [
+    "The two parts of the same number",
+    "All four products again"
+   ],
+   "why": "A product with exactly one i needs the real part of one number and the imaginary part of the other."
+  }
+ ],
+ "539": [
+  {
+   "before": "Now walk through the day",
+   "ask": "All four times are ticked. How do we get them in order?",
+   "right": "Walk through the minutes from 0",
+   "wrong": [
+    "Sort the list first",
+    "Compare every two times"
+   ],
+   "why": "Each time has its own place, and the places are in order already. So walking past them is enough."
+  },
+  {
+   "before": "One gap is left",
+   "ask": "The walk is over, and the smallest gap is 305 minutes. Is that the answer?",
+   "right": "No, the last and first are neighbours too",
+   "wrong": [
+    "Yes, all the neighbours are compared",
+    "No, every pair must be compared"
+   ],
+   "why": "The day is a circle. One more gap leads from the last time across midnight to the first one."
+  }
+ ],
  "542": [
   {
    "before": "First sweep",
@@ -4819,6 +4961,60 @@
     "Neither: it needs a third one"
    ],
    "why": "The first one brings the distance straight down, and the second one carries it to the left."
+  }
+ ],
+ "544": [
+  {
+   "before": "The first one meets the last one: (1,8)",
+   "ask": "Round 2 begins with (1,8), (2,7), (3,6), (4,5). Who meets (1,8)?",
+   "right": "The last one, (4,5)",
+   "wrong": [
+    "Its neighbour, (2,7)",
+    "The third one, (3,6)"
+   ],
+   "why": "Each round pairs the strongest entry with the weakest one. With neighbours, teams 1 and 2 would meet long before the final."
+  },
+  {
+   "before": "Only two entries are left",
+   "ask": "Round 2 is over. How many matches are still missing?",
+   "right": "One, the final",
+   "wrong": [
+    "Two, one per entry",
+    "Four, as in round 1"
+   ],
+   "why": "Two entries make one pair. Its text is the answer."
+  }
+ ],
+ "546": [
+  {
+   "before": "Or the 3 waits for the 3 at place 7. Between them: 1 point. From there on: 5",
+   "ask": "The orange 3 can go now, for 4 points in total. What's its other choice?",
+   "right": "Wait for the next 3",
+   "wrong": [
+    "Go together with the 4",
+    "Go after the last 1"
+   ],
+   "why": "First the 4 between them goes. Then the two 3s lie next to each other and are worth more."
+  },
+  {
+   "before": "The 3 goes now, and takes the 2 waiting ones along: 3 x 3 = 9 points. The rest gives 1",
+   "ask": "Two 3s are waiting in front of this 3. What's it worth if it goes now?",
+   "right": "9 points, with both",
+   "wrong": [
+    "1 point, on its own",
+    "3 points, one for each"
+   ],
+   "why": "All three go at once, and 3 times 3 is 9. That's why the number of waiting boxes is part of the question."
+  },
+  {
+   "before": "Or the 1 waits for the 1 at place 8",
+   "ask": "If the first 1 goes now, we get 21. When could waiting be better?",
+   "right": "If the two 1s end up together",
+   "wrong": [
+    "If the last 1 goes first",
+    "If both 1s go alone"
+   ],
+   "why": "Everything between them gives 19, and the two 1s together give 4. That's 23."
   }
  ],
  "547": [

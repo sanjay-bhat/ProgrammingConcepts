@@ -34,10 +34,8 @@
 | 485 | [📓 Max Consecutive Ones](../leetcode/0485.ipynb) | <span title="Process each element exactly once; maintain running state to build the result.">Single Pass</span> | Time: O(n), Space: O(1) | Easy |
 | 495 | [Teemo Attacking](https://leetcode.com/problems/teemo-attacking/) | Sliding Window | Time: O(n), Space: O(1) | Easy |
 | 498 | [Diagonal Traverse](https://leetcode.com/problems/diagonal-traverse/) | Array | Time: O(n), Space: O(1) | Medium |
-| 531 | [Lonely Pixel I](https://leetcode.com/problems/lonely-pixel-i/) | Array, Hash Map | Time: O(n), Space: O(n) | Medium |
-| 532 | [K-diff Pairs in an Array](https://leetcode.com/problems/k-diff-pairs-in-an-array/) | Array, Hash Map | Time: O(n), Space: O(n) | Medium |
-| 533 | [Lonely Pixel II](https://leetcode.com/problems/lonely-pixel-ii/) | Array, Hash Map | Time: O(n), Space: O(n) | Medium |
-| 539 | [Minimum Time Difference](https://leetcode.com/problems/minimum-time-difference/) | Array, Hash Map | Time: O(n), Space: O(n) | Medium |
+| 531 | [📓 Lonely Pixel I](../leetcode/0531.ipynb) | <span title="A black pixel is lonely when its row and its column both hold exactly one, so two short lists of counts answer it for every pixel.">Count Rows and Columns First</span> | Time: O(m·n), Space: O(m + n) | Medium |
+| 539 | [📓 Minimum Time Difference](../leetcode/0539.ipynb) | <span title="A day has only 1,440 minutes, so ticking them off puts the times in order without sorting, and only neighbours on the circle can be closest.">Tick Off the Minutes</span> | Time: O(n), Space: O(1) | Medium |
 | 556 | [Next Greater Element III](https://leetcode.com/problems/next-greater-element-iii/) | Array | Time: O(n), Space: O(n) | Medium |
 | 562 | [Longest Line of Consecutive One in Matrix](https://leetcode.com/problems/longest-line-of-consecutive-one-in-matrix/) | Matrix | Time: O(n), Space: O(1) | Medium |
 | 565 | [Array Nesting](https://leetcode.com/problems/array-nesting/) | Array | Time: O(n), Space: O(n) | Medium |
@@ -428,7 +426,7 @@
 | 518 | [📓 Coin Change II](../leetcode/0518.ipynb) | <span title="Bring out one kind of coin at a time and add the ways to pay the amount minus that coin, so each handful is counted once.">One Coin at a Time</span> | Time: O(coins·amount), Space: O(amount) | Medium |
 | 526 | [📓 Beautiful Arrangement](../leetcode/0526.ipynb) | <span title="What can follow depends only on which numbers are used, so equal sets are counted together and handled once.">Count the Ways per Set</span> | Time: O(2^n·n), Space: O(2^n) | Medium |
 | 542 | [📓 01 Matrix](../leetcode/0542.ipynb) | <span title="Each square is one step further than its best neighbour, and two opposite sweeps cover all four directions.">Two sweeps over the grid</span> | Time: O(m·n), Space: O(1) | Medium |
-| 546 | [Remove Boxes](https://leetcode.com/problems/remove-boxes/) | Dynamic Programming | Time: O(n³), Space: O(n³) | Hard |
+| 546 | [📓 Remove Boxes](../leetcode/0546.ipynb) | <span title="The first box either goes now or waits for an equal one, and the number of waiting boxes is the one thing that start and end of a piece can&#x27;t tell.">Go Now or Wait</span> | Time: O(n^4), Space: O(n³) | Hard |
 | 548 | [Split Array with Equal Sum](https://leetcode.com/problems/split-array-with-equal-sum/) | Dynamic Programming, Prefix Sum | Time: O(n²), Space: O(n) | Hard |
 | 552 | [Student Attendance Record II](https://leetcode.com/problems/student-attendance-record-ii/) | Dynamic Programming | Time: O(n), Space: O(n) | Hard |
 | 568 | [Maximum Vacation Days](https://leetcode.com/problems/maximum-vacation-days/) | Dynamic Programming | Time: O(n²), Space: O(n²) | Hard |
@@ -684,7 +682,9 @@
 | 454 | [📓 4Sum II](../leetcode/0454.ipynb) | <span title="Count every sum of the first two arrays, then look up the exact opposite for each sum of the other two.">Two and Two</span> | Time: O(n²), Space: O(n²) | Medium |
 | 460 | [📓 LFU Cache](../leetcode/0460.ipynb) | Hash Map, Double Linked List | Time: O(1), Space: O(n) | Hard |
 | 519 | [📓 Random Flip Matrix](../leetcode/0519.ipynb) | <span title="Shuffle a list that is never built: remember only the positions that were swapped.">Hash Map of Swaps</span> | Time: O(1), Space: O(n) | Medium |
-| 535 | [Encode and Decode TinyURL](https://leetcode.com/problems/encode-and-decode-tinyurl/) | Hash Map | Time: O(1), Space: O(n) | Medium |
+| 532 | [📓 K-diff Pairs in an Array](../leetcode/0532.ipynb) | <span title="A value&#x27;s larger partner can only be the value plus k, so one lookup per different value finds every pair exactly once.">Count, Then Look Up Partners</span> | Time: O(n), Space: O(n) | Medium |
+| 533 | [📓 Lonely Pixel II](../leetcode/0533.ipynb) | <span title="If target equal rows fill a column that has exactly target black pixels, no different row can be black there, so nothing has to be compared.">Count Equal Rows</span> | Time: O(m·n), Space: O(m·n) | Medium |
+| 535 | [📓 Encode and Decode TinyURL](../leetcode/0535.ipynb) | <span title="A number that counts up can never be handed out twice, and with 62 signs it stays short.">Numbered Codes in Base 62</span> | Time: O(L), Space: O(n·L) | Medium |
 | 554 | [Brick Wall](https://leetcode.com/problems/brick-wall/) | Hash Map | Time: O(n), Space: O(n) | Medium |
 | 575 | [Distribute Candies](https://leetcode.com/problems/distribute-candies/) | Hash Set | Time: O(n), Space: O(n) | Easy |
 | 594 | [Longest Harmonious Subsequence](https://leetcode.com/problems/longest-harmonious-subsequence/) | Hash Map | Time: O(n), Space: O(n) | Easy |
@@ -871,6 +871,7 @@
 | 497 | [Random Point in Non-overlapping Rectangles](https://leetcode.com/problems/random-point-in-non-overlapping-rectangles/) | Random | Time: O(1), Space: O(n) | Medium |
 | 504 | [Base 7](https://leetcode.com/problems/base-7/) | Math | Time: O(n), Space: O(n) | Easy |
 | 507 | [Perfect Number](https://leetcode.com/problems/perfect-number/) | Math | Time: O(n), Space: O(n) | Easy |
+| 537 | [📓 Complex Number Multiplication](../leetcode/0537.ipynb) | <span title="There&#x27;s always exactly one plus between the two parts, so one split gives four whole numbers, and four products give the result.">Split at the Plus</span> | Time: O(1), Space: O(1) | Medium |
 | 553 | [Optimal Division](https://leetcode.com/problems/optimal-division/) | Math | Time: O(n), Space: O(n) | Medium |
 | 558 | [Logical OR of Two Binary Grids Represented as Quad-Trees](https://leetcode.com/problems/logical-or-of-two-binary-grids-represented-as-quad-trees/) | Math | Time: O(1), Space: O(1) | Medium |
 | 564 | [Find the Closest Palindrome](https://leetcode.com/problems/find-the-closest-palindrome/) | Math | Time: O(n), Space: O(1) | Hard |
@@ -1330,9 +1331,8 @@
 | 521 | [Longest Uncommon Subsequence I](https://leetcode.com/problems/longest-uncommon-subsequence-i/) | String | Time: O(n), Space: O(1) | Easy |
 | 522 | [📓 Longest Uncommon Subsequence II](../leetcode/0522.ipynb) | <span title="If a piece of a word is uncommon, the whole word is too, so only whole words have to be checked, the longest first.">Longest Whole Words First</span> | Time: O(n2·L), Space: O(n) | Medium |
 | 527 | [📓 Word Abbreviation](../leetcode/0527.ipynb) | <span title="Only words with the same length and ends can clash, and in sorted order the most similar word is always a neighbor.">Sort Groups, Compare Neighbors</span> | Time: O(n log n·L), Space: O(n) | Hard |
-| 537 | [Complex Number Multiplication](https://leetcode.com/problems/complex-number-multiplication/) | String | Time: O(1), Space: O(1) | Medium |
 | 541 | [Reverse String II](https://leetcode.com/problems/reverse-string-ii/) | String | Time: O(n), Space: O(n) | Easy |
-| 544 | [Output Contest Matches](https://leetcode.com/problems/output-contest-matches/) | String | Time: O(n log n), Space: O(n) | Medium |
+| 544 | [📓 Output Contest Matches](../leetcode/0544.ipynb) | <span title="A finished match is just a longer name in the next round, and the pairs come out in order of strength, so every round does the same thing.">Fold the List</span> | Time: O(n log n), Space: O(n) | Medium |
 | 551 | [Student Attendance Record I](https://leetcode.com/problems/student-attendance-record-i/) | String | Time: O(n), Space: O(1) | Easy |
 | 555 | [Split Concatenated Strings](https://leetcode.com/problems/split-concatenated-strings/) | String | Time: O(n), Space: O(n) | Medium |
 | 557 | [Reverse Words in a String III](https://leetcode.com/problems/reverse-words-in-a-string-iii/) | String | Time: O(n), Space: O(n) | Easy |

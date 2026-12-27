@@ -665,6 +665,28 @@
    "why": "The 2 is already in our hand, so showing it is enough."
   }
  ],
+ "285": [
+  {
+   "before": "8 is p itself",
+   "ask": "We've arrived at p, and the candidate is the 20. What now?",
+   "right": "Go right, something smaller may be there",
+   "wrong": [
+    "Stop, the answer is the 20",
+    "Go left, to the 4"
+   ],
+   "why": "Everything on the right of p is larger than p, and smaller than the 20."
+  },
+  {
+   "before": "12 is larger",
+   "ask": "12 is larger than 8, and the candidate is the 20. What happens?",
+   "right": "The 12 replaces the 20",
+   "wrong": [
+    "The 20 stays, it came first",
+    "The 12 is the final answer"
+   ],
+   "why": "The 12 is on the left of the 20, so it's closer to 8. But the 10 is still ahead."
+  }
+ ],
  "289": [
   {
    "before": "Exactly three, so (1,0) is born",
@@ -759,6 +781,28 @@
     "Yes, but in another order"
    ],
    "why": "It holds the best ending for each length, and those can come from different chains."
+  }
+ ],
+ "314": [
+  {
+   "before": "The children of the 9",
+   "ask": "The 9 is in column -1. Where do its children, the 4 and the 0, belong?",
+   "right": "In columns -2 and 0",
+   "wrong": [
+    "Both in column -1",
+    "In columns -2 and -1"
+   ],
+   "why": "One less for the left child, one more for the right one. So the right child is back in the middle."
+  },
+  {
+   "before": "The 0 comes out",
+   "ask": "The 0 and the 1 land on the same square. What decides which comes first?",
+   "right": "The 0 is further left in the tree",
+   "wrong": [
+    "The 0 is the smaller value",
+    "The 1 is closer to column 1"
+   ],
+   "why": "The values play no role. The left one was put into the queue first, so it also comes out first."
   }
  ],
  "316": [
@@ -951,6 +995,28 @@
     "It has counted the numbers"
    ],
    "why": "As long as a list is open, there could still be a number in it, or only empty lists. We have to look."
+  }
+ ],
+ "366": [
+  {
+   "before": "The 3 has no children",
+   "ask": "The 3 is on the same level as the 2. When does it fall?",
+   "right": "In round 1, with the 4 and the 5",
+   "wrong": [
+    "In round 2, with the 2",
+    "In round 3, just before the root"
+   ],
+   "why": "It has no children, so it's a leaf from the start. The level doesn't matter."
+  },
+  {
+   "before": "The children of the 1 have",
+   "ask": "The children of the root have heights 1 and 0. Which list does the root go into?",
+   "right": "List 2, after the slower side",
+   "wrong": [
+    "List 1, after the faster side",
+    "List 3, one for each level"
+   ],
+   "why": "It isn't a leaf until both sides are gone. So it's one more than the larger height."
   }
  ],
  "368": [
@@ -1317,6 +1383,28 @@
     "When the answer has four digits"
    ],
    "why": "With a carry left over, there's one more digit to write, as in 95 plus 7."
+  }
+ ],
+ "449": [
+  {
+   "before": "The last one we took off is the parent. So the 4",
+   "ask": "The 4 took the 1 and the 2 off the stack. Where does it go?",
+   "right": "To the right of the 2",
+   "wrong": [
+    "To the right of the 1",
+    "To the left of the 6"
+   ],
+   "why": "Under the 1, it'd be on the left side of the 2. But it's larger than 2."
+  },
+  {
+   "before": "Read the 8",
+   "ask": "The 6 and the 4 are on the stack, and the 8 is next. What comes off?",
+   "right": "The 4 and the 6",
+   "wrong": [
+    "Only the 4",
+    "Neither of them"
+   ],
+   "why": "Both are smaller than 8. The 6 comes off last, so it's the parent."
   }
  ],
  "450": [
@@ -1877,6 +1965,50 @@
     "6 places"
    ],
    "why": "The gaps in between count, and so do both ends: 6 - 0 + 1 = 7."
+  }
+ ],
+ "669": [
+  {
+   "before": "The left child of the 3 is the 0",
+   "ask": "The 0 is too small. What happens to the 2 and the 1 below it?",
+   "right": "They move up into its place",
+   "wrong": [
+    "They're removed together with the 0",
+    "They're inserted again from the root"
+   ],
+   "why": "They're on the right of the 0, so they're larger than it, and here they fit."
+  },
+  {
+   "before": "The right child of the 3 is the 4",
+   "ask": "The 4 is too large. Who could take its place?",
+   "right": "Its left child, if it has one",
+   "wrong": [
+    "Its right child, if it has one",
+    "The 2, the next smaller value"
+   ],
+   "why": "Everything on its right is even larger. Only its left side could hold something that fits."
+  }
+ ],
+ "687": [
+  {
+   "before": "But for the way up, the parent keeps",
+   "ask": "The upper 4 has two arms of 1 step. What does it keep for its own parent?",
+   "right": "1 step, a single arm",
+   "wrong": [
+    "2 steps, both arms together",
+    "3 steps, counting the nodes"
+   ],
+   "why": "A path that comes from above can go down on one side only."
+  },
+  {
+   "before": "This 4 hangs under a 1",
+   "ask": "The upper 4 reports now, and the root is a 1. What does the root's arm become?",
+   "right": "It stays at 0",
+   "wrong": [
+    "1, the arm of the 4",
+    "2, one step more"
+   ],
+   "why": "Another value breaks the path, however long the arm below it is."
   }
  ],
  "707": [
@@ -2641,6 +2773,28 @@
    "why": "A piece over the end leaves out one piece in the middle. 7 minus minus 3 is 10."
   }
  ],
+ "919": [
+  {
+   "before": "The 3 goes to the right of the 1",
+   "ask": "The 3 takes the last free place of the 1. What happens to the queue?",
+   "right": "The 1 leaves, and the 3 joins",
+   "wrong": [
+    "The 1 leaves, and nothing joins",
+    "The 1 stays, and the 3 joins"
+   ],
+   "why": "The 1 is full now, and the 3 has two free places of its own."
+  },
+  {
+   "before": "The 4 goes to the left of the 2",
+   "ask": "The 4 becomes the first child of the 2. Does the 2 leave the queue?",
+   "right": "No, its right place is free",
+   "wrong": [
+    "Yes, it was the parent already",
+    "Yes, and it joins at the back"
+   ],
+   "why": "A node stays in front until it has two children."
+  }
+ ],
  "931": [
   {
    "before": "Row 1, column 0",
@@ -2703,6 +2857,28 @@
     "No: first we have to push again"
    ],
    "why": "Any number of them can come off in a row. That's why it's a `while`, not an `if`."
+  }
+ ],
+ "951": [
+  {
+   "before": "So we try the children of the 1 crossed",
+   "ask": "At the root, the 2 meets the 3, so straight fails. What do we do now?",
+   "right": "Compare left with right, and right with left",
+   "wrong": [
+    "Return false, since the values differ",
+    "Compare which values are on each row"
+   ],
+   "why": "There are two ways at each node, and only one of them is ruled out."
+  },
+  {
+   "before": "The 6 meets an empty place",
+   "ask": "In the first tree, the 6 is on the left of the 3, in the second one on its right. What does straight find first?",
+   "right": "The 6 meets an empty place",
+   "wrong": [
+    "The 6 meets the 6, a match",
+    "Nothing meets nothing, a match"
+   ],
+   "why": "Straight compares left with left. The 6 has a partner only in the crossed way."
   }
  ],
  "958": [

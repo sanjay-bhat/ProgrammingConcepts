@@ -142,7 +142,6 @@
 | 490 | [📓 The Maze](../leetcode/0490.ipynb) | BFS, DFS | Time: O(m·n·max(m, n)), Space: O(m·n) | Medium |
 | 499 | [The Maze III](https://leetcode.com/problems/the-maze-iii/) | BFS | Time: O(n), Space: O(n) | Hard |
 | 505 | [The Maze II](https://leetcode.com/problems/the-maze-ii/) | Breadth-First Search | Time: O(n), Space: O(n) | Medium |
-| 542 | [01 Matrix](https://leetcode.com/problems/01-matrix/) | Dynamic Programming, BFS | Time: O(n), Space: O(n) | Medium |
 | 662 | [📓 Maximum Width of Binary Tree](../leetcode/0662.ipynb) | <span title="Each node knows its place in a tree without gaps, so a level&#x27;s width is the last place minus the first, plus 1.">Number the Places on Each Level</span> | Time: O(n), Space: O(w) | Medium |
 | 675 | [Cut Off Trees for Golf Event](https://leetcode.com/problems/cut-off-trees-for-golf-event/) | BFS, Graph, Priority Queue | Time: O(n log n), Space: O(n) | Hard |
 | 752 | [📓 Open the Lock](../leetcode/0752.ipynb) | <span title="Breadth-first search with a queue; visit all neighbors level by level.">BFS (Queue)</span> | Time: O(N + D), Space: O(N + D) | Medium |
@@ -166,7 +165,7 @@
 | 1236 | [Web Crawler](https://leetcode.com/problems/web-crawler/) | Depth-First Search, Breadth-First Search, String | – | Medium |
 | 1263 | [📓 Minimum Moves to Move a Box to Their Target Location](../leetcode/1263.ipynb) | <span title="BFS on (box_pos, player_pos) state; inner BFS checks player reachability for each potential push direction.">BFS, Deque</span> | Time: O(m² n²), Space: O(m² n²) | Hard |
 | 1284 | [📓 Minimum Number of Flips to Convert Binary Matrix to Zero Matrix](../leetcode/1284.ipynb) | <span title="Encode the matrix as a bitmask and BFS; the first time zero state is reached is the minimum flips.">BFS (Bitmask State)</span> | Time: O(2^mn·mn), Space: O(2^mn) | Hard |
-| 1293 | [Shortest Path in a Grid with Obstacles Elimination](https://leetcode.com/problems/shortest-path-in-a-grid-with-obstacles-elimination/) | Breadth-First Search, Array, Matrix | – | Hard |
+| 1293 | [📓 Shortest Path in a Grid with Obstacles Elimination](../leetcode/1293.ipynb) | <span title="A square is worth visiting again only with more removals left than anybody had there before, so one number per square replaces a mark for every combination.">BFS that keeps the best rest</span> | Time: O(m·n·k), Space: O(m·n·k) | Hard |
 | 1298 | [📓 Maximum Candies You Can Get from Boxes](../leetcode/1298.ipynb) | <span title="BFS with key and box sets; opening a box may unlock others already in hand, each processed at most once.">BFS with Keys</span> | Time: O(n + k), Space: O(n + k) | Hard |
 | 1306 | [📓 Jump Game III](../leetcode/1306.ipynb) | <span title="BFS from start index trying both jump directions; first reach of a zero-valued index is the answer.">BFS (Visited Set)</span> | Time: O(n), Space: O(n) | Medium |
 | 1311 | [📓 Get Watched Videos by Your Friends](../leetcode/1311.ipynb) | <span title="BFS from person 0 stops at level k; tally video frequencies among level-k friends and sort by frequency then title.">BFS Level-by-Level</span> | Time: O(n + F + W + V log V), Space: O(n + V) | Medium |
@@ -350,7 +349,7 @@
 | 417 | [📓 Pacific Atlantic Water Flow](../leetcode/0417.ipynb) | DFS | Time: O(m·n), Space: O(m·n) | Medium |
 | 465 | [Optimal Account Balancing](https://leetcode.com/problems/optimal-account-balancing/) | DFS, Backtracking | Time: O(2^n), Space: O(n) | Hard |
 | 529 | [Minesweeper](https://leetcode.com/problems/minesweeper/) | Array, Depth-First Search (DFS) | Time: O(n), Space: O(n) | Medium |
-| 547 | [Number of Provinces](https://leetcode.com/problems/number-of-provinces/) | Depth-First Search (DFS), Union-Find | Time: O(n²), Space: O(n) | Medium |
+| 547 | [📓 Number of Provinces](../leetcode/0547.ipynb) | <span title="A walk from an unvisited city ticks off exactly one province, so the number of walks is the answer.">One walk per province</span> | Time: O(n²), Space: O(n) | Medium |
 | 694 | [Number of Distinct Islands](https://leetcode.com/problems/number-of-distinct-islands/) | DFS, Hash Set | Time: O(n), Space: O(n) | Medium |
 | 695 | [📓 Max Area of Island](../leetcode/0695.ipynb) | <span title="Measure each island once with a stack, turning each square to water when it goes on, and keep the largest area.">Flood Fill with a Stack</span> | Time: O(m·n), Space: O(m·n) | Medium |
 | 711 | [Number of Distinct Islands II](https://leetcode.com/problems/number-of-distinct-islands-ii/) | DFS, Union-Find | Time: O(n), Space: O(n) | Hard |
@@ -424,6 +423,7 @@
 | 514 | [Freedom Trail](https://leetcode.com/problems/freedom-trail/) | Dynamic Programming, Binary Search | Time: O(n), Space: O(n) | Hard |
 | 516 | [Longest Palindromic Subsequence](https://leetcode.com/problems/longest-palindromic-subsequence/) | Dynamic Programming | Time: O(n²), Space: O(n²) | Medium |
 | 518 | [📓 Coin Change II](../leetcode/0518.ipynb) | <span title="Bring out one kind of coin at a time and add the ways to pay the amount minus that coin, so each handful is counted once.">One Coin at a Time</span> | Time: O(coins·amount), Space: O(amount) | Medium |
+| 542 | [📓 01 Matrix](../leetcode/0542.ipynb) | <span title="Each square is one step further than its best neighbour, and two opposite sweeps cover all four directions.">Two sweeps over the grid</span> | Time: O(m·n), Space: O(1) | Medium |
 | 546 | [Remove Boxes](https://leetcode.com/problems/remove-boxes/) | Dynamic Programming | Time: O(n³), Space: O(n³) | Hard |
 | 548 | [Split Array with Equal Sum](https://leetcode.com/problems/split-array-with-equal-sum/) | Dynamic Programming, Prefix Sum | Time: O(n²), Space: O(n) | Hard |
 | 552 | [Student Attendance Record II](https://leetcode.com/problems/student-attendance-record-ii/) | Dynamic Programming | Time: O(n), Space: O(n) | Hard |
@@ -552,22 +552,20 @@
 | 399 | [📓 Evaluate Division](../leetcode/0399.ipynb) | Graph, DFS | Time: O(Q·(V + E)), Space: O(V + E) | Medium |
 | 444 | [Sequence Reconstruction](https://leetcode.com/problems/sequence-reconstruction/) | Topological Sort | Time: O(n), Space: O(n) | Medium |
 | 631 | [Design Excel Sum Formula](https://leetcode.com/problems/design-excel-sum-formula/) | Graph, Topological Sort | – | Hard |
-| 721 | [Accounts Merge](https://leetcode.com/problems/accounts-merge/) | Graph, DFS | Time: O(n), Space: O(n) | Medium |
 | 734 | [Sentence Similarity](https://leetcode.com/problems/sentence-similarity/) | Graph, Hash Map | Time: O(n), Space: O(n) | Easy |
 | 737 | [Sentence Similarity II](https://leetcode.com/problems/sentence-similarity-ii/) | Graph, Union-Find | Time: O(n), Space: O(n) | Medium |
 | 743 | [📓 Network Delay Time](../leetcode/0743.ipynb) | <span title="Always handle the signal that arrives next; a computer&#x27;s first arrival is final, and the last one&#x27;s time is the answer.">Dijkstra with a Heap</span> | Time: O(E log E), Space: O(n + E) | Medium |
 | 749 | [Contain Virus](https://leetcode.com/problems/contain-virus/) | Graph, BFS | Time: O(n²), Space: O(n²) | Hard |
 | 753 | [Cracking the Safe](https://leetcode.com/problems/cracking-the-safe/) | Graph, BFS | Time: O(n²), Space: O(n) | Hard |
 | 778 | [📓 Swim in Rising Water](../leetcode/0778.ipynb) | <span title="Use a min-heap to greedily expand the lowest-elevation unvisited cell; track the running max elevation to reach (n-1,n-1).">Dijkstra (Min-Heap)</span> | Time: O(n² log n), Space: O(n²) | Hard |
-| 785 | [Is Graph Bipartite](https://leetcode.com/problems/is-graph-bipartite/) | Graph, BFS/DFS | Time: O(n), Space: O(n) | Medium |
+| 785 | [📓 Is Graph Bipartite](../leetcode/0785.ipynb) | <span title="After the first node of each part, every line forces the next side, so a contradiction means there&#x27;s no split.">Two-colouring with a search</span> | Time: O(V + E), Space: O(V) | Medium |
 | 787 | [📓 Cheapest Flights Within K Stops](../leetcode/0787.ipynb) | <span title="Each round allows one more flight and reads from a copy of the last round&#x27;s prices.">Bellman-Ford, k + 1 Rounds</span> | Time: O(k·E), Space: O(n) | Medium |
-| 802 | [Find Eventual Safe States](https://leetcode.com/problems/find-eventual-safe-states/) | Graph, DFS | Time: O(n), Space: O(n) | Medium |
+| 802 | [📓 Find Eventual Safe States](../leetcode/0802.ipynb) | <span title="A node is safe once all of its arrows lead to safe nodes, and nodes in a loop never get there.">Work backwards from the dead ends</span> | Time: O(V + E), Space: O(V + E) | Medium |
 | 815 | [Bus Routes](https://leetcode.com/problems/bus-routes/) | Graph, BFS | Time: O(n), Space: O(n) | Hard |
-| 841 | [Keys and Rooms](https://leetcode.com/problems/keys-and-rooms/) | Graph, DFS | Time: O(n), Space: O(n) | Medium |
+| 841 | [📓 Keys and Rooms](../leetcode/0841.ipynb) | <span title="Keys only count once you can get to them, so follow them from room 0 and count the rooms that open.">Search from room 0</span> | Time: O(n + k), Space: O(n) | Medium |
 | 847 | [Shortest Path Visiting All Nodes](https://leetcode.com/problems/shortest-path-visiting-all-nodes/) | Graph, BFS | Time: O(n²), Space: O(n²) | Hard |
 | 851 | [Loud and Rich](https://leetcode.com/problems/loud-and-rich/) | Graph, Topological Sort | Time: O(n), Space: O(n) | Medium |
 | 882 | [Reachable Nodes In Subdivided Graph](https://leetcode.com/problems/reachable-nodes-in-subdivided-graph/) | Graph, DFS, BFS | Time: O(n²), Space: O(n) | Hard |
-| 886 | [Possible Bipartition](https://leetcode.com/problems/possible-bipartition/) | Graph, DFS | Time: O(n), Space: O(n) | Medium |
 | 913 | [Cat and Mouse](https://leetcode.com/problems/cat-and-mouse/) | Dynamic Programming | Time: O(n³), Space: O(n²) | Hard |
 | 924 | [Minimize Malware Spread](https://leetcode.com/problems/minimize-malware-spread/) | Graph, DFS | Time: O(n²), Space: O(n) | Hard |
 | 928 | [Minimize Malware Spread II](https://leetcode.com/problems/minimize-malware-spread-ii/) | Graph, DFS, Simulation | Time: O(n²), Space: O(n) | Hard |
@@ -1615,9 +1613,11 @@
 | 323 | [📓 Number of Connected Components in an Undirected Graph](../leetcode/0323.ipynb) | <span title="Start with n groups and take one off for every line that joins two different groups.">Union-Find, Counting Down</span> | Time: O(n + E), Space: O(n) | Medium |
 | 684 | [📓 Redundant Connection](../leetcode/0684.ipynb) | Union-Find | Time: O(n·α(n)), Space: O(n) | Medium |
 | 685 | [📓 Redundant Connection II](../leetcode/0685.ipynb) | Union-Find | Time: O(n·α(n)), Space: O(n) | Hard |
+| 721 | [📓 Accounts Merge](../leetcode/0721.ipynb) | <span title="Each email remembers its first account, so a second sighting joins two accounts without comparing any pairs.">Join accounts by shared emails</span> | Time: O(E log E), Space: O(E) | Medium |
 | 803 | [Bricks Falling When Hit](https://leetcode.com/problems/bricks-falling-when-hit/) | Union-Find, Graph | Time: O(n), Space: O(n) | Hard |
 | 827 | [Making A Large Island](https://leetcode.com/problems/making-a-large-island/) | Union-Find, DFS | Time: O(n²), Space: O(n²) | Hard |
 | 839 | [Similar String Groups](https://leetcode.com/problems/similar-string-groups/) | Union-Find | Time: O(n²), Space: O(n) | Hard |
+| 886 | [📓 Possible Bipartition](../leetcode/0886.ipynb) | <span title="With only two groups, everybody that one person can&#x27;t be with has to be in the same one.">Join the enemies of each person</span> | Time: O(n + E log n), Space: O(n) | Medium |
 | 952 | [Largest Component Size by Common Factor](https://leetcode.com/problems/largest-component-size-by-common-factor/) | Union Find | Time: O(n log n), Space: O(n) | Hard |
 | 990 | [Satisfiability of Equality Equations](https://leetcode.com/problems/satisfiability-of-equality-equations/) | Union Find, Graph | Time: O(n), Space: O(n) | Medium |
 | 1061 | [Lexicographically Smallest Equivalent String](https://leetcode.com/problems/lexicographically-smallest-equivalent-string/) | Union Find | Time: O(n), Space: O(n) | Medium |

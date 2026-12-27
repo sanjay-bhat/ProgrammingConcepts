@@ -238,11 +238,11 @@ Compiled from the [2024 Google Interview Questions thread](https://leetcode.com/
 | 399 | Evaluate Division | Medium | ✅ |
 | 417 | Pacific Atlantic Water Flow | Medium | ✅ |
 | 472 | Concatenated Words | Hard | ❌ |
-| 547 | Number of Provinces | Medium | ❌ |
+| 547 | Number of Provinces | Medium | ✅ |
 | 684 | Redundant Connection | Medium | ✅ |
 | 685 | Redundant Connection II | Hard | ✅ |
 | 743 | Network Delay Time | Medium | ✅ |
-| 785 | Is Graph Bipartite? | Medium | ❌ |
+| 785 | Is Graph Bipartite? | Medium | ✅ |
 | 1091 | Shortest Path in Binary Matrix | Medium | ✅ |
 
 ---
@@ -424,7 +424,7 @@ Compiled from the [2024 Google Interview Questions thread](https://leetcode.com/
 | Linked Lists | 21 | 21 |
 | Trees & BSTs | 43 | 19 |
 | Dynamic Programming | 32 | 24 |
-| Graphs | 21 | 18 |
+| Graphs | 21 | 20 |
 | Backtracking | 15 | 14 |
 | Heaps & Priority Queues | 12 | 10 |
 | Binary Search | 25 | 25 |

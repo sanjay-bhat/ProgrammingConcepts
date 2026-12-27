@@ -1051,6 +1051,70 @@
    "why": "At 12, it also catches [10, 16]. At 7 or 8, it wouldn't."
   }
  ],
+ "542": [
+  {
+   "before": "First sweep",
+   "ask": "Why can't a square just ask all four neighbours right away?",
+   "right": "Two of them don't know anything yet",
+   "wrong": [
+    "Only two of them can be zeros",
+    "It would take four times as long"
+   ],
+   "why": "The squares below and on the right get their turn later in this sweep."
+  },
+  {
+   "before": "Second sweep",
+   "ask": "Every square has a number now. Can we stop here?",
+   "right": "No: nobody asked below or right",
+   "wrong": [
+    "Yes: every square has a number",
+    "Yes: every square had its turn"
+   ],
+   "why": "In this grid, the numbers are right already. A zero in the last corner would've been missed."
+  },
+  {
+   "before": "Both sweeps",
+   "ask": "Say the nearest zero is above and to the right. Who finds it?",
+   "right": "Both sweeps together",
+   "wrong": [
+    "Only the first sweep",
+    "Neither: it needs a third one"
+   ],
+   "why": "The first one brings the distance straight down, and the second one carries it to the left."
+  }
+ ],
+ "547": [
+  {
+   "before": "Visit city 0",
+   "ask": "The walk gets to a city. What does it do first?",
+   "right": "Tick the city off",
+   "wrong": [
+    "Go on to its neighbours",
+    "Raise the number of provinces"
+   ],
+   "why": "Without the tick, a connected city would send the walk straight back."
+  },
+  {
+   "before": "City 1 has a tick",
+   "ask": "City 1 is next in the list. Is it a new province?",
+   "right": "No: the first walk came through it",
+   "wrong": [
+    "Yes: every city gets its own walk",
+    "Yes: it has a row of its own"
+   ],
+   "why": "It was counted together with city 0."
+  },
+  {
+   "before": "City 2 has no tick",
+   "ask": "When does a city start a new province?",
+   "right": "When no walk has reached it",
+   "wrong": [
+    "When it isn't connected to earlier cities",
+    "When its 1s touch no others"
+   ],
+   "why": "Two cities can also belong together through a third one with a higher number."
+  }
+ ],
  "560": [
   {
    "before": "Look for 2 - 2 = 0",
@@ -1115,6 +1179,38 @@
     "Only if nothing else fits"
    ],
    "why": "The question asks for products strictly below k. So a number has to leave."
+  }
+ ],
+ "721": [
+  {
+   "before": "Account 1 has johnsmith",
+   "ask": "Account 1 has johnsmith as well. What does that tell us?",
+   "right": "0 and 1 are the same person",
+   "wrong": [
+    "Nothing: many people are called John",
+    "Account 1 can be thrown away"
+   ],
+   "why": "A shared email is the only proof there is. The name doesn't count."
+  },
+  {
+   "before": "Account 0 leads a group",
+   "ask": "Why do we only collect the emails now, and not on the way?",
+   "right": "The groups could still have changed",
+   "wrong": [
+    "The names weren't known before",
+    "Emails can only be sorted at the end"
+   ],
+   "why": "A later account can join two groups, and then all their emails would have to move."
+  },
+  {
+   "before": "Sort the emails",
+   "ask": "Account 3 is a John, too. Why isn't he in the first group?",
+   "right": "He shares no email with it",
+   "wrong": [
+    "He came too late in the list",
+    "He has only one email"
+   ],
+   "why": "Two different people can have the same name."
   }
  ],
  "735": [
@@ -1203,6 +1299,102 @@
    "why": "With the line alone, you'd get the shortest next line, not the signal that arrives next."
   }
  ],
+ "785": [
+  {
+   "before": "Node 0 has no side yet",
+   "ask": "Node 0 may choose its side. Do we have to try both?",
+   "right": "No: the other choice only swaps the sides",
+   "wrong": [
+    "Yes: one of the two may fail",
+    "Yes: but only for the first node"
+   ],
+   "why": "If one choice leads to a contradiction, the other one leads to the same."
+  },
+  {
+   "before": "Node 0 is on the left already",
+   "ask": "Node 1 has a line to node 0, and we've been there. Is that a problem?",
+   "right": "No: they're on different sides",
+   "wrong": [
+    "Yes: it has been visited before",
+    "Yes: the line closes a ring"
+   ],
+   "why": "Every line comes up twice, once from each end. Only the same side would be a contradiction."
+  },
+  {
+   "before": "Every part has been checked",
+   "ask": "The queue is empty. When may we return true?",
+   "right": "When every node has a side",
+   "wrong": [
+    "As soon as the first search is over",
+    "When there's no triangle"
+   ],
+   "why": "The graph may have separate parts, and each of them has to work."
+  }
+ ],
+ "802": [
+  {
+   "before": "5 and 6 have no arrows",
+   "ask": "We don't know anything yet. Where can we start?",
+   "right": "At the nodes without any arrows",
+   "wrong": [
+    "At node 0, and follow its arrows",
+    "At the nodes that form a loop"
+   ],
+   "why": "A walk ends there right away, so those nodes are safe for certain."
+  },
+  {
+   "before": "The arrow from 0 to 2",
+   "ask": "Node 2 is safe, and 0 has an arrow to it. Is 0 safe now?",
+   "right": "Not yet: its other arrow is open",
+   "wrong": [
+    "Yes: one of its ways ends well",
+    "Yes: it isn't part of a loop"
+   ],
+   "why": "Every way out has to end well, not just one of them."
+  },
+  {
+   "before": "The queue is empty",
+   "ask": "0, 1 and 3 still have an open arrow. What does that mean?",
+   "right": "They can walk on forever",
+   "wrong": [
+    "They need one more round",
+    "They're dead ends"
+   ],
+   "why": "Each of them waits for the next one in the circle, so nobody ever gets to 0."
+  }
+ ],
+ "841": [
+  {
+   "before": "The key to room 1 is new",
+   "ask": "You find a key to a locked room. When does that room count?",
+   "right": "As soon as you have the key",
+   "wrong": [
+    "When you go into the room",
+    "When the list is empty"
+   ],
+   "why": "Two keys to the same room could count it twice if you waited until you're inside."
+  },
+  {
+   "before": "Take room 1 from",
+   "ask": "Which room can you go into next?",
+   "right": "One that you've found a key for",
+   "wrong": [
+    "The next one by its number",
+    "Any room whose key exists somewhere"
+   ],
+   "why": "The numbers mean nothing, and a key only helps if you can get to it."
+  },
+  {
+   "before": "The list is empty",
+   "ask": "There's no room left on the list. What decides the answer now?",
+   "right": "Whether all the rooms were counted",
+   "wrong": [
+    "Whether every room has a key somewhere",
+    "Nothing: an empty list means true"
+   ],
+   "why": "The list also runs empty when some rooms can never be opened."
+  }
+ ],
  "863": [
   {
    "before": "From 5, there's a way to 3",
@@ -1265,6 +1457,38 @@
     "Speed 3 and everything faster"
    ],
    "why": "Eating slower never takes less time."
+  }
+ ],
+ "886": [
+  {
+   "before": "1 has an enemy already",
+   "ask": "1 can't be with 2, and now it can't be with 3 either. What's certain?",
+   "right": "2 and 3 are together",
+   "wrong": [
+    "3 needs a third group",
+    "1 is in the first group"
+   ],
+   "why": "There are only two groups, and both 2 and 3 are in the one where 1 isn't."
+  },
+  {
+   "before": "3 had no enemy yet",
+   "ask": "We've read the pair 1 and 3 from the side of 1. Is it finished?",
+   "right": "No: 3 learns something from it, too",
+   "wrong": [
+    "Yes: only 1 dislikes somebody",
+    "Yes: 3 is in a group now"
+   ],
+   "why": "If you leave out the second person, some groups are never joined."
+  },
+  {
+   "before": "Every pair is apart",
+   "ask": "What would have made the answer false?",
+   "right": "A pair with both in one group",
+   "wrong": [
+    "A person with two enemies",
+    "More than two groups at the end"
+   ],
+   "why": "Everybody in a group was forced into it, so such a pair can't be pulled apart."
   }
  ],
  "904": [
@@ -1493,6 +1717,38 @@
     "If one pair contains another"
    ],
    "why": "Whatever is still open at the end is never closed. Counts alone don't tell you which one."
+  }
+ ],
+ "1293": [
+  {
+   "before": "(1,0) is an obstacle",
+   "ask": "The square below the start is an obstacle. What does it cost to go there?",
+   "right": "One step and one removal",
+   "wrong": [
+    "Two steps and one removal",
+    "One removal, but no step"
+   ],
+   "why": "You walk onto the square like onto any other. Only the number of removals goes down."
+  },
+  {
+   "before": "Somebody was at (2,1) before",
+   "ask": "The square (2,1) has a 0 already. We could come from (2,2) with 1 left. Do we go in?",
+   "right": "Yes, because 1 is more than 0",
+   "wrong": [
+    "No, somebody was there before us",
+    "No, we'd be there later"
+   ],
+   "why": "With more left, there may be ways that the first visitor couldn't take."
+  },
+  {
+   "before": "The goal comes out",
+   "ask": "Two entries are still waiting behind the goal. Could one of them be shorter?",
+   "right": "No, they've walked at least as far",
+   "wrong": [
+    "Yes, if it has more left",
+    "Yes, we have to try them all"
+   ],
+   "why": "The queue is in order of steps, so the first arrival is the shortest."
   }
  ],
  "1372": [

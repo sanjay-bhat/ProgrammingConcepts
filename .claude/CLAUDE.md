@@ -67,7 +67,7 @@ nbcells.audit(nb)   # {'cells', 'examples_at', 'infographic_at', 'newbie_at', ..
 
 The home page's data (`const P` in `tracker.html`) is the one place that says which problems
 exist, their level and their complexity. The lists are generated from it: **never edit
-`README.md`'s table, `leetcode/README.md`, `lists/*.md` or the ticks in `interview-prep/` by hand.**
+the counts in `README.md`, `leetcode/README.md`, `lists/*.md` or the ticks in `interview-prep/` by hand.**
 
 ```bash
 python3 scripts/build_lists.py            # after editing tracker.html or scripts/approaches.json

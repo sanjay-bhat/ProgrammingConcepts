@@ -5,6 +5,7 @@
 
 The home page (tracker.html), problem.html, plan.html and every walkthrough:
   - have a Content-Security-Policy and a viewport, and external links carry rel="noopener"
+  - have the tags for a link preview, with a picture that exists and gets published
   - load scripts and stylesheets from elsewhere only with an integrity hash, and the hash matches the real file
 Every walkthrough is in the index and has a notebook that links to it, and the other way round.
 Every relative link in the Markdown files leads to a file.
@@ -21,6 +22,7 @@ import urllib.request
 from urllib.parse import unquote
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SITE = 'https://sanjay-bhat.github.io/ProgrammingConcepts/'
 PAGE_LINK = re.compile(r'/walkthroughs/(\d{4})\.html')
 
 
@@ -36,6 +38,14 @@ def check_page(path, hashes):
         yield 'no Content-Security-Policy'
     if 'name="viewport"' not in src:
         yield 'no viewport, so phones show it tiny'
+    yield from (f'no {tag}, so shared links have no preview' for tag in ('og:title', 'og:description', 'og:image')
+                if not re.search(rf'<meta property="{tag}" content="[^"]+">', src))
+    for picture in re.findall(r'<meta property="og:image" content="([^"]+)">', src):
+        name = picture.removeprefix(SITE)
+        if not picture.startswith(SITE) or not os.path.exists(os.path.join(ROOT, name)):
+            yield f'its preview picture {picture} is not a file of this site'
+        elif name not in read('.github/workflows/deploy.yml'):
+            yield f'its preview picture {name} is not published by deploy.yml'
     # Google Fonts sends each browser its own stylesheet, so that one can't have a hash
     sheets = [t for t in re.findall(r'<link\b[^>]*rel="stylesheet"[^>]*>', src) if 'fonts.googleapis.com' not in t]
     for tag in re.findall(r'<script\b[^>]*\bsrc=[^>]*>', src) + sheets:

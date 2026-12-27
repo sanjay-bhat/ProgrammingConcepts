@@ -11,6 +11,7 @@ on:
       - plans.json
       - assets/problem.js
       - assets/plan.js
+      - assets/share.png
       - walkthroughs/**
       - .github/workflows/deploy.yml
 
@@ -43,10 +44,10 @@ jobs:
           cp tracker.html _site/index.html
           cp tracker.html _site/tracker.html
 
-          # The page of one problem, and the study plans
+          # The page of one problem, the study plans, and the picture shown with shared links
           cp problem.html problems.json plan.html plans.json _site/
           mkdir -p _site/assets
-          cp assets/problem.js assets/plan.js _site/assets/
+          cp assets/problem.js assets/plan.js assets/share.png _site/assets/
 
           # Interactive walkthrough pages (scripts/motion_build.py)
           cp -R walkthroughs _site/walkthroughs

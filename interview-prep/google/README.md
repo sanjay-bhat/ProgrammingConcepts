@@ -45,7 +45,7 @@ Compiled from the [2024 Google Interview Questions thread](https://leetcode.com/
 | 350 | Intersection of Two Arrays II | Easy | ❌ |
 | 380 | Insert Delete GetRandom O(1) | Medium | ✅ |
 | 406 | Queue Reconstruction by Height | Medium | ✅ |
-| 407 | Trapping Rain Water II | Hard | ❌ |
+| 407 | Trapping Rain Water II | Hard | ✅ |
 | 448 | Find All Numbers Disappeared in Array | Easy | ✅ |
 | 485 | Max Consecutive Ones | Easy | ✅ |
 | 498 | Diagonal Traverse | Medium | ❌ |
@@ -201,13 +201,13 @@ Compiled from the [2024 Google Interview Questions thread](https://leetcode.com/
 | 213 | House Robber II | Medium | ✅ |
 | 279 | Perfect Squares | Medium | ✅ |
 | 300 | Longest Increasing Subsequence | Medium | ✅ |
-| 301 | Remove Invalid Parentheses | Hard | ❌ |
+| 301 | Remove Invalid Parentheses | Hard | ✅ |
 | 309 | Best Time to Buy and Sell Stock with Cooldown | Medium | ✅ |
 | 322 | Coin Change | Medium | ✅ |
 | 329 | Longest Increasing Path in a Matrix | Hard | ✅ |
 | 338 | Counting Bits | Easy | ❌ |
 | 392 | Is Subsequence | Easy | ❌ |
-| 403 | Frog Jump | Hard | ❌ |
+| 403 | Frog Jump | Hard | ✅ |
 | 410 | Split Array Largest Sum | Hard | ✅ |
 | 416 | Partition Equal Subset Sum | Medium | ✅ |
 | 516 | Longest Palindromic Subsequence | Medium | ✅ |
@@ -237,7 +237,7 @@ Compiled from the [2024 Google Interview Questions thread](https://leetcode.com/
 | 286 | Walls and Gates | Medium | ✅ |
 | 399 | Evaluate Division | Medium | ✅ |
 | 417 | Pacific Atlantic Water Flow | Medium | ✅ |
-| 472 | Concatenated Words | Hard | ❌ |
+| 472 | Concatenated Words | Hard | ✅ |
 | 547 | Number of Provinces | Medium | ✅ |
 | 684 | Redundant Connection | Medium | ✅ |
 | 685 | Redundant Connection II | Hard | ✅ |
@@ -279,7 +279,7 @@ Compiled from the [2024 Google Interview Questions thread](https://leetcode.com/
 | 295 | Find Median from Data Stream | Hard | ✅ |
 | 347 | Top K Frequent Elements | Medium | ✅ |
 | 378 | Kth Smallest Element in a Sorted Matrix | Medium | ✅ |
-| 407 | Trapping Rain Water II | Hard | ❌ |
+| 407 | Trapping Rain Water II | Hard | ✅ |
 | 480 | Sliding Window Median | Hard | ✅ |
 | 632 | Smallest Range Covering Elements from K Lists | Hard | ✅ |
 | 668 | Kth Smallest Number in Multiplication Table | Hard | ✅ |
@@ -419,14 +419,14 @@ Compiled from the [2024 Google Interview Questions thread](https://leetcode.com/
 
 | Category | Total | Solved |
 |----------|-------|--------|
-| Arrays & Two Pointers | 47 | 42 |
+| Arrays & Two Pointers | 47 | 43 |
 | Strings | 33 | 28 |
 | Linked Lists | 21 | 21 |
 | Trees & BSTs | 43 | 19 |
-| Dynamic Programming | 32 | 26 |
-| Graphs | 21 | 20 |
+| Dynamic Programming | 32 | 28 |
+| Graphs | 21 | 21 |
 | Backtracking | 15 | 14 |
-| Heaps & Priority Queues | 12 | 11 |
+| Heaps & Priority Queues | 12 | 12 |
 | Binary Search | 25 | 25 |
 | Bit Manipulation | 14 | 13 |
 | Design & Data Structures | 16 | 12 |

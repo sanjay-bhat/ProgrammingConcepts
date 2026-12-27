@@ -783,6 +783,28 @@
    "why": "It holds the best ending for each length, and those can come from different chains."
   }
  ],
+ "301": [
+  {
+   "before": "The count falls to minus 1",
+   "ask": "The next character is another closing bracket. What does it tell us?",
+   "right": "One closing bracket so far must go",
+   "wrong": [
+    "Exactly this bracket must go",
+    "An opening bracket must go"
+   ],
+   "why": "The count goes below 0. Any of the closing brackets up to here could be the one that goes, not only the last."
+  },
+  {
+   "before": "Now go back, and remove the one at 3",
+   "ask": "There's another choice. Why do we skip the bracket at 4?",
+   "right": "It gives the same text as 3",
+   "wrong": [
+    "It comes after the mistake",
+    "It already has a partner"
+   ],
+   "why": "3 and 4 stand next to each other and look the same. Without either of them, the text is the same."
+  }
+ ],
  "307": [
   {
    "before": "Now the first 2 numbers",
@@ -1255,6 +1277,70 @@
    "why": "The last one we've kept goes first. Then the removals are used up, so the other 2 has to stay."
   }
  ],
+ "403": [
+  {
+   "before": "From stone 3, after a jump of 2",
+   "ask": "The frog is on 3 after a jump of 2. Where can it land?",
+   "right": "On 5 and on 6",
+   "wrong": [
+    "Only on 5",
+    "On 5, 6 and 8"
+   ],
+   "why": "The next jump is 1, 2 or 3 units long. That leads to 4, 5 and 6, and there's water at 4."
+  },
+  {
+   "before": "From stone 6, after a jump of 1",
+   "ask": "Stone 6 can be reached with a jump of 3 or 1. Which one do we go on with?",
+   "right": "With both of them",
+   "wrong": [
+    "Only with the longer one",
+    "Only with the first one"
+   ],
+   "why": "After a jump of 1, the frog has other choices than after a jump of 3. We don't know yet which one we'll need."
+  },
+  {
+   "before": "From stone 8, after a jump of 3",
+   "ask": "From 8, after a jump of 2, there's only water. Is it over?",
+   "right": "No, it can also arrive with 3",
+   "wrong": [
+    "Yes, 12 is too far away",
+    "Yes, stone 8 is done now"
+   ],
+   "why": "After a jump of 3, the frog may jump 4 units. That's just enough for 12."
+  }
+ ],
+ "407": [
+  {
+   "before": "The lowest place in the wall is (0,0)",
+   "ask": "All the outer squares are in the wall. Where do we start?",
+   "right": "At the lowest one",
+   "wrong": [
+    "At the highest one",
+    "At any one, the order is free"
+   ],
+   "why": "Water runs off at the lowest place first. So only from there do we know the final level of the squares behind it."
+  },
+  {
+   "before": "The block at (1,2) is 1 high",
+   "ask": "The lowest place is 3 high, the block behind it only 1. How high does it join the wall?",
+   "right": "At 3, the surface of the water",
+   "wrong": [
+    "At 1, the height of the block",
+    "At 2, the water that's on it"
+   ],
+   "why": "2 units of water stand on the block. Its neighbours see the surface, and that's at 3."
+  },
+  {
+   "before": "The block at (1,1) is 2 high",
+   "ask": "Behind (1,0), with height 3, is a block of height 2. How much water does it hold?",
+   "right": "1 unit",
+   "wrong": [
+    "3 units",
+    "None, its other neighbour is lower"
+   ],
+   "why": "The water rises to 3, and the block takes up 2 of that. The lower neighbour at (1,2) is already full up to 3."
+  }
+ ],
  "413": [
   {
    "before": "The same step, so the count goes up by one: 2",
@@ -1609,6 +1695,102 @@
     "Yes: search the stack for it"
    ],
    "why": "The 2 only became the middle number because a larger one stands before it."
+  }
+ ],
+ "465": [
+  {
+   "before": "Everybody who isn't at 0",
+   "ask": "The balances are plus 5, minus 10 and plus 5. What do we look for now?",
+   "right": "Groups that add up to 0",
+   "wrong": [
+    "The largest debt, to pay it first",
+    "The entry that comes first"
+   ],
+   "why": "People whose balances cancel out can settle among themselves, and each such group saves a payment."
+  },
+  {
+   "before": "Persons 0, 1 and 2 come to 0",
+   "ask": "No pair came to 0. What about all three together?",
+   "right": "They cancel out, so it's a group",
+   "wrong": [
+    "Also not, they owe too much",
+    "They make three groups of one"
+   ],
+   "why": "5 minus 10 plus 5 is 0. So all three belong together, and that's one group."
+  },
+  {
+   "before": "With 1 group, 3 people",
+   "ask": "Three people, one group. How many payments?",
+   "right": "2, one less than people",
+   "wrong": [
+    "3, one for each person",
+    "1, one for each group"
+   ],
+   "why": "Everyone passes on what's left to the next one. The last person is even without paying."
+  }
+ ],
+ "472": [
+  {
+   "before": "Only the whole word cat gets",
+   "ask": "cat is in the set itself. Is it made of others?",
+   "right": "No, it can't be its own piece",
+   "wrong": [
+    "Yes, the set has all of it",
+    "Yes, one piece is enough"
+   ],
+   "why": "A word needs at least two shorter pieces. If the whole word counted, every word in the list would be an answer."
+  },
+  {
+   "before": "The piece cats goes from 0 to 4",
+   "ask": "With cat, we got to place 3. Does cats still matter?",
+   "right": "Yes, we keep both places",
+   "wrong": [
+    "No, cat was found first",
+    "Yes, and cat is dropped now"
+   ],
+   "why": "We don't know yet which of the two leads on. So both places stay marked."
+  },
+  {
+   "before": "The piece dog goes from 4 to 7",
+   "ask": "Places 3 and 4 are marked. Which one leads to 7?",
+   "right": "4, with the piece dog",
+   "wrong": [
+    "3, with the piece sdog",
+    "Neither, we have to go back"
+   ],
+   "why": "From 3 to 7 the letters are sdog, and that isn't a word. From 4, it's dog."
+  }
+ ],
+ "473": [
+  {
+   "before": "Lay a 6 on side 2. It's 6 long",
+   "ask": "The 8 is a side by itself. What does the 6 need?",
+   "right": "A 2, but there isn't one",
+   "wrong": [
+    "One of the two 4s",
+    "Nothing, it's long enough"
+   ],
+   "why": "Every side has to be exactly 8. No stick has length 2, and none can be broken."
+  },
+  {
+   "before": "Lay another 4 on side 2. That's 8",
+   "ask": "Side 2 has a 4 on it. Which stick makes it 8?",
+   "right": "The other 4",
+   "wrong": [
+    "One of the 5s",
+    "The 6, but only a part"
+   ],
+   "why": "4 plus 4 is 8. Everything else is too long, and sticks can't be broken."
+  },
+  {
+   "before": "Lay a 4 on side 2. But 8, 4 and 4",
+   "ask": "The other 4 went first this time. Do we search again after both 4s?",
+   "right": "No, these sticks failed before",
+   "wrong": [
+    "Yes, the order is new",
+    "Yes, side 3 is empty"
+   ],
+   "why": "8, 4 and 4 are used, just like before. The same sticks are left, so the result would be the same."
   }
  ],
  "474": [
@@ -2085,6 +2267,38 @@
    "why": "Everything on its right is even larger. Only its left side could hold something that fits."
   }
  ],
+ "679": [
+  {
+   "before": "8, 7 and 5 can't make 24",
+   "ask": "8, 7 and 5 are on the table. Can they still make 24?",
+   "right": "No, so we take a step back",
+   "wrong": [
+    "Yes, with 8 times 3",
+    "Yes, but only with a fraction"
+   ],
+   "why": "All 108 ways to finish from here miss 24. So 4 plus 1 was a bad start, and we try another result of 4 and 1."
+  },
+  {
+   "before": "1 minus 4 is minus 3",
+   "ask": "4 minus 1 didn't work. Do we try 1 minus 4 too?",
+   "right": "Yes, it's a different number",
+   "wrong": [
+    "No, it's the same pair",
+    "No, results can't be negative"
+   ],
+   "why": "The order matters for minus. Negative results are allowed in between."
+  },
+  {
+   "before": "7 minus 4 is 3",
+   "ask": "8, 7 and 4 are left. Which step leads to 24?",
+   "right": "7 minus 4, then times 8",
+   "wrong": [
+    "8 plus 7, then plus 4",
+    "8 minus 4, then times 7"
+   ],
+   "why": "7 minus 4 is 3, and 8 times 3 is 24. The other two give 19 and 28."
+  }
+ ],
  "687": [
   {
    "before": "But for the way up, the parent keeps",
@@ -2105,6 +2319,38 @@
     "2, one step more"
    ],
    "why": "Another value breaks the path, however long the arm below it is."
+  }
+ ],
+ "698": [
+  {
+   "before": "4 is used. The open group is at 4",
+   "ask": "The first group has a 4 in it. What can still go in?",
+   "right": "Only the 1",
+   "wrong": [
+    "The 1 or a 2",
+    "Any other number"
+   ],
+   "why": "A group needs exactly 5. Numbers can't be split, so everything larger than 1 would make it too full."
+  },
+  {
+   "before": "3 and 2 are used. That's a full",
+   "ask": "3 and 2 are used. How full is the open group?",
+   "right": "0, because a new one starts",
+   "wrong": [
+    "5, because it stays open",
+    "3, because the 2 is extra"
+   ],
+   "why": "3 plus 2 is exactly 5, so this group is done. The remainder turns the 5 into a 0."
+  },
+  {
+   "before": "4, 3 and 2 are used",
+   "ask": "4, 3 and 2 are used. How full is the open group?",
+   "right": "4, whatever the order was",
+   "wrong": [
+    "2, if the 4 came first",
+    "9, the sum of all three"
+   ],
+   "why": "The sum is 9, and one full group takes 5 of it. That leaves 4. The set alone decides it."
   }
  ],
  "707": [

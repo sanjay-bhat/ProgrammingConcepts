@@ -201,7 +201,7 @@
 | 301 | [📓 Remove Invalid Parentheses](0301.ipynb) | <span title="Where the count of open brackets falls below 0, one of the closing brackets so far has to go, so no removal is wasted.">Repair From the Left, Then the Right</span> | Time: O(n·2^n), Space: O(n²) | Hard |
 | 320 | [📓 Generalized Abbreviation](0320.ipynb) | <span title="If every letter goes or stays, neighbours that go are always one piece, so two numbers can never touch.">Keep or Swallow Each Letter</span> | Time: O(n·2^n), Space: O(n²) | Medium |
 | 351 | [📓 Android Unlock Patterns](0351.ipynb) | <span title="A jump is allowed or not depending on which dots are used already, so patterns have to be drawn dot by dot.">Draw, Count, Take Back</span> | Time: O(9!), Space: O(9) | Medium |
-| 395 | [Longest Substring with At Least K Repeating Characters](https://leetcode.com/problems/longest-substring-with-at-least-k-repeating-characters/) | Divide and Conquer | Time: O(n log n), Space: O(n) | Medium |
+| 395 | [📓 Longest Substring with At Least K Repeating Characters](0395.ipynb) | <span title="A letter that comes fewer than k times can&#x27;t be in any good piece, so the string is cut there, and each part is counted and solved again.">Cut at Rare Letters</span> | Time: O(n), Space: O(1) | Medium |
 | 425 | [📓 Word Squares](0425.ipynb) | Backtracking | Time: O(P·L), Space: O(n·L) | Hard |
 | 440 | [K-th Smallest in Lexicographical Order](https://leetcode.com/problems/k-th-smallest-in-lexicographical-order/) | Backtracking | Time: O(n), Space: O(1) | Hard |
 | 473 | [📓 Matchsticks to Square](0473.ipynb) | <span title="The used sticks decide what&#x27;s left and how long the open side is, so a set that failed once will fail in any order.">Never Fail Twice at the Same Sticks</span> | Time: O(n·2^n), Space: O(2^n) | Medium |
@@ -302,6 +302,7 @@
 | 318 | [📓 Maximum Product of Word Lengths](0318.ipynb) | <span title="Encode each word&#x27;s letters as a 26-bit mask; zero AND means disjoint character sets.">Bitmask per Word</span> | Time: O(n² + n·L), Space: O(n) | Medium |
 | 371 | [📓 Sum of Two Integers](0371.ipynb) | <span title="Simulate addition with XOR for the sum bits and AND+shift for the carry; repeat until carry is zero.">Bit Manipulation (carry simulation)</span> | Time: O(1), Space: O(1) | Medium |
 | 393 | [📓 UTF-8 Validation](0393.ipynb) | <span title="Use bitmasks (0x80, 0xC0, 0xE0, 0xF0, 0xF8) to classify each byte; track expected continuations.">Bit-Masking In-Place</span> | Time: O(n), Space: O(1) | Medium |
+| 397 | [📓 Integer Replacement](0397.ipynb) | <span title="Of the two neighbours of an odd number, one can be divided by 4 and halved twice, so going there is never worse, except from 3.">Look at the Last Two Bits</span> | Time: O(log n), Space: O(1) | Medium |
 | 401 | [📓 Binary Watch](0401.ipynb) | <span title="Enumerate all 720 valid watch times; filter by total set bits equaling the given number.">Bit Manipulation (enumerate all times)</span> | Time: O(1), Space: O(1) | Easy |
 | 421 | [📓 Maximum XOR of Two Numbers in an Array](0421.ipynb) | <span title="Build the answer from the highest bit: assume the next bit is 1 and check in a set of prefixes whether two numbers can give it.">Prefix Sets, Bit by Bit</span> | Time: O(n·B), Space: O(n) | Medium |
 | 461 | [📓 Hamming Distance](0461.ipynb) | <span title="XOR two numbers to isolate differing bits, then count set bits (popcount) for Hamming distance.">XOR + Popcount</span> | Time: O(1), Space: O(1) | Easy |
@@ -603,7 +604,6 @@
 | 334 | [📓 Increasing Triplet Subsequence](0334.ipynb) | <span title="Remember the smallest number and the smallest end of a rising pair, and any number above that end completes three.">Two Lowest Ends</span> | Time: O(n), Space: O(1) | Medium |
 | 343 | [📓 Integer Break](0343.ipynb) | <span title="Any piece of 5 or more gets better by cutting off a 3. What&#x27;s left at the end is 2, 3 or 4, and that stays in one piece.">Cut Off 3s</span> | Time: O(n), Space: O(1) | Medium |
 | 358 | [📓 Rearrange String k Distance Apart](0358.ipynb) | <span title="The letter with the most copies needs the most room, and a waiting line keeps it out until it&#x27;s far enough away.">Most Copies First, Then Wait</span> | Time: O(n), Space: O(n) | Hard |
-| 397 | [Integer Replacement](https://leetcode.com/problems/integer-replacement/) | Greedy | Time: O(log n), Space: O(1) | Medium |
 | 406 | [📓 Queue Reconstruction by Height](0406.ipynb) | Greedy | Time: O(n²), Space: O(n) | Medium |
 | 411 | [Minimum Unique Word Abbreviation](https://leetcode.com/problems/minimum-unique-word-abbreviation/) | Greedy | Time: O(n²), Space: O(n) | Hard |
 | 420 | [Strong Password Checker](https://leetcode.com/problems/strong-password-checker/) | Greedy | Time: O(n), Space: O(1) | Hard |
@@ -675,6 +675,8 @@
 | 383 | [Ransom Note](https://leetcode.com/problems/ransom-note/) | Hash Map | Time: O(n), Space: O(n) | Easy |
 | 387 | [First Unique Character in a String](https://leetcode.com/problems/first-unique-character-in-a-string/) | Hash Map | Time: O(n), Space: O(n) | Easy |
 | 389 | [Find the Difference](https://leetcode.com/problems/find-the-difference/) | Hash Map | Time: O(n), Space: O(n) | Easy |
+| 391 | [📓 Perfect Rectangle](0391.ipynb) | <span title="The areas have to add up to the outer box, and after corners cancel out in pairs, only the four corners of that box may be left.">Area and Lonely Corners</span> | Time: O(n), Space: O(n) | Hard |
+| 398 | [📓 Random Pick Index](0398.ipynb) | <span title="The numbers never change, so the positions of each one are written down once, and every pick only rolls one entry of the right list.">Positions Listed per Number</span> | Time: O(n), Space: O(n) | Medium |
 | 409 | [Longest Palindrome](https://leetcode.com/problems/longest-palindrome/) | Hash Map | Time: O(n), Space: O(n) | Easy |
 | 423 | [Reconstruct Original Digits from English](https://leetcode.com/problems/reconstruct-original-digits-from-english/) | Hash Map | Time: O(n), Space: O(1) | Medium |
 | 432 | [📓 All O`one Data Structure](0432.ipynb) | <span title="A count changes only by one, so one swap to the edge of its group keeps every word in order, and the answers stand at the two ends.">Row Sorted Into Groups</span> | Time: O(1), Space: O(n) | Hard |
@@ -854,10 +856,9 @@
 | 365 | [📓 Water and Jug Problem](0365.ipynb) | <span title="Every amount in the jugs is a multiple of the greatest common divisor, and every multiple that fits can be reached.">Greatest Common Divisor</span> | Time: O(log min(x, y)), Space: O(1) | Medium |
 | 372 | [📓 Super Pow](0372.ipynb) | <span title="Another digit makes the exponent ten times as large plus the digit, so the old result goes to the power of 10, times a to the digit.">One Exponent Digit at a Time</span> | Time: O(n), Space: O(1) | Medium |
 | 384 | [📓 Shuffle an Array](0384.ipynb) | <span title="Each position draws from the numbers that are left, so there are n! runs, exactly one for each order.">Fisher-Yates Shuffle on a Copy</span> | Time: O(n), Space: O(n) | Medium |
-| 390 | [Elimination Game](https://leetcode.com/problems/elimination-game/) | Math | Time: O(n), Space: O(1) | Medium |
-| 396 | [Rotate Function](https://leetcode.com/problems/rotate-function/) | Math | Time: O(n), Space: O(1) | Medium |
-| 398 | [Random Pick Index](https://leetcode.com/problems/random-pick-index/) | Reservoir Sampling | Time: O(1), Space: O(n) | Medium |
-| 400 | [Nth Digit](https://leetcode.com/problems/nth-digit/) | Math | Time: O(log n), Space: O(1) | Medium |
+| 390 | [📓 Elimination Game](0390.ipynb) | <span title="The numbers that are left stay evenly spaced, so the first one, the gap and the count describe the whole row, and each round halves the count.">Follow the First Number</span> | Time: O(log n), Space: O(1) | Medium |
+| 396 | [📓 Rotate Function](0396.ipynb) | <span title="One rotation makes every number count once more, and the last one falls from factor n to 0, so each score comes from the one before it in constant time.">Update the Score per Rotation</span> | Time: O(n), Space: O(1) | Medium |
+| 400 | [📓 Nth Digit](0400.ipynb) | <span title="Numbers of the same length form groups whose sizes can be calculated, so whole groups are skipped, and a division finds the number in the last one.">Skip Groups by Length</span> | Time: O(log n), Space: O(1) | Medium |
 | 405 | [Convert a Number to Hexadecimal](https://leetcode.com/problems/convert-a-number-to-hexadecimal/) | Math | Time: O(1), Space: O(1) | Easy |
 | 412 | [Fizz Buzz](https://leetcode.com/problems/fizz-buzz/) | Math | Time: O(n), Space: O(1) | Easy |
 | 453 | [Minimum Moves to Equal Array Elements](https://leetcode.com/problems/minimum-moves-to-equal-array-elements/) | Math | Time: O(n), Space: O(1) | Medium |
@@ -1173,7 +1174,6 @@
 | 274 | [📓 H-Index](0274.ipynb) | Sorting | Time: O(n), Space: O(n) | Medium |
 | 324 | [📓 Wiggle Sort II](0324.ipynb) | <span title="Deal the numbers from large to small, first to all peaks and then to all valleys. That keeps equal numbers as far apart as possible.">Count, Then Deal From the Top</span> | Time: O(n + V), Space: O(V) | Medium |
 | 352 | [📓 Data Stream as Disjoint Intervals](0352.ipynb) | <span title="A new number can only touch the range just before it and the range just after it, so the finished summary can be kept all the time.">Sorted Ranges, Two Neighbours</span> | Time: O(k), Space: O(k) | Hard |
-| 391 | [Perfect Rectangle](https://leetcode.com/problems/perfect-rectangle/) | Sweep Line | Time: O(n log n), Space: O(n) | Hard |
 | 414 | [Third Maximum Number](https://leetcode.com/problems/third-maximum-number/) | Sorting | Time: O(n log n), Space: O(1) | Easy |
 | 435 | [📓 Non-overlapping Intervals](0435.ipynb) | <span title="Keep the interval that ends first, because it leaves the most room, and count the ones that start before the last kept end.">Earliest End First</span> | Time: O(n log n), Space: O(1) | Medium |
 | 452 | [📓 Minimum Number of Arrows to Burst Balloons](0452.ipynb) | <span title="The balloon that ends first needs an arrow, and at its right end that arrow reaches the most others.">Shoot at the Earliest End</span> | Time: O(n log n), Space: O(1) | Medium |
@@ -1241,7 +1241,7 @@
 | 362 | [📓 Design Hit Counter](0362.ipynb) | <span title="Fixed 300 slots indexed by timestamp % 300; overwrite stale slots on hit() and sum valid slots on getHits().">Circular Buffer</span> | Time: O(1), Space: O(1) | Medium |
 | 379 | [📓 Design Phone Directory](0379.ipynb) | <span title="With all the free numbers on a stack, there&#x27;s nothing to search for, and a flag for each number stops it from going out twice.">Stack of Free Numbers</span> | Time: O(1), Space: O(n) | Medium |
 | 385 | [📓 Mini Parser](0385.ipynb) | <span title="The last list opened is the first one to close, so a stack always has the right list on top.">Stack of Open Lists</span> | Time: O(n), Space: O(n) | Medium |
-| 388 | [Longest Absolute File Path](https://leetcode.com/problems/longest-absolute-file-path/) | Stack | Time: O(n), Space: O(n) | Medium |
+| 388 | [📓 Longest Absolute File Path](0388.ipynb) | <span title="The tabs say how many folders are open, so a stack with one length per open folder gives the length of every path in one step.">Stack of Path Lengths</span> | Time: O(n), Space: O(n) | Medium |
 | 394 | [📓 Decode String](0394.ipynb) | Stack | Time: O(M), Space: O(M) | Medium |
 | 402 | [📓 Remove K Digits](0402.ipynb) | <span title="The front digits decide, so each new digit pushes out the larger ones right before it.">Greedy Monotonic Stack</span> | Time: O(n), Space: O(n) | Medium |
 | 439 | [Ternary Expression Parser](https://leetcode.com/problems/ternary-expression-parser/) | Stack | Time: O(n), Space: O(n) | Medium |

@@ -2,8 +2,8 @@
   <a href="https://sanjay-bhat.github.io/ProgrammingConcepts/"><img src="assets/banner.png" alt="LeetCode Solutions" width="960"></a>
 </p>
 
-**747 LeetCode problems** solved in C#, Python, Go and Rust. Most are explained for someone who hasn't seen the trick before.
-**605 of them** have a walkthrough you can play, pause and step through, with a harder example to try.
+**755 LeetCode problems** solved in C#, Python, Go and Rust. Most are explained for someone who hasn't seen the trick before.
+**613 of them** have a walkthrough you can play, pause and step through, with a harder example to try.
 
 ### [Open the site →](https://sanjay-bhat.github.io/ProgrammingConcepts/)
 

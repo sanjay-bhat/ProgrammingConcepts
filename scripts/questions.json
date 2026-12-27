@@ -2551,6 +2551,242 @@
    "why": "Ten times 2 is 20, and that's more than n. So the next one is 3."
   }
  ],
+ "388": [
+  {
+   "before": "0 characters before it, plus 3 for the name",
+   "ask": "dir is a folder at the top level, with 3 letters. Which number goes on the stack for it?",
+   "right": "4, with the slash",
+   "wrong": [
+    "3, only the name",
+    "5, with the line break"
+   ],
+   "why": "Everything inside this folder starts with dir and a slash. That's 4 characters. The line break isn't part of any path."
+  },
+  {
+   "before": "subdir2 has one tab",
+   "ask": "Next is subdir2, with one tab. dir, subdir1 and subsubdir1 are open. What happens to them?",
+   "right": "The last two are closed",
+   "wrong": [
+    "Only the last one is closed",
+    "All of them stay open"
+   ],
+   "why": "One tab means one folder around it, and that's dir. One line can leave several folders at once, so closing takes a loop."
+  },
+  {
+   "before": "A file! 23 characters before it",
+   "ask": "23 is on top of the stack, and file2.ext has 9 characters. How long is this path?",
+   "right": "32, there's no slash after a file",
+   "wrong": [
+    "33, with one more slash",
+    "35, with the three tabs"
+   ],
+   "why": "The 23 has all the slashes in it already. The tabs only say how deep the file sits."
+  }
+ ],
+ "390": [
+  {
+   "before": "The rest: the count is halved to 4",
+   "ask": "2, 4, 6 and 8 are left. Which numbers do we keep in memory?",
+   "right": "First 2, gap 2, count 4",
+   "wrong": [
+    "The whole list 2, 4, 6, 8",
+    "Only the 2 and the 8"
+   ],
+   "why": "The row is evenly spaced, so these three say it all. A billion numbers wouldn't fit into memory as a list."
+  },
+  {
+   "before": "4 is even, so we stop one before the 2",
+   "ask": "2, 4, 6, 8, and now we come from the right. What happens to the 2?",
+   "right": "It stays, because 4 is even",
+   "wrong": [
+    "It goes, like in every round",
+    "It stays, as always from the right"
+   ],
+   "why": "We cross out the 8 and the 4. With an odd count, such as 2, 4, 6, we'd cross out the 6 and the 2."
+  }
+ ],
+ "391": [
+  {
+   "before": "The corner (3,1) is in the set already",
+   "ask": "Tile B has a corner at (3,1), and so has tile A. What do we do with that point?",
+   "right": "We take it out of the set",
+   "wrong": [
+    "We count it twice",
+    "We leave it in the set"
+   ],
+   "why": "Two corners that meet cancel each other out. That way, the set only holds the corners that are alone."
+  },
+  {
+   "before": "All tiles are down",
+   "ask": "The areas add up to 9, and the box is 3 by 3. Can we answer true now?",
+   "right": "No, the corners decide",
+   "wrong": [
+    "Yes, the area fits",
+    "Yes, nothing can overlap now"
+   ],
+   "why": "A gap and an overlap of the same size would give the same sum. Only the corners can tell."
+  },
+  {
+   "before": "Only the four corners of the box",
+   "ask": "Which corners have to be left in the set at the end?",
+   "right": "Exactly the four of the box",
+   "wrong": [
+    "Any four corners",
+    "None, they all cancel out"
+   ],
+   "why": "Everywhere else, two or four corners meet. Four corners in other places would mean that something is wrong."
+  }
+ ],
+ "395": [
+  {
+   "before": "The c at position 5 comes only once",
+   "ask": "The c comes only once, and each letter needs 2. Can the c be part of the answer?",
+   "right": "No, there's no second c anywhere",
+   "wrong": [
+    "Yes, if a and b are frequent",
+    "Yes, but only at the edge"
+   ],
+   "why": "Every letter in the piece has to come twice in it. No piece of this string has two of them, so the c is a wall."
+  },
+  {
+   "before": "Count again, only in",
+   "ask": "The c is cut off, and ababb is left. Can we answer 5 right now?",
+   "right": "No, we have to count again",
+   "wrong": [
+    "Yes, only the c was rare",
+    "Yes, it's the longest part"
+   ],
+   "why": "A cut can take copies of other letters away, so a letter that was frequent before may be rare in this part."
+  },
+  {
+   "before": "No wall in \"ababb\"",
+   "ask": "In ababb, the a comes twice and the b three times. What does that mean?",
+   "right": "The whole part is good",
+   "wrong": [
+    "We cut at the a next",
+    "We try shorter pieces in it"
+   ],
+   "why": "No letter is too rare, so nothing has to go. It can't get any longer than the whole part."
+  }
+ ],
+ "396": [
+  {
+   "before": "The list as it is counts, too",
+   "ask": "The first score is 25. Where should the best score start?",
+   "right": "At 25, the first score",
+   "wrong": [
+    "At 0, the lowest score",
+    "At 15, the sum"
+   ],
+   "why": "No rotation at all is allowed, too. And 0 would be wrong if all the scores were negative."
+  },
+  {
+   "before": "Each number counts once more, so we add 15",
+   "ask": "The 6 moves to the front, and the others go up one place. How do we get the new score?",
+   "right": "Add 15, take away 4×6",
+   "wrong": [
+    "Add 15, take away 3×6",
+    "Multiply all four numbers again"
+   ],
+   "why": "Adding the sum moves the 6 up as well, from factor 3 to 4. So we have to take it away 4 times."
+  },
+  {
+   "before": "Rotation 2: the number at the end",
+   "ask": "The list is now 6, 4, 3, 2. Which number moves to the front next?",
+   "right": "The 2, it's at the end now",
+   "wrong": [
+    "The 6, it's the largest",
+    "The 4, it was first before"
+   ],
+   "why": "In the first list, the 2 stood right before the 6. That's why the code can read it at nums[n - k] without moving anything."
+  }
+ ],
+ "397": [
+  {
+   "before": "7 is odd and ends in 11",
+   "ask": "7 is odd, so we choose between 6 and 8. Which one is the better choice?",
+   "right": "8, it can be halved twice",
+   "wrong": [
+    "6, it's closer to 1",
+    "6, going up wastes a step"
+   ],
+   "why": "8 can be divided by 4, so two halvings are sure to follow. 6 is odd again after one. For 7, both ways take 4 steps, but going to 8 is never worse."
+  },
+  {
+   "before": "8 is even, so we halve it",
+   "ask": "We're at 8 now. What are we allowed to do?",
+   "right": "Only halve it, to 4",
+   "wrong": [
+    "Halve it, or go to 7",
+    "Take away as much as we like"
+   ],
+   "why": "An even number has to be halved. There's only a choice at odd numbers."
+  }
+ ],
+ "398": [
+  {
+   "before": "Position 3 holds another 3",
+   "ask": "Position 3 holds a 3 as well. The list for the 3 already has the 2 in it. What happens?",
+   "right": "We add 3 to that list",
+   "wrong": [
+    "We replace the 2 with 3",
+    "We start a second list"
+   ],
+   "why": "Every position has to be in the list, because each of them needs its chance to come up."
+  },
+  {
+   "before": "We roll one of the 3 entries",
+   "ask": "The list for the 3 is 2, 3, 4. How do we make a fair pick?",
+   "right": "Roll one of the three entries",
+   "wrong": [
+    "Always take the first entry",
+    "Roll one of all five positions"
+   ],
+   "why": "Only the positions with a 3 take part, and one roll decides between them. So each has a chance of 1 in 3."
+  },
+  {
+   "before": "There's only one entry to choose from",
+   "ask": "pick(1): the list for the 1 has only one entry, 0. What can come up?",
+   "right": "Only 0, every time",
+   "wrong": [
+    "0 or 1, by chance",
+    "Any of the five positions"
+   ],
+   "why": "The 1 stands at one position only, so there's nothing to choose. The same code handles it, without a special case."
+  }
+ ],
+ "400": [
+  {
+   "before": "We skip the whole group",
+   "ask": "The digit at place 11 isn't in the first group, which has 9 places. Where do we look now?",
+   "right": "At place 2 after this group",
+   "wrong": [
+    "At place 11 of the next group",
+    "At place 20, 11 plus 9"
+   ],
+   "why": "The 9 places are behind us, so 11 − 9 = 2 are left to go."
+  },
+  {
+   "before": "Each number takes 2 places",
+   "ask": "All numbers in this group have 2 digits, and we need place 2. Which number is it in?",
+   "right": "The first one, 10",
+   "wrong": [
+    "The second one, 11",
+    "The third one, 12"
+   ],
+   "why": "The 10 takes up places 1 and 2. That's why we divide n − 1 and not n: 1 divided by 2 is 0, so we're still at the start."
+  },
+  {
+   "before": "The remainder is 1",
+   "ask": "The number is 10, and the remainder of the division is 1. Which digit do we return?",
+   "right": "The second digit, 0",
+   "wrong": [
+    "The first digit, 1",
+    "The remainder itself, 1"
+   ],
+   "why": "The remainder counts from 0. So 0 would be the first digit, and 1 is the second."
+  }
+ ],
  "402": [
   {
    "before": "The 4 is larger than 3",

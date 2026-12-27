@@ -41,7 +41,7 @@
 | 160 | [📓 Intersection of Two Linked Lists](../leetcode/0160.ipynb) | Linked List | Time: O(m+n), Space: O(1) | Easy |
 | 163 | [📓 Missing Ranges](../leetcode/0163.ipynb) | Array | Time: O(n), Space: O(1) | Easy |
 | 168 | [📓 Excel Sheet Column Title](../leetcode/0168.ipynb) | Math | Time: O(log₂₆ n), Space: O(log₂₆ n) | Easy |
-| 169 | [📓 Majority Element](../leetcode/0169.ipynb) | Hash Map, Sorting | Time: O(n), Space: O(1) | Easy |
+| 169 | [📓 Majority Element](../leetcode/0169.ipynb) | <span title="Keep one candidate and a counter: the same number adds one, a different one takes one away. The majority always survives.">Boyer-Moore Voting</span> | Time: O(n), Space: O(1) | Easy |
 | 170 | [📓 Two Sum III - Data structure design](../leetcode/0170.ipynb) | Hash Map | Time: O(1), Space: O(n) | Easy |
 | 171 | [📓 Excel Sheet Column Number](../leetcode/0171.ipynb) | Math | Time: O(n), Space: O(1) | Easy |
 | 175 | [📓 Combine Two Tables](../leetcode/0175.ipynb) | SQL | – | Easy |
@@ -125,8 +125,8 @@
 | 506 | [Relative Ranks](https://leetcode.com/problems/relative-ranks/) | Sorting | Time: O(n), Space: O(n) | Easy |
 | 507 | [Perfect Number](https://leetcode.com/problems/perfect-number/) | Math | Time: O(n), Space: O(n) | Easy |
 | 509 | [Fibonacci Number](https://leetcode.com/problems/fibonacci-number/) | Recursion,Dynamic Programming | Time: O(n), Space: O(n) | Easy |
-| 511 | [Game Play Analysis I](https://leetcode.com/problems/game-play-analysis-i/) | Hash Map | Time: O(n), Space: O(n) | Easy |
-| 512 | [Game Play Analysis II](https://leetcode.com/problems/game-play-analysis-ii/) | Hash Map | Time: O(n), Space: O(n) | Easy |
+| 511 | [Game Play Analysis I](https://leetcode.com/problems/game-play-analysis-i/) | SQL | Time: O(n), Space: O(n) | Easy |
+| 512 | [Game Play Analysis II](https://leetcode.com/problems/game-play-analysis-ii/) | SQL | Time: O(n), Space: O(n) | Easy |
 | 520 | [Detect Capital](https://leetcode.com/problems/detect-capital/) | String | Time: O(n), Space: O(1) | Easy |
 | 521 | [Longest Uncommon Subsequence I](https://leetcode.com/problems/longest-uncommon-subsequence-i/) | String | Time: O(n), Space: O(1) | Easy |
 | 530 | [📓 Minimum Absolute Difference in BST](../leetcode/0530.ipynb) | <span title="Use BST ordering property to search, insert, or traverse in O(h) time.">Binary Search Tree (BST)</span> | Time: O(n), Space: O(h) | Easy |
@@ -151,7 +151,7 @@
 | 597 | [Friend Requests I Overall Acceptance Rate](https://leetcode.com/problems/friend-requests-i-overall-acceptance-rate/) | SQL | – | Easy |
 | 598 | [Range Addition II](https://leetcode.com/problems/range-addition-ii/) | Array | Time: O(1), Space: O(1) | Easy |
 | 599 | [Minimum Index Sum of Two Lists](https://leetcode.com/problems/minimum-index-sum-of-two-lists/) | Hash Map | Time: O(n), Space: O(n) | Easy |
-| 603 | [Consecutive Available Seats](https://leetcode.com/problems/consecutive-available-seats/) | Array | Time: O(n), Space: O(1) | Easy |
+| 603 | [Consecutive Available Seats](https://leetcode.com/problems/consecutive-available-seats/) | SQL | Time: O(n), Space: O(1) | Easy |
 | 604 | [Design Compressed String Iterator](https://leetcode.com/problems/design-compressed-string-iterator/) | String, Iterator | Time: O(1), Space: O(1) | Easy |
 | 605 | [📓 Can Place Flowers](../leetcode/0605.ipynb) | Array | Time: O(n), Space: O(1) | Easy |
 | 607 | [Sales Person](https://leetcode.com/problems/sales-person/) | SQL | – | Easy |
@@ -260,7 +260,7 @@
 | 1068 | [Product Sales Analysis I](https://leetcode.com/problems/product-sales-analysis-i/) | SQL | – | Easy |
 | 1069 | [Product Sales Analysis II](https://leetcode.com/problems/product-sales-analysis-ii/) | SQL | – | Easy |
 | 1071 | [Greatest Common Divisor of Strings](https://leetcode.com/problems/greatest-common-divisor-of-strings/) | Math, String | Time: O(n), Space: O(1) | Easy |
-| 1075 | [Project Employees I](https://leetcode.com/problems/project-employees-i/) | Simulation, Hash Map | Time: O(n), Space: O(n) | Easy |
+| 1075 | [Project Employees I](https://leetcode.com/problems/project-employees-i/) | SQL | Time: O(n), Space: O(n) | Easy |
 | 1076 | [📓 Project Employees II](../leetcode/1076.ipynb) | <span title="Group employees by project, find the maximum count, then return all projects tied at that count.">Aggregation JOIN</span> | Time: O(n log n), Space: O(n) | Easy |
 | 1078 | [Occurrences After Bigram](https://leetcode.com/problems/occurrences-after-bigram/) | String | – | Easy |
 | 1082 | [Sales Analysis I](https://leetcode.com/problems/sales-analysis-i/) | SQL | – | Easy |
@@ -288,7 +288,7 @@
 | 1154 | [Day of the Year](https://leetcode.com/problems/day-of-the-year/) | Integer, Array | Time: O(n), Space: O(n) | Easy |
 | 1160 | [Find Words That Can Be Formed by Characters](https://leetcode.com/problems/find-words-that-can-be-formed-by-characters/) | HashMap, Set | Time: O(n), Space: O(n) | Easy |
 | 1165 | [Single-Row Keyboard](https://leetcode.com/problems/single-row-keyboard/) | String, HashMap | Time: O(n), Space: O(n) | Easy |
-| 1173 | [Immediate Food Delivery I](https://leetcode.com/problems/immediate-food-delivery-i/) | HashMap, Array | Time: O(n), Space: O(n) | Easy |
+| 1173 | [Immediate Food Delivery I](https://leetcode.com/problems/immediate-food-delivery-i/) | SQL | Time: O(n), Space: O(n) | Easy |
 | 1175 | [Prime Arrangements](https://leetcode.com/problems/prime-arrangements/) | Math, Factorization | Time: O(n), Space: O(n) | Easy |
 | 1176 | [📓 Diet Plan Performance](../leetcode/1176.ipynb) | <span title="Compute the first k-day window sum once, then slide by adding the incoming day and subtracting the outgoing day.">Sliding Window</span> | Time: O(n), Space: O(1) | Easy |
 | 1179 | [Reformat Department Table](https://leetcode.com/problems/reformat-department-table/) | SQL | – | Easy |
@@ -307,7 +307,7 @@
 | 1232 | [📓 Check If It Is a Straight Line](../leetcode/1232.ipynb) | <span title="Fix a reference direction vector; verify each subsequent point via integer cross product to avoid floating-point division.">Cross Product</span> | Time: O(n), Space: O(1) | Easy |
 | 1241 | [Number of Comments per Post](https://leetcode.com/problems/number-of-comments-per-post/) | SQL | – | Easy |
 | 1243 | [📓 Array Transformation](../leetcode/1243.ipynb) | <span title="Apply local-min-up/local-max-down each round, stopping as soon as a full pass produces no changes.">Simulation</span> | Time: O(n²), Space: O(n) | Easy |
-| 1251 | [Average Selling Price](https://leetcode.com/problems/average-selling-price/) | Math, Array | Time: O(n), Space: O(n) | Easy |
+| 1251 | [Average Selling Price](https://leetcode.com/problems/average-selling-price/) | SQL | Time: O(n), Space: O(n) | Easy |
 | 1252 | [Cells with Odd Values in a Matrix](https://leetcode.com/problems/cells-with-odd-values-in-a-matrix/) | Matrix, Array | Time: O(n), Space: O(n) | Easy |
 | 1260 | [Shift 2D Grid](https://leetcode.com/problems/shift-2d-grid/) | Matrix, Array | Time: O(n), Space: O(n) | Easy |
 | 1266 | [📓 Minimum Time Visiting All Points](../leetcode/1266.ipynb) | <span title="Chebyshev distance max(\|dx\|, \|dy\|) between consecutive points; diagonal moves handle both axes simultaneously.">Chebyshev Distance</span> | Time: O(n), Space: O(1) | Easy |
@@ -321,7 +321,7 @@
 | 1294 | [📓 Weather Type in Each Country](../leetcode/1294.ipynb) | <span title="Join Countries with November Day rows, average weather_state per country, then classify by threshold.">Aggregation JOIN</span> | Time: O(n + m), Space: O(n) | Easy |
 | 1295 | [Find Numbers with Even Number of Digits](https://leetcode.com/problems/find-numbers-with-even-number-of-digits/) | Math, Array | Time: O(n), Space: O(n) | Easy |
 | 1299 | [📓 Replace Elements with Greatest Element on Right Side](../leetcode/1299.ipynb) | <span title="Scan right-to-left maintaining a running maximum; write it into each position before extending it with the original value.">Array, Iteration</span> | Time: O(n), Space: O(1) | Easy |
-| 1303 | [📓 Find the Team Size](../leetcode/1303.ipynb) | <span title="Build a frequency map of team sizes in one pass, then look up each employee&#x27;s team count directly.">Array, Sorting</span> | Time: O(n), Space: O(n) | Easy |
+| 1303 | [📓 Find the Team Size](../leetcode/1303.ipynb) | <span title="Build a frequency map of team sizes in one pass, then look up each employee&#x27;s team count directly.">Group Count with Hash Map</span> | Time: O(n), Space: O(n) | Easy |
 | 1304 | [📓 Find N Unique Integers Sum up to Zero](../leetcode/1304.ipynb) | <span title="Fill slots with 1 through n-1, then set the last element to their negated sum to guarantee a total of zero.">Direct Construction</span> | Time: O(n), Space: O(n) | Easy |
 | 1309 | [Decrypt String from Alphabet to Integer Mapping](https://leetcode.com/problems/decrypt-string-from-alphabet-to-integer-mapping/) | String | – | Easy |
 | 1313 | [📓 Decompress Run-Length Encoded List](../leetcode/1313.ipynb) | <span title="Iterate through [freq, val] pairs and append val exactly freq times to reconstruct each run.">Single Pass Expansion</span> | Time: O(k), Space: O(k) | Easy |
@@ -466,7 +466,7 @@
 | 137 | [📓 Single Number II](../leetcode/0137.ipynb) | <span title="For each bit position, sum counts across all numbers; mod 3 isolates the unique number&#x27;s bits.">Bit-Count Mod 3</span> | Time: O(n), Space: O(1) | Medium |
 | 138 | [📓 Copy List with Random Pointer](../leetcode/0138.ipynb) | Linked List | Time: O(n), Space: O(n) | Medium |
 | 139 | [📓 Word Break](../leetcode/0139.ipynb) | Dynamic Programming, Hash Set | Time: O(n³), Space: O(n) | Medium |
-| 142 | [📓 Linked List Cycle II](../leetcode/0142.ipynb) | Linked List, Floyd\'s Cycle Detection | Time: O(n), Space: O(1) | Medium |
+| 142 | [📓 Linked List Cycle II](../leetcode/0142.ipynb) | Linked List, Floyd's Cycle Detection | Time: O(n), Space: O(1) | Medium |
 | 143 | [📓 Reorder List](../leetcode/0143.ipynb) | Linked List | Time: O(n), Space: O(1) | Medium |
 | 146 | [📓 LRU Cache](../leetcode/0146.ipynb) | Hash Map, Doubly Linked List | Time: O(1), Space: O(capacity) | Medium |
 | 147 | [📓 Insertion Sort List](../leetcode/0147.ipynb) | Linked List | Time: O(n²), Space: O(1) | Medium |
@@ -528,7 +528,7 @@
 | 249 | [📓 Group Shifted Strings](../leetcode/0249.ipynb) | Hash Map | Time: O(n·k), Space: O(n·k) | Medium |
 | 250 | [📓 Count Univalue Subtrees](../leetcode/0250.ipynb) | Tree, DFS | Time: O(n), Space: O(h) | Medium |
 | 251 | [📓 Flatten 2D Vector](../leetcode/0251.ipynb) | Array, Iterator | Time: O(1), Space: O(1) | Medium |
-| 253 | [📓 Meeting Rooms II](../leetcode/0253.ipynb) | Greedy, Heap | Time: O(n log n), Space: O(n) | Medium |
+| 253 | [📓 Meeting Rooms II](../leetcode/0253.ipynb) | <span title="Sort the start times and the end times apart, then walk both: a start before the earliest end needs another room.">Two Sorted Lists</span> | Time: O(n log n), Space: O(n) | Medium |
 | 254 | [📓 Factor Combinations](../leetcode/0254.ipynb) | Backtracking | Time: O(√n·C), Space: O(log n) | Medium |
 | 255 | [Verify Preorder Sequence in Binary Search Tree](https://leetcode.com/problems/verify-preorder-sequence-in-binary-search-tree/) | Stack, Binary Search Tree | Time: O(n), Space: O(1) | Medium |
 | 256 | [📓 Paint House](../leetcode/0256.ipynb) | Dynamic Programming | Time: O(n), Space: O(1) | Medium |
@@ -574,7 +574,7 @@
 | 324 | [Wiggle Sort II](https://leetcode.com/problems/wiggle-sort-ii/) | Sorting, Two Pointers | Time: O(n log n), Space: O(n) | Medium |
 | 325 | [Maximum Size Subarray Sum Equals k](https://leetcode.com/problems/maximum-size-subarray-sum-equals-k/) | Hash Map | Time: O(n), Space: O(n) | Medium |
 | 328 | [Odd Even Linked List](https://leetcode.com/problems/odd-even-linked-list/) | Linked List | Time: O(n), Space: O(1) | Medium |
-| 331 | [📓 Verify Preorder Serialization of a Binary Tree](../leetcode/0331.ipynb) | Stack | Time: O(n), Space: O(1) | Medium |
+| 331 | [📓 Verify Preorder Serialization of a Binary Tree](../leetcode/0331.ipynb) | <span title="Every value fills one free place and opens two, every # only fills one. No place may be missing, and none may be left over.">Count the Free Places</span> | Time: O(n), Space: O(1) | Medium |
 | 333 | [Largest BST Subtree](https://leetcode.com/problems/largest-bst-subtree/) | Tree, DFS | Time: O(n), Space: O(n) | Medium |
 | 334 | [Increasing Triplet Subsequence](https://leetcode.com/problems/increasing-triplet-subsequence/) | Greedy, Dynamic Programming | Time: O(n), Space: O(1) | Medium |
 | 337 | [House Robber III](https://leetcode.com/problems/house-robber-iii/) | Tree, Dynamic Programming | Time: O(n), Space: O(n) | Medium |
@@ -604,7 +604,7 @@
 | 375 | [Guess Number Higher or Lower II](https://leetcode.com/problems/guess-number-higher-or-lower-ii/) | Dynamic Programming | Time: O(n²), Space: O(n²) | Medium |
 | 376 | [Wiggle Subsequence](https://leetcode.com/problems/wiggle-subsequence/) | Dynamic Programming | Time: O(n), Space: O(n) | Medium |
 | 377 | [Combination Sum IV](https://leetcode.com/problems/combination-sum-iv/) | Dynamic Programming | Time: O(n), Space: O(n) | Medium |
-| 378 | [📓 Kth Smallest Element in a Sorted Matrix](../leetcode/0378.ipynb) | Heap | Time: O(n log(max - min)), Space: O(1) | Medium |
+| 378 | [📓 Kth Smallest Element in a Sorted Matrix](../leetcode/0378.ipynb) | <span title="Guess a value and count how many numbers are not above it, walking the matrix like a staircase. Halve the range of values.">Binary Search on the Value</span> | Time: O(n log(max - min)), Space: O(1) | Medium |
 | 379 | [Design Phone Directory](https://leetcode.com/problems/design-phone-directory/) | Linked List | Time: O(1), Space: O(n) | Medium |
 | 380 | [📓 Insert Delete GetRandom O(1)](../leetcode/0380.ipynb) | Hash Map, Array | Time: O(1), Space: O(1) | Medium |
 | 382 | [Linked List Random Node](https://leetcode.com/problems/linked-list-random-node/) | Reservoir Sampling | Time: O(n), Space: O(1) | Medium |
@@ -628,7 +628,7 @@
 | 417 | [📓 Pacific Atlantic Water Flow](../leetcode/0417.ipynb) | DFS | Time: O(m·n), Space: O(m·n) | Medium |
 | 418 | [Sentence Screen Fitting](https://leetcode.com/problems/sentence-screen-fitting/) | Dynamic Programming | Time: O(n), Space: O(1) | Medium |
 | 419 | [Battleships in a Board](https://leetcode.com/problems/battleships-in-a-board/) | Array | Time: O(n), Space: O(1) | Medium |
-| 421 | [📓 Maximum XOR of Two Numbers in an Array](../leetcode/0421.ipynb) | Trie | Time: O(n·B), Space: O(n) | Medium |
+| 421 | [📓 Maximum XOR of Two Numbers in an Array](../leetcode/0421.ipynb) | <span title="Build the answer from the highest bit: assume the next bit is 1 and check in a set of prefixes whether two numbers can give it.">Prefix Sets, Bit by Bit</span> | Time: O(n·B), Space: O(n) | Medium |
 | 423 | [Reconstruct Original Digits from English](https://leetcode.com/problems/reconstruct-original-digits-from-english/) | Hash Map | Time: O(n), Space: O(1) | Medium |
 | 424 | [📓 Longest Repeating Character Replacement](../leetcode/0424.ipynb) | <span title="The window only grows when a letter&#x27;s count breaks the record; otherwise it moves along.">Sliding Window with a Record</span> | Time: O(n), Space: O(1) | Medium |
 | 426 | [Convert Binary Search Tree to Sorted Doubly Linked List](https://leetcode.com/problems/convert-binary-search-tree-to-sorted-doubly-linked-list/) | Tree, In-order Traversal | Time: O(n), Space: O(n) | Medium |
@@ -653,7 +653,7 @@
 | 453 | [Minimum Moves to Equal Array Elements](https://leetcode.com/problems/minimum-moves-to-equal-array-elements/) | Math | Time: O(n), Space: O(1) | Medium |
 | 454 | [4Sum II](https://leetcode.com/problems/4sum-ii/) | Hash Map | Time: O(n²), Space: O(n²) | Medium |
 | 456 | [132 Pattern](https://leetcode.com/problems/132-pattern/) | Stack | Time: O(n), Space: O(n) | Medium |
-| 457 | [Circular Array Loop](https://leetcode.com/problems/circular-array-loop/) | Floyd\'s Cycle Detection | Time: O(n), Space: O(1) | Medium |
+| 457 | [Circular Array Loop](https://leetcode.com/problems/circular-array-loop/) | Floyd's Cycle Detection | Time: O(n), Space: O(1) | Medium |
 | 462 | [Minimum Moves to Equal Array Elements II](https://leetcode.com/problems/minimum-moves-to-equal-array-elements-ii/) | Math | Time: O(n), Space: O(1) | Medium |
 | 464 | [Can I Win](https://leetcode.com/problems/can-i-win/) | Dynamic Programming | Time: O(2^n), Space: O(2^n) | Medium |
 | 467 | [Unique Substrings in Wraparound String](https://leetcode.com/problems/unique-substrings-in-wraparound-string/) | String, Dynamic Programming | Time: O(n), Space: O(1) | Medium |
@@ -682,18 +682,18 @@
 | 515 | [📓 Find Largest Value in Each Tree Row](../leetcode/0515.ipynb) | <span title="Queue-based BFS; collect all nodes at each depth before advancing to the next level.">BFS Level Order</span> | Time: O(n), Space: O(w) | Medium |
 | 516 | [Longest Palindromic Subsequence](https://leetcode.com/problems/longest-palindromic-subsequence/) | Dynamic Programming | Time: O(n²), Space: O(n²) | Medium |
 | 518 | [📓 Coin Change II](../leetcode/0518.ipynb) | <span title="Bring out one kind of coin at a time and add the ways to pay the amount minus that coin, so each handful is counted once.">One Coin at a Time</span> | Time: O(coins·amount), Space: O(amount) | Medium |
-| 519 | [📓 Random Flip Matrix](../leetcode/0519.ipynb) | <span title="Use BST ordering property to search, insert, or traverse in O(h) time.">Binary Search Tree (BST)</span> | Time: O(1), Space: O(n) | Medium |
+| 519 | [📓 Random Flip Matrix](../leetcode/0519.ipynb) | <span title="Shuffle a list that is never built: remember only the positions that were swapped.">Hash Map of Swaps</span> | Time: O(1), Space: O(n) | Medium |
 | 522 | [Longest Uncommon Subsequence II](https://leetcode.com/problems/longest-uncommon-subsequence-ii/) | String | Time: O(n²), Space: O(n²) | Medium |
 | 523 | [Continuous Subarray Sum](https://leetcode.com/problems/continuous-subarray-sum/) | Array, Hash Map | Time: O(n), Space: O(n) | Medium |
 | 524 | [Longest Word in Dictionary through Deleting](https://leetcode.com/problems/longest-word-in-dictionary-through-deleting/) | Dynamic Programming | Time: O(n), Space: O(n) | Medium |
 | 525 | [Contiguous Array](https://leetcode.com/problems/contiguous-array/) | Hash Map | Time: O(n), Space: O(n) | Medium |
 | 526 | [Beautiful Arrangement](https://leetcode.com/problems/beautiful-arrangement/) | Backtracking, Dynamic Programming | Time: O(2^n), Space: O(n) | Medium |
-| 528 | [📓 Random Pick with Weight](../leetcode/0528.ipynb) | <span title="Use BST ordering property to search, insert, or traverse in O(h) time.">Binary Search Tree (BST)</span> | Time: O(n), Space: O(log n) | Medium |
+| 528 | [📓 Random Pick with Weight](../leetcode/0528.ipynb) | <span title="Add the weights up as you go, pick a random point in the total, and binary search for the weight it falls in.">Running Totals + Binary Search</span> | Time: O(n), Space: O(log n) | Medium |
 | 529 | [Minesweeper](https://leetcode.com/problems/minesweeper/) | Array, Depth-First Search (DFS) | Time: O(n), Space: O(n) | Medium |
 | 531 | [Lonely Pixel I](https://leetcode.com/problems/lonely-pixel-i/) | Array, Hash Map | Time: O(n), Space: O(n) | Medium |
 | 532 | [K-diff Pairs in an Array](https://leetcode.com/problems/k-diff-pairs-in-an-array/) | Array, Hash Map | Time: O(n), Space: O(n) | Medium |
 | 533 | [Lonely Pixel II](https://leetcode.com/problems/lonely-pixel-ii/) | Array, Hash Map | Time: O(n), Space: O(n) | Medium |
-| 534 | [Game Play Analysis III](https://leetcode.com/problems/game-play-analysis-iii/) | Hash Map | Time: O(n), Space: O(n) | Medium |
+| 534 | [Game Play Analysis III](https://leetcode.com/problems/game-play-analysis-iii/) | SQL | Time: O(n), Space: O(n) | Medium |
 | 535 | [Encode and Decode TinyURL](https://leetcode.com/problems/encode-and-decode-tinyurl/) | Hash Map | Time: O(1), Space: O(n) | Medium |
 | 536 | [📓 Construct Binary Tree from String](../leetcode/0536.ipynb) | <span title="Recursively parse a string into a tree by tracking an index through the input character by character.">Recursive Parsing</span> | Time: O(n), Space: O(h) | Medium |
 | 537 | [Complex Number Multiplication](https://leetcode.com/problems/complex-number-multiplication/) | String | Time: O(1), Space: O(1) | Medium |
@@ -705,7 +705,7 @@
 | 545 | [📓 Boundary of Binary Tree](../leetcode/0545.ipynb) | <span title="Three separate DFS passes: left boundary top-down, all leaves, right boundary bottom-up.">DFS Three-pass Boundary</span> | Time: O(n), Space: O(h) | Medium |
 | 547 | [Number of Provinces](https://leetcode.com/problems/number-of-provinces/) | Depth-First Search (DFS), Union-Find | Time: O(n²), Space: O(n) | Medium |
 | 549 | [📓 Binary Tree Longest Consecutive Sequence II](../leetcode/0549.ipynb) | <span title="Visit left, right, then root; aggregate subtree results on the way back up.">DFS Post-order</span> | Time: O(n), Space: O(h) | Medium |
-| 550 | [Game Play Analysis IV](https://leetcode.com/problems/game-play-analysis-iv/) | Hash Map | Time: O(n), Space: O(n) | Medium |
+| 550 | [Game Play Analysis IV](https://leetcode.com/problems/game-play-analysis-iv/) | SQL | Time: O(n), Space: O(n) | Medium |
 | 553 | [Optimal Division](https://leetcode.com/problems/optimal-division/) | Math | Time: O(n), Space: O(n) | Medium |
 | 554 | [Brick Wall](https://leetcode.com/problems/brick-wall/) | Hash Map | Time: O(n), Space: O(n) | Medium |
 | 555 | [Split Concatenated Strings](https://leetcode.com/problems/split-concatenated-strings/) | String | Time: O(n), Space: O(n) | Medium |
@@ -717,7 +717,7 @@
 | 567 | [📓 Permutation in String](../leetcode/0567.ipynb) | <span title="A window as long as s1 moves over s2, and one number says how many letters are still missing.">Fixed Window, One Missing Number</span> | Time: O(m + n), Space: O(1) | Medium |
 | 570 | [Managers with at Least 5 Direct Reports](https://leetcode.com/problems/managers-with-at-least-5-direct-reports/) | SQL | – | Medium |
 | 573 | [Squirrel Simulation](https://leetcode.com/problems/squirrel-simulation/) | Array, Dynamic Programming | Time: O(n), Space: O(n) | Medium |
-| 574 | [Winning Candidate](https://leetcode.com/problems/winning-candidate/) | Hash Map | Time: O(n), Space: O(n) | Medium |
+| 574 | [Winning Candidate](https://leetcode.com/problems/winning-candidate/) | SQL | Time: O(n), Space: O(n) | Medium |
 | 576 | [Out of Boundary Paths](https://leetcode.com/problems/out-of-boundary-paths/) | Dynamic Programming, DFS | Time: O(n), Space: O(n) | Medium |
 | 578 | [Get Highest Answer Rate Question](https://leetcode.com/problems/get-highest-answer-rate-question/) | SQL | – | Medium |
 | 580 | [Count Student Number in Departments](https://leetcode.com/problems/count-student-number-in-departments/) | SQL | – | Medium |
@@ -727,9 +727,9 @@
 | 585 | [Investments in 2016](https://leetcode.com/problems/investments-in-2016/) | SQL | – | Medium |
 | 592 | [Fraction Addition and Subtraction](https://leetcode.com/problems/fraction-addition-and-subtraction/) | Math, String | Time: O(n), Space: O(1) | Medium |
 | 593 | [Valid Square](https://leetcode.com/problems/valid-square/) | Geometry | Time: O(1), Space: O(1) | Medium |
-| 602 | [Friend Requests II Who Has the Most Friends](https://leetcode.com/problems/friend-requests-ii-who-has-the-most-friends/) | Union-Find, Hash Map | Time: O(n), Space: O(n) | Medium |
+| 602 | [Friend Requests II Who Has the Most Friends](https://leetcode.com/problems/friend-requests-ii-who-has-the-most-friends/) | SQL | Time: O(n), Space: O(n) | Medium |
 | 606 | [📓 Construct String from Binary Tree](../leetcode/0606.ipynb) | <span title="Visit root first, then recurse into children, adding parentheses around non-empty subtrees.">DFS Pre-order with Parentheses</span> | Time: O(n·h), Space: O(n) | Medium |
-| 608 | [Tree Node](https://leetcode.com/problems/tree-node/) | Tree, Hash Map | Time: O(n), Space: O(n) | Medium |
+| 608 | [Tree Node](https://leetcode.com/problems/tree-node/) | SQL | Time: O(n), Space: O(n) | Medium |
 | 609 | [Find Duplicate File in System](https://leetcode.com/problems/find-duplicate-file-in-system/) | Hash Map, String | Time: O(n), Space: O(n) | Medium |
 | 611 | [📓 Valid Triangle Number](../leetcode/0611.ipynb) | Sorting, Two Pointers | Time: O(n²), Space: O(1) | Medium |
 | 612 | [Shortest Distance in a Plane](https://leetcode.com/problems/shortest-distance-in-a-plane/) | SQL, Closest Pair of Points | – | Medium |
@@ -794,8 +794,8 @@
 | 722 | [Remove Comments](https://leetcode.com/problems/remove-comments/) | String | Time: O(n), Space: O(1) | Medium |
 | 723 | [📓 Candy Crush](../leetcode/0723.ipynb) | <span title="Mark visited elements by negating or cycling their values; no extra space needed.">In-place Marking</span> | Time: O((r·c)²), Space: O(1) | Medium |
 | 725 | [Split Linked List in Parts](https://leetcode.com/problems/split-linked-list-in-parts/) | Linked List | Time: O(n), Space: O(1) | Medium |
-| 729 | [📓 My Calendar I](../leetcode/0729.ipynb) | <span title="Exploit BST ordering: go left when target &lt; node, right when target &gt; node.">Binary Search Tree</span> | Time: O(log n), Space: O(n) | Medium |
-| 731 | [📓 My Calendar II](../leetcode/0731.ipynb) | <span title="Exploit BST ordering: go left when target &lt; node, right when target &gt; node.">Binary Search Tree</span> | Time: O(n), Space: O(n) | Medium |
+| 729 | [📓 My Calendar I](../leetcode/0729.ipynb) | <span title="Keep the bookings sorted, binary search for where the new one belongs, and check only its two neighbours.">Sorted List + Binary Search</span> | Time: O(log n), Space: O(n) | Medium |
+| 731 | [📓 My Calendar II](../leetcode/0731.ipynb) | <span title="Add 1 where a booking starts and take 1 away where it ends. Reading the times in order gives how many overlap at once.">Count the Changes</span> | Time: O(n), Space: O(n) | Medium |
 | 735 | [Asteroid Collision](https://leetcode.com/problems/asteroid-collision/) | Stack | Time: O(n), Space: O(n) | Medium |
 | 737 | [Sentence Similarity II](https://leetcode.com/problems/sentence-similarity-ii/) | Graph, Union-Find | Time: O(n), Space: O(n) | Medium |
 | 738 | [Monotone Increasing Digits](https://leetcode.com/problems/monotone-increasing-digits/) | Math | Time: O(n), Space: O(1) | Medium |
@@ -893,7 +893,7 @@
 | 912 | [Sort an Array](https://leetcode.com/problems/sort-an-array/) | Sorting, Quick Sort | Time: O(n log n), Space: O(1) | Medium |
 | 915 | [Partition Array into Disjoint Intervals](https://leetcode.com/problems/partition-array-into-disjoint-intervals/) | Array, Dynamic Programming | Time: O(n), Space: O(n) | Medium |
 | 916 | [Word Subsets](https://leetcode.com/problems/word-subsets/) | Hash Map, String | Time: O(n), Space: O(n) | Medium |
-| 918 | [Maximum Sum Circular Subarray](https://leetcode.com/problems/maximum-sum-circular-subarray/) | Kadane\'s Algorithm, DP | Time: O(n), Space: O(1) | Medium |
+| 918 | [Maximum Sum Circular Subarray](https://leetcode.com/problems/maximum-sum-circular-subarray/) | Kadane's Algorithm, DP | Time: O(n), Space: O(1) | Medium |
 | 919 | [Complete Binary Tree Inserter](https://leetcode.com/problems/complete-binary-tree-inserter/) | Tree, BST | Time: O(1), Space: O(n) | Medium |
 | 921 | [Minimum Add to Make Parentheses Valid](https://leetcode.com/problems/minimum-add-to-make-parentheses-valid/) | Stack, String | Time: O(n), Space: O(1) | Medium |
 | 923 | [3Sum With Multiplicity](https://leetcode.com/problems/3sum-with-multiplicity/) | Array, Hash Map | Time: O(n²), Space: O(n) | Medium |
@@ -1009,7 +1009,7 @@
 | 1120 | [Maximum Average Subtree](https://leetcode.com/problems/maximum-average-subtree/) | Tree, Depth-First Search, Binary Tree | – | Medium |
 | 1123 | [Lowest Common Ancestor of Deepest Leaves](https://leetcode.com/problems/lowest-common-ancestor-of-deepest-leaves/) | Tree, DFS | Time: O(n), Space: O(n) | Medium |
 | 1124 | [Longest Well-Performing Interval](https://leetcode.com/problems/longest-well-performing-interval/) | Hash Map, Array | Time: O(n), Space: O(n) | Medium |
-| 1126 | [Active Businesses](https://leetcode.com/problems/active-businesses/) | Simulation, Array | Time: O(n), Space: O(n) | Medium |
+| 1126 | [Active Businesses](https://leetcode.com/problems/active-businesses/) | SQL | Time: O(n), Space: O(n) | Medium |
 | 1129 | [📓 Shortest Path with Alternating Colors](../leetcode/1129.ipynb) | <span title="BFS over (node, last-color) states to find the shortest alternating-color path from node 0.">BFS (Color State)</span> | Time: O(n + e), Space: O(n + e) | Medium |
 | 1130 | [📓 Minimum Cost Tree From Leaf Values](../leetcode/1130.ipynb) | <span title="Keep a decreasing stack; pair each local-minimum leaf with its smaller neighbour to minimise the parent node cost">Monotonic Stack</span> | Time: O(n), Space: O(n) | Medium |
 | 1131 | [Maximum of Absolute Value Expression](https://leetcode.com/problems/maximum-of-absolute-value-expression/) | Math, Array | Time: O(n), Space: O(1) | Medium |
@@ -1025,19 +1025,19 @@
 | 1146 | [📓 Snapshot Array](../leetcode/1146.ipynb) | <span title="Store (snap_id, value) pairs per index; binary-search for the floor entry to answer get() in O(log s).">Binary Search on Snapshots</span> | Time: O(log s), Space: O(n + w) | Medium |
 | 1149 | [Article Views II](https://leetcode.com/problems/article-views-ii/) | SQL | – | Medium |
 | 1151 | [Minimum Swaps to Group All 1's Together](https://leetcode.com/problems/minimum-swaps-to-group-all-1s-together/) | Greedy, Array | Time: O(n), Space: O(1) | Medium |
-| 1152 | [Analyze User Website Visit Pattern](https://leetcode.com/problems/analyze-user-website-visit-pattern/) | SQL | – | Medium |
+| 1152 | [Analyze User Website Visit Pattern](https://leetcode.com/problems/analyze-user-website-visit-pattern/) | Hash Map, Sorting | – | Medium |
 | 1155 | [📓 Number of Dice Rolls With Target Sum](../leetcode/1155.ipynb) | <span title="dp[s] = ways to reach sum s; roll one die at a time, distributing counts across k face additions">DP Rolling Array</span> | Time: O(n·target·k), Space: O(target) | Medium |
 | 1156 | [Swap For Longest Repeated Character Substring](https://leetcode.com/problems/swap-for-longest-repeated-character-substring/) | String, HashMap | Time: O(n), Space: O(n) | Medium |
-| 1158 | [Market Analysis I](https://leetcode.com/problems/market-analysis-i/) | HashMap, Array | Time: O(n), Space: O(n) | Medium |
+| 1158 | [Market Analysis I](https://leetcode.com/problems/market-analysis-i/) | SQL | Time: O(n), Space: O(n) | Medium |
 | 1161 | [📓 Maximum Level Sum of a Binary Tree](../leetcode/1161.ipynb) | <span title="Queue-based BFS; collect all nodes at each depth before advancing to the next level.">BFS Level Order</span> | Time: O(n), Space: O(n) | Medium |
 | 1162 | [As Far from Land as Possible](https://leetcode.com/problems/as-far-from-land-as-possible/) | Matrix, BFS | Time: O(n), Space: O(n) | Medium |
-| 1164 | [Product Price at a Given Date](https://leetcode.com/problems/product-price-at-a-given-date/) | HashMap, Array | Time: O(n), Space: O(n) | Medium |
+| 1164 | [Product Price at a Given Date](https://leetcode.com/problems/product-price-at-a-given-date/) | SQL | Time: O(n), Space: O(n) | Medium |
 | 1166 | [Design File System](https://leetcode.com/problems/design-file-system/) | Trie, HashMap | Time: O(n), Space: O(n) | Medium |
 | 1167 | [Minimum Cost to Connect Sticks](https://leetcode.com/problems/minimum-cost-to-connect-sticks/) | Priority Queue, Array | Time: O(n), Space: O(n) | Medium |
 | 1169 | [Invalid Transactions](https://leetcode.com/problems/invalid-transactions/) | HashMap, Set | Time: O(n), Space: O(n) | Medium |
 | 1170 | [Compare Strings by Frequency of the Smallest Character](https://leetcode.com/problems/compare-strings-by-frequency-of-the-smallest-character/) | String, HashMap | Time: O(n), Space: O(n) | Medium |
 | 1171 | [Remove Zero Sum Consecutive Nodes from Linked List](https://leetcode.com/problems/remove-zero-sum-consecutive-nodes-from-linked-list/) | Linked List, HashMap | Time: O(n), Space: O(n) | Medium |
-| 1174 | [Immediate Food Delivery II](https://leetcode.com/problems/immediate-food-delivery-ii/) | HashMap, Array | Time: O(n), Space: O(n) | Medium |
+| 1174 | [Immediate Food Delivery II](https://leetcode.com/problems/immediate-food-delivery-ii/) | SQL | Time: O(n), Space: O(n) | Medium |
 | 1177 | [Can Make Palindrome from Substring](https://leetcode.com/problems/can-make-palindrome-from-substring/) | String, HashMap | Time: O(n), Space: O(n) | Medium |
 | 1181 | [Before and After Puzzle](https://leetcode.com/problems/before-and-after-puzzle/) | String, HashMap | Time: O(n), Space: O(n) | Medium |
 | 1182 | [📓 Shortest Distance to Target Color](../leetcode/1182.ipynb) | <span title="Left-to-right and right-to-left sweeps per color precompute distances so each query answers in O(1).">Two-Pass Precomputation</span> | Time: O(n + q), Space: O(n) | Medium |
@@ -1065,7 +1065,7 @@
 | 1227 | [Airplane Seat Assignment Probability](https://leetcode.com/problems/airplane-seat-assignment-probability/) | Probability, Simulation | Time: O(n), Space: O(n) | Medium |
 | 1229 | [Meeting Scheduler](https://leetcode.com/problems/meeting-scheduler/) | Interval, Sorting | Time: O(n), Space: O(n) | Medium |
 | 1230 | [📓 Toss Strange Coins](../leetcode/1230.ipynb) | <span title="1D DP: dp[j] = probability of exactly j heads; update right-to-left for each coin to avoid overwrite.">1D Probability DP</span> | Time: O(n·t), Space: O(t) | Medium |
-| 1233 | [📓 Remove Sub-Folders from the Filesystem](../leetcode/1233.ipynb) | <span title="Sort the array then binary search; or sort + two-pointer sweep after the search.">Binary Search, Array</span> | Time: O(n log n·L), Space: O(n) | Medium |
+| 1233 | [📓 Remove Sub-Folders from the Filesystem](../leetcode/1233.ipynb) | <span title="Sort the folders, so a parent comes right before its sub-folders. Skip one that starts with the last folder kept plus a slash.">Sort, Compare with the Last Kept</span> | Time: O(n log n·L), Space: O(n) | Medium |
 | 1234 | [Replace the Substring for Balanced String](https://leetcode.com/problems/replace-the-substring-for-balanced-string/) | Sliding Window, String | Time: O(n), Space: O(n) | Medium |
 | 1236 | [Web Crawler](https://leetcode.com/problems/web-crawler/) | Depth-First Search, Breadth-First Search, String | – | Medium |
 | 1237 | [Find Positive Integer Solution for a Given Equation](https://leetcode.com/problems/find-positive-integer-solution-for-a-given-equation/) | Math, Two Pointers, Binary Search | – | Medium |
@@ -1084,7 +1084,7 @@
 | 1258 | [Synonymous Sentences](https://leetcode.com/problems/synonymous-sentences/) | String, Sorting | Time: O(n), Space: O(n) | Medium |
 | 1261 | [Find Elements in a Contaminated Binary Tree](https://leetcode.com/problems/find-elements-in-a-contaminated-binary-tree/) | Tree, BFS, HashSet | Time: O(n), Space: O(n) | Medium |
 | 1262 | [📓 Greatest Sum Divisible by Three](../leetcode/1262.ipynb) | <span title="Maintain three running best-sums keyed by remainder mod 3; update each element in O(1) with a snapshot swap.">Remainder-State DP</span> | Time: O(n), Space: O(1) | Medium |
-| 1264 | [Page Recommendations](https://leetcode.com/problems/page-recommendations/) | Binary Search | Time: O(n), Space: O(n) | Medium |
+| 1264 | [Page Recommendations](https://leetcode.com/problems/page-recommendations/) | SQL | Time: O(n), Space: O(n) | Medium |
 | 1265 | [Print Immutable Linked List in Reverse](https://leetcode.com/problems/print-immutable-linked-list-in-reverse/) | Stack, Linked List | Time: O(n), Space: O(n) | Medium |
 | 1267 | [Count Servers that Communicate](https://leetcode.com/problems/count-servers-that-communicate/) | Matrix, HashMap | Time: O(n), Space: O(n) | Medium |
 | 1268 | [Search Suggestions System](https://leetcode.com/problems/search-suggestions-system/) | Trie, Array | Time: O(n), Space: O(n) | Medium |
@@ -1113,7 +1113,7 @@
 | 1315 | [Sum of Nodes with Even-Valued Grandparent](https://leetcode.com/problems/sum-of-nodes-with-even-valued-grandparent/) | Tree, DFS | Time: O(n), Space: O(n) | Medium |
 | 1318 | [Minimum Flips to Make a OR b Equal to c](https://leetcode.com/problems/minimum-flips-to-make-a-or-b-equal-to-c/) | Bit Manipulation | – | Medium |
 | 1319 | [Number of Operations to Make Network Connected](https://leetcode.com/problems/number-of-operations-to-make-network-connected/) | Graph, Union-Find | Time: O(n), Space: O(n) | Medium |
-| 1321 | [Restaurant Growth](https://leetcode.com/problems/restaurant-growth/) | Math | Time: O(n), Space: O(n) | Medium |
+| 1321 | [Restaurant Growth](https://leetcode.com/problems/restaurant-growth/) | SQL | Time: O(n), Space: O(n) | Medium |
 | 1324 | [Print Words Vertically](https://leetcode.com/problems/print-words-vertically/) | String | Time: O(n), Space: O(n) | Medium |
 | 1325 | [Delete Leaves With a Given Value](https://leetcode.com/problems/delete-leaves-with-a-given-value/) | Tree, DFS | Time: O(n), Space: O(n) | Medium |
 | 1328 | [Break a Palindrome](https://leetcode.com/problems/break-a-palindrome/) | String | Time: O(n), Space: O(n) | Medium |
@@ -1147,7 +1147,7 @@
 | 1387 | [Sort Integers by The Power Value](https://leetcode.com/problems/sort-integers-by-the-power-value/) | Memoization, Dynamic Programming, Sorting | – | Medium |
 | 1390 | [Four Divisors](https://leetcode.com/problems/four-divisors/) | Math | Time: O(n), Space: O(n) | Medium |
 | 1391 | [📓 Check if There is a Valid Path in a Grid](../leetcode/1391.ipynb) | <span title="BFS from (0,0) using a per-street-type direction table; a move is valid only when both cells agree on the shared edge.">BFS with Street Connectivity</span> | Time: O(mn), Space: O(mn) | Medium |
-| 1393 | [Capital GainLoss](https://leetcode.com/problems/capital-gainloss/) | Math | Time: O(n), Space: O(n) | Medium |
+| 1393 | [Capital GainLoss](https://leetcode.com/problems/capital-gainloss/) | SQL | Time: O(n), Space: O(n) | Medium |
 | 1395 | [📓 Count Number of Teams](../leetcode/1395.ipynb) | <span title="Fix each element as the middle soldier and count smaller/larger elements on each side to multiply valid triplet counts.">Array, Sorting</span> | Time: O(n²), Space: O(1) | Medium |
 | 1396 | [Design Underground System](https://leetcode.com/problems/design-underground-system/) | HashMap, Queue | Time: O(n), Space: O(n) | Medium |
 | 1398 | [Customers Who Bought Products A and B but Not C](https://leetcode.com/problems/customers-who-bought-products-a-and-b-but-not-c/) | SQL | – | Medium |
@@ -1160,16 +1160,16 @@
 | 1414 | [Find the Minimum Number of Fibonacci Numbers Whose Sum Is K](https://leetcode.com/problems/find-the-minimum-number-of-fibonacci-numbers-whose-sum-is-k/) | Greedy, Math | – | Medium |
 | 1415 | [📓 The k-th Lexicographical String of All Happy Strings of Length n](../leetcode/1415.ipynb) | <span title="Skip subtrees of size 2^(n-1-pos) to locate the k-th happy string character by character in O(n).">DFS (Mathematical Skip)</span> | Time: O(n), Space: O(n) | Medium |
 | 1418 | [Display Table of Food Orders in a Restaurant](https://leetcode.com/problems/display-table-of-food-orders-in-a-restaurant/) | HashMap, Sorting | Time: O(n), Space: O(n) | Medium |
-| 1419 | [📓 Minimum Number of Frogs Croaking](../leetcode/1419.ipynb) | <span title="Halve the search space each step by comparing the midpoint to a monotone predicate.">Binary Search</span> | Time: O(n), Space: O(1) | Medium |
+| 1419 | [📓 Minimum Number of Frogs Croaking](../leetcode/1419.ipynb) | <span title="Count how many frogs are at each letter of croak. A new frog is needed only when no finished one is free.">Count the Letters</span> | Time: O(n), Space: O(1) | Medium |
 | 1423 | [Maximum Points You Can Obtain from Cards](https://leetcode.com/problems/maximum-points-you-can-obtain-from-cards/) | Sliding Window, Array | Time: O(n), Space: O(n) | Medium |
-| 1424 | [📓 Diagonal Traverse II](../leetcode/1424.ipynb) | <span title="Group elements by diagonal key (row + col) into buckets, then emit each bucket in reverse-row order.">Array, Priority Queue</span> | Time: O(n), Space: O(n) | Medium |
+| 1424 | [📓 Diagonal Traverse II](../leetcode/1424.ipynb) | <span title="Squares with the same row + column share a diagonal: collect them per sum, then read the diagonals in order.">One List per Diagonal</span> | Time: O(n), Space: O(n) | Medium |
 | 1428 | [Leftmost Column with at Least a One](https://leetcode.com/problems/leftmost-column-with-at-least-a-one/) | Matrix, Binary Search | Time: O(n), Space: O(n) | Medium |
 | 1429 | [First Unique Number](https://leetcode.com/problems/first-unique-number/) | Queue, HashMap | Time: O(n), Space: O(n) | Medium |
 | 1430 | [Check If a String Is a Valid Sequence from Root to Leaves Path in a Binary Tree](https://leetcode.com/problems/check-if-a-string-is-a-valid-sequence-from-root-to-leaves-path-in-a-binary-tree/) | Tree, DFS, String | Time: O(n), Space: O(n) | Medium |
 | 1432 | [Max Difference You Can Get From Changing an Integer](https://leetcode.com/problems/max-difference-you-can-get-from-changing-an-integer/) | Math, Greedy | Time: O(n), Space: O(n) | Medium |
 | 1433 | [Check If a String Can Break Another String](https://leetcode.com/problems/check-if-a-string-can-break-another-string/) | Sorting, String | Time: O(n), Space: O(n) | Medium |
 | 1438 | [Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit](https://leetcode.com/problems/longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit/) | Sliding Window, Queue | Time: O(n), Space: O(n) | Medium |
-| 1440 | [Evaluate Boolean Expression](https://leetcode.com/problems/evaluate-boolean-expression/) | Stack, Recursion | Time: O(n), Space: O(n) | Medium |
+| 1440 | [Evaluate Boolean Expression](https://leetcode.com/problems/evaluate-boolean-expression/) | SQL | Time: O(n), Space: O(n) | Medium |
 | 1441 | [Build an Array With Stack Operations](https://leetcode.com/problems/build-an-array-with-stack-operations/) | Stack, Array | Time: O(n), Space: O(n) | Medium |
 | 1442 | [📓 Count Triplets That Can Form Two Arrays of Equal XOR](../leetcode/1442.ipynb) | <span title="Use prefix XOR; when prefix[i]==prefix[k+1] the subarray XOR is zero, giving k-i valid triplets.">Prefix XOR</span> | Time: O(n²), Space: O(n) | Medium |
 | 1443 | [Minimum Time to Collect All Apples in a Tree](https://leetcode.com/problems/minimum-time-to-collect-all-apples-in-a-tree/) | Tree, DFS | Time: O(n), Space: O(n) | Medium |
@@ -1273,7 +1273,7 @@
 | 330 | [Patching Array](https://leetcode.com/problems/patching-array/) | Greedy | Time: O(log n), Space: O(1) | Hard |
 | 332 | [📓 Reconstruct Itinerary](../leetcode/0332.ipynb) | Graph, DFS | Time: O(E log E), Space: O(E) | Hard |
 | 335 | [Self Crossing](https://leetcode.com/problems/self-crossing/) | Geometry | Time: O(n), Space: O(1) | Hard |
-| 336 | [📓 Palindrome Pairs](../leetcode/0336.ipynb) | Trie, Hash Map | Time: O(n·k²), Space: O(n·k) | Hard |
+| 336 | [📓 Palindrome Pairs](../leetcode/0336.ipynb) | <span title="Split each word in two. If one half is a palindrome, look up the other half reversed.">Hash Map of Reversed Words</span> | Time: O(n·k²), Space: O(n·k) | Hard |
 | 352 | [Data Stream as Disjoint Intervals](https://leetcode.com/problems/data-stream-as-disjoint-intervals/) | TreeMap | Time: O(log n), Space: O(n) | Hard |
 | 354 | [📓 Russian Doll Envelopes](../leetcode/0354.ipynb) | Sorting, Binary Search | Time: O(n log n), Space: O(n) | Hard |
 | 358 | [Rearrange String k Distance Apart](https://leetcode.com/problems/rearrange-string-k-distance-apart/) | Greedy, Heap | Time: O(n log n), Space: O(n) | Hard |
@@ -1313,19 +1313,19 @@
 | 552 | [Student Attendance Record II](https://leetcode.com/problems/student-attendance-record-ii/) | Dynamic Programming | Time: O(n), Space: O(n) | Hard |
 | 564 | [Find the Closest Palindrome](https://leetcode.com/problems/find-the-closest-palindrome/) | Math | Time: O(n), Space: O(1) | Hard |
 | 568 | [Maximum Vacation Days](https://leetcode.com/problems/maximum-vacation-days/) | Dynamic Programming | Time: O(n²), Space: O(n²) | Hard |
-| 569 | [Median Employee Salary](https://leetcode.com/problems/median-employee-salary/) | Array, Heap | Time: O(n log n), Space: O(n) | Hard |
-| 571 | [Find Median Given Frequency of Numbers](https://leetcode.com/problems/find-median-given-frequency-of-numbers/) | Heap, Sorting | Time: O(n log n), Space: O(n) | Hard |
+| 569 | [Median Employee Salary](https://leetcode.com/problems/median-employee-salary/) | SQL | Time: O(n log n), Space: O(n) | Hard |
+| 571 | [Find Median Given Frequency of Numbers](https://leetcode.com/problems/find-median-given-frequency-of-numbers/) | SQL | Time: O(n log n), Space: O(n) | Hard |
 | 579 | [Find Cumulative Salary of an Employee](https://leetcode.com/problems/find-cumulative-salary-of-an-employee/) | SQL | – | Hard |
 | 587 | [Erect the Fence](https://leetcode.com/problems/erect-the-fence/) | Geometry | Time: O(n log n), Space: O(n) | Hard |
 | 588 | [Design In-Memory File System](https://leetcode.com/problems/design-in-memory-file-system/) | Hash Map | Time: O(n), Space: O(n) | Hard |
 | 591 | [Tag Validator](https://leetcode.com/problems/tag-validator/) | Stack | Time: O(n), Space: O(n) | Hard |
 | 600 | [Non-negative Integers without Consecutive Ones](https://leetcode.com/problems/non-negative-integers-without-consecutive-ones/) | Dynamic Programming | Time: O(log n), Space: O(log n) | Hard |
-| 601 | [Human Traffic of Stadium](https://leetcode.com/problems/human-traffic-of-stadium/) | Interval, Prefix Sum | Time: O(n), Space: O(1) | Hard |
-| 615 | [Average Salary Departments VS Company](https://leetcode.com/problems/average-salary-departments-vs-company/) | Array | Time: O(n), Space: O(1) | Hard |
+| 601 | [Human Traffic of Stadium](https://leetcode.com/problems/human-traffic-of-stadium/) | SQL | Time: O(n), Space: O(1) | Hard |
+| 615 | [Average Salary Departments VS Company](https://leetcode.com/problems/average-salary-departments-vs-company/) | SQL | Time: O(n), Space: O(1) | Hard |
 | 618 | [Students Report By Geography](https://leetcode.com/problems/students-report-by-geography/) | SQL | – | Hard |
 | 629 | [K Inverse Pairs Array](https://leetcode.com/problems/k-inverse-pairs-array/) | Dynamic Programming | Time: O(n), Space: O(n) | Hard |
 | 630 | [Course Schedule III](https://leetcode.com/problems/course-schedule-iii/) | Greedy, Heap | Time: O(n log n), Space: O(n) | Hard |
-| 631 | [Design Excel Sum Formula](https://leetcode.com/problems/design-excel-sum-formula/) | SQL | – | Hard |
+| 631 | [Design Excel Sum Formula](https://leetcode.com/problems/design-excel-sum-formula/) | Graph, Topological Sort | – | Hard |
 | 632 | [Smallest Range Covering Elements from K Lists](https://leetcode.com/problems/smallest-range-covering-elements-from-k-lists/) | Heap, Merge | Time: O(n log n), Space: O(n) | Hard |
 | 639 | [Decode Ways II](https://leetcode.com/problems/decode-ways-ii/) | Dynamic Programming | Time: O(n), Space: O(1) | Hard |
 | 642 | [Design Search Autocomplete System](https://leetcode.com/problems/design-search-autocomplete-system/) | Trie, String, Heap | Time: O(n), Space: O(n) | Hard |
@@ -1441,7 +1441,7 @@
 | 1147 | [Longest Chunked Palindrome Decomposition](https://leetcode.com/problems/longest-chunked-palindrome-decomposition/) | Greedy, String | Time: O(n²), Space: O(n²) | Hard |
 | 1153 | [String Transforms Into Another String](https://leetcode.com/problems/string-transforms-into-another-string/) | Graph, Hash Table, String | – | Hard |
 | 1157 | [Online Majority Element In Subarray](https://leetcode.com/problems/online-majority-element-in-subarray/) | HashMap, Queue | Time: O(n), Space: O(n) | Hard |
-| 1159 | [Market Analysis II](https://leetcode.com/problems/market-analysis-ii/) | HashMap, Array | Time: O(n), Space: O(n) | Hard |
+| 1159 | [Market Analysis II](https://leetcode.com/problems/market-analysis-ii/) | SQL | Time: O(n), Space: O(n) | Hard |
 | 1163 | [Last Substring in Lexicographical Order](https://leetcode.com/problems/last-substring-in-lexicographical-order/) | String, Stack | Time: O(n), Space: O(n) | Hard |
 | 1168 | [Optimize Water Distribution in a Village](https://leetcode.com/problems/optimize-water-distribution-in-a-village/) | Union-Find, Graph | Time: O(n), Space: O(n) | Hard |
 | 1172 | [Dinner Plate Stacks](https://leetcode.com/problems/dinner-plate-stacks/) | Stack, Priority Queue | Time: O(n), Space: O(n) | Hard |

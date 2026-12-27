@@ -22,6 +22,12 @@ ROW = re.compile(rf'\{{c:{FIELD},n:(\d+),t:{FIELD},s:(true|false),d:{FIELD},tc:{
 
 # The short names of the tracker, slowest-growing first
 COMPLEXITY = {'1': 'O(1)', 'logn': 'O(log n)', 'n': 'O(n)', 'nlogn': 'O(n log n)', 'n2': 'O(n²)', 'n3': 'O(n³)', 'exp': 'O(2^n)'}
+CATEGORIES = {
+    'Array & Matrix', 'BFS', 'Backtracking & Recursion', 'Binary Search', 'Bit Manipulation', 'Concurrency', 'DFS',
+    'Dynamic Programming', 'Graph', 'Greedy', 'Hash Map & Set', 'Heap', 'Linked List', 'Math & Geometry',
+    'Prefix Sum & Range Query', 'SQL & Shell', 'Sliding Window', 'Sorting & Intervals', 'Stack & Queue', 'String', 'Tree',
+    'Trie', 'Two Pointers', 'Union Find',
+}
 LEVEL = {'easy': 'Easy', 'medium': 'Medium', 'hard': 'Hard'}
 
 
@@ -57,6 +63,10 @@ def faults(rows):
         seen.add(r['n'])
         if r['level'] not in LEVEL:
             out.append(f"#{r['n']}: unknown level {r['level']!r}")
+        if r['category'] not in CATEGORIES:
+            out.append(f"#{r['n']}: unknown category {r['category']!r}, use one of CATEGORIES in build_lists.py")
+        if re.search(r'[<>\\]', r['approach']):
+            out.append(f"#{r['n']}: its approach has stray markup: {r['approach']!r}")
     solved = {r['n'] for r in rows if r['solved']}
     files = {int(f[:4]) for f in os.listdir(os.path.join(ROOT, 'leetcode')) if re.fullmatch(r'\d{4}\.ipynb', f)}
     out += [f'#{n} is marked solved but has no notebook' for n in sorted(solved - files)]

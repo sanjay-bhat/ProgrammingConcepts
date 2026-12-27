@@ -953,6 +953,28 @@
    "why": "As long as a list is open, there could still be a number in it, or only empty lists. We have to look."
   }
  ],
+ "368": [
+  {
+   "before": "2 divides 4",
+   "ask": "4 already stands on 1. Now it looks at 2, which stands on 1 as well. What happens?",
+   "right": "It moves onto the 2",
+   "wrong": [
+    "It stays on the 1",
+    "It counts both, separately"
+   ],
+   "why": "The chain up to 2 is longer than the chain up to 1. And the 1 stays in it, below the 2."
+  },
+  {
+   "before": "4 divides 8",
+   "ask": "8 is about to stand on 4. Do 1 and 2 have to be checked for this chain?",
+   "right": "No, they divide 4 already",
+   "wrong": [
+    "Yes, every pair counts",
+    "Only the 1, it's the smallest"
+   ],
+   "why": "If 2 divides 4 and 4 divides 8, then 2 divides 8. One check covers everything below."
+  }
+ ],
  "373": [
   {
    "before": "The next pair in that row moves up: 1 plus 4",
@@ -973,6 +995,70 @@
     "Yes, it's smaller than the 13"
    ],
    "why": "In each row, the sums go up. So the first pair that's left is always at least as good as those behind it."
+  }
+ ],
+ "376": [
+  {
+   "before": "From 10 up to 13",
+   "ask": "The path went up to 10, and up is 4. Now it goes up again, to 13. What's up now?",
+   "right": "Still 4",
+   "wrong": [
+    "5, one more step",
+    "2, a new climb"
+   ],
+   "why": "up is always down + 1. Down hasn't moved, so a long climb counts as one step."
+  },
+  {
+   "before": "From 13 up to 15",
+   "ask": "Which number of this climb should the zigzag keep?",
+   "right": "The highest one",
+   "wrong": [
+    "The first one",
+    "All of them"
+   ],
+   "why": "From the top, it's easiest to go down again. So each new number takes the place of the one before."
+  },
+  {
+   "before": "From 15 down to 10",
+   "ask": "The path turns. Up is 4 and down is 3. What happens?",
+   "right": "down becomes 5",
+   "wrong": [
+    "down becomes 4",
+    "up becomes 5"
+   ],
+   "why": "A step down follows a step up, so it builds on up: 4 + 1."
+  }
+ ],
+ "377": [
+  {
+   "before": "Total 2, last number 2",
+   "ask": "The 2 fits exactly and leaves 0. How many ways does that add?",
+   "right": "1, the 2 on its own",
+   "wrong": [
+    "0, nothing is left",
+    "2, the number itself"
+   ],
+   "why": "There's one way to make 0: take nothing. That's why the first box holds a 1."
+  },
+  {
+   "before": "Total 3, last number 2",
+   "ask": "2+1 is already in the list. Does 1+2 count as well?",
+   "right": "Yes, the order matters",
+   "wrong": [
+    "No, it's the same handful",
+    "Only if 3 is the target"
+   ],
+   "why": "The two end with different numbers, so they're two different ways."
+  },
+  {
+   "before": "Total 4, last number 1",
+   "ask": "Which box tells us how many ways to make 4 end with a 1?",
+   "right": "The box for 3",
+   "wrong": [
+    "The box for 1",
+    "The box for 4"
+   ],
+   "why": "Take the 1 off the end, and what's left makes 3."
   }
  ],
  "402": [
@@ -1005,6 +1091,28 @@
     "The first 2, further to the front"
    ],
    "why": "The last one we've kept goes first. Then the removals are used up, so the other 2 has to stay."
+  }
+ ],
+ "413": [
+  {
+   "before": "The same step, so the count goes up by one: 2",
+   "ask": "One piece ended at the 3. The step to the 4 is the same. How many pieces end at the 4?",
+   "right": "2, one more than before",
+   "wrong": [
+    "1, only 2, 3, 4",
+    "4, one for each number"
+   ],
+   "why": "1, 2, 3 grows to 1, 2, 3, 4, and the short piece 2, 3, 4 is new."
+  },
+  {
+   "before": "Different steps, so no piece ends here",
+   "ask": "Two pieces ended at the 4. Now the step to the 8 is different. What's the count at the 8?",
+   "right": "0, none can end here",
+   "wrong": [
+    "2, it stays the same",
+    "1, a new piece starts"
+   ],
+   "why": "Every piece that ends at the 8 would contain both steps, and they're different."
   }
  ],
  "424": [
@@ -1319,6 +1427,38 @@
    "why": "The 2 only became the middle number because a larger one stands before it."
   }
  ],
+ "474": [
+  {
+   "before": "Budget 5 and 3: take it, and 2 and 2",
+   "ask": "\"0001\" costs 3 zeros and a one. Which box tells the full budget what else it can buy?",
+   "right": "2 zeros and 2 ones",
+   "wrong": [
+    "3 zeros and 1 one",
+    "4 zeros and 2 ones"
+   ],
+   "why": "Pay for the string first. 5 minus 3 zeros and 3 minus 1 one are left."
+  },
+  {
+   "before": "\"111001\" costs",
+   "ask": "\"111001\" is next, and we have at most 3 ones. What changes in the table?",
+   "right": "Nothing at all",
+   "wrong": [
+    "Only the largest budget",
+    "The rows with 2 zeros"
+   ],
+   "why": "It needs four ones, and even the largest budget has only three."
+  },
+  {
+   "before": "Budget 5 and 3: take it, and 4 and 3",
+   "ask": "The last string costs one zero. Why is the largest budget updated first?",
+   "right": "So no string is bought twice",
+   "wrong": [
+    "Because it's the answer",
+    "It makes the loop shorter"
+   ],
+   "why": "The smaller budget we read must still be the answer without this string."
+  }
+ ],
  "502": [
   {
    "before": "Project 1 needs 1, and we own 0",
@@ -1545,6 +1685,38 @@
    "why": "A window needs \"longer means more\". Negative numbers break that."
   }
  ],
+ "583": [
+  {
+   "before": "Fill in the edge first",
+   "ask": "One word is still empty, the other has 3 letters. How many steps make them equal?",
+   "right": "3, all of them go",
+   "wrong": [
+    "0, nothing to compare",
+    "1, for the whole word"
+   ],
+   "why": "You can only delete single letters, so an empty partner costs one step per letter."
+  },
+  {
+   "before": "e and e are the same",
+   "ask": "Now e meets e. What goes into the box?",
+   "right": "The number from up-left",
+   "wrong": [
+    "Up-left plus 1",
+    "The number above plus 1"
+   ],
+   "why": "Both letters stay, so nothing is added to the answer for the words without them."
+  },
+  {
+   "before": "a and t are different",
+   "ask": "\"sea\" and \"eat\": a and t differ. Above is 3, on the left is 1. What's the answer?",
+   "right": "2, the smaller one plus 1",
+   "wrong": [
+    "1, replace the letter",
+    "4, the larger one plus 1"
+   ],
+   "why": "Delete the t and use the answer for \"sea\" and \"ea\". Replacing isn't allowed here."
+  }
+ ],
  "622": [
   {
    "before": "enQueue(4): all the slots",
@@ -1739,6 +1911,38 @@
    "why": "The neighbours skip the 2. Its own arrows can stay as they are, because nobody gets to it any more."
   }
  ],
+ "712": [
+  {
+   "before": "A new row for s",
+   "ask": "Now the first string is \"s\" and the second one is still empty. What does that box cost?",
+   "right": "115, the s has to go",
+   "wrong": [
+    "0, one string is empty",
+    "1, a single deletion"
+   ],
+   "why": "An empty string is only equal to an empty string, so the s is deleted at its full price."
+  },
+  {
+   "before": "e and e are the same",
+   "ask": "\"se\" and \"e\" both end with an e. What's the price?",
+   "right": "115, copied from up-left",
+   "wrong": [
+    "216, plus the price of e",
+    "0, the letters match"
+   ],
+   "why": "The two e's stay for free. But the s before them still has to be paid for."
+  },
+  {
+   "before": "a and t are different",
+   "ask": "a and t differ, and 115 is on the left. Which price is added if we come from the left?",
+   "right": "116, for the t",
+   "wrong": [
+    "97, for the a",
+    "213, for both letters"
+   ],
+   "why": "Coming from the left means that the last letter of the second string is deleted, and that's the t."
+  }
+ ],
  "713": [
   {
    "before": "The window has 2 numbers, so 2",
@@ -1791,6 +1995,38 @@
     "Neither, 4 is too expensive"
    ],
    "why": "5 minus 4 is 1, and that's more than minus 1. With the first sale behind us, a new share is the better start."
+  }
+ ],
+ "718": [
+  {
+   "before": "3 and 3 are the same",
+   "ask": "3 meets 3, and it's the first number of the second list. What's the count?",
+   "right": "1, a new stretch",
+   "wrong": [
+    "0, nothing before it",
+    "3, the number itself"
+   ],
+   "why": "Nothing comes before it in the second list, so the stretch is just this one number."
+  },
+  {
+   "before": "2 and 2 are the same. One step back there's a 1",
+   "ask": "2 meets 2, and one step back 3 met 3. How long is the common stretch that ends here?",
+   "right": "2, one more than before",
+   "wrong": [
+    "1, only this match",
+    "4, two in each list"
+   ],
+   "why": "The stretch that ended one step back in both lists goes on, so its count grows by 1."
+  },
+  {
+   "before": "The largest count is the answer",
+   "ask": "All the pairs are done. Where's the answer?",
+   "right": "The largest count seen",
+   "wrong": [
+    "The last box filled in",
+    "The sum of all counts"
+   ],
+   "why": "The longest stretch can end anywhere, so the code keeps the best count while it goes."
   }
  ],
  "721": [

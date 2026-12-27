@@ -406,19 +406,19 @@
 | 338 | [Counting Bits](https://leetcode.com/problems/counting-bits/) | Dynamic Programming | Time: O(n), Space: O(n) | Easy |
 | 343 | [Integer Break](https://leetcode.com/problems/integer-break/) | Dynamic Programming | Time: O(n), Space: O(n) | Medium |
 | 354 | [📓 Russian Doll Envelopes](0354.ipynb) | Sorting, Binary Search | Time: O(n log n), Space: O(n) | Hard |
-| 368 | [Largest Divisible Subset](https://leetcode.com/problems/largest-divisible-subset/) | Dynamic Programming | Time: O(n²), Space: O(n) | Medium |
+| 368 | [📓 Largest Divisible Subset](0368.ipynb) | <span title="In sorted order a number that the last one of a chain divides is divided by the whole chain, so one check per chain is enough.">Sort, Then Longest Chain</span> | Time: O(n²), Space: O(n) | Medium |
 | 375 | [Guess Number Higher or Lower II](https://leetcode.com/problems/guess-number-higher-or-lower-ii/) | Dynamic Programming | Time: O(n²), Space: O(n²) | Medium |
-| 376 | [Wiggle Subsequence](https://leetcode.com/problems/wiggle-subsequence/) | Dynamic Programming | Time: O(n), Space: O(n) | Medium |
-| 377 | [Combination Sum IV](https://leetcode.com/problems/combination-sum-iv/) | Dynamic Programming | Time: O(n), Space: O(n) | Medium |
+| 376 | [📓 Wiggle Subsequence](0376.ipynb) | <span title="A step up can only follow a step down, so each counter grows from the other one and a long climb counts once.">Two Counters, Up and Down</span> | Time: O(n), Space: O(1) | Medium |
+| 377 | [📓 Combination Sum IV](0377.ipynb) | <span title="Every sequence has exactly one last number, and what comes before it is a sequence for a smaller total that&#x27;s already counted.">Count by the Last Number</span> | Time: O(target·n), Space: O(target) | Medium |
 | 403 | [Frog Jump](https://leetcode.com/problems/frog-jump/) | Dynamic Programming | Time: O(n²), Space: O(n) | Hard |
-| 413 | [Arithmetic Slices](https://leetcode.com/problems/arithmetic-slices/) | Dynamic Programming | Time: O(n), Space: O(1) | Medium |
+| 413 | [📓 Arithmetic Slices](0413.ipynb) | <span title="If the step stays the same, every slice that ended at the number before gets one longer and one short one is new.">Count the Slices Ending Here</span> | Time: O(n), Space: O(1) | Medium |
 | 416 | [📓 Partition Equal Subset Sum](0416.ipynb) | <span title="Track which sums up to half the total can be reached, walking down so each number is used once.">Reachable Sums, Walked Down</span> | Time: O(n·total), Space: O(total) | Medium |
 | 418 | [Sentence Screen Fitting](https://leetcode.com/problems/sentence-screen-fitting/) | Dynamic Programming | Time: O(n), Space: O(1) | Medium |
 | 446 | [Arithmetic Slices II - Subsequence](https://leetcode.com/problems/arithmetic-slices-ii-subsequence/) | Dynamic Programming | Time: O(n²), Space: O(n²) | Hard |
 | 464 | [Can I Win](https://leetcode.com/problems/can-i-win/) | Dynamic Programming | Time: O(2^n), Space: O(2^n) | Medium |
 | 466 | [Count The Repetitions](https://leetcode.com/problems/count-the-repetitions/) | Dynamic Programming | Time: O(n²), Space: O(n) | Hard |
 | 471 | [Encode String with Shortest Length](https://leetcode.com/problems/encode-string-with-shortest-length/) | Dynamic Programming | Time: O(n³), Space: O(n²) | Hard |
-| 474 | [Ones and Zeroes](https://leetcode.com/problems/ones-and-zeroes/) | Dynamic Programming | Time: O(n), Space: O(n) | Medium |
+| 474 | [📓 Ones and Zeroes](0474.ipynb) | <span title="For every budget of zeros and ones, a string is either left out or paid for, and going from large to small uses it only once.">Two Budgets, Filled Backwards</span> | Time: O(k·m·n), Space: O(m·n) | Medium |
 | 486 | [Predict the Winner](https://leetcode.com/problems/predict-the-winner/) | Dynamic Programming | Time: O(n²), Space: O(n²) | Medium |
 | 494 | [📓 Target Sum](0494.ipynb) | Dynamic Programming | Time: O(n·S), Space: O(S) | Medium |
 | 509 | [Fibonacci Number](https://leetcode.com/problems/fibonacci-number/) | Recursion,Dynamic Programming | Time: O(n), Space: O(n) | Easy |
@@ -431,7 +431,7 @@
 | 552 | [Student Attendance Record II](https://leetcode.com/problems/student-attendance-record-ii/) | Dynamic Programming | Time: O(n), Space: O(n) | Hard |
 | 568 | [Maximum Vacation Days](https://leetcode.com/problems/maximum-vacation-days/) | Dynamic Programming | Time: O(n²), Space: O(n²) | Hard |
 | 576 | [Out of Boundary Paths](https://leetcode.com/problems/out-of-boundary-paths/) | Dynamic Programming, DFS | Time: O(n), Space: O(n) | Medium |
-| 583 | [Delete Operation for Two Strings](https://leetcode.com/problems/delete-operation-for-two-strings/) | Dynamic Programming | Time: O(n), Space: O(n) | Medium |
+| 583 | [📓 Delete Operation for Two Strings](0583.ipynb) | <span title="Equal last letters can both stay for free, and otherwise one of the two has to be deleted, so each box needs only three neighbours.">Table of Fewest Deletions</span> | Time: O(m·n), Space: O(m·n) | Medium |
 | 600 | [Non-negative Integers without Consecutive Ones](https://leetcode.com/problems/non-negative-integers-without-consecutive-ones/) | Dynamic Programming | Time: O(log n), Space: O(log n) | Hard |
 | 629 | [K Inverse Pairs Array](https://leetcode.com/problems/k-inverse-pairs-array/) | Dynamic Programming | Time: O(n), Space: O(n) | Hard |
 | 634 | [Find the Derangement of An Array](https://leetcode.com/problems/find-the-derangement-of-an-array/) | Dynamic Programming | Time: O(n), Space: O(1) | Medium |
@@ -446,9 +446,9 @@
 | 688 | [Knight Probability in Chessboard](https://leetcode.com/problems/knight-probability-in-chessboard/) | DP, Chessboard | Time: O(n²), Space: O(n²) | Medium |
 | 689 | [Maximum Sum of 3 Non-Overlapping Subarrays](https://leetcode.com/problems/maximum-sum-of-3-non-overlapping-subarrays/) | DP | Time: O(n), Space: O(n) | Hard |
 | 691 | [Stickers to Spell Word](https://leetcode.com/problems/stickers-to-spell-word/) | DP, Hash Map | Time: O(n), Space: O(n) | Hard |
-| 712 | [Minimum ASCII Delete Sum for Two Strings](https://leetcode.com/problems/minimum-ascii-delete-sum-for-two-strings/) | Dynamic Programming | Time: O(n), Space: O(n) | Medium |
+| 712 | [📓 Minimum ASCII Delete Sum for Two Strings](0712.ipynb) | <span title="Equal last letters stay for free, and otherwise you pay for the cheaper of two deletions, which only needs the row above.">Cheapest Deletions, Two Rows</span> | Time: O(m·n), Space: O(n) | Medium |
 | 714 | [📓 Best Time to Buy and Sell Stock with Transaction Fee](0714.ipynb) | <span title="In the evening, only two things matter: whether you own a share, and how much money you have. So one best total for each case is enough.">One Total per Situation</span> | Time: O(n), Space: O(1) | Medium |
-| 718 | [Maximum Length of Repeated Subarray](https://leetcode.com/problems/maximum-length-of-repeated-subarray/) | Dynamic Programming | Time: O(n), Space: O(n) | Medium |
+| 718 | [📓 Maximum Length of Repeated Subarray](0718.ipynb) | <span title="A common stretch that ends at two equal numbers is one longer than the one that ended just before them, and a mismatch ends it.">Count the Stretch Ending Here</span> | Time: O(m·n), Space: O(n) | Medium |
 | 730 | [Count Different Palindromic Subsequences](https://leetcode.com/problems/count-different-palindromic-subsequences/) | DP | Time: O(n²), Space: O(n²) | Hard |
 | 740 | [📓 Delete and Earn](0740.ipynb) | <span title="All copies of a number are taken together, so it&#x27;s a row of piles in which no two neighbours may be taken.">Piles per Number, No Two Neighbours</span> | Time: O(n + m), Space: O(m) | Medium |
 | 741 | [Cherry Pickup](https://leetcode.com/problems/cherry-pickup/) | Dynamic Programming, DP Table | Time: O(n²), Space: O(n²) | Hard |

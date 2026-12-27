@@ -36,8 +36,27 @@ CS_STUBS = {
                 'public TreeNode(int val = 0, TreeNode left = null, TreeNode right = null) { this.val = val; this.left = left; this.right = right; } }',
     'ListNode': 'public class ListNode { public int val; public ListNode next; '
                 'public ListNode(int val = 0, ListNode next = null) { this.val = val; this.next = next; } }',
-    'Node': 'public class Node { public int val; public Node left, right, next, random, parent; public IList<Node> neighbors, children; '
-            'public Node() { } public Node(int v) { val = v; } public Node(int v, List<Node> list) { val = v; neighbors = children = list; } }',
+    'Node': 'public class Node { public int val; public Node left, right, next, prev, child, random, parent; public IList<Node> neighbors, children; '
+            'public Node() { } public Node(int v) { val = v; } public Node(int v, List<Node> list) { val = v; neighbors = children = list; } '
+            'public Node(int v, Node n) { val = v; next = n; } public Node(int v, Node l, Node r) { val = v; left = l; right = r; } }',
+    # #427 and #558 have a Node of their own: a quad tree, with yes or no as its value
+    'topLeft': 'public class Node { public bool val, isLeaf; public Node topLeft, topRight, bottomLeft, bottomRight; public Node() { } '
+               'public Node(bool v, bool leaf) { val = v; isLeaf = leaf; } public Node(bool v, bool leaf, Node a, Node b, Node c, Node d) '
+               '{ val = v; isLeaf = leaf; topLeft = a; topRight = b; bottomLeft = c; bottomRight = d; } }',
+    'NodeCopy': 'public class NodeCopy { public int val; public NodeCopy left, right, random; '
+                'public NodeCopy(int val = 0, NodeCopy left = null, NodeCopy right = null, NodeCopy random = null) { this.val = val; } }',
+    'NestedInteger': 'public class NestedInteger { public NestedInteger() { } public NestedInteger(int value) { } public bool IsInteger() => true; '
+                     'public int GetInteger() => 0; public void SetInteger(int value) { } public void Add(NestedInteger ni) { } '
+                     'public IList<NestedInteger> GetList() => null; }',
+    'SolBase': 'public class SolBase { public int Rand7() => 1; }',
+    'Robot': 'public class Robot { public bool Move() => true; public void TurnLeft() { } public void TurnRight() { } public void Clean() { } }',
+    'Employee': 'public class Employee { public int id, importance; public IList<int> subordinates; }',
+    'Interval': 'public class Interval { public int start, end; public Interval() { } public Interval(int s, int e) { start = s; end = e; } }',
+    'Master': 'public class Master { public int Guess(string word) => 0; }',
+    'CustomFunction': 'public class CustomFunction { public int f(int x, int y) => 0; }',
+    'ImmutableListNode': 'public class ImmutableListNode { public void PrintValue() { } public ImmutableListNode GetNext() => null; }',
+    'Sea': 'public class Sea { public bool HasShips(int[] topRight, int[] bottomLeft) => true; }',
+    'BinaryMatrix': 'public class BinaryMatrix { public int Get(int row, int col) => 0; public IList<int> Dimensions() => null; }',
     'VersionControl': 'public class VersionControl { public bool IsBadVersion(int version) => true; }',
     'GuessGame': 'public class GuessGame { public int guess(int num) => 0; }',
     'ArrayReader': 'public class ArrayReader { public int Get(int index) => 0; }',
@@ -52,7 +71,22 @@ GO_PACKAGES = {'sort': 'sort', 'math': 'math', 'fmt': 'fmt', 'strings': 'strings
 GO_STUBS = {
     'TreeNode': 'type TreeNode struct { Val int; Left, Right *TreeNode }',
     'ListNode': 'type ListNode struct { Val int; Next *ListNode }',
-    'Node': 'type Node struct { Val int; Left, Right, Next, Random, Parent *Node; Neighbors, Children []*Node }',
+    'Node': 'type Node struct { Val int; Left, Right, Next, Prev, Child, Random, Parent *Node; Neighbors, Children []*Node }',
+    'TopLeft': 'type Node struct { Val, IsLeaf bool; TopLeft, TopRight, BottomLeft, BottomRight *Node }',   # #427 and #558
+    'NodeCopy': 'type NodeCopy struct { Val int; Left, Right, Random *NodeCopy }',
+    'Iterator': 'type Iterator struct{}\nfunc (*Iterator) hasNext() bool { return true }\nfunc (*Iterator) next() int { return 0 }',
+    'NestedInteger': 'type NestedInteger struct{}\nfunc (NestedInteger) IsInteger() bool { return true }\nfunc (NestedInteger) GetInteger() int { return 0 }\n'
+                     'func (*NestedInteger) SetInteger(value int) {}\nfunc (*NestedInteger) Add(elem NestedInteger) {}\n'
+                     'func (NestedInteger) GetList() []*NestedInteger { return nil }',
+    'Robot': 'type Robot struct{}\nfunc (*Robot) Move() bool { return true }\nfunc (*Robot) TurnLeft() {}\nfunc (*Robot) TurnRight() {}\nfunc (*Robot) Clean() {}',
+    'Employee': 'type Employee struct { Id, Importance int; Subordinates []int }',
+    'Interval': 'type Interval struct { Start, End int }',
+    'Master': 'type Master struct{}\nfunc (*Master) Guess(word string) int { return 0 }',
+    'ImmutableListNode': 'type ImmutableListNode struct{}\nfunc (*ImmutableListNode) getNext() ImmutableListNode { return ImmutableListNode{} }\n'
+                         'func (*ImmutableListNode) printValue() {}',
+    'Sea': 'type Sea struct{}\nfunc (Sea) hasShips(topRight, bottomLeft []int) bool { return true }',
+    'BinaryMatrix': 'type BinaryMatrix struct { Get func(int, int) int; Dimensions func() []int }',
+    'rand7': 'func rand7() int { return 1 }',
     'ArrayReader': 'type ArrayReader struct{}\nfunc (*ArrayReader) get(index int) int { return 0 }',
     'MountainArray': 'type MountainArray struct{}\nfunc (*MountainArray) get(index int) int { return 0 }\nfunc (*MountainArray) length() int { return 0 }',
     'HtmlParser': 'type HtmlParser struct{}\nfunc (HtmlParser) GetUrls(url string) []string { return nil }',
@@ -83,8 +117,8 @@ def repeats(language, cells):
 
 def csharp_file(num, src):
     code = bare(src)
-    stubs = [s for name, s in CS_STUBS.items()
-             if re.search(rf'\b{name}\b', code) and not re.search(rf'\b(class|struct|record)\s+{name}\b', code)]
+    stubs = [s for name, s in CS_STUBS.items() if not (name == 'Node' and 'topLeft' in code)
+             and re.search(rf'\b{name}\b', code) and not re.search(rf'\b(class|struct|record)\s+{name}\b', code)]
     if num in SCRIPTS:
         return None
     return f'namespace P{num:04d} {{\n#line 1 "{num:04d}.cs"\n{src}\n' + '\n'.join(stubs) + '\n}\n'
@@ -96,8 +130,8 @@ def go_file(num, src):
     imports = [path for name, path in GO_PACKAGES.items()
                if re.search(rf'(?<![\w.]){name}\.[A-Z]', code) and path not in imported
                and not re.search(rf'\b{name}\b\s*(?:,\s*\w+\s*)*:?=[^=]|\bvar {name}\b|[(,]\s*{name}\s+[\[*\w]', code)]
-    stubs = [s for name, s in GO_STUBS.items()
-             if re.search(rf'\b{name}\b', code) and not re.search(rf'\b(type|func)\s+{name}\b|\b{name}\b\s*:?=', code)]
+    stubs = [s for name, s in GO_STUBS.items() if not (name == 'Node' and 'TopLeft' in code)
+             and re.search(rf'\b{name}\b', code) and not re.search(rf'\b(type|func)\s+{name}\b|\b{name}\b\s*:?=', code)]
     return f'package p{num:04d}\n' + ''.join(f'import "{p}"\n' for p in imports) + f'//line {num:04d}.go:1\n{src}\n' + '\n'.join(stubs) + '\n'
 
 

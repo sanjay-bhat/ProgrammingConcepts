@@ -641,7 +641,9 @@ def render_png(html_path, png_path, width=1024, scale=2, start_height=4000,
         from PIL.PngImagePlugin import PngInfo
         meta = PngInfo()
         meta.add_text('Software', RENDER_MARK)
-        im.crop((0, 0, im.size[0], crop_to)).save(png_path, pnginfo=meta)
+        # 256 colours look the same here and make the file less than half the size
+        im = im.crop((0, 0, im.size[0], crop_to)).quantize(256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
+        im.save(png_path, pnginfo=meta, optimize=True)
         os.unlink(raw)
         return im.size[0], crop_to
 

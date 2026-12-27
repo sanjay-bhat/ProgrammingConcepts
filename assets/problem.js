@@ -241,6 +241,34 @@ function start() {
     }
   };
 
+  // How it went, and when to look again. The marks are listed on review.html.
+  function drawReview(facts) {
+    const buttons = Object.entries(Progress.MARKS).map(([id, label]) => {
+      const b = make('button', { type: 'button', className: id, textContent: label });
+      b.onclick = () => {
+        const entry = Progress.mark(n, Progress.marks()[n]?.m === id ? null : id);   // pressing it again takes the mark away
+        draw(entry === false ? 'This browser blocks saving, so your mark was not kept.' : '');
+      };
+      b.dataset.id = id;
+      return b;
+    });
+    function draw(problem) {
+      const marks = Progress.marks(), mine = marks[n], day = Progress.today();
+      buttons.forEach(b => b.setAttribute('aria-pressed', mine?.m === b.dataset.id));
+      const due = Object.keys(marks).filter(k => +k !== n && marks[k].due <= day).sort((a, b) => marks[a].due - marks[b].due);
+      const next = facts.find(f => f.n === +due[0]);
+      const note = problem || (!mine ? 'Mark it, and this site reminds you when to try it again.'
+        : mine.due <= day ? 'You planned to try this one again today. Read only the question, solve it, then mark how it went.'
+        : `Try it again ${Progress.when(mine.due)}.`);
+      $('mark-note').replaceChildren(note, ' ', next ? make('a', { href: `problem.html?n=${next.n}`, textContent: `Next to review: ${next.t}` }) : make('a', { href: 'review.html', textContent: 'See everything you marked' }));
+    }
+    $('marks').append(...buttons);
+    draw();
+    addEventListener('pageshow', () => draw());
+    addEventListener('storage', () => draw());
+    $('review').hidden = false;
+  }
+
   // Reached from a study plan: tick this problem off and go to the next one
   async function drawPlan(get, facts) {
     const all = (await get('plans.json'))[plan].flatMap(w => w.p);
@@ -249,9 +277,7 @@ function start() {
     const next = facts.find(f => f.n === all[at + 1]);
     const button = make('button', { className: 'step', type: 'button', textContent: next ? `Done. Next: ${next.t}` : 'Done. Back to the plan' });
     button.onclick = () => {
-      let done = [];
-      try { done = JSON.parse(store.get('lc_done')) || []; } catch { /* unreadable: start again */ }
-      store.set('lc_done', JSON.stringify([...new Set([...done, n])]));   // plan.js reads the same list
+      Progress.setDone(n, true);
       location.href = next ? `problem.html?n=${next.n}&plan=${plan}` : `plan.html?weeks=${plan}`;
     };
     $('plan').append(make('p', { className: 'note', textContent: `Problem ${at + 1} of ${all.length} in the ${plan}-week plan.` }), button);
@@ -277,6 +303,7 @@ function start() {
     $('lc').href = p.u;
     $('gh').href = `https://github.com/sanjay-bhat/ProgrammingConcepts/blob/main/leetcode/${file}.ipynb`;
     $('lc').hidden = $('gh').hidden = false;
+    drawReview(facts);
     if (plan) drawPlan(get, facts).catch(console.error);   // the explanation matters more, so don't wait
     if (p.w) { $('walk').href = `walkthroughs/${file}.html`; $('walk').hidden = false; }
 

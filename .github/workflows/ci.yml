@@ -38,7 +38,30 @@ jobs:
           node --check /tmp/tracker.js
           node --check assets/problem.js
           node --check assets/plan.js
+          node --check assets/review.js
+
+      - name: The review schedule and saved copies work
+        run: node scripts/check_progress.cjs
 
       # problem.html finds each part of a notebook by its heading
       - name: The problem page can show every notebook
         run: node scripts/check_reader.mjs
+
+  audit:
+    name: Audit changed notebooks
+    runs-on: ubuntu-24.04   # Python 3.12, which the Pillow file below is built for
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+          fetch-depth: 2   # HEAD^1 is main before this change
+      # Pictures are checked with Pillow, locked to the one file for this Python and system
+      - name: Install Pillow
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          echo "pillow==12.3.0 --hash=sha256:78cb2c6865a35ab8ff8b75fd122f6033b92a62c82801110e48ddd6c936a45d91" > "$RUNNER_TEMP/pillow.txt"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet --only-binary :all: --require-hashes -r "$RUNNER_TEMP/pillow.txt"
+      # Only what this change makes worse: the old backlog doesn't block anyone
+      - name: No changed notebook got worse
+        run: '"$RUNNER_TEMP/venv/bin/python" scripts/audit_notebooks.py --since HEAD^1'

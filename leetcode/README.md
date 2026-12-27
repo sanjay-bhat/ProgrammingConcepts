@@ -24,7 +24,7 @@
 | 251 | [📓 Flatten 2D Vector](0251.ipynb) | Array, Iterator | Time: O(1), Space: O(1) | Medium |
 | 289 | [📓 Game of Life](0289.ipynb) | <span title="Add 2 to every square that will be alive, so odd still means alive now, and halve all the numbers at the end.">Old and New in One Number</span> | Time: O(m·n), Space: O(1) | Medium |
 | 302 | [Smallest Rectangle Enclosing Black Pixels](https://leetcode.com/problems/smallest-rectangle-enclosing-black-pixels/) | Array | Time: O(n), Space: O(1) | Hard |
-| 311 | [Sparse Matrix Multiplication](https://leetcode.com/problems/sparse-matrix-multiplication/) | Array | Time: O(n), Space: O(n) | Medium |
+| 311 | [📓 Sparse Matrix Multiplication](0311.ipynb) | <span title="An entry in column j only ever meets row j of the other matrix, so short lists without the zeros are enough.">Only Pairs Without a Zero</span> | Time: O(m·k·n), Space: O(k·n) | Medium |
 | 348 | [📓 Design Tic-Tac-Toe](0348.ipynb) | <span title="Use per-row, per-column, and diagonal integer counters to detect wins in O(1) per move.">Array, Simulation</span> | Time: O(1), Space: O(n) | Medium |
 | 361 | [Bomb Enemy](https://leetcode.com/problems/bomb-enemy/) | Grid, DFS | Time: O(n), Space: O(n) | Medium |
 | 419 | [Battleships in a Board](https://leetcode.com/problems/battleships-in-a-board/) | Array | Time: O(n), Space: O(1) | Medium |
@@ -201,7 +201,7 @@
 | 294 | [Flip Game II](https://leetcode.com/problems/flip-game-ii/) | Backtracking | Time: O(n), Space: O(n) | Medium |
 | 301 | [📓 Remove Invalid Parentheses](0301.ipynb) | <span title="Where the count of open brackets falls below 0, one of the closing brackets so far has to go, so no removal is wasted.">Repair From the Left, Then the Right</span> | Time: O(n·2^n), Space: O(n²) | Hard |
 | 306 | [Additive Number](https://leetcode.com/problems/additive-number/) | String, Backtracking | Time: O(n³), Space: O(1) | Medium |
-| 320 | [Generalized Abbreviation](https://leetcode.com/problems/generalized-abbreviation/) | Backtracking | Time: O(2^n), Space: O(n) | Medium |
+| 320 | [📓 Generalized Abbreviation](0320.ipynb) | <span title="If every letter goes or stays, neighbours that go are always one piece, so two numbers can never touch.">Keep or Swallow Each Letter</span> | Time: O(n·2^n), Space: O(n²) | Medium |
 | 351 | [Android Unlock Patterns](https://leetcode.com/problems/android-unlock-patterns/) | Backtracking | Time: O(n), Space: O(1) | Medium |
 | 395 | [Longest Substring with At Least K Repeating Characters](https://leetcode.com/problems/longest-substring-with-at-least-k-repeating-characters/) | Divide and Conquer | Time: O(n log n), Space: O(n) | Medium |
 | 425 | [📓 Word Squares](0425.ipynb) | Backtracking | Time: O(P·L), Space: O(n·L) | Hard |
@@ -346,7 +346,7 @@
 | 130 | [📓 Surrounded Regions](0130.ipynb) | DFS, BFS | Time: O(m·n), Space: O(m·n) | Medium |
 | 200 | [📓 Number of Islands](0200.ipynb) | DFS, BFS | Time: O(m·n), Space: O(m·n) | Medium |
 | 329 | [📓 Longest Increasing Path in a Matrix](0329.ipynb) | DFS, Topological Sort | Time: O(m·n), Space: O(m·n) | Hard |
-| 339 | [Nested List Weight Sum](https://leetcode.com/problems/nested-list-weight-sum/) | DFS, Recursion | Time: O(n), Space: O(n) | Medium |
+| 339 | [📓 Nested List Weight Sum](0339.ipynb) | <span title="Each call gets its own depth, so nothing has to be corrected on the way back up.">Pass the Depth Down</span> | Time: O(n), Space: O(d) | Medium |
 | 364 | [Nested List Weight Sum II](https://leetcode.com/problems/nested-list-weight-sum-ii/) | DFS, Recursion | Time: O(n), Space: O(n) | Medium |
 | 366 | [📓 Find Leaves of Binary Tree](0366.ipynb) | <span title="A node falls one round after the slower of its two sides, and that&#x27;s exactly its height.">The Height Is the Round</span> | Time: O(n), Space: O(n) | Medium |
 | 386 | [Lexicographical Numbers](https://leetcode.com/problems/lexicographical-numbers/) | DFS | Time: O(n), Space: O(1) | Medium |
@@ -662,7 +662,7 @@
 | 266 | [📓 Palindrome Permutation](0266.ipynb) | Hash Map | Time: O(n), Space: O(n) | Easy |
 | 288 | [Unique Word Abbreviation](https://leetcode.com/problems/unique-word-abbreviation/) | Hash Map | Time: O(n), Space: O(n) | Medium |
 | 290 | [Word Pattern](https://leetcode.com/problems/word-pattern/) | Hash Map | Time: O(n), Space: O(n) | Easy |
-| 299 | [Bulls and Cows](https://leetcode.com/problems/bulls-and-cows/) | Hash Map | Time: O(n), Space: O(n) | Medium |
+| 299 | [📓 Bulls and Cows](0299.ipynb) | <span title="With the bulls gone, the places don&#x27;t matter, so each digit gives as many cows as the side with fewer of them.">Count What's Left Over</span> | Time: O(n), Space: O(1) | Medium |
 | 336 | [📓 Palindrome Pairs](0336.ipynb) | <span title="Split each word in two. If one half is a palindrome, look up the other half reversed.">Hash Map of Reversed Words</span> | Time: O(n·k²), Space: O(n·k) | Hard |
 | 347 | [📓 Top K Frequent Elements](0347.ipynb) | <span title="Count each number, drop it into the bucket numbered by its count, and collect from the highest bucket down until you have k.">Buckets by Count</span> | Time: O(n), Space: O(n) | Medium |
 | 349 | [Intersection of Two Arrays](https://leetcode.com/problems/intersection-of-two-arrays/) | Hash Set | Time: O(n), Space: O(n) | Easy |
@@ -845,7 +845,7 @@
 | 273 | [📓 Integer to English Words](0273.ipynb) | Math | Time: O(d), Space: O(d) | Hard |
 | 292 | [Nim Game](https://leetcode.com/problems/nim-game/) | Game Theory | Time: O(1), Space: O(1) | Easy |
 | 296 | [Best Meeting Point](https://leetcode.com/problems/best-meeting-point/) | Manhatten Distance | Time: O(n), Space: O(1) | Hard |
-| 319 | [Bulb Switcher](https://leetcode.com/problems/bulb-switcher/) | Math | Time: O(1), Space: O(1) | Medium |
+| 319 | [📓 Bulb Switcher](0319.ipynb) | <span title="The rounds that flip a bulb come in pairs and cancel out, except in a square number, where one round is its own partner.">Count the Square Numbers</span> | Time: O(√n), Space: O(1) | Medium |
 | 326 | [Power of Three](https://leetcode.com/problems/power-of-three/) | Math | Time: O(log n), Space: O(1) | Easy |
 | 335 | [Self Crossing](https://leetcode.com/problems/self-crossing/) | Geometry | Time: O(n), Space: O(1) | Hard |
 | 342 | [Power of Four](https://leetcode.com/problems/power-of-four/) | Math | Time: O(1), Space: O(1) | Easy |
@@ -1234,7 +1234,7 @@
 | 232 | [📓 Implement Queue using Stacks](0232.ipynb) | Stack | Time: O(1), Space: O(n) | Easy |
 | 239 | [📓 Sliding Window Maximum](0239.ipynb) | Deque | Time: O(n), Space: O(k) | Hard |
 | 255 | [Verify Preorder Sequence in Binary Search Tree](https://leetcode.com/problems/verify-preorder-sequence-in-binary-search-tree/) | Stack, Binary Search Tree | Time: O(n), Space: O(1) | Medium |
-| 281 | [Zigzag Iterator](https://leetcode.com/problems/zigzag-iterator/) | Iterator | Time: O(1), Space: O(n) | Medium |
+| 281 | [📓 Zigzag Iterator](0281.ipynb) | <span title="Only lists with something left are in the line, so nobody has to search for the next one.">Lists Standing in Line</span> | Time: O(1), Space: O(k) | Medium |
 | 284 | [📓 Peeking Iterator](0284.ipynb) | <span title="The next value is taken out early and held in a variable, so peek only has to show it.">Always One Ahead</span> | Time: O(1), Space: O(1) | Medium |
 | 316 | [📓 Remove Duplicate Letters](0316.ipynb) | <span title="A larger letter can leave the stack for a smaller one, but only if it comes again later.">Stack with Last Positions</span> | Time: O(n), Space: O(1) | Medium |
 | 341 | [📓 Flatten Nested List Iterator](0341.ipynb) | <span title="The stack holds the lists we&#x27;ve entered, each with the place where we carry on once the inner one is finished.">Stack of Open Lists</span> | Time: O(n), Space: O(d) | Medium |
@@ -1440,9 +1440,9 @@
 | 272 | [📓 Closest Binary Search Tree Value II](0272.ipynb) | Tree, BFS | Time: O(n), Space: O(h + k) | Hard |
 | 285 | [📓 Inorder Successor in BST](0285.ipynb) | <span title="Every node larger than p could be the answer, and a better one can only be on its left.">One Walk With a Candidate</span> | Time: O(h), Space: O(1) | Medium |
 | 297 | [📓 Serialize and Deserialize Binary Tree](0297.ipynb) | Tree, DFS | Time: O(n), Space: O(n) | Hard |
-| 298 | [Binary Tree Longest Consecutive Sequence](https://leetcode.com/problems/binary-tree-longest-consecutive-sequence/) | Tree, DFS | Time: O(n), Space: O(n) | Medium |
+| 298 | [📓 Binary Tree Longest Consecutive Sequence](0298.ipynb) | <span title="A node has only one parent, so the parent&#x27;s count is all it needs to know how long the path is that ends there.">Carry the Count Down</span> | Time: O(n), Space: O(n) | Medium |
 | 331 | [📓 Verify Preorder Serialization of a Binary Tree](0331.ipynb) | <span title="Every value fills one free place and opens two, every # only fills one. No place may be missing, and none may be left over.">Count the Free Places</span> | Time: O(n), Space: O(1) | Medium |
-| 333 | [Largest BST Subtree](https://leetcode.com/problems/largest-bst-subtree/) | Tree, DFS | Time: O(n), Space: O(n) | Medium |
+| 333 | [📓 Largest BST Subtree](0333.ipynb) | <span title="The largest value on the left and the smallest on the right speak for all the others, so no node is read again.">Three Numbers From Each Side</span> | Time: O(n), Space: O(n) | Medium |
 | 404 | [Sum of Left Leaves](https://leetcode.com/problems/sum-of-left-leaves/) | Tree | Time: O(n), Space: O(n) | Easy |
 | 426 | [Convert Binary Search Tree to Sorted Doubly Linked List](https://leetcode.com/problems/convert-binary-search-tree-to-sorted-doubly-linked-list/) | Tree, In-order Traversal | Time: O(n), Space: O(n) | Medium |
 | 427 | [Construct Quad Tree](https://leetcode.com/problems/construct-quad-tree/) | Divide and Conquer, Recursion | Time: O(n), Space: O(n) | Medium |

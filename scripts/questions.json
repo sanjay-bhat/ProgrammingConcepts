@@ -633,6 +633,38 @@
    "why": "Only the 0's own position gets a product without the 0 in it, and left times right finds it."
   }
  ],
+ "281": [
+  {
+   "before": "After it comes the 2. So v1",
+   "ask": "v1 is taken out of the line, and gives the 1. There's a 2 after it. Where does v1 go now?",
+   "right": "To the back of the line",
+   "wrong": [
+    "Back to the front",
+    "It stays out for good"
+   ],
+   "why": "It has more to give, but the others come first. That's what makes the lists take turns."
+  },
+  {
+   "before": "Return the 2. It was the last one",
+   "ask": "v1 gives the 2, and there's nothing after it. What do we do with v1?",
+   "right": "Leave it out of the line",
+   "wrong": [
+    "Put it at the back, empty",
+    "Start it again from the 1"
+   ],
+   "why": "An empty list in the line would make hasNext() say yes, although there's nothing to return."
+  },
+  {
+   "before": "v2 is the only one in the line, so it's in front again. Its next value is the 5",
+   "ask": "v2 has just given the 4. Who gives the next value?",
+   "right": "v2 again",
+   "wrong": [
+    "v1, they take turns",
+    "Nobody, it's over"
+   ],
+   "why": "v1 has left the line. So v2 goes to the back, and that's the front as well."
+  }
+ ],
  "284": [
   {
    "before": "So take the 1 out",
@@ -751,6 +783,70 @@
    "why": "The lower heap holds the extra one, and its largest is on top."
   }
  ],
+ "298": [
+  {
+   "before": "The 3 isn't one more than the 1",
+   "ask": "The 3 hangs under the 1. How long is the path that ends at the 3?",
+   "right": "1, a new path starts here",
+   "wrong": [
+    "2, because 3 is larger than 1",
+    "0, because the 3 doesn't fit"
+   ],
+   "why": "The step from 1 to 3 skips the 2. But a single node is always a path of length 1."
+  },
+  {
+   "before": "The 4 is one more than the 3",
+   "ask": "Now the 4, under the 3. What do we need for its count?",
+   "right": "Only the count of the 3",
+   "wrong": [
+    "The whole path from the root",
+    "The counts of its own children"
+   ],
+   "why": "The 4 continues whatever path ended at the 3. So it's that count plus one."
+  },
+  {
+   "before": "Take the 2 out",
+   "ask": "The 2 is the last one that's waiting. What happens to the best count?",
+   "right": "It stays as it is",
+   "wrong": [
+    "It goes back to 1",
+    "It goes up by one"
+   ],
+   "why": "The 2 has a count of 1. We keep the largest count we've seen, not the last one."
+  }
+ ],
+ "299": [
+  {
+   "before": "There's a 1 on both sides",
+   "ask": "Both numbers have a 1 at the second place. What do we do with it?",
+   "right": "Count a bull, and nothing else",
+   "wrong": [
+    "Count a bull, and add both 1s to the lists",
+    "Add both 1s to the lists only"
+   ],
+   "why": "If the bull's 1 were in a list as well, a cow could use it a second time."
+  },
+  {
+   "before": "The bulls are gone",
+   "ask": "The bulls are out. What do we still need to know for the cows?",
+   "right": "How many of each digit are left",
+   "wrong": [
+    "Where each digit is in the secret",
+    "Which digits come after each other"
+   ],
+   "why": "Everything that's left in the guess is in a wrong place anyway. So the places don't matter any more."
+  },
+  {
+   "before": "For the 1, the secret has one",
+   "ask": "The secret has one 1 left, and the guess has two. How many cows is that?",
+   "right": "One, the smaller count",
+   "wrong": [
+    "Two, both are in the secret",
+    "Three, all of them together"
+   ],
+   "why": "Each cow needs a digit from each side, and the secret has only one to give."
+  }
+ ],
  "300": [
   {
    "before": "3 replaces 5",
@@ -837,6 +933,38 @@
    "why": "Block 5 has size 1. Adding the size leads to the next larger block that contains number 5."
   }
  ],
+ "311": [
+  {
+   "before": "The 1 is in column 0",
+   "ask": "The 1 is in row 0, column 0 of mat1. Which part of mat2 is it multiplied with?",
+   "right": "Row 0, because of its column",
+   "wrong": [
+    "Column 0, because of its row",
+    "All the rows, one by one"
+   ],
+   "why": "The columns of mat1 belong to the rows of mat2. So the column of the entry picks the row."
+  },
+  {
+   "before": "Here's a 0",
+   "ask": "The next entry of mat1 is a 0. How much work does it cost us?",
+   "right": "One look, then we skip it",
+   "wrong": [
+    "Three products, one per column",
+    "A place in the lists"
+   ],
+   "why": "Everything times 0 is 0. So we don't even open the list."
+  },
+  {
+   "before": "-1 times 7 is -7",
+   "ask": "The -1 is in row 1, column 0 of mat1. The 7 is in row 0, column 0 of mat2. Where does the product go?",
+   "right": "Row 1, column 0",
+   "wrong": [
+    "Row 0, column 0",
+    "Row 0, column 1"
+   ],
+   "why": "The row comes from mat1, and the column from mat2. The other two numbers only had to match."
+  }
+ ],
  "314": [
   {
    "before": "The children of the 9",
@@ -889,6 +1017,70 @@
     "Between a and c"
    ],
    "why": "If the d goes, it's missing in the result. And nothing can move past a letter that has to stay."
+  }
+ ],
+ "319": [
+  {
+   "before": "Bulb 4: 2 times 2",
+   "ask": "Bulb 4 is flipped in the rounds 1, 2 and 4. Why does it stay on?",
+   "right": "Round 2 has no partner",
+   "wrong": [
+    "It has more flips than bulb 3",
+    "4 is an even number"
+   ],
+   "why": "1 and 4 are a pair. But 2 times 2 needs round 2 twice, and it only happens once."
+  },
+  {
+   "before": "Bulb 6: 1 times 6",
+   "ask": "Bulb 6 isn't a prime number. It's flipped in the rounds 1, 2, 3 and 6. Is it on?",
+   "right": "No, the flips cancel in pairs",
+   "wrong": [
+    "Yes, only primes go off",
+    "Yes, it has four flips"
+   ],
+   "why": "1 goes with 6, and 2 goes with 3. Two pairs, so it ends up as it began."
+  },
+  {
+   "before": "The next square is 4 times 4",
+   "ask": "Three bulbs are on. The next square is 16, and n is 10. What now?",
+   "right": "Stop, there's no bulb 16",
+   "wrong": [
+    "Go on, and try 25",
+    "Count bulb 10 instead"
+   ],
+   "why": "Every further square is even larger, so nothing can be added."
+  }
+ ],
+ "320": [
+  {
+   "before": "Now the o goes. The count is 2",
+   "ask": "The w went, and now the o goes as well. What do we write?",
+   "right": "Nothing, we only count",
+   "wrong": [
+    "Another 1, for the o",
+    "A 2, right away"
+   ],
+   "why": "The r might go, too. The number is only known when a letter stays, or when the word is over."
+  },
+  {
+   "before": "Back to the d. This time, it stays. So write the count, 3",
+   "ask": "Three letters went before the d, and now the d stays. What's added to the text?",
+   "right": "The 3, and then the d",
+   "wrong": [
+    "The d, and then the 3",
+    "Three 1s, and then the d"
+   ],
+   "why": "The three letters stood before the d, and they're next to each other. So it's one number, in front of the d."
+  },
+  {
+   "before": "Back to the d. This time, it stays. The count is 0",
+   "ask": "The r stayed, and now the d stays as well. What's added to the text?",
+   "right": "Only the d",
+   "wrong": [
+    "A 0, and then the d",
+    "A 2, and then the d"
+   ],
+   "why": "Nothing was cut out between the r and the d, so there's no number between them."
   }
  ],
  "322": [
@@ -987,6 +1179,38 @@
    "why": "By now, head.next is the 3. Only the saved pointer still leads to the 2."
   }
  ],
+ "333": [
+  {
+   "before": "But 7 isn't larger than 15.",
+   "ask": "The 15 has only a right side, and the smallest value there is 7. Is this a BST?",
+   "right": "No, the 7 is too small",
+   "wrong": [
+    "Yes, the 7 is a BST itself",
+    "Yes, there's no left side"
+   ],
+   "why": "Everything on the right has to be larger than the 15. It doesn't help that the 7 is a BST by itself."
+  },
+  {
+   "before": "The 5 fits in between.",
+   "ask": "The left side goes from 1 to 1, the right side from 8 to 8. Which range does the 5 report?",
+   "right": "From 1 to 8",
+   "wrong": [
+    "From 5 to 8",
+    "From 1 to 5"
+   ],
+   "why": "The smallest value comes from the left side, and the largest from the right side. The parent needs both ends."
+  },
+  {
+   "before": "So the 10 can't be a BST",
+   "ask": "The left side of the 10 is a BST with 3 nodes. The right side is broken. What does that mean for the 10?",
+   "right": "It can't be a BST",
+   "wrong": [
+    "It's a BST with 4 nodes",
+    "It's a BST with 6 nodes"
+   ],
+   "why": "A subtree is a node with everything below it. You can't leave the broken side out."
+  }
+ ],
  "334": [
   {
    "before": "5 is higher than 1",
@@ -1049,6 +1273,38 @@
     "13, both together"
    ],
    "why": "The robber is free to choose, so the larger number wins."
+  }
+ ],
+ "339": [
+  {
+   "before": "Here's the list [1,1]. Go in",
+   "ask": "The outer list has depth 1. Its first element is another list. Which depth does that one get?",
+   "right": "2, one more than ours",
+   "wrong": [
+    "1, the same as ours",
+    "0, it starts again"
+   ],
+   "why": "The numbers in there are inside two lists: this one, and the outer one."
+  },
+  {
+   "before": "The inner list gives 4. Back at depth 1, the total is 4",
+   "ask": "The first inner list is finished, and we go back to the outer one. What do we do with the depth?",
+   "right": "Nothing, each list has its own",
+   "wrong": [
+    "Lower the shared depth by 1",
+    "Leave it at 2 from now on"
+   ],
+   "why": "The call for the outer list has had its own depth all the time. So there's nothing to correct."
+  },
+  {
+   "before": "The inner list gives 4. Back at depth 1, the total is 10",
+   "ask": "The outer list has a total of 6, and the inner list returns 4. What's the new total?",
+   "right": "6 + 4 = 10",
+   "wrong": [
+    "6 + 4 × 2 = 14",
+    "6 + 4 × 3 = 18"
+   ],
+   "why": "The 4 already contains the depth. The numbers were multiplied when we met them, and that happens only once."
   }
  ],
  "341": [
